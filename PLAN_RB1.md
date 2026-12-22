@@ -8,12 +8,12 @@ Aturan (dibaca CI dan agen):
 
 ## Daftar tugas
 
-- [ ] T01 (auto) M2: kompilasi C++20 Release dan `ctest`
-- [ ] T02 (auto) M3: `train`, hold-out, `eval`, round-trip `.rbn`
-- [ ] T03 (auto) M3: dua kali latih menghasilkan berkas identik; smoke test PBM
-- [ ] T04 (auto) M4: seluruh gerbang lulus di GitHub Actions
-- [ ] T05 (auto) M5: `upgrade` lolos dan kemampuan lama bertahan
-- [ ] T06 (auto) M5: `upgrade` yang bertentangan ditolak (exit 2)
+- [x] T01 (auto) M2: kompilasi C++20 Release dan `ctest`
+- [x] T02 (auto) M3: `train`, hold-out, `eval`, round-trip `.rbn`
+- [x] T03 (auto) M3: dua kali latih menghasilkan berkas identik; smoke test PBM
+- [x] T04 (auto) M4: seluruh gerbang lulus di GitHub Actions
+- [x] T05 (auto) M5: `upgrade` lolos dan kemampuan lama bertahan
+- [x] T06 (auto) M5: `upgrade` yang bertentangan ditolak (exit 2)
 - [ ] T07 (agent) M5: instruksi bernegasi ditolak
 - [ ] T08 (agent) M5: instruksi campuran ditolak
 - [ ] T09 (auto) M6: tulis `reports/RB1_REPORT.md` dan handover
