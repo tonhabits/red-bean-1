@@ -1,0 +1,34 @@
+# PLAN RB1: M2 sampai M6
+
+Aturan (dibaca CI dan agen):
+- Kerjakan hanya tugas teratas yang belum dicentang.
+- `(auto)` dicentang oleh CI bila `scripts/verify.sh` lulus, tanpa LLM. Beberapa `(auto)` berurutan dicentang sekaligus.
+- `(agent)` dikerjakan LLM, satu per run, dan hanya boleh mengubah `src/`.
+- Angka metrik hanya boleh berasal dari `scripts/report.sh`.
+
+## Daftar tugas
+
+- [ ] T01 (auto) M2: kompilasi C++20 Release dan `ctest`
+- [ ] T02 (auto) M3: `train`, hold-out, `eval`, round-trip `.rbn`
+- [ ] T03 (auto) M3: dua kali latih menghasilkan berkas identik; smoke test PBM
+- [ ] T04 (auto) M4: seluruh gerbang lulus di GitHub Actions
+- [ ] T05 (auto) M5: `upgrade` lolos dan kemampuan lama bertahan
+- [ ] T06 (auto) M5: `upgrade` yang bertentangan ditolak (exit 2)
+- [ ] T07 (agent) M5: instruksi bernegasi ditolak
+- [ ] T08 (agent) M5: instruksi campuran ditolak
+- [ ] T09 (auto) M6: tulis `reports/RB1_REPORT.md` dan handover
+
+## Rincian tugas agen
+
+### T07 Negasi
+Baseline: `jangan jumlahkan` tetap dirutekan ke SUM.
+Di `Router::predict`, bila fitur instruksi memuat `jangan`, `bukan`, `tidak`, atau `not`,
+kembalikan keputusan dengan `known = false`. Instruksi tanpa kata itu tidak berubah.
+Tes: `tests/accept/T07.sh`.
+
+### T08 Instruksi campuran
+Baseline: `jumlahkan terbesar` diam-diam memilih MAX.
+Di `Router::predict`, periksa tiap fitur yang dikenal secara terpisah. Fitur "memilih" suatu expert
+bila bobot tertingginya positif dan tidak seri. Bila dua fitur memilih expert berbeda,
+kembalikan `known = false`. Fitur yang tidak dikenal tetap diabaikan.
+Tes: `tests/accept/T08.sh`.

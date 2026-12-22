@@ -1,0 +1,18 @@
+# New instruction associations
+
+add | 21 31 41 | 93
+add | 15 16 17 | 48
+add | 10 -5 1 | 6
+
+maximum | 31 91 71 | 91
+maximum | 11 53 27 | 53
+maximum | 6 18 5 | 18
+
+minimum | 41 61 81 | 41
+minimum | 27 14 35 | 14
+
+count | 11 22 33 44 | 4
+count | 85 92 | 2
+
+spread | 17 29 41 | 24
+spread | -13 22 8 | 35

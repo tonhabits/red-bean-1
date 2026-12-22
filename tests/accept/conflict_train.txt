@@ -1,0 +1,3 @@
+# Sengaja bertentangan: "jumlahkan" diajarkan ulang sebagai nilai terbesar.
+jumlahkan | 2 3 4 | 4
+jumlahkan | 5 1 9 | 9

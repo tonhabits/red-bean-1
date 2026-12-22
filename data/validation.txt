@@ -1,0 +1,20 @@
+# Held-out examples
+
+jumlahkan | 100 200 300 | 600
+jumlahkan | -10 25 5 | 20
+
+terbesar | 40 70 20 | 70
+terbesar | -10 -20 -30 | -10
+
+terkecil | 55 12 80 | 12
+terkecil | 4 -8 20 | -8
+
+banyaknya | 10 20 30 40 50 | 5
+
+rentang | 20 90 10 | 80
+rentang | -5 15 2 | 20
+
+energi | 5 12 | 169
+energi | 6 8 | 100
+
+piksel | P1:4 3 1 1 1 1 1 0 0 0 1 1 0 0 | 7

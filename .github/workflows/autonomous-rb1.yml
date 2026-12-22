@@ -1,0 +1,153 @@
+name: autonomous-rb1
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */3 * * *"   # tiap 3 jam
+
+permissions:
+  contents: read             # hanya job publish yang diberi write
+
+concurrency:
+  group: autonomous-rb1
+  cancel-in-progress: false
+
+env:
+  # Nilai sesuai https://grexlabs.in/docs (dicek 2026-12-22).
+  OPENAI_API_BASE: "https://www.grexlabs.in/api/v1"
+  LLM_MODEL: "deepseek/deepseek-v4:free"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      sha: ${{ steps.next.outputs.sha }}
+      task: ${{ steps.next.outputs.task }}
+      kind: ${{ steps.next.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - id: next
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          bash scripts/next_task.sh >> "$GITHUB_OUTPUT"
+      - run: bash scripts/verify.sh
+      - run: bash scripts/report.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: reports/local/
+
+  agent:
+    needs: verify
+    if: needs.verify.outputs.kind == 'agent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      patched: ${{ steps.run.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.verify.outputs.sha }}
+          persist-credentials: false
+      - id: key
+        env:
+          KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          if [[ -n "$KEY" ]]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Secret LLM_API_KEY kosong, agen dilewati."
+          fi
+      - if: steps.key.outputs.present == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - if: steps.key.outputs.present == 'true'
+        run: pip install --quiet aider-chat==0.86.2
+      - id: run
+        if: steps.key.outputs.present == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.LLM_API_KEY }}
+          AGENT_OUT: ${{ runner.temp }}/agent
+          TASK: ${{ needs.verify.outputs.task }}
+        run: bash scripts/agent.sh "$TASK"
+      - if: steps.run.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: patch
+          path: ${{ runner.temp }}/agent/agent.patch
+
+  gate:                       # menguji patch TANPA secret apa pun
+    needs: [verify, agent]
+    if: needs.agent.outputs.patched == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      passed: ${{ steps.check.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.verify.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: patch
+          path: ${{ runner.temp }}/patch
+      - id: check
+        continue-on-error: true
+        env:
+          TASK: ${{ needs.verify.outputs.task }}
+        run: |
+          set -o pipefail
+          {
+            git apply "$RUNNER_TEMP/patch/agent.patch"
+            timeout 600 bash scripts/verify.sh "$TASK"
+          } 2>&1 | tee "$RUNNER_TEMP/gate.log"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gate
+          path: ${{ runner.temp }}/gate.log
+
+  publish:
+    needs: [verify, agent, gate]
+    if: >-
+      always() && needs.verify.result == 'success' &&
+      (needs.verify.outputs.kind == 'auto' || needs.agent.outputs.patched == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.verify.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        if: needs.verify.outputs.kind == 'auto'
+        with:
+          name: report
+          path: ${{ runner.temp }}/in/report
+      - uses: actions/download-artifact@v8
+        if: needs.verify.outputs.kind == 'agent'
+        with:
+          name: patch
+          path: ${{ runner.temp }}/in/patch
+      - uses: actions/download-artifact@v8
+        if: needs.verify.outputs.kind == 'agent'
+        continue-on-error: true
+        with:
+          name: gate
+          path: ${{ runner.temp }}/in/gate
+      - env:
+          KIND: ${{ needs.verify.outputs.kind }}
+          TASK: ${{ needs.verify.outputs.task }}
+          PASSED: ${{ needs.gate.outputs.passed }}
+          BRANCH: ${{ github.ref_name }}
+          IN: ${{ runner.temp }}/in
+        run: bash scripts/publish.sh
