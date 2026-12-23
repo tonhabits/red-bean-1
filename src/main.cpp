@@ -951,7 +951,7 @@ public:
 
         std::ofstream out(
             path,
-            std::ios::out | std::ios::trunc
+            std::ios::out | std::ios::trunc | std::ios::binary
         );
 
         if (!out) {
@@ -1000,7 +1000,7 @@ public:
     }
 
     static Router load(const std::string& path) {
-        std::ifstream input(path);
+        std::ifstream input(path, std::ios::binary);
 
         if (!input) {
             throw std::runtime_error(

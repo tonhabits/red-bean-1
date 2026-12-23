@@ -21,6 +21,10 @@ $RB1 eval "$M/base.rbn" data/validation.txt | tee "$OUT/eval_base.log"
 echo "== determinisme"
 $RB1 train data/train.txt data/validation.txt "$M/base2.rbn" >/dev/null
 cmp "$M/base.rbn" "$M/base2.rbn"
+if grep -q $'\r' "$M/base.rbn"; then
+    echo "GAGAL: model memuat byte CR (line ending tidak portabel)"
+    exit 1
+fi
 
 echo "== gambar PBM"
 $RB1 image "$M/base.rbn" jumlahkan data/sample.pbm | tee "$OUT/image.log"
