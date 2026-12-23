@@ -14,7 +14,7 @@ Aturan (dibaca CI dan agen):
 - [x] T04 (auto) M4: seluruh gerbang lulus di GitHub Actions
 - [x] T05 (auto) M5: `upgrade` lolos dan kemampuan lama bertahan
 - [x] T06 (auto) M5: `upgrade` yang bertentangan ditolak (exit 2)
-- [ ] T07 (agent) M5: instruksi bernegasi ditolak
+- [x] T07 (agent) M5: instruksi bernegasi ditolak
 - [ ] T08 (agent) M5: instruksi campuran ditolak
 - [ ] T09 (auto) M6: tulis `reports/RB1_REPORT.md` dan handover
 

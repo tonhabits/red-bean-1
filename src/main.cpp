@@ -676,6 +676,17 @@ public:
     RoutingDecision predict(
         const std::string& instruction
     ) const {
+        for (const auto& token : features(instruction)) {
+            if (
+                token == "jangan" ||
+                token == "bukan" ||
+                token == "tidak" ||
+                token == "not"
+            ) {
+                return RoutingDecision{};
+            }
+        }
+
         const Weights current = scores(instruction);
 
         std::size_t best = 0;
