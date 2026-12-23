@@ -8,6 +8,7 @@
 - **Release Date:** 2026-12-23 (research artifact; not yet a published GitHub Release)
 - **Source Commit:** `26747be` — `github.com/tonhabits/red-bean-1`
 - **RBN Profile:** `RB1_ROUTER_LAB_V1` (plain text, LF line endings, no checksum/signature)
+- **License:** Apache-2.0 (see `LICENSE`)
 
 ## Training
 

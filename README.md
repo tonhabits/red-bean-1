@@ -3,6 +3,24 @@
 Prototipe riset C++20: router perceptron kecil yang belajar memetakan instruksi ke
 enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 
+## Riset & Benchmark (lihat langsung)
+
+- 📊 **[Analisis Benchmark Terkini](docs/research/BENCHMARK_ANALYSIS.md)** — hasil RB1 v0.1.0, baseline dictionary, efisiensi, status RB3, celah target
+- 🧭 **[Tabel Progres Riset RB1 → RB6+](docs/research/RB_RESEARCH_PROGRESS.md)** — status tiap generasi, temuan `RB-FIND-*`, kontrak handover
+- 📚 **[Referensi & Daftar Pustaka](docs/research/REFERENCES.md)** — prior art, paper, standar
+- 🧪 **[Laporan Empiris RB1](reports/RB1_REPORT.md)** — keluaran nyata CI (`scripts/report.sh`)
+- 📦 **[Rilis v0.1.0](releases/v0.1.0/README.md)** — bobot `.rbn`, model card, laporan
+
+| Benchmark RB1 (smoke) | Hasil |
+|---|---|
+| Hold-out dasar (`validation.txt`) | 12/12 — akurasi 1,0; coverage 1,0 |
+| Validasi upgrade (`upgrade_validation.txt`) | 11/11 — akurasi 1,0; coverage 1,0 |
+| Retensi setelah upgrade (`validation.txt`) | 12/12 — akurasi 1,0; coverage 1,0 |
+| Negasi & instruksi campuran (T07/T08) | ditolak → `UNKNOWN` |
+| Baseline dictionary (12 entri) | setara 100% pada semua set di atas |
+| Ukuran biner / model | 115 KB (Linux) / 111 KB (Windows); 248 B base, 383 B upgraded |
+| Determinisme lintas platform | Windows = Linux byte-identik |
+
 ## Build dan uji
 
     bash scripts/verify.sh
@@ -39,4 +57,4 @@ pihak ketiga (GrexLabs). Tinjau commit dari bot sebelum mempercayainya.
 
 ## Lisensi
 
-Belum ditentukan.
+Apache-2.0 — lihat [`LICENSE`](LICENSE).

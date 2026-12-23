@@ -64,8 +64,7 @@ Jangan mengklaim kompatibilitas OpenAI sebelum fitur itu ada dan teruji.
 
 ## Lisensi
 
-**Belum ditentukan** (lihat README utama). Sebelum menggunakan ulang atau mendistribusikan,
-hubungi pemilik repo.
+Apache-2.0 — lihat [`LICENSE`](../../LICENSE).
 
 ## Sitasi
 
