@@ -22,6 +22,20 @@ pihak ketiga (GrexLabs). Tinjau commit dari bot sebelum mempercayainya.
 - `tests/accept/`: tes penerimaan
 - `scripts/`: gerbang verifikasi, laporan, agen
 - `MASTER_PROMPT.md`: spesifikasi asal RB1
+- `source/`: naskah asal konsep (`masterprompt.md`, `comparement.md`) — jangan disunting
+- `releases/`: artefak rilis open-weight (model `.rbn`, model card, laporan)
+- `docs/research/`: program riset hidup — progres lintas generasi, analisis benchmark, referensi & daftar pustaka
+
+## Rilis
+
+- [v0.1.0](releases/v0.1.0/README.md) — The Seed (research artifact): `rb1-v0.1.0-base.rbn`, `rb1-v0.1.0-upgraded.rbn`, model card, laporan. Bukan aplikasi desktop.
+
+## Riset
+
+- [docs/research/README.md](docs/research/README.md) — indeks program riset
+- [docs/research/RB_RESEARCH_PROGRESS.md](docs/research/RB_RESEARCH_PROGRESS.md) — tabel progres RB1 → RB6+
+- [docs/research/BENCHMARK_ANALYSIS.md](docs/research/BENCHMARK_ANALYSIS.md) — analisis benchmark terkini
+- [docs/research/REFERENCES.md](docs/research/REFERENCES.md) — referensi & daftar pustaka
 
 ## Lisensi
 

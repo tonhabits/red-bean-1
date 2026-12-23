@@ -1,0 +1,16 @@
+RB1_ROUTER_LAB_V1
+banyaknya SUM -1
+banyaknya COUNT 1
+energi SUM -1
+energi SQUARE_SUM 1
+jumlahkan SUM 1
+jumlahkan MIN -1
+piksel SUM 1
+piksel MIN -1
+rentang SUM -1
+rentang RANGE 1
+terbesar SUM -1
+terbesar MAX 1
+terkecil SUM -1
+terkecil MIN 1
+END_RB1
