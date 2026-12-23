@@ -676,7 +676,9 @@ public:
     RoutingDecision predict(
         const std::string& instruction
     ) const {
-        for (const auto& token : features(instruction)) {
+        const auto tokens = features(instruction);
+
+        for (const auto& token : tokens) {
             if (
                 token == "jangan" ||
                 token == "bukan" ||
@@ -685,6 +687,54 @@ public:
             ) {
                 return RoutingDecision{};
             }
+        }
+
+        std::optional<std::size_t> chosen;
+
+        for (const auto& token : tokens) {
+            const auto it = weights_.find(token);
+
+            if (it == weights_.end()) {
+                continue;
+            }
+
+            std::size_t top = 0;
+
+            for (
+                std::size_t i = 1;
+                i < EXPERT_COUNT;
+                ++i
+            ) {
+                if (it->second[i] > it->second[top]) {
+                    top = i;
+                }
+            }
+
+            if (it->second[top] <= 0) {
+                continue;
+            }
+
+            std::size_t ties = 0;
+
+            for (
+                std::size_t i = 0;
+                i < EXPERT_COUNT;
+                ++i
+            ) {
+                if (it->second[i] == it->second[top]) {
+                    ++ties;
+                }
+            }
+
+            if (ties != 1) {
+                continue;
+            }
+
+            if (chosen && *chosen != top) {
+                return RoutingDecision{};
+            }
+
+            chosen = top;
         }
 
         const Weights current = scores(instruction);
