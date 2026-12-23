@@ -78,6 +78,22 @@ pipeline belajar/induksi/upgrade dengan penolakan konflik, bukan pada keunggulan
 | Peak working set (sampled) | ~3,5 MB (3.556 KB) saat stream 12.000 request |
 | Determinisme lintas platform | `base.rbn` & `upgraded.rbn` Windows = Linux byte-identik |
 
+### 3.4 Benchmark sintetis v0.2 (`scripts/benchmark.sh`, 2026-12-23)
+
+Generator deterministik (LCG seed 20261223) membuat 16.400 tugas sintetis; hasil lengkap di
+[`reports/BENCHMARK_V02.md`](../../reports/BENCHMARK_V02.md).
+
+| Kategori | Total | Hasil | Metrik |
+|---|---:|---|---|
+| Tugas dikenal (12 instruksi × 1.000 deret acak) | 12.000 | 12.000 benar | accuracy 1,0; coverage 1,0 |
+| Instruksi tak dikenal (10 token) | 1.000 | 0 diterima | false acceptance 0,0 |
+| Negasi (`jangan`/`bukan`/`tidak`/`not`) | 1.200 | 0 diterima | false acceptance 0,0 |
+| Campuran konflik (pasangan expert berbeda) | 1.000 | 0 diterima | false acceptance 0,0 |
+| Parafrase valid (`tolong`/`mohon`/`!`/KAPITAL) | 1.200 | 1.200 benar | false rejection 0,0; accuracy 1,0 |
+
+Catatan: ini menguji konsistensi numerik dan perilaku penolakan pada 12 instruksi yang dikenal —
+bukan pemahaman bahasa umum. Kosakata baru tetap `UNKNOWN`.
+
 ## 4. Status Red Bean 3 (bukan benchmark kemampuan)
 
 | Aspek | Hasil |
@@ -98,8 +114,8 @@ pipeline belajar/induksi/upgrade dengan penolakan konflik, bukan pada keunggulan
 | Active RSS | <64 MiB | ~3,5 MB | ✅ |
 | GPU requirement | tidak wajib | tidak ada | ✅ |
 | API cost | tidak ada | tidak ada | ✅ |
-| Known synthetic tasks | 10.000+ | 21 train + 12 val | ❌ |
-| Unknown challenges | 10.000+ | 0 terstruktur | ❌ |
+| Known synthetic tasks | 10.000+ | 12.000 (benchmark v0.2) + 21 train + 12 val | ✅ |
+| Unknown challenges | 10.000+ | 4.400 (unknown + negasi + campuran + parafrase) | ❌ (belum 10.000) |
 | Expert families | 10+ | 6 | ❌ |
 | Input modality families | 4–6 | 2 (integer/teks, PBM) | ❌ |
 | Deterministic operation errors | nol pada fixture | nol pada smoke suite | ✅ (skala kecil) |

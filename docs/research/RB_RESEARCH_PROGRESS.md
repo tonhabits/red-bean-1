@@ -1,13 +1,13 @@
 # Tabel Progres Riset Red Bean
 
 Dokumen hidup — diperbarui setiap kali ada kemajuan pada generasi mana pun.
-Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 selesai, RB3 fondasi terverifikasi).
+Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 + benchmark sintetis v0.2, RB3 fondasi terverifikasi).
 
 ## 1. Matriks status lintas generasi
 
 | Generasi | Nama | Pertanyaan riset utama | Status | Bukti / artefak | Repo | Langkah berikutnya |
 |---|---|---|---|---|---|---|
-| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 — Level 1** (routing + RBN + benchmark smoke) | `PLAN_RB1.md` T01–T09 selesai; CI hijau; `reports/RB1_REPORT.md`; model 248 B / 383 B; akurasi 12/12, 11/11, 12/12; determinisme lintas platform | `tonhabits/red-bean-1` | v0.2: benchmark 10.000+ tugas, keluarga expert baru, kalibrasi confidence, fitur bahasa |
+| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.2 — Level 1** (routing + RBN + benchmark 16.400 tugas sintetis) | `PLAN_RB1.md` T01–T09 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V02.md`; model 248 B / 383 B; akurasi 12/12, 11/11, 12/12; 12.000/12.000 tugas sintetis; determinisme lintas platform | `tonhabits/red-bean-1` | keluarga expert baru, kalibrasi confidence, fitur bahasa, 10.000+ tantangan tak dikenal |
 | **RB2** | The Composer | Bagaimana kemampuan sederhana disusun menjadi kemampuan kompleks? | **Belum dimulai** | — | — | RPL/CoRE, komposisi operasi, skill crystallization |
 | **RB3** | The Sovereign | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji; hipotesis MDCI belum diuji** | 7/7 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI | `tonhabits/red-bean-3` @ `0459412` | retrieval/indeks, planner, pengukuran RSS/latensi/akurasi, interoperabilitas dengan RB1 |
 | **RB4** | The Architect | Bagaimana sistem menemukan dan menguji strategi yang lebih baik? | **Konsep** (comparement §19–24) | — | — | setelah RB3 punya bukti empiris |
@@ -63,6 +63,12 @@ Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 selesai, RB3 fondasi terverifika
 
 - **Status:** `TESTED` (T06) — upgrade yang menurunkan akurasi validasi ditolak exit 2 tanpa menulis model
 - **Bukti:** `verify.sh`; `reports/RB1_REPORT.md`
+
+### RB-FIND-000007 — Synthetic benchmark v0.2 (16.400 tugas)
+
+- **Status:** `TESTED` — 12.000 tugas dikenal benar semua (accuracy 1,0; coverage 1,0); 1.000 instruksi tak dikenal, 1.200 negasi, 1.000 campuran konflik → 0 diterima (false acceptance 0,0); 1.200 parafrase valid (`tolong`/`mohon`/`!`/KAPITAL) → 1.200 benar (false rejection 0,0)
+- **Bukti:** `scripts/benchmark.sh`; `reports/BENCHMARK_V02.md`; commit `e6fb68c`+
+- **Batas:** hanya 12 instruksi dikenal; kosakata baru tetap `UNKNOWN`; bukan uji pemahaman bahasa umum
 
 ### RB-FIND-000006 — RB3 foundation: integrity vault + Horn inference
 

@@ -9,6 +9,7 @@ enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🧭 **[Tabel Progres Riset RB1 → RB6+](docs/research/RB_RESEARCH_PROGRESS.md)** — status tiap generasi, temuan `RB-FIND-*`, kontrak handover
 - 📚 **[Referensi & Daftar Pustaka](docs/research/REFERENCES.md)** — prior art, paper, standar
 - 🧪 **[Laporan Empiris RB1](reports/RB1_REPORT.md)** — keluaran nyata CI (`scripts/report.sh`)
+- 🧮 **[Benchmark Sintetis v0.2](reports/BENCHMARK_V02.md)** — 16.400 tugas sintetis (`scripts/benchmark.sh`)
 - 📦 **[Rilis v0.1.0](releases/v0.1.0/README.md)** — bobot `.rbn`, model card, laporan
 
 | Benchmark RB1 (smoke) | Hasil |
@@ -17,6 +18,7 @@ enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Validasi upgrade (`upgrade_validation.txt`) | 11/11 — akurasi 1,0; coverage 1,0 |
 | Retensi setelah upgrade (`validation.txt`) | 12/12 — akurasi 1,0; coverage 1,0 |
 | Negasi & instruksi campuran (T07/T08) | ditolak → `UNKNOWN` |
+| Benchmark sintetis v0.2 | 12.000/12.000 benar; 4.400 tantangan (unknown/negasi/campuran/parafrase) → 0 false acceptance, 0 false rejection |
 | Baseline dictionary (12 entri) | setara 100% pada semua set di atas |
 | Ukuran biner / model | 115 KB (Linux) / 111 KB (Windows); 248 B base, 383 B upgraded |
 | Determinisme lintas platform | Windows = Linux byte-identik |
