@@ -63,7 +63,31 @@ metodologi, dan lisensi sebelum dikutip dalam publikasi formal.
 - Merkle, R. C. (1987). *A Digital Signature Based on a Conventional Encryption Function.* CRYPTO '87, LNCS 293, 369–378. https://doi.org/10.1007/3-540-48184-2_32
 - Tukaani. *The .xz File Format Specification* (CRC-64/XZ). https://tukaani.org/xz/xz-file-format.txt
 
-## 8. Catatan penggunaan
+## 8. Model MoE terkini dan benchmark (Des 2026)
+
+- DeepSeek-AI (2024). *DeepSeek-V3 Technical Report.* arXiv:2412.19437. https://arxiv.org/abs/2412.19437
+- DeepSeek-AI (2026). *DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression.* arXiv:2609.19969. https://arxiv.org/abs/2609.19969
+- DeepSeek (2026). *Introducing DeepSeek-V4.1-Flash.* https://www.deepseek.com/en/news/deepseek-v4-1-flash/
+- Moonshot AI (2025). *Kimi K2: Open Agentic Intelligence.* arXiv:2507.20534. https://arxiv.org/abs/2507.20534
+- Moonshot AI (2026). *Kimi K3: Open Frontier Intelligence.* https://www.kimi.com/blog/kimi-k3
+- Moonshot AI (2026). *Kimi K3.1 Pro* (model card). https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+- Qwen Team (2025). *Qwen3 Technical Report.* arXiv:2505.09388. https://arxiv.org/abs/2505.09388
+- Qwen Team (2026). *Welcome Qwen 4: Cutting-edge intelligence on-device.* https://huggingface.co/blog/qwen4
+- Z.ai (2026). *GLM-5: From Vibe Coding to Agentic Engineering.* https://z.ai/blog/glm-5 · arXiv:2602.15763. https://arxiv.org/abs/2602.15763
+- Mistral AI (2026). *Mistral 5 Flash* (model card). https://docs.mistral.ai/models/model-cards/mistral-5-flash
+- Raschka, S. (2026). *Mistral 5 Architecture Notes.* https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html
+- MiniMax (2026). *MiniMax M3: Frontier Coding, 1M Context, Native Multimodality.* https://www.minimax.io/blog/minimax-m3
+- OpenAI (2025). *gpt-oss-120b & gpt-oss-20b Model Card.* arXiv:2508.10925. https://arxiv.org/abs/2508.10925
+- Meta AI (2025). *The Llama 4 herd: The beginning of a new era of natively multimodal AI innovation.* https://ai.meta.com/blog/llama-4-Multimodal-intelligence/
+- Artificial Analysis (2026). *Artificial Analysis Intelligence Index v5.1.* https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index
+- Artificial Analysis (2026). *Announcing Artificial Analysis Intelligence Index v5.1.* https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1
+- Artificial Analysis (2026). *Announcing Artificial Analysis Intelligence Index v5.* https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5
+- Artificial Analysis (2026). *Intelligence Benchmarking Methodology.* https://artificialanalysis.ai/methodology/intelligence-benchmarking
+- Artificial Analysis (2026). *Announcing the Artificial Analysis Speech to Speech Index.* https://artificialanalysis.ai/articles/announcing-the-artificial-analysis-speech-to-speech-index
+- Artificial Analysis (2026). *Announcing EnterpriseOps-Gym-AA.* https://artificialanalysis.ai/articles/announcing-enterpriseops-gym-aa
+- Artificial Analysis (2026). *Comparison of Open Source AI Models.* https://artificialanalysis.ai/models/open-source
+
+## 9. Catatan penggunaan
 
 - Referensi di atas adalah prior art dan landasan metode, **bukan** klaim bahwa Red Bean sudah
   membuktikan kebaruan atau keunggulan atasnya.

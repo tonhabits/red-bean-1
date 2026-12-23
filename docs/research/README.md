@@ -14,6 +14,8 @@ berada di `source/` dan **tidak boleh diubah atau dihapus**:
 | [`BENCHMARK_ANALYSIS.md`](BENCHMARK_ANALYSIS.md) | Analisis benchmark terkini: hasil RB1, baseline, efisiensi, status RB3, celah terhadap target comparement |
 | [`REFERENCES.md`](REFERENCES.md) | Daftar pustaka dan referensi eksternal/independen yang relevan |
 | [`RB1_ANALYSIS_AND_RB3_COMPARISON.md`](RB1_ANALYSIS_AND_RB3_COMPARISON.md) | Analisis lengkap RB1 v0.1.0 dan perbandingannya dengan kemajuan Red Bean 3 (2026-12-23) |
+| [`MOE_LLM_LANDSCAPE_2026.md`](MOE_LLM_LANDSCAPE_2026.md) | Catatan pasti model kelas LLM MoE terkini (Des 2026): arsitektur, pelatihan, lisensi, dan Artificial Analysis Intelligence Index v5.1 |
+| [`RB_RESEARCH_NEEDS.md`](RB_RESEARCH_NEEDS.md) | Kebutuhan riset "base ultra" Red Bean + rencana sprint 5 jam + perkiraan tahap multitasking/multimodal |
 
 ## Prinsip
 

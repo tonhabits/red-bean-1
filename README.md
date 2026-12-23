@@ -8,6 +8,8 @@ enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 📊 **[Analisis Benchmark Terkini](docs/research/BENCHMARK_ANALYSIS.md)** — hasil RB1 v0.1.0, baseline dictionary, efisiensi, status RB3, celah target
 - 🧭 **[Tabel Progres Riset RB1 → RB6+](docs/research/RB_RESEARCH_PROGRESS.md)** — status tiap generasi, temuan `RB-FIND-*`, kontrak handover
 - 📚 **[Referensi & Daftar Pustaka](docs/research/REFERENCES.md)** — prior art, paper, standar
+- 🧠 **[Catatan Pasti LLM MoE Terkini (Des 2026)](docs/research/MOE_LLM_LANDSCAPE_2026.md)** — arsitektur, pelatihan, lisensi, Artificial Analysis Intelligence Index v5.1
+- 🎯 **[Kebutuhan Riset & Rencana Sprint 5 Jam](docs/research/RB_RESEARCH_NEEDS.md)** — peta jalan kapabilitas, perkiraan tahap multitasking/multimodal
 - 🧪 **[Laporan Empiris RB1](reports/RB1_REPORT.md)** — keluaran nyata CI (`scripts/report.sh`)
 - 🧮 **[Benchmark Sintetis v0.2](reports/BENCHMARK_V02.md)** — 16.400 tugas sintetis (`scripts/benchmark.sh`)
 - 📦 **[Rilis v0.1.0](releases/v0.1.0/README.md)** — bobot `.rbn`, model card, laporan
