@@ -42,6 +42,10 @@ Prinsip: satu increment yang bisa diverifikasi, di-push, dan diukur; tidak menge
 | 4:00–4:45 | **Rilis v0.2.0**: model card, laporan, update docs riset, tag `v0.2.0`, GitHub Release (source + bobot + docs) | release + docs | CI hijau, checksum |
 | 4:45–5:00 | **Review & handover**: update tabel progres, catat kegagalan, rencana berikutnya | commit docs | review manual |
 
+**Eksperimen tambahan (jika waktu cukup / geser ke sesi berikutnya): Substrate Scaling v0** — engine
+dibekukan, substrat RBN diperbesar (alias/instruksi di RB1 atau fakta/aturan Horn di RB3), ukur kurva
+kemampuan vs ukuran substrat. Rancangan lengkap di [`ENGINE_SUBSTRATE_DECOUPLING.md`](ENGINE_SUBSTRATE_DECOUPLING.md) §3.3–3.4.
+
 **Yang sengaja TIDAK dikerjakan dalam 5 jam:** training LLM skala besar, multimodal penuh, menulis ulang
 RB2/RB3, atau mengejar skor Artificial Analysis — semuanya butuh gate bukti dan waktu lebih panjang.
 

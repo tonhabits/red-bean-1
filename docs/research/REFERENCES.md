@@ -87,7 +87,23 @@ metodologi, dan lisensi sebelum dikutip dalam publikasi formal.
 - Artificial Analysis (2026). *Announcing EnterpriseOps-Gym-AA.* https://artificialanalysis.ai/articles/announcing-enterpriseops-gym-aa
 - Artificial Analysis (2026). *Comparison of Open Source AI Models.* https://artificialanalysis.ai/models/open-source
 
-## 9. Catatan penggunaan
+## 9. Engine–Substrate Decoupling (pemisahan mesin logika dari substrat pengetahuan)
+
+- Davis, R., Buchanan, B., Shortliffe, E. (1977). *Production Rules as a Representation for a Knowledge-Based Consultation Program.* Artificial Intelligence, 8(1), 15–45. (MYCIN; pemisahan knowledge base dari inference engine) https://doi.org/10.1016/0004-3702(77)90003-0
+- Buchanan, B. G., Shortliffe, E. H. (1984). *Rule-Based Expert Systems: The MYCIN Experiments of the Stanford Heuristic Programming Project.* Addison-Wesley. (Lihat juga Stanford CS-TR-82-926, *Principles of Rule-Based Expert Systems*: http://i.stanford.edu/pub/cstr/reports/cs/tr/82/926/CS-TR-82-926.pdf)
+- van Melle, W. (1981). *The EMYCIN Manual.* Stanford CS-TR-81-885. https://bitsavers.org/pdf/stanford/Stanford_CS_TR_Collection_2025-12-12/PDF/1981/CS-TR-81-885_The_Emycin_Manual_198110.pdf
+- Karpas, E., Abend, O., Belinkov, Y., et al. (2022). *MRKL Systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning.* arXiv:2205.00445. https://arxiv.org/abs/2205.00445
+- Khandelwal, U., Levy, O., Jurafsky, D., Zettlemoyer, L., Lewis, M. (2020). *Generalization through Memorization: Nearest Neighbor Language Models.* ICLR 2020. arXiv:1911.00172. https://arxiv.org/abs/1911.00172
+- Borgeaud, S., Mensch, A., Hoffmann, J., et al. (2022). *Improving Language Models by Retrieving from Trillions of Tokens.* ICML 2022 (RETRO). https://proceedings.mlr.press/v162/borgeaud22a/borgeaud22a.pdf
+- Lewis, P., Perez, E., Piktus, A., et al. (2020). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.* NeurIPS 2020. arXiv:2005.11401. https://arxiv.org/abs/2005.11401
+- *Scaling Retrieval-Based Language Models with a Trillion-Token Datastore.* NeurIPS 2024. https://proceedings.neurips.cc/paper_files/paper/2024/file/a5d8aba27dfef4e849e8cb03fb87a954-Paper-Conference.pdf
+- *To Memorize or to Retrieve: Scaling the Interaction Between Pretraining and Retrieval.* arXiv:2604.00715 (2026). https://arxiv.org/abs/2604.00715
+- *SR-CIS: Self-Reflective Incremental System with Decoupled Memory and Reasoning.* arXiv:2408.01970. https://arxiv.org/abs/2408.01970
+- *IMRDF: A Training-Free Framework for Memory-Reasoning Decoupling in Large Language Models.* 2026. https://dl.acm.org/doi/10.1007/978-981-92-3426-4_25
+- *Decoupling Memory and Generation: A Neurologically-Inspired Architecture for Eliminating Factual Hallucinations in AI Systems.* Zenodo, 2026. https://zenodo.org/records/20594610
+- *Thrill-K Architecture: Towards a Solution to the Problem of Knowledge Based Understanding.* arXiv:2303.12084. https://arxiv.org/abs/2303.12084
+
+## 10. Catatan penggunaan
 
 - Referensi di atas adalah prior art dan landasan metode, **bukan** klaim bahwa Red Bean sudah
   membuktikan kebaruan atau keunggulan atasnya.

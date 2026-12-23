@@ -75,6 +75,12 @@ Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 + benchmark sintetis v0.2, RB3 f
 - **Status:** `TESTED` untuk infrastruktur; hipotesis MDCI `NOT_TESTED`
 - **Bukti:** `red-bean-3` 7/7 test lulus (build MSVC Release, 2026-12-23); README/blueprint jujur memisahkan visi vs terukur
 
+## 3b. Hipotesis aktif
+
+- **Engine–Substrate Decoupling (ESD)** — mesin logika tipis & stabil antar generasi; kemampuan tumbuh
+  dari substrat RBN + antarmuka. Status: `PROPOSED` (belum diuji); rencana uji: *Substrate Scaling v0*.
+  Lihat [`ENGINE_SUBSTRATE_DECOUPLING.md`](ENGINE_SUBSTRATE_DECOUPLING.md).
+
 ## 4. Status kontrak handover (comparement §46)
 
 | Kontrak | Status | Catatan |

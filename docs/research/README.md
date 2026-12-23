@@ -16,6 +16,7 @@ berada di `source/` dan **tidak boleh diubah atau dihapus**:
 | [`RB1_ANALYSIS_AND_RB3_COMPARISON.md`](RB1_ANALYSIS_AND_RB3_COMPARISON.md) | Analisis lengkap RB1 v0.1.0 dan perbandingannya dengan kemajuan Red Bean 3 (2026-12-23) |
 | [`MOE_LLM_LANDSCAPE_2026.md`](MOE_LLM_LANDSCAPE_2026.md) | Catatan pasti model kelas LLM MoE terkini (Des 2026): arsitektur, pelatihan, lisensi, dan Artificial Analysis Intelligence Index v5.1 |
 | [`RB_RESEARCH_NEEDS.md`](RB_RESEARCH_NEEDS.md) | Kebutuhan riset "base ultra" Red Bean + rencana sprint 5 jam + perkiraan tahap multitasking/multimodal |
+| [`ENGINE_SUBSTRATE_DECOUPLING.md`](ENGINE_SUBSTRATE_DECOUPLING.md) | Hipotesis *Engine–Substrate Decoupling*: mesin logika tipis vs substrat RBN tebal, terminologi, referensi, dan rancangan *Substrate Scaling Benchmark* |
 
 ## Prinsip
 
