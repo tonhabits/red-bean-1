@@ -128,7 +128,24 @@ metodologi, dan lisensi sebelum dikutip dalam publikasi formal.
 - *First Demonstration of Ternary Logic Circuits in Commercial 180-nm CMOS Technology.* ISCAS 2026. https://doi.org/10.1109/iscas66217.2026.11562696
 - *FPGA Implementation and Evaluation of a Single-Trit Ternary ALU.* GCON 2026. https://doi.org/10.1109/gcon69192.2026.11648393
 
-## 12. Catatan penggunaan
+## 12. Induksi bobot sub-ternary & logic gate (tambahan 2026-12-25)
+
+- Georganas, E., Heinecke, A., Dubey, P. (2026). *Breaking the 1.58-bit Barrier for Ternary LLMs* (BITCOS). arXiv:2609.16338. https://arxiv.org/abs/2609.16338
+- Gu, H., et al. (2025/2026). *BTC-LLM: Efficient Sub-1-Bit LLM Quantization via Learnable Transformation and Binary Codebook.* arXiv:2506.12040. https://arxiv.org/abs/2506.12040
+- Chong, H., Kim, D., Kim, C., Choi, M. (2026). *NanoQuant: Efficient Sub-1-Bit Quantization of Large Language Models.* ICML 2026. https://icml.cc/virtual/2026/poster/61392
+- Elser, V., Lal, M. K. (2026). *Learning with Boolean threshold functions.* arXiv:2602.17493. https://arxiv.org/abs/2602.17493
+- *Binary Neural Networks for Large Language Model: A Survey.* arXiv:2502.19008. https://arxiv.org/html/2502.19008v1
+- Sakr, F., et al. (2024). *CBin-NN: An Inference Engine for Binarized Neural Networks.* Electronics 13(9), 1624. https://www.mdpi.com/2079-9292/13/9/1624
+- *Inside Llm.asm: How Bare-Metal X86-64 Assembly Beats...* https://codesource.io/blog/inside-llm-asm-bare-metal-x86-64-assembly-llm-inference
+- *Light Differentiable Logic Gate Networks.* ICLR 2026. https://proceedings.iclr.cc/paper_files/paper/2026/file/6d8910336fe8a0eee83f2fa660347147-Paper-Conference.pdf
+- *LILogic Net: Compact Logic Gate Networks with Learnable Connectivity.* CVPRW 2026. https://openaccess.thecvf.com/content/CVPR2026W/ECV/papers/Fojcik_LILogic_Net_Compact_Logic_Gate_Networks_with_Learnable_Connectivity_for_CVPRW_2026_paper.pdf
+- *BitLogic: A Framework for Gradient-Based LUT-Native Neural Networks.* arXiv:2602.07400. https://arxiv.org/html/2602.07400v2
+- *TLG2LUT6: Threshold Logic Mapping for Sub-Nanosecond Binary Neural Network Inference.* GLSVLSI 2026. https://dl.acm.org/doi/full/10.1145/3787109.3815278
+- Granmo, O.-C. (2018). *The Tsetlin Machine.* arXiv:1804.01508. https://arxiv.org/abs/1804.01508
+- *An iterative method for training multilayer networks with threshold functions.* IEEE TNN 1994. https://doi.org/10.1109/72.286926
+- *Threshold Logic in a Flash.* ICCD 2019. https://www.computer.org/csdl/proceedings-article/iccd/2019/664800a550/1hrKSJrE8mY
+
+## 13. Catatan penggunaan
 
 - Referensi di atas adalah prior art dan landasan metode, **bukan** klaim bahwa Red Bean sudah
   membuktikan kebaruan atau keunggulan atasnya.

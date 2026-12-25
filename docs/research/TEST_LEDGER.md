@@ -1,0 +1,208 @@
+# Ledger Lengkap Task & Data Uji — RB1 (23–25 Des 2026)
+
+Dokumen ini mencatat **setiap task, commit, run CI, perintah, dan angka hasil pengujian** tanpa
+diringkas. Semua angka berasal dari keluaran nyata (CI Linux, build lokal Windows MSVC 19.51,
+atau skrip yang dicantumkan). Tidak ada angka prediksi.
+
+---
+
+## 1. Daftar commit
+
+| Commit | Waktu | Pesan |
+|---|---|---|
+| `2e1c1c6` | 2026-12-22 | RB1 v0.1.0 baseline |
+| `3cce8e4` | 2026-12-22 | ci(rb1): centang T01 T02 T03 T04 T05 T06 (verifikasi lulus) |
+| `bad7093` | 2026-12-23 | agent(rb1): selesaikan T07 |
+| `afdc2ed` | 2026-12-23 | agent(rb1): selesaikan T08 |
+| `21aba08` | 2026-12-23 | ci(rb1): centang T09 (verifikasi lulus) |
+| `26747be` | 2026-12-23 | fix(rb1): tulis dan baca .rbn dalam mode biner agar identik lintas platform |
+| `ff73b0c` | 2026-12-23 | docs(rb1): tambah docs/research, artefak rilis v0.1.0, dan tabel progres lintas generasi |
+| `e6fb68c` | 2026-12-23 | docs: add Apache-2.0 LICENSE |
+| `4dd2486` | 2026-12-23 | feat(rb1): benchmark sintetis v0.2 (16.400 tugas) dan update docs riset |
+| `5dcbbf1` | 2026-12-23 | docs(research): tambah catatan LLM MoE terkini, kebutuhan riset, dan rencana sprint 5 jam |
+| `7bec5f2` | 2026-12-23 | docs(research): tambah hipotesis Engine-Substrate Decoupling dan rancangan Substrate Scaling |
+| `2920884` | 2026-12-25 | feat(research): packing bobot 1-bit (RB1W1), Substrate Scaling v0, dan docs GPT-Ada covering |
+
+## 2. Daftar run CI (GitHub Actions `autonomous-rb1`)
+
+| Run | Commit | Event | Hasil |
+|---|---|---|---|
+| `51381328651` | `bad7093` | push | success — `LULUS T07`, `VERIFIKASI LULUS` |
+| `51381715755` | `afdc2ed` | push | success — `LULUS T08`; publish mencentang T09 |
+| `51383698899` | `26747be` | push | success |
+| `51387741606` | `ff73b0c` | push | success |
+| `51391525937` | `e6fb68c` | push | success |
+| `51392111702` | `4dd2486` | push | success |
+| `51394749971` | `5dcbbf1` | push | success |
+| `51398510930` | `7bec5f2` | push | success |
+| `51809881660` | `2920884` | push | success |
+| `51415361107`, `51483756820`, `51568035736`, `51648447272`, `51701861513`, `51773284254` | `7bec5f2` | schedule | success (6 run terjadwal) |
+
+## 3. Task T01–T09 (`PLAN_RB1.md`)
+
+| ID | Jenis | Isi | Status | Bukti |
+|---|---|---|---|---|
+| T01 | auto | M2: kompilasi C++20 Release dan `ctest` | ✅ | CI; `100% tests passed, 0 tests failed out of 1` |
+| T02 | auto | M3: `train`, hold-out, `eval`, round-trip `.rbn` | ✅ | `reports/RB1_REPORT.md` |
+| T03 | auto | M3: dua kali latih identik; smoke test PBM | ✅ | `cmp` identik; `EXPERT=SUM RESULT=13 ROUTER_MARGIN=1` |
+| T04 | auto | M4: seluruh gerbang lulus di GitHub Actions | ✅ | CI run di §2 |
+| T05 | auto | M5: `upgrade` lolos dan kemampuan lama bertahan | ✅ | 11/11 upgrade; 12/12 retensi |
+| T06 | auto | M5: `upgrade` bertentangan ditolak (exit 2) | ✅ | `CANDIDATE_REJECTED`, exit 2, tanpa file output |
+| T07 | agent | M5: instruksi bernegasi ditolak | ✅ | commit `bad7093`; `tests/accept/T07.sh` lulus |
+| T08 | agent | M5: instruksi campuran ditolak | ✅ | commit `afdc2ed`; `tests/accept/T08.sh` lulus |
+| T09 | auto | M6: `reports/RB1_REPORT.md` dan handover | ✅ | commit `21aba08` (publish CI) |
+
+### 3.1 Implementasi T07 (`bad7093`)
+
+Di `Router::predict`: token `jangan`, `bukan`, `tidak`, `not` → `known = false` (`UNKNOWN`).
+Tes T07 (`tests/accept/T07.sh`, input `2 3 9`): `jangan jumlahkan`, `Jangan JUMLAHKAN`,
+`jumlahkan jangan`, `bukan terbesar`, `tidak terkecil`, `not maximum` → `UNKNOWN`;
+`jumlahkan` → `EXPERT=SUM RESULT=14`; `tolong jumlahkan semua` → `EXPERT=SUM RESULT=14`;
+`terbesar` → `EXPERT=MAX RESULT=9`. Hasil: **lulus**.
+
+### 3.2 Implementasi T08 (`afdc2ed`)
+
+Di `Router::predict`: tiap fitur dikenal dicek terpisah; fitur memilih expert bila bobot
+tertingginya positif dan tidak seri; dua fitur memilih expert berbeda → `known = false`.
+Tes T08: `jumlahkan terbesar`, `terbesar jumlahkan`, `energi jumlahkan`, `add maximum`,
+`terbesar terkecil` → `UNKNOWN`; `jumlahkan add` → `EXPERT=SUM RESULT=14`;
+`tolong terbesar` → `EXPERT=MAX RESULT=9`; `count` → `EXPERT=COUNT RESULT=3`. Hasil: **lulus**.
+
+### 3.3 Fix determinisme lintas platform (`26747be`)
+
+- Sebelum: Windows menulis `.rbn` CRLF → `base.rbn` 264 B, `upgraded.rbn` 409 B; Linux LF → 248 B / 383 B.
+- Perubahan: `Router::save`/`load` memakai `std::ios::binary`; `verify.sh` menolak byte CR di `.rbn`.
+- Sesudah: Windows `base.rbn` 248 B, `upgraded.rbn` 383 B; `cmp` terhadap artefak Linux CI **identik byte-per-byte**.
+
+## 4. Data uji resmi (CI Linux x86_64, g++ 15.2.0) — `reports/RB1_REPORT.md`
+
+| Metrik | Nilai |
+|---|---|
+| Waktu (UTC) | 2026-12-23T16:27:45Z |
+| Commit laporan | `afdc2ed` |
+| Ukuran biner `rb1` | 115.040 byte |
+| Baris peringatan kompilasi | 0 |
+| Model dasar | 248 byte (7 fitur, 14 bobot nonzero) |
+| Model setelah upgrade | 383 byte (12 fitur, 24 bobot nonzero) |
+| Model dasar, hold-out `validation.txt` | TOTAL=12 CORRECT=12 INCORRECT=0 UNKNOWN=0 ACCURACY=1 COVERAGE=1 |
+| Setelah upgrade, `upgrade_validation.txt` | TOTAL=11 CORRECT=11 INCORRECT=0 UNKNOWN=0 ACCURACY=1 COVERAGE=1 |
+| Setelah upgrade, retensi `validation.txt` | TOTAL=12 CORRECT=12 INCORRECT=0 UNKNOWN=0 ACCURACY=1 COVERAGE=1 |
+| Upgrade bertentangan | BASELINE 12/12 → DISCOVERED `jumlahkan -> MAX` → TRAINING_CONVERGED 2 epochs → CANDIDATE 10/12 (0,833333) → `CANDIDATE_REJECTED` |
+| PBM `sample.pbm` | `EXPERT=SUM RESULT=13 ROUTER_MARGIN=1` |
+| Perilaku `ask` (input `2 3 9`) | `jangan jumlahkan` UNKNOWN; `jumlahkan terbesar` UNKNOWN; `energi jumlahkan` UNKNOWN; `jumlah` UNKNOWN; `jumlahkanlah` UNKNOWN; `sum` UNKNOWN |
+
+## 5. Data uji lokal Windows x64 (MSVC 19.51, Release) — 2026-12-23/25
+
+| Metrik | Nilai |
+|---|---|
+| Ukuran biner `rb1.exe` | 111.104 byte |
+| `ctest` selftest | `100% tests passed, 0 tests failed out of 1` |
+| Waktu `train` (wall, termasuk startup) | 141 ms |
+| Waktu `upgrade` (wall, termasuk startup) | 145 ms |
+| Throughput `stream` | 12.000 request dalam 307 ms → ~39.087 request/detik |
+| Peak working set (sampled) | 3.556 KB (~3,5 MB) saat stream 12.000 request |
+| Latensi `ask` per proses | 100 ask = 5.651 ms → ~56,5 ms/ask (didominasi startup proses) |
+| Determinisme dua kali latih | `cmp` identik |
+| Determinisme lintas platform | Windows = Linux byte-identik (setelah `26747be`) |
+
+### 5.1 Matriks probe (input `2 3 9`, model upgraded)
+
+| Instruksi | Keluaran |
+|---|---|
+| `jumlahkan` | EXPERT=SUM RESULT=14 ROUTER_MARGIN=1 |
+| `terbesar` | EXPERT=MAX RESULT=9 ROUTER_MARGIN=1 |
+| `terkecil` | EXPERT=MIN RESULT=2 ROUTER_MARGIN=1 |
+| `banyaknya` | EXPERT=COUNT RESULT=3 ROUTER_MARGIN=1 |
+| `rentang` | EXPERT=RANGE RESULT=7 ROUTER_MARGIN=1 |
+| `energi` | EXPERT=SQUARE_SUM RESULT=94 ROUTER_MARGIN=1 |
+| `piksel` | EXPERT=SUM RESULT=14 ROUTER_MARGIN=1 |
+| `add` | EXPERT=SUM RESULT=14 ROUTER_MARGIN=1 |
+| `maximum` | EXPERT=MAX RESULT=9 ROUTER_MARGIN=1 |
+| `minimum` | EXPERT=MIN RESULT=2 ROUTER_MARGIN=1 |
+| `count` | EXPERT=COUNT RESULT=3 ROUTER_MARGIN=1 |
+| `spread` | EXPERT=RANGE RESULT=7 ROUTER_MARGIN=1 |
+| `jangan jumlahkan`, `bukan terbesar`, `tidak terkecil`, `not maximum`, `Jangan JUMLAHKAN`, `jumlahkan jangan` | UNKNOWN |
+| `jumlahkan terbesar`, `terbesar jumlahkan`, `energi jumlahkan`, `add maximum`, `terbesar terkecil`, `add minimum`, `count maximum` | UNKNOWN |
+| `jumlahkan add`, `add jumlahkan` | EXPERT=SUM RESULT=14 ROUTER_MARGIN=2 |
+| `terbesar maximum` | EXPERT=MAX RESULT=9 ROUTER_MARGIN=2 |
+| `tolong jumlahkan semua` | EXPERT=SUM RESULT=14 ROUTER_MARGIN=1 |
+| `tolong terbesar` | EXPERT=MAX RESULT=9 ROUTER_MARGIN=1 |
+| `JUMLAHKAN`, `ADD`, `jumlahkan!` | EXPERT=SUM RESULT=14 ROUTER_MARGIN=1 |
+| `jumlahkan, terbesar` | UNKNOWN |
+| `jumlah`, `sum`, `jumlahkanlah`, `tambah`, `total`, `max`, `min` | UNKNOWN |
+| `image … jumlahkan sample.pbm` | EXPERT=SUM RESULT=13 ROUTER_MARGIN=1 |
+| `image … piksel sample.pbm` | EXPERT=SUM RESULT=13 ROUTER_MARGIN=1 |
+
+### 5.2 Baseline dictionary (Node.js, data latih sama)
+
+| Dataset | Perceptron | Dictionary |
+|---|---|---|
+| Base pada `validation.txt` | 12/12 (100%) | 12/12 (100%) |
+| Base pada `upgrade_validation.txt` | 6/11 (5 UNKNOWN) | 6/11 (5 UNKNOWN) |
+| Upgraded pada `validation.txt` | 12/12 (100%) | 12/12 (100%) |
+| Upgraded pada `upgrade_validation.txt` | 11/11 (100%) | 11/11 (100%) |
+
+## 6. Benchmark sintetis v0.2 (`scripts/benchmark.sh`, `reports/BENCHMARK_V02.md`)
+
+Generator LCG seed 20261223; model upgraded 383 B; sistem MINGW64 Windows x64.
+
+| Kategori | Total | Hasil | Metrik |
+|---|---:|---|---|
+| Tugas dikenal (12 instruksi × 1.000 deret acak) | 12.000 | 12.000 benar | accuracy 1,0; coverage 1,0 |
+| Instruksi tak dikenal (10 token) | 1.000 | 0 diterima | false acceptance 0,0 |
+| Negasi (`jangan`/`bukan`/`tidak`/`not`) | 1.200 | 0 diterima | false acceptance 0,0 |
+| Campuran konflik | 1.000 | 0 diterima | false acceptance 0,0 |
+| Parafrase valid (`tolong`/`mohon`/`!`/KAPITAL) | 1.200 | 1.200 benar | false rejection 0,0; accuracy 1,0 |
+
+Total 16.400 tugas sintetis.
+
+## 7. Rilis v0.1.0 & lisensi
+
+- GitHub Release `v0.1.0` (2026-12-23T16:56:52Z): https://github.com/tonhabits/red-bean-1/releases/tag/v0.1.0
+- Aset: `BENCHMARK_V02.md`, `LICENSE`, `rb1-v0.1.0-base.rbn`, `rb1-v0.1.0-upgraded.rbn`,
+  `RB1_ANALYSIS_AND_RB3_COMPARISON.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- SHA-256 model: base `beae6644d97e682a502850f01ba4958ac864a8f2b41c9538f050f378005a70a1`;
+  upgraded `6b367a1ea8e06f5a20a4e3811fe37572cad862567233fe96bd7fecfdea583be8`.
+- Lisensi: `red-bean-1` Apache-2.0 (`e6fb68c`); `red-bean-3` Apache-2.0 (`aec16bb`);
+  `yubej-240` Apache-2.0 (`74dccea`, sebelumnya MIT); `qwen-4-go` Apache-2.0 (`6638efe`);
+  `messagrant-anp` MIT (`18835bd`, sebelumnya Apache-2.0).
+
+## 8. Red Bean 3 (pemeriksaan 2026-12-23)
+
+- Build MSVC Release bersih (`/W4 /permissive-`); `ctest`: **7/7 lulus** (crc64, sha256,
+  logic_engine, grounded_reasoner, merkle_vault, knowledge_codec, vault_store).
+- Commit repo: `0459412` (saat pemeriksaan); lisensi Apache-2.0 ditambahkan di `aec16bb`.
+
+## 9. Eksperimen 2026-12-25
+
+### 9.1 RB1W1 — packing 1-bit per bobot (`scripts/pack_weights.mjs`, `reports/ULTRALIGHT_WEIGHTS_V0.md`)
+
+- Verifikasi bobot: 38 bobot nonzero (19 × +1, 19 × −1); semua ±1.
+- `base.rbn`: 248 B → **75 B** (3,31×); matriks bobot saja **7 B**; 7 fitur, 42 bobot.
+- `upgraded.rbn`: 383 B → **113 B** (3,39×); matriks bobot saja **12 B**; 12 fitur, 72 bobot.
+- Round-trip unpack → teks `.rbn`: **identik byte-per-byte** (`cmp` lulus untuk keduanya).
+- Probe `ask` (8 instruksi): **8/8 identik** antara model asli dan hasil unpack.
+
+### 9.2 Substrate Scaling v0 (`scripts/substrate_scaling.sh`, `reports/SUBSTRATE_SCALING_V0.md`)
+
+Engine tetap 111.104 B; substrat RBN diperbesar dengan alias instruksi (validasi hold-out input):
+
+| Alias | Contoh latih | Contoh validasi | Ukuran RBN (B) | Fitur | Akurasi | Coverage | Capability/KB | Engine:Substrat |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 20 | 20 | 533 | 17 | 1 | 1 | 1,8762 | 208,5:1 |
+| 100 | 200 | 200 | 3.310 | 107 | 1 | 1 | 0,3021 | 33,6:1 |
+| 500 | 1.000 | 400 | 16.445 | 507 | 1 | 1 | 0,0608 | 6,8:1 |
+| 1.000 | 2.000 | 400 | 32.862 | 1.007 | 1 | 1 | 0,0304 | 3,4:1 |
+| 2.000 | 4.000 | 400 | 67.697 | 2.007 | 1 | 1 | 0,0148 | 1,6:1 |
+
+## 10. Insiden & catatan
+
+- **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
+  di-mangle Git Bash menjadi path relatif → file `Userslenovo.git-credentials` (70 B, berisi token)
+  muncul di folder repo saat push. File **tidak pernah ter-commit**; dihapus dan di-exclude di
+  `.git/info/exclude`. Saran: ubah path helper ke `C:/Users/lenovo/.git-credentials` atau pakai
+  Git Credential Manager.
+- **Stray directory `C:\c`** (2026-12-23): dibuat oleh `gh release download` dengan path Git Bash;
+  berisi 0 file; dihapus.
+- **Klaim yang belum diverifikasi:** "paling ringan di dunia", "perdana di dunia" untuk ESD,
+  angka JEPA dari catatan pengguna (LeWorldModel 15M/48×, VL-JEPA 7B≈70B) — perlu verifikasi paper.

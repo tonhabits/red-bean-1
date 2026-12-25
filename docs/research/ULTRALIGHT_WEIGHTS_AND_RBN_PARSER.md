@@ -63,6 +63,10 @@ popcount(tokens & neg_mask)` — **12 instruksi popcount** untuk 6 expert, tanpa
 loop bobot. Ini kandidat kuat untuk implementasi C++20 native (`std::popcount` / `__builtin_popcountll`)
 dan untuk sintesis gerbang logika/LUT6 di tahap riset berikutnya.
 
+**Hasil microbenchmark awal** (`scripts/popcount_bench.cpp`, `reports/POPCOUNT_BENCH_V0.md`):
+loop bobot 18,28 ns/query vs bitmask+popcount 8,81 ns/query → **2,07×** lebih cepat (Windows x64,
+MSVC /O2, 50 juta iterasi, skor identik).
+
 ---
 
 ## 4. Parser RBN & blok tantangan

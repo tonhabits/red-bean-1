@@ -19,6 +19,10 @@ berada di `source/` dan **tidak boleh diubah atau dihapus**:
 | [`ENGINE_SUBSTRATE_DECOUPLING.md`](ENGINE_SUBSTRATE_DECOUPLING.md) | Hipotesis *Engine–Substrate Decoupling*: mesin logika tipis vs substrat RBN tebal, terminologi, referensi, dan rancangan *Substrate Scaling Benchmark* |
 | [`GPT_ADA_COVERING_AND_RB_ROADMAP.md`](GPT_ADA_COVERING_AND_RB_ROADMAP.md) | Pemulihan catatan GPT-Ada vs Red Bean, Asymmetric Edge-Cloud, 4 target benchmark, 3 fase transisi, JEPA, penamaan RB1–RB5 (Hullian/Ataris/Ofcomosin), tabel benchmark baku |
 | [`ULTRALIGHT_WEIGHTS_AND_RBN_PARSER.md`](ULTRALIGHT_WEIGHTS_AND_RBN_PARSER.md) | Bobot sub-ternary (1-bit), logic gate, bare-metal ASM, parser RBN; hasil prototipe `RB1W1` |
+| [`SUB_TERNARY_WEIGHT_INDUCTION.md`](SUB_TERNARY_WEIGHT_INDUCTION.md) | Referensi langsung induksi bobot sub-ternary & logic gate (BITCOS, BTC-LLM, NanoQuant, Boolean threshold, DLGN, LUT6, Tsetlin) |
+| [`TEST_LEDGER.md`](TEST_LEDGER.md) | Ledger lengkap semua task, commit, run CI, perintah, dan angka uji tanpa diringkas |
+| [`CLAIM_STATUS.md`](CLAIM_STATUS.md) | Audit status tiap klaim Red Bean: terbukti / parsial / visi / belum + data yang perlu dilengkapi |
+| [`PERSISTENCE_RECOVERY_PROTOCOL.md`](PERSISTENCE_RECOVERY_PROTOCOL.md) | Protokol persistensi & recovery sesi (belajar dari persistent mode GPT-Ada) |
 
 ## Prinsip
 

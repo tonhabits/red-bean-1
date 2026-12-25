@@ -70,6 +70,15 @@ Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 + benchmark sintetis v0.2, RB3 f
 - **Bukti:** `scripts/benchmark.sh`; `reports/BENCHMARK_V02.md`; commit `e6fb68c`+
 - **Batas:** hanya 12 instruksi dikenal; kosakata baru tetap `UNKNOWN`; bukan uji pemahaman bahasa umum
 
+### RB-FIND-000010 — Popcount router scoring vs loop bobot
+
+- **Status:** `TESTED` (microbenchmark) — loop 18,28 ns/query vs bitmask+popcount 8,81 ns/query → **2,07×** (Windows x64, MSVC /O2, 50 juta iterasi, skor identik)
+- **Bukti:** `scripts/popcount_bench.cpp`; `reports/POPCOUNT_BENCH_V0.md`
+
+### RB-FIND-000011 — Audit status klaim Red Bean
+
+- **Status:** `AUDITED` — lihat [`CLAIM_STATUS.md`](CLAIM_STATUS.md): terbukti (bukan LLM, ultralight, pemisahan RB3, 0% halusinasi terbatas), parsial (fastest, benchmark), belum/visi (kepintaran mutlak, persistensi GPT-Ada, pekerja kelas tinggi, "bukan eksperimental")
+
 ### RB-FIND-000008 — 1-bit router weight packing (RB1W1)
 
 - **Status:** `TESTED` (prototipe) — seluruh bobot RB1 ±1; packing 1 bit/bobot (di bawah ternary 1,585 bit/bobot): `base.rbn` 248 B → 75 B (3,31×), `upgraded.rbn` 383 B → 113 B (3,39×); matriks bobot saja 7 B / 12 B; round-trip byte-identik; 8/8 probe identik
