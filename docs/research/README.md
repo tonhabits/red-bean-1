@@ -17,6 +17,8 @@ berada di `source/` dan **tidak boleh diubah atau dihapus**:
 | [`MOE_LLM_LANDSCAPE_2026.md`](MOE_LLM_LANDSCAPE_2026.md) | Catatan pasti model kelas LLM MoE terkini (Des 2026): arsitektur, pelatihan, lisensi, dan Artificial Analysis Intelligence Index v5.1 |
 | [`RB_RESEARCH_NEEDS.md`](RB_RESEARCH_NEEDS.md) | Kebutuhan riset "base ultra" Red Bean + rencana sprint 5 jam + perkiraan tahap multitasking/multimodal |
 | [`ENGINE_SUBSTRATE_DECOUPLING.md`](ENGINE_SUBSTRATE_DECOUPLING.md) | Hipotesis *Engine–Substrate Decoupling*: mesin logika tipis vs substrat RBN tebal, terminologi, referensi, dan rancangan *Substrate Scaling Benchmark* |
+| [`GPT_ADA_COVERING_AND_RB_ROADMAP.md`](GPT_ADA_COVERING_AND_RB_ROADMAP.md) | Pemulihan catatan GPT-Ada vs Red Bean, Asymmetric Edge-Cloud, 4 target benchmark, 3 fase transisi, JEPA, penamaan RB1–RB5 (Hullian/Ataris/Ofcomosin), tabel benchmark baku |
+| [`ULTRALIGHT_WEIGHTS_AND_RBN_PARSER.md`](ULTRALIGHT_WEIGHTS_AND_RBN_PARSER.md) | Bobot sub-ternary (1-bit), logic gate, bare-metal ASM, parser RBN; hasil prototipe `RB1W1` |
 
 ## Prinsip
 

@@ -103,7 +103,32 @@ metodologi, dan lisensi sebelum dikutip dalam publikasi formal.
 - *Decoupling Memory and Generation: A Neurologically-Inspired Architecture for Eliminating Factual Hallucinations in AI Systems.* Zenodo, 2026. https://zenodo.org/records/20594610
 - *Thrill-K Architecture: Towards a Solution to the Problem of Knowledge Based Understanding.* arXiv:2303.12084. https://arxiv.org/abs/2303.12084
 
-## 10. Catatan penggunaan
+## 10. GPT-Ada, MirrorCode, dan JEPA (2026)
+
+- OpenAI (2026). *Introducing OpenAI Voyager* (GPT-Ada). https://openai.com/index/voyager/
+- OpenAI (2026). *Addendum to GPT-6.3 Astra System Card: GPT-Ada.* https://deploymentsafety.openai.com/gpt-ada
+- Epoch AI (2026). *GPT-Ada* (model page). https://epoch.ai/models/gpt-ada
+- Epoch AI (2026). *MirrorCode: AI can rebuild entire programs from behavior alone.* arXiv:2606.30182. https://arxiv.org/abs/2606.30182 · https://epoch.ai/benchmarks/mirrorcode
+- *VL-JEPA: Joint Embedding Predictive Architecture for Vision-language.* ICLR 2026. arXiv:2512.10942. https://arxiv.org/abs/2512.10942
+- *LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels.* arXiv:2603.19312. https://arxiv.org/abs/2603.19312
+- Sun, J., et al. (2026). *SADL* (loss anti-collapse untuk JEPA). https://github.com/zju3dv/sadl
+
+## 11. Bobot sub-ternary, logic gate, bare-metal
+
+- Ma, S., et al. (2024). *The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits.* arXiv:2402.17764. https://arxiv.org/abs/2402.17764
+- *Atomic-1Bit: bare-metal inference engine for 1.58-bit ternary models.* https://github.com/guirguispierre/Atomic-1Bit
+- *MLX-QUANT: native ternary (BitNet b1.58) Metal kernels.* https://github.com/8b-is/MLX-QUANT
+- *Ankhdjet: An Open-Source Compiler for Mask-Programmed Ternary Compute-in-ROM.* arXiv:2608.26206. https://arxiv.org/abs/2608.26206
+- *TernaryCore Track A: BitNet b1.58 inference accelerator (Arty A7-100T).* https://raw.githubusercontent.com/Ternarycore/ternarycore/refs/heads/main/DEVKIT.md
+- *TLG2LUT6: Threshold Logic Mapping for Sub-Nanosecond Binary Neural Network Inference.* GLSVLSI 2026. https://dl.acm.org/doi/full/10.1145/3787109.3815278
+- *LILogic Net: Compact Logic Gate Networks with Learnable Connectivity.* CVPRW 2026. https://openaccess.thecvf.com/content/CVPR2026W/ECV/papers/Fojcik_LILogic_Net_Compact_Logic_Gate_Networks_with_Learnable_Connectivity_for_CVPRW_2026_paper.pdf
+- *Light Differentiable Logic Gate Networks.* ICLR 2026. https://proceedings.iclr.cc/paper_files/paper/2026/file/6d8910336fe8a0eee83f2fa660347147-Paper-Conference.pdf
+- *BitLogic: A Framework for Gradient-Based LUT-Native Neural Networks.* arXiv:2602.07400. https://arxiv.org/html/2602.07400v2
+- *Polynomial Surrogate Training for Differentiable Ternary Logic Gate Networks.* arXiv:2603.00302. https://arxiv.org/abs/2603.00302
+- *First Demonstration of Ternary Logic Circuits in Commercial 180-nm CMOS Technology.* ISCAS 2026. https://doi.org/10.1109/iscas66217.2026.11562696
+- *FPGA Implementation and Evaluation of a Single-Trit Ternary ALU.* GCON 2026. https://doi.org/10.1109/gcon69192.2026.11648393
+
+## 12. Catatan penggunaan
 
 - Referensi di atas adalah prior art dan landasan metode, **bukan** klaim bahwa Red Bean sudah
   membuktikan kebaruan atau keunggulan atasnya.

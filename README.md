@@ -11,6 +11,9 @@ enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🧠 **[Catatan Pasti LLM MoE Terkini (Des 2026)](docs/research/MOE_LLM_LANDSCAPE_2026.md)** — arsitektur, pelatihan, lisensi, Artificial Analysis Intelligence Index v5.1
 - 🎯 **[Kebutuhan Riset & Rencana Sprint 5 Jam](docs/research/RB_RESEARCH_NEEDS.md)** — peta jalan kapabilitas, perkiraan tahap multitasking/multimodal
 - 🧩 **[Engine–Substrate Decoupling](docs/research/ENGINE_SUBSTRATE_DECOUPLING.md)** — hipotesis mesin logika tipis vs substrat RBN tebal, terminologi & referensi
+- 🦾 **[GPT-Ada Covering & Peta Jalan RB1–RB5](docs/research/GPT_ADA_COVERING_AND_RB_ROADMAP.md)** — Hullian/Ataris/Ofcomosin, benchmark baku, 3 fase transisi, JEPA
+- ⚡ **[Bobot Sub-Ternary & Parser RBN](docs/research/ULTRALIGHT_WEIGHTS_AND_RBN_PARSER.md)** — packing 1-bit (`RB1W1`), logic gate, bare-metal ASM
+- 📈 **[Substrate Scaling v0](reports/SUBSTRATE_SCALING_V0.md)** · **[Ultralight Weights v0](reports/ULTRALIGHT_WEIGHTS_V0.md)** — hasil eksperimen 2026-12-25
 - 🧪 **[Laporan Empiris RB1](reports/RB1_REPORT.md)** — keluaran nyata CI (`scripts/report.sh`)
 - 🧮 **[Benchmark Sintetis v0.2](reports/BENCHMARK_V02.md)** — 16.400 tugas sintetis (`scripts/benchmark.sh`)
 - 📦 **[Rilis v0.1.0](releases/v0.1.0/README.md)** — bobot `.rbn`, model card, laporan

@@ -9,9 +9,9 @@ Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 + benchmark sintetis v0.2, RB3 f
 |---|---|---|---|---|---|---|
 | **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.2 — Level 1** (routing + RBN + benchmark 16.400 tugas sintetis) | `PLAN_RB1.md` T01–T09 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V02.md`; model 248 B / 383 B; akurasi 12/12, 11/11, 12/12; 12.000/12.000 tugas sintetis; determinisme lintas platform | `tonhabits/red-bean-1` | **Sprint 5 jam** (lihat [`RB_RESEARCH_NEEDS.md`](RB_RESEARCH_NEEDS.md)): server OpenAI-compatible, fitur bahasa, benchmark v0.3 (10.000+ tantangan, 10+ expert, kalibrasi), rilis v0.2.0 |
 | **RB2** | The Composer | Bagaimana kemampuan sederhana disusun menjadi kemampuan kompleks? | **Belum dimulai** | — | — | RPL/CoRE, komposisi operasi, skill crystallization |
-| **RB3** | The Sovereign | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji; hipotesis MDCI belum diuji** | 7/7 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI | `tonhabits/red-bean-3` @ `0459412` | retrieval/indeks, planner, pengukuran RSS/latensi/akurasi, interoperabilitas dengan RB1 |
-| **RB4** | The Architect | Bagaimana sistem menemukan dan menguji strategi yang lebih baik? | **Konsep** (comparement §19–24) | — | — | setelah RB3 punya bukti empiris |
-| **RB5** | The Ecosystem | Ekosistem kecerdasan modular, efisien, independen | **Konsep** (comparement §25–29) | — | — | setelah RB4 |
+| **RB3** | The Sovereign / **Hullian** | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji; hipotesis MDCI belum diuji** | 7/7 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI | `tonhabits/red-bean-3` @ `aec16bb` | retrieval/indeks, planner, pengukuran RSS/latensi/akurasi, interoperabilitas dengan RB1 |
+| **RB4** | The Architect / **Ataris** | Bagaimana sistem menemukan dan menguji strategi yang lebih baik? | **Konsep** (comparement §19–24) | — | — | setelah RB3 punya bukti empiris; target: MirrorCode-like ≥90%, kernel speedup ≥4×, discovery per Wh/$ 100×, persistent reasoning 10.000+ langkah |
+| **RB5** | The Ecosystem / **Ofcomosin** | Ekosistem kecerdasan modular, efisien, independen | **Konsep** (comparement §25–29) | — | — | setelah RB4 |
 | **RB6+** | The Frontier | Ditentukan hasil riset sebelumnya | **Gagasan** | — | — | — |
 
 ## 2. Log milestone RB1 (`PLAN_RB1.md`)
@@ -69,6 +69,17 @@ Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 + benchmark sintetis v0.2, RB3 f
 - **Status:** `TESTED` — 12.000 tugas dikenal benar semua (accuracy 1,0; coverage 1,0); 1.000 instruksi tak dikenal, 1.200 negasi, 1.000 campuran konflik → 0 diterima (false acceptance 0,0); 1.200 parafrase valid (`tolong`/`mohon`/`!`/KAPITAL) → 1.200 benar (false rejection 0,0)
 - **Bukti:** `scripts/benchmark.sh`; `reports/BENCHMARK_V02.md`; commit `e6fb68c`+
 - **Batas:** hanya 12 instruksi dikenal; kosakata baru tetap `UNKNOWN`; bukan uji pemahaman bahasa umum
+
+### RB-FIND-000008 — 1-bit router weight packing (RB1W1)
+
+- **Status:** `TESTED` (prototipe) — seluruh bobot RB1 ±1; packing 1 bit/bobot (di bawah ternary 1,585 bit/bobot): `base.rbn` 248 B → 75 B (3,31×), `upgraded.rbn` 383 B → 113 B (3,39×); matriks bobot saja 7 B / 12 B; round-trip byte-identik; 8/8 probe identik
+- **Bukti:** `scripts/pack_weights.mjs`; `reports/ULTRALIGHT_WEIGHTS_V0.md`
+
+### RB-FIND-000009 — Substrate Scaling v0 (engine tetap, substrat RBN tumbuh)
+
+- **Status:** `TESTED` (routing substrate) — engine 111.104 B tetap; alias 10 → 2.000 (RBN 533 B → 67.697 B, 127×): akurasi & coverage tetap 1,0; Capability/KB turun 1,876 → 0,015; Engine:Substrat 208,5:1 → 1,6:1
+- **Bukti:** `scripts/substrate_scaling.sh`; `reports/SUBSTRATE_SCALING_V0.md`
+- **Batas:** hanya routing alias (6 expert); knowledge substrate RB3 (fakta/aturan Horn) belum diuji
 
 ### RB-FIND-000006 — RB3 foundation: integrity vault + Horn inference
 
