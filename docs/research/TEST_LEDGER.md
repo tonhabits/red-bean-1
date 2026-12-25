@@ -22,6 +22,8 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `5dcbbf1` | 2026-12-23 | docs(research): tambah catatan LLM MoE terkini, kebutuhan riset, dan rencana sprint 5 jam |
 | `7bec5f2` | 2026-12-23 | docs(research): tambah hipotesis Engine-Substrate Decoupling dan rancangan Substrate Scaling |
 | `2920884` | 2026-12-25 | feat(research): packing bobot 1-bit (RB1W1), Substrate Scaling v0, dan docs GPT-Ada covering |
+| `8dcabdb` | 2026-12-25 | docs(research): ledger lengkap, audit klaim, referensi sub-ternary, protokol persistensi, dan popcount bench |
+| `bc595c6` | 2026-12-25 | feat(rb1): profil RB1W1 (1-bit) native di engine C++20 + gerbang verify |
 
 ## 2. Daftar run CI (GitHub Actions `autonomous-rb1`)
 
@@ -36,6 +38,8 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `51394749971` | `5dcbbf1` | push | success |
 | `51398510930` | `7bec5f2` | push | success |
 | `51809881660` | `2920884` | push | success |
+| `51811803391` | `8dcabdb` | push | success |
+| `51813409213` | `bc595c6` | push | success — `== profil RB1W1 (1-bit)`, `PACKED=`, `PROFILE=RB1W1`, `UNPACKED=`, `VERIFIKASI LULUS` |
 | `51415361107`, `51483756820`, `51568035736`, `51648447272`, `51701861513`, `51773284254` | `7bec5f2` | schedule | success (6 run terjadwal) |
 
 ## 3. Task T01–T09 (`PLAN_RB1.md`)
@@ -194,6 +198,18 @@ Engine tetap 111.104 B; substrat RBN diperbesar dengan alias instruksi (validasi
 | 500 | 1.000 | 400 | 16.445 | 507 | 1 | 1 | 0,0608 | 6,8:1 |
 | 1.000 | 2.000 | 400 | 32.862 | 1.007 | 1 | 1 | 0,0304 | 3,4:1 |
 | 2.000 | 4.000 | 400 | 67.697 | 2.007 | 1 | 1 | 0,0148 | 1,6:1 |
+
+### 9.3 RB1W1 native di engine C++20 (T10, commit `bc595c6`, CI `51813409213`)
+
+- `rb1 pack`/`rb1 unpack`/`inspect`/`ask`/`eval` untuk `.rbn1`; `Router::load` auto-deteksi magic `RB1W1`.
+- `base.rbn` 248 B → `base.rbn1` **75 B**; `upgraded.rbn` 383 B → `upgraded.rbn1` **113 B**.
+- `inspect base.rbn1`: `PROFILE=RB1W1`, `FEATURES=7`, `NONZERO_WEIGHTS=14`.
+- `ask base.rbn1 jumlahkan "2 3 9"` → `EXPERT=SUM RESULT=14 ROUTER_MARGIN=1`; `jangan jumlahkan` → `UNKNOWN`.
+- `eval base.rbn1 validation.txt` → 12/12; `eval upgraded.rbn1 upgrade_validation.txt` → 11/11; `eval upgraded.rbn1 validation.txt` → 12/12.
+- `unpack` → `cmp` dengan teks asli **identik byte-per-byte**; 8/8 probe text vs packed identik; repack idempoten.
+- Kompatibilitas Node: `node scripts/pack_weights.mjs pack` == `rb1 pack` byte-identik; hasil Node dapat di-`rb1 unpack` identik.
+- Input rusak: `trunc.rbn1` → `RB1 ERROR: Truncated RB1W1 token`; expert count 5 → `RB1 ERROR: Unsupported RB1W1 expert count`.
+- CI Linux: `verify.sh` menjalankan bagian `== profil RB1W1 (1-bit)` dan lulus (`VERIFIKASI LULUS`).
 
 ## 10. Insiden & catatan
 
