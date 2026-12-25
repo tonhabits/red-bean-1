@@ -82,8 +82,10 @@ Yang dibutuhkan agar `.rbn` menjadi substrat mandiri (bukan sekadar file bobot):
    (truncation, token asing, bobot di luar ±1, ukuran berlebih).
 4. **Integritas:** checksum/CRC + Merkle root untuk `RB1W1` (mengikuti pola `RBN3CORE`).
 
-Status: `RB1W1` sudah punya packer/unpacker prototipe (Node.js) dan lulus round-trip; parser
-terpadu di C++20 belum diimplementasikan — kandidat tugas T10–T12 di sprint berikutnya.
+Status: **T10 selesai** — profil `RB1W1` kini native di engine C++20 (`rb1 pack`/`unpack`,
+auto-load `.rbn1` di `ask`/`eval`/`stream`/`inspect`; `verify.sh` menguji pack/unpack/eval/ask;
+lihat `reports/ULTRALIGHT_WEIGHTS_V1.md`). Parser RBN terpadu (T11) dan skor popcount native (T12)
+belum diimplementasikan.
 
 ---
 

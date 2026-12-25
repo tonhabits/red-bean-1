@@ -14,7 +14,7 @@ enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🦾 **[GPT-Ada Covering & Peta Jalan RB1–RB5](docs/research/GPT_ADA_COVERING_AND_RB_ROADMAP.md)** — Hullian/Ataris/Ofcomosin, benchmark baku, 3 fase transisi, JEPA
 - ⚡ **[Bobot Sub-Ternary & Parser RBN](docs/research/ULTRALIGHT_WEIGHTS_AND_RBN_PARSER.md)** — packing 1-bit (`RB1W1`), logic gate, bare-metal ASM
 - 📚 **[Referensi Induksi Bobot Sub-Ternary](docs/research/SUB_TERNARY_WEIGHT_INDUCTION.md)** — BITCOS, BTC-LLM, NanoQuant, Boolean threshold, DLGN, LUT6, Tsetlin
-- 📈 **[Substrate Scaling v0](reports/SUBSTRATE_SCALING_V0.md)** · **[Ultralight Weights v0](reports/ULTRALIGHT_WEIGHTS_V0.md)** · **[Popcount Bench v0](reports/POPCOUNT_BENCH_V0.md)** — hasil eksperimen 2026-12-25
+- 📈 **[Substrate Scaling v0](reports/SUBSTRATE_SCALING_V0.md)** · **[Ultralight Weights v0](reports/ULTRALIGHT_WEIGHTS_V0.md)** · **[Ultralight Weights v1](reports/ULTRALIGHT_WEIGHTS_V1.md)** · **[Popcount Bench v0](reports/POPCOUNT_BENCH_V0.md)** — hasil eksperimen 2026-12-25
 - 🧾 **[Ledger Lengkap Task & Uji](docs/research/TEST_LEDGER.md)** · **[Status Klaim](docs/research/CLAIM_STATUS.md)** · **[Protokol Persistensi](docs/research/PERSISTENCE_RECOVERY_PROTOCOL.md)**
 - 🧪 **[Laporan Empiris RB1](reports/RB1_REPORT.md)** — keluaran nyata CI (`scripts/report.sh`)
 - 🧮 **[Benchmark Sintetis v0.2](reports/BENCHMARK_V02.md)** — 16.400 tugas sintetis (`scripts/benchmark.sh`)
@@ -34,6 +34,9 @@ enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 ## Build dan uji
 
     bash scripts/verify.sh
+
+Profil model: `RB1_ROUTER_LAB_V1` (teks) dan `RB1W1` (biner 1-bit per bobot; `rb1 pack <in.rbn> <out.rbn1>`,
+`rb1 unpack <in.rbn1> <out.rbn>`; semua perintah `ask`/`eval`/`stream`/`inspect` menerima `.rbn1`).
 
 Butuh CMake 3.20+, compiler C++20, dan bash (Linux; di Windows pakai WSL).
 

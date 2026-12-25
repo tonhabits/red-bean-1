@@ -121,6 +121,27 @@ Integer parse_integer(const std::string& text) {
     return value;
 }
 
+unsigned char read_u8(std::istream& input) {
+    char value = 0;
+
+    if (!input.get(value)) {
+        throw std::runtime_error(
+            "Truncated RB1W1 data"
+        );
+    }
+
+    return static_cast<unsigned char>(value);
+}
+
+std::uint16_t read_u16_le(std::istream& input) {
+    const unsigned char low = read_u8(input);
+    const unsigned char high = read_u8(input);
+
+    return static_cast<std::uint16_t>(
+        low | (static_cast<std::uint16_t>(high) << 8)
+    );
+}
+
 std::set<std::string> features(
     const std::string& instruction
 ) {
@@ -999,6 +1020,254 @@ public:
         }
     }
 
+    void save_packed(const std::string& path) const {
+        if (weights_.empty()) {
+            throw std::runtime_error(
+                "Cannot save empty router"
+            );
+        }
+
+        {
+            std::ifstream existing(path);
+
+            if (existing.good()) {
+                throw std::runtime_error(
+                    "Output already exists; use a new path"
+                );
+            }
+        }
+
+        for (const auto& [token, row] : weights_) {
+            (void)token;
+
+            std::size_t positives = 0;
+            std::size_t negatives = 0;
+
+            for (
+                std::size_t i = 0;
+                i < EXPERT_COUNT;
+                ++i
+            ) {
+                if (row[i] == 1) {
+                    ++positives;
+                } else if (row[i] == -1) {
+                    ++negatives;
+                } else if (row[i] != 0) {
+                    throw std::runtime_error(
+                        "Model is not 1-bit packable"
+                    );
+                }
+            }
+
+            if (positives > 1 || negatives > 1) {
+                throw std::runtime_error(
+                    "Model is not 1-bit packable"
+                );
+            }
+        }
+
+        std::ofstream out(
+            path,
+            std::ios::out | std::ios::trunc | std::ios::binary
+        );
+
+        if (!out) {
+            throw std::runtime_error(
+                "Cannot create RB1W1 model"
+            );
+        }
+
+        out.write("RB1W1", 5);
+
+        const std::uint16_t count =
+            static_cast<std::uint16_t>(weights_.size());
+
+        const unsigned char header[3] = {
+            static_cast<unsigned char>(count & 0xFF),
+            static_cast<unsigned char>((count >> 8) & 0xFF),
+            static_cast<unsigned char>(EXPERT_COUNT)
+        };
+
+        out.write(
+            reinterpret_cast<const char*>(header),
+            3
+        );
+
+        for (const auto& [token, row] : weights_) {
+            if (token.size() > 255) {
+                throw std::runtime_error(
+                    "Token too long for RB1W1"
+                );
+            }
+
+            std::size_t positive = 7;
+            std::size_t negative = 7;
+
+            for (
+                std::size_t i = 0;
+                i < EXPERT_COUNT;
+                ++i
+            ) {
+                if (row[i] == 1) {
+                    positive = i;
+                } else if (row[i] == -1) {
+                    negative = i;
+                }
+            }
+
+            const unsigned char length =
+                static_cast<unsigned char>(token.size());
+
+            const unsigned char code =
+                static_cast<unsigned char>(
+                    positive | (negative << 3)
+                );
+
+            out.put(static_cast<char>(length));
+            out.write(
+                token.data(),
+                static_cast<std::streamsize>(token.size())
+            );
+            out.put(static_cast<char>(code));
+        }
+
+        out.flush();
+
+        if (!out) {
+            throw std::runtime_error(
+                "RB1W1 write failed"
+            );
+        }
+
+        out.close();
+
+        if (!out) {
+            throw std::runtime_error(
+                "RB1W1 close failed"
+            );
+        }
+    }
+
+    static Router load_packed(std::istream& input) {
+        const std::uint16_t count = read_u16_le(input);
+        const unsigned char experts = read_u8(input);
+
+        if (experts != EXPERT_COUNT) {
+            throw std::runtime_error(
+                "Unsupported RB1W1 expert count"
+            );
+        }
+
+        if (count == 0 || count > MAX_FEATURES) {
+            throw std::runtime_error(
+                "Invalid RB1W1 feature count"
+            );
+        }
+
+        Router router;
+        router.profile_ = "RB1W1";
+
+        for (std::size_t f = 0; f < count; ++f) {
+            const unsigned char length = read_u8(input);
+
+            if (length == 0 || length > MAX_INSTRUCTION) {
+                throw std::runtime_error(
+                    "Invalid RB1W1 token length"
+                );
+            }
+
+            std::string token(length, '\0');
+
+            input.read(
+                token.data(),
+                static_cast<std::streamsize>(length)
+            );
+
+            if (
+                input.gcount() !=
+                static_cast<std::streamsize>(length)
+            ) {
+                throw std::runtime_error(
+                    "Truncated RB1W1 token"
+                );
+            }
+
+            const unsigned char code = read_u8(input);
+            const std::size_t positive = code & 7;
+            const std::size_t negative = (code >> 3) & 7;
+
+            if (
+                positive >= EXPERT_COUNT &&
+                positive != 7
+            ) {
+                throw std::runtime_error(
+                    "Invalid RB1W1 positive expert"
+                );
+            }
+
+            if (
+                negative >= EXPERT_COUNT &&
+                negative != 7
+            ) {
+                throw std::runtime_error(
+                    "Invalid RB1W1 negative expert"
+                );
+            }
+
+            if (
+                positive == negative &&
+                positive < EXPERT_COUNT
+            ) {
+                throw std::runtime_error(
+                    "Invalid RB1W1 code"
+                );
+            }
+
+            const auto parsed = features(token);
+
+            if (
+                parsed.size() != 1 ||
+                *parsed.begin() != token
+            ) {
+                throw std::runtime_error(
+                    "Invalid RB1W1 feature"
+                );
+            }
+
+            if (router.weights_.contains(token)) {
+                throw std::runtime_error(
+                    "Duplicate RB1W1 feature"
+                );
+            }
+
+            Weights row{};
+
+            if (positive < EXPERT_COUNT) {
+                row[positive] = 1;
+            }
+
+            if (negative < EXPERT_COUNT) {
+                row[negative] = -1;
+            }
+
+            router.weights_[token] = row;
+        }
+
+        if (input.peek() != std::char_traits<char>::eof()) {
+            throw std::runtime_error(
+                "Unexpected trailing RB1W1 data"
+            );
+        }
+
+        if (input.bad()) {
+            throw std::runtime_error(
+                "RB1W1 read failed"
+            );
+        }
+
+        return router;
+    }
+
     static Router load(const std::string& path) {
         std::ifstream input(path, std::ios::binary);
 
@@ -1006,6 +1275,23 @@ public:
             throw std::runtime_error(
                 "Cannot open RBN model"
             );
+        }
+
+        char magic[5] = {};
+
+        input.read(magic, 5);
+
+        const bool packed =
+            input.gcount() == 5 &&
+            std::string_view(magic, 5) == "RB1W1";
+
+        input.clear();
+        input.seekg(0);
+
+        if (packed) {
+            input.read(magic, 5);
+
+            return load_packed(input);
         }
 
         std::string line;
@@ -1148,8 +1434,13 @@ public:
         return weights_ == other.weights_;
     }
 
+    const std::string& profile() const {
+        return profile_;
+    }
+
 private:
     Storage weights_;
+    std::string profile_ = "RB1_ROUTER_LAB_V1";
 };
 
 struct Evaluation {
@@ -1427,6 +1718,10 @@ void usage() {
 
         << "  rb1 inspect <model.rbn>\n"
 
+        << "  rb1 pack <in.rbn> <out.rbn1>\n"
+
+        << "  rb1 unpack <in.rbn1> <out.rbn>\n"
+
         << "  rb1 core <EXPERT> <numbers>\n";
 }
 
@@ -1446,7 +1741,7 @@ int main(int argc, char** argv) {
         if (command == "version" && argc == 2) {
             std::cout
                 << "Red Bean 1 v0.1.0\n"
-                << "Profile: RB1_ROUTER_LAB_V1\n"
+                << "Profiles: RB1_ROUTER_LAB_V1, RB1W1\n"
                 << "Runtime: C++20 CPU\n"
                 << "Experts: 6\n";
 
@@ -1608,11 +1903,36 @@ int main(int argc, char** argv) {
             const auto router = Router::load(argv[2]);
 
             std::cout
-                << "PROFILE=RB1_ROUTER_LAB_V1\n"
+                << "PROFILE="
+                << router.profile() << '\n'
                 << "FEATURES="
                 << router.feature_count() << '\n'
                 << "NONZERO_WEIGHTS="
                 << router.nonzero_weights() << '\n';
+
+            return 0;
+        }
+
+        if (command == "pack" && argc == 4) {
+            const auto router = Router::load(argv[2]);
+
+            router.save_packed(argv[3]);
+
+            std::cout
+                << "PACKED=" << argv[3] << '\n'
+                << "PROFILE=RB1W1\n";
+
+            return 0;
+        }
+
+        if (command == "unpack" && argc == 4) {
+            const auto router = Router::load(argv[2]);
+
+            router.save(argv[3]);
+
+            std::cout
+                << "UNPACKED=" << argv[3] << '\n'
+                << "PROFILE=RB1_ROUTER_LAB_V1\n";
 
             return 0;
         }

@@ -70,6 +70,11 @@ Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 + benchmark sintetis v0.2, RB3 f
 - **Bukti:** `scripts/benchmark.sh`; `reports/BENCHMARK_V02.md`; commit `e6fb68c`+
 - **Batas:** hanya 12 instruksi dikenal; kosakata baru tetap `UNKNOWN`; bukan uji pemahaman bahasa umum
 
+### RB-FIND-000012 — Profil RB1W1 native di engine C++20 (T10)
+
+- **Status:** `TESTED` — `rb1 pack`/`unpack`/`inspect`/`ask`/`eval` untuk `.rbn1`; base 248→75 B, upgraded 383→113 B; round-trip byte-identik; 8/8 probe identik; kompatibel byte-identik dengan prototipe Node; input rusak ditolak; `verify.sh` menguji di CI
+- **Bukti:** `src/main.cpp`, `scripts/verify.sh`, `PLAN_RB1.md` T10, `reports/ULTRALIGHT_WEIGHTS_V1.md`
+
 ### RB-FIND-000010 — Popcount router scoring vs loop bobot
 
 - **Status:** `TESTED` (microbenchmark) — loop 18,28 ns/query vs bitmask+popcount 8,81 ns/query → **2,07×** (Windows x64, MSVC /O2, 50 juta iterasi, skor identik)

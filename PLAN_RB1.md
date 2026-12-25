@@ -17,6 +17,7 @@ Aturan (dibaca CI dan agen):
 - [x] T07 (agent) M5: instruksi bernegasi ditolak
 - [x] T08 (agent) M5: instruksi campuran ditolak
 - [x] T09 (auto) M6: tulis `reports/RB1_REPORT.md` dan handover
+- [x] T10 (auto) M7: profil `RB1W1` (1-bit) native: `pack`/`unpack`/`ask`/`eval`
 
 ## Rincian tugas agen
 

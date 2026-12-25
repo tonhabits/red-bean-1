@@ -26,6 +26,20 @@ if grep -q $'\r' "$M/base.rbn"; then
     exit 1
 fi
 
+echo "== profil RB1W1 (1-bit)"
+$RB1 pack "$M/base.rbn" "$M/base.rbn1" | tee "$OUT/pack.log"
+$RB1 unpack "$M/base.rbn1" "$M/base.unpacked.rbn" | tee -a "$OUT/pack.log"
+cmp "$M/base.rbn" "$M/base.unpacked.rbn"
+$RB1 eval "$M/base.rbn1" data/validation.txt | tee "$OUT/eval_packed.log"
+$RB1 ask "$M/base.rbn1" jumlahkan "2 3 9" | tee -a "$OUT/pack.log"
+grep -q 'EXPERT=SUM RESULT=14 ' "$OUT/pack.log"
+$RB1 inspect "$M/base.rbn1" | tee -a "$OUT/pack.log"
+grep -q '^PROFILE=RB1W1$' "$OUT/pack.log"
+if [[ $(stat -c %s "$M/base.rbn1") -ge $(stat -c %s "$M/base.rbn") ]]; then
+    echo "GAGAL: RB1W1 tidak lebih kecil dari teks"
+    exit 1
+fi
+
 echo "== gambar PBM"
 $RB1 image "$M/base.rbn" jumlahkan data/sample.pbm | tee "$OUT/image.log"
 grep -q 'RESULT=13 ' "$OUT/image.log"
@@ -34,6 +48,8 @@ echo "== upgrade"
 $RB1 upgrade "$M/base.rbn" data/upgrade_train.txt data/upgrade_validation.txt "$M/upgraded.rbn" | tee "$OUT/upgrade.log"
 $RB1 eval "$M/upgraded.rbn" data/upgrade_validation.txt | tee "$OUT/eval_upgraded.log"
 $RB1 eval "$M/upgraded.rbn" data/validation.txt | tee "$OUT/eval_retention.log"
+$RB1 pack "$M/upgraded.rbn" "$M/upgraded.rbn1" >/dev/null
+$RB1 eval "$M/upgraded.rbn1" data/upgrade_validation.txt | tee "$OUT/eval_upgraded_packed.log"
 
 echo "== upgrade yang bertentangan harus ditolak (exit 2)"
 rc=0
