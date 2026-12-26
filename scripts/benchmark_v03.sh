@@ -58,6 +58,30 @@ BEGIN {
         }
     }
 
+    # 1b) Paired synonyms known (calibration bucket margin > 1): 5 pairs x 100 = 500.
+    split("jumlahkan:add:SUM terbesar:maximum:MAX terkecil:minimum:MIN banyaknya:count:COUNT rentang:spread:RANGE", pairs, " ")
+    for (p = 1; p <= 5; p++) {
+        split(pairs[p], pp, ":")
+        for (j = 0; j < 100; j++) {
+            len = 1 + (next_rand() % 12)
+            line = numbers(len)
+            split(line, vals, " ")
+            sum = 0; mn = 1000001; mx = -1000001; sq = 0
+            for (k = 1; k <= len; k++) {
+                v = vals[k] + 0
+                sum += v; if (v < mn) mn = v; if (v > mx) mx = v; sq += v * v
+            }
+            e = pp[3]
+            if (e == "SUM") r = sum
+            else if (e == "MIN") r = mn
+            else if (e == "MAX") r = mx
+            else if (e == "COUNT") r = len
+            else if (e == "RANGE") r = mx - mn
+            else r = sq
+            print pp[1] " " pp[2] " | " line " | " r >> (work "/paired.txt")
+        }
+    }
+
     # 2) Unknown instructions: 50 stems x 200 = 10.000.
     split("jumlah sum tambah total max min hitung kali rata modus jumlahkanlah terbesarnya \
 terkecilnya banyaknye hitungan rentangan energinya pikselnya added adding maximums \
@@ -157,7 +181,7 @@ awk -v label="PARAPHRASE" '
 ' "$WORK/paraphrase_expected.txt" "$WORK/paraphrase.out" >"$WORK/paraphrase.summary"
 
 # Calibration: stream known tasks, bucket accuracy by ROUTER_MARGIN.
-cat "$WORK/known_a.txt" "$WORK/known_b.txt" >"$WORK/known_all.txt"
+cat "$WORK/known_a.txt" "$WORK/known_b.txt" "$WORK/paired.txt" >"$WORK/known_all.txt"
 awk -F'|' '{ print $1 "|" $2 }' "$WORK/known_all.txt" >"$WORK/known_stream_in.txt"
 "$RB1" stream "$MODEL" <"$WORK/known_stream_in.txt" >"$WORK/known.stream.out"
 awk '
@@ -230,7 +254,7 @@ awk '$1 == "UNKNOWN" { print }' "$WORK/calibration.raw" >"$WORK/calibration.unkn
     echo
     echo "- Suite memakai 6 expert dan 12 instruksi yang dikenal router; belum ada keluarga expert baru."
     echo '- Instruksi tak dikenal mencakup imbuhan/sinonim umum (`jumlahkanlah`, `terbesarnya`, `sum`, ...).'
-    echo '- Kalibrasi memakai `ROUTER_MARGIN` dari `rb1 stream`; margin 1 dan 2 dipisah per bucket.'
+    echo '- Kalibrasi memakai `ROUTER_MARGIN` dari `rb1 stream`; 12.000 tugas satu token + 500 tugas pasangan sinonim yang disepakati.'
     echo '- Angka dihasilkan oleh `scripts/benchmark_v03.sh`; tidak ada angka yang ditulis manual.'
 } > "$OUT"
 
