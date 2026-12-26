@@ -18,6 +18,7 @@ Aturan (dibaca CI dan agen):
 - [x] T08 (agent) M5: instruksi campuran ditolak
 - [x] T09 (auto) M6: tulis `reports/RB1_REPORT.md` dan handover
 - [x] T10 (auto) M7: profil `RB1W1` (1-bit) native: `pack`/`unpack`/`ask`/`eval`
+- [x] T11 (agent) M7: parser RBN terpadu (`RbnReader` untuk `RB1_ROUTER_LAB_V1`, `RB1W1`, `RBN3CORE`; parser blok tantangan/prompt; fuzz test)
 
 ## Rincian tugas agen
 
@@ -33,3 +34,10 @@ Di `Router::predict`, periksa tiap fitur yang dikenal secara terpisah. Fitur "me
 bila bobot tertingginya positif dan tidak seri. Bila dua fitur memilih expert berbeda,
 kembalikan `known = false`. Fitur yang tidak dikenal tetap diabaikan.
 Tes: `tests/accept/T08.sh`.
+
+### T11 Parser RBN terpadu
+Implementasi `RbnReader` terpadu untuk profil `RB1_ROUTER_LAB_V1` (teks), `RB1W1` (biner 1-bit),
+dan `RBN3CORE` (vault biner berantai SHA-256 + CRC-64/XZ) dengan manifest profil; parser blok
+tantangan/prompt bertipe (token instruksi, deret integer, baris gambar PBM, label expert opsional);
+perintah `rb1 rbn`/`rb1 inspect`, `rb1 parse`, `rb1 fuzz`; tes penerimaan `tests/accept/T11.sh`
+(round-trip, input rusak, fuzz deterministik).
