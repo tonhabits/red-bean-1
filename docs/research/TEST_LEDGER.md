@@ -180,6 +180,23 @@ Generator LCG seed 20261223; model upgraded 383 B; sistem MINGW64 Windows x64.
 
 Total 16.400 tugas sintetis.
 
+### 6.1 Benchmark v0.3 (`scripts/benchmark_v03.sh`, `reports/BENCHMARK_V03.md`, 2026-12-26)
+
+Generator LCG seed 20261226; model upgraded 383 B; Linux x86_64 (Instabox `tesoci`), commit `5fd6060`.
+
+| Kategori | Total | Hasil | Metrik |
+|---|---:|---|---|
+| Tugas dikenal (12 instruksi × 1.000) | 12.000 | 12.000 benar | accuracy 1,0; unknown 0 |
+| Instruksi tak dikenal (50 stem × 200, termasuk imbuhan/sinonim) | 10.000 | 0 diterima | false acceptance 0,0 |
+| Negasi (4 kata × 12 × 50) | 2.400 | 0 diterima | false acceptance 0,0 |
+| Campuran konflik (2.000 pasangan) | 2.000 | 0 diterima | false acceptance 0,0 |
+| Parafrase valid (`tolong`/`mohon`/`!`/KAPITAL; 12 × 4 × 50) | 2.400 | 2.400 benar | false rejection 0,0; accuracy 1,0 |
+| Kalibrasi margin: 12.000 tugas satu token (margin 1) + 500 pasangan sinonim (margin 2) | 12.500 | 12.500 benar | accuracy 1,0 di kedua bucket |
+
+Total 28.800 tantangan sintetis. Catatan: suite masih memakai 6 expert dan 12 instruksi;
+keluarga expert ke-7+ belum ada (butuh keputusan format `RB1W1`). Kalibrasi saat ini
+degenerate (semua prediksi benar pada margin 1 dan 2).
+
 ## 7. Rilis v0.1.0 & lisensi
 
 - GitHub Release `v0.1.0` (2026-12-23T16:56:52Z): https://github.com/tonhabits/red-bean-1/releases/tag/v0.1.0
