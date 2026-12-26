@@ -2283,13 +2283,15 @@ void run_bench(
     const Router& router,
     long long iterations
 ) {
-    const std::array<std::string, 6> queries = {
+    const std::array<std::string, 7> queries = {
         "jumlahkan",
         "terbesar",
         "jumlahkan add",
         "jangan jumlahkan",
         "terbesar maximum",
-        "energi jumlahkan"
+        "energi jumlahkan",
+        "jumlahkan add terbesar maximum terkecil "
+        "minimum banyaknya count rentang spread energi"
     };
 
     bool scores_same = true;
