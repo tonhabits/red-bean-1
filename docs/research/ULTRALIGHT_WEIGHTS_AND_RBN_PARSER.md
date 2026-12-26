@@ -82,10 +82,13 @@ Yang dibutuhkan agar `.rbn` menjadi substrat mandiri (bukan sekadar file bobot):
    (truncation, token asing, bobot di luar ±1, ukuran berlebih).
 4. **Integritas:** checksum/CRC + Merkle root untuk `RB1W1` (mengikuti pola `RBN3CORE`).
 
-Status: **T10 selesai** — profil `RB1W1` kini native di engine C++20 (`rb1 pack`/`unpack`,
-auto-load `.rbn1` di `ask`/`eval`/`stream`/`inspect`; `verify.sh` menguji pack/unpack/eval/ask;
-lihat `reports/ULTRALIGHT_WEIGHTS_V1.md`). Parser RBN terpadu (T11) dan skor popcount native (T12)
-belum diimplementasikan.
+Status: **T10 dan T11 selesai** — profil `RB1W1` native di engine C++20 (`rb1 pack`/`unpack`,
+auto-load `.rbn1` di `ask`/`eval`/`stream`/`inspect`; lihat `reports/ULTRALIGHT_WEIGHTS_V1.md`).
+T11 (2026-12-26): `RbnReader` terpadu untuk `RB1_ROUTER_LAB_V1`, `RB1W1`, dan `RBN3CORE`
+(validasi rantai SHA-256 + CRC-64/XZ, manifest via `rb1 rbn`/`inspect`); parser blok
+tantangan/prompt bertipe (`rb1 parse`, `rb1 stream`); fuzz deterministik (`rb1 fuzz`);
+`tests/accept/T11.sh` lulus di Instabox `tesoci`; lihat `reports/RBN_PARSER_V1.md`.
+Skor popcount native (T12) dan integritas checksum/Merkle untuk `RB1W1` belum diimplementasikan.
 
 ---
 
@@ -93,8 +96,9 @@ belum diimplementasikan.
 
 1. **T10 — Profil `RB1W1` native di `rb1`:** `load`/`save`/`inspect`/`ask` untuk `.rbn1`, skor
    berbasis popcount, tes round-trip + probe; target: model 113 B terbaca tanpa konversi.
-2. **T11 — Parser RBN terpadu:** `RbnReader` untuk `RB1_ROUTER_LAB_V1`, `RB1W1`, `RBN3CORE`;
-   parser blok tantangan/prompt; fuzz test.
+2. **T11 — Parser RBN terpadu (selesai 2026-12-26):** `RbnReader` untuk `RB1_ROUTER_LAB_V1`,
+   `RB1W1`, `RBN3CORE`; parser blok tantangan/prompt; fuzz test. Bukti:
+   `reports/RBN_PARSER_V1.md`, `tests/accept/T11.sh`.
 3. **T12 — Benchmark bare-metal:** bandingkan skor popcount vs loop bobot (latensi, instruksi);
    eksperimen LUT6/logic-gate untuk router 6 expert.
 4. **RB3:** encoding 1-bit/ternary untuk aturan/fakta di vault; ukur ukuran & kecepatan inferensi.

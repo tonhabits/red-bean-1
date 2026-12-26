@@ -10,6 +10,7 @@
 #include <charconv>
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <limits>
@@ -20,6 +21,7 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace rb1 {
@@ -140,6 +142,333 @@ std::uint16_t read_u16_le(std::istream& input) {
     return static_cast<std::uint16_t>(
         low | (static_cast<std::uint16_t>(high) << 8)
     );
+}
+
+using Sha256Digest = std::array<std::uint8_t, 32>;
+
+class Sha256 {
+public:
+    Sha256()
+        : h_{
+              0x6a09e667U, 0xbb67ae85U, 0x3c6ef372U, 0xa54ff53aU,
+              0x510e527fU, 0x9b05688cU, 0x1f83d9abU, 0x5be0cd19U
+          } {}
+
+    void update(const std::uint8_t* data, std::size_t len) {
+        total_len_ += len;
+
+        while (len > 0) {
+            const std::size_t take =
+                std::min<std::size_t>(64 - buffer_len_, len);
+
+            std::memcpy(
+                buffer_.data() + buffer_len_,
+                data,
+                take
+            );
+
+            buffer_len_ += take;
+            data += take;
+            len -= take;
+
+            if (buffer_len_ == 64) {
+                compress(buffer_.data());
+                buffer_len_ = 0;
+            }
+        }
+    }
+
+    Sha256Digest final() {
+        const std::uint64_t bits = total_len_ * 8;
+        const std::uint8_t pad = 0x80;
+
+        update(&pad, 1);
+
+        const std::uint8_t zero = 0;
+
+        while (buffer_len_ != 56) {
+            update(&zero, 1);
+        }
+
+        std::array<std::uint8_t, 8> length_bytes{};
+
+        for (int i = 0; i < 8; ++i) {
+            length_bytes[static_cast<std::size_t>(i)] =
+                static_cast<std::uint8_t>(
+                    bits >> (56 - 8 * i)
+                );
+        }
+
+        update(length_bytes.data(), length_bytes.size());
+
+        Sha256Digest out{};
+
+        for (std::size_t i = 0; i < 8; ++i) {
+            out[i * 4] =
+                static_cast<std::uint8_t>(h_[i] >> 24);
+            out[i * 4 + 1] =
+                static_cast<std::uint8_t>(h_[i] >> 16);
+            out[i * 4 + 2] =
+                static_cast<std::uint8_t>(h_[i] >> 8);
+            out[i * 4 + 3] =
+                static_cast<std::uint8_t>(h_[i]);
+        }
+
+        return out;
+    }
+
+private:
+    static std::uint32_t rotr(
+        std::uint32_t value,
+        int shift
+    ) {
+        return (value >> shift) | (value << (32 - shift));
+    }
+
+    void compress(const std::uint8_t block[64]) {
+        static constexpr std::array<std::uint32_t, 64> K = {
+            0x428a2f98U, 0x71374491U, 0xb5c0fbcfU, 0xe9b5dba5U,
+            0x3956c25bU, 0x59f111f1U, 0x923f82a4U, 0xab1c5ed5U,
+            0xd807aa98U, 0x12835b01U, 0x243185beU, 0x550c7dc3U,
+            0x72be5d74U, 0x80deb1feU, 0x9bdc06a7U, 0xc19bf174U,
+            0xe49b69c1U, 0xefbe4786U, 0x0fc19dc6U, 0x240ca1ccU,
+            0x2de92c6fU, 0x4a7484aaU, 0x5cb0a9dcU, 0x76f988daU,
+            0x983e5152U, 0xa831c66dU, 0xb00327c8U, 0xbf597fc7U,
+            0xc6e00bf3U, 0xd5a79147U, 0x06ca6351U, 0x14292967U,
+            0x27b70a85U, 0x2e1b2138U, 0x4d2c6dfcU, 0x53380d13U,
+            0x650a7354U, 0x766a0abbU, 0x81c2c92eU, 0x92722c85U,
+            0xa2bfe8a1U, 0xa81a664bU, 0xc24b8b70U, 0xc76c51a3U,
+            0xd192e819U, 0xd6990624U, 0xf40e3585U, 0x106aa070U,
+            0x19a4c116U, 0x1e376c08U, 0x2748774cU, 0x34b0bcb5U,
+            0x391c0cb3U, 0x4ed8aa4aU, 0x5b9cca4fU, 0x682e6ff3U,
+            0x748f82eeU, 0x78a5636fU, 0x84c87814U, 0x8cc70208U,
+            0x90befffaU, 0xa4506cebU, 0xbef9a3f7U, 0xc67178f2U
+        };
+
+        std::array<std::uint32_t, 64> w{};
+
+        for (std::size_t i = 0; i < 16; ++i) {
+            w[i] =
+                (static_cast<std::uint32_t>(block[i * 4]) << 24) |
+                (static_cast<std::uint32_t>(block[i * 4 + 1]) << 16) |
+                (static_cast<std::uint32_t>(block[i * 4 + 2]) << 8) |
+                static_cast<std::uint32_t>(block[i * 4 + 3]);
+        }
+
+        for (std::size_t i = 16; i < 64; ++i) {
+            const std::uint32_t s0 =
+                rotr(w[i - 15], 7) ^
+                rotr(w[i - 15], 18) ^
+                (w[i - 15] >> 3);
+            const std::uint32_t s1 =
+                rotr(w[i - 2], 17) ^
+                rotr(w[i - 2], 19) ^
+                (w[i - 2] >> 10);
+
+            w[i] = w[i - 16] + s0 + w[i - 7] + s1;
+        }
+
+        std::uint32_t a = h_[0];
+        std::uint32_t b = h_[1];
+        std::uint32_t c = h_[2];
+        std::uint32_t d = h_[3];
+        std::uint32_t e = h_[4];
+        std::uint32_t f = h_[5];
+        std::uint32_t g = h_[6];
+        std::uint32_t h = h_[7];
+
+        for (std::size_t i = 0; i < 64; ++i) {
+            const std::uint32_t s1 =
+                rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const std::uint32_t ch = (e & f) ^ (~e & g);
+            const std::uint32_t t1 = h + s1 + ch + K[i] + w[i];
+            const std::uint32_t s0 =
+                rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const std::uint32_t maj =
+                (a & b) ^ (a & c) ^ (b & c);
+            const std::uint32_t t2 = s0 + maj;
+
+            h = g;
+            g = f;
+            f = e;
+            e = d + t1;
+            d = c;
+            c = b;
+            b = a;
+            a = t1 + t2;
+        }
+
+        h_[0] += a;
+        h_[1] += b;
+        h_[2] += c;
+        h_[3] += d;
+        h_[4] += e;
+        h_[5] += f;
+        h_[6] += g;
+        h_[7] += h;
+    }
+
+    std::array<std::uint32_t, 8> h_{};
+    std::array<std::uint8_t, 64> buffer_{};
+    std::size_t buffer_len_ = 0;
+    std::uint64_t total_len_ = 0;
+};
+
+Sha256Digest sha256(
+    const std::uint8_t* data,
+    std::size_t len
+) {
+    Sha256 hash;
+    hash.update(data, len);
+    return hash.final();
+}
+
+std::uint64_t crc64_xz(
+    const std::uint8_t* data,
+    std::size_t len
+) {
+    constexpr std::uint64_t polynomial =
+        0xC96C5795D7870F42ULL;
+
+    std::uint64_t crc = ~std::uint64_t{0};
+
+    for (std::size_t i = 0; i < len; ++i) {
+        crc ^= data[i];
+
+        for (int bit = 0; bit < 8; ++bit) {
+            crc = (crc >> 1) ^
+                ((crc & 1ULL) != 0 ? polynomial : 0ULL);
+        }
+    }
+
+    return ~crc;
+}
+
+std::string to_hex(const Sha256Digest& digest) {
+    static constexpr char HEX[] = "0123456789abcdef";
+
+    std::string out;
+    out.reserve(digest.size() * 2);
+
+    for (std::uint8_t byte : digest) {
+        out.push_back(HEX[byte >> 4]);
+        out.push_back(HEX[byte & 0x0F]);
+    }
+
+    return out;
+}
+
+std::uint16_t read_u16_le_bytes(
+    const std::vector<std::uint8_t>& bytes,
+    std::size_t& pos,
+    const char* error
+) {
+    if (pos > bytes.size() || bytes.size() - pos < 2) {
+        throw std::runtime_error(error);
+    }
+
+    const std::uint16_t value =
+        static_cast<std::uint16_t>(bytes[pos]) |
+        (static_cast<std::uint16_t>(bytes[pos + 1]) << 8);
+
+    pos += 2;
+    return value;
+}
+
+std::uint32_t read_u32_le_bytes(
+    const std::vector<std::uint8_t>& bytes,
+    std::size_t& pos,
+    const char* error
+) {
+    if (pos > bytes.size() || bytes.size() - pos < 4) {
+        throw std::runtime_error(error);
+    }
+
+    std::uint32_t value = 0;
+
+    for (unsigned i = 0; i < 4; ++i) {
+        value |=
+            static_cast<std::uint32_t>(bytes[pos + i]) <<
+            (8 * i);
+    }
+
+    pos += 4;
+    return value;
+}
+
+std::uint64_t read_u64_le_bytes(
+    const std::vector<std::uint8_t>& bytes,
+    std::size_t& pos,
+    const char* error
+) {
+    if (pos > bytes.size() || bytes.size() - pos < 8) {
+        throw std::runtime_error(error);
+    }
+
+    std::uint64_t value = 0;
+
+    for (unsigned i = 0; i < 8; ++i) {
+        value |=
+            static_cast<std::uint64_t>(bytes[pos + i]) <<
+            (8 * i);
+    }
+
+    pos += 8;
+    return value;
+}
+
+std::vector<std::uint8_t> read_file_bytes(
+    const std::string& path,
+    std::size_t max_bytes
+) {
+    std::ifstream input(path, std::ios::binary);
+
+    if (!input) {
+        throw std::runtime_error(
+            "Cannot open RBN model"
+        );
+    }
+
+    std::vector<std::uint8_t> bytes;
+    std::array<char, 16384> buffer{};
+
+    while (input) {
+        input.read(
+            buffer.data(),
+            static_cast<std::streamsize>(buffer.size())
+        );
+
+        const std::streamsize count = input.gcount();
+
+        if (count > 0) {
+            const std::size_t chunk =
+                static_cast<std::size_t>(count);
+
+            if (chunk > max_bytes - bytes.size()) {
+                throw std::runtime_error(
+                    "RBN model too large"
+                );
+            }
+
+            bytes.insert(
+                bytes.end(),
+                reinterpret_cast<const std::uint8_t*>(
+                    buffer.data()
+                ),
+                reinterpret_cast<const std::uint8_t*>(
+                    buffer.data()
+                ) + chunk
+            );
+        }
+    }
+
+    if (input.bad()) {
+        throw std::runtime_error(
+            "RBN read failed"
+        );
+    }
+
+    return bytes;
 }
 
 std::set<std::string> features(
@@ -397,19 +726,32 @@ Values load_pbm(const std::string& path) {
     return parse_pbm(input);
 }
 
-Values parse_payload(const std::string& value) {
+struct ParsedPayload {
+    bool image = false;
+    Values values;
+    Values image_rows;
+};
+
+ParsedPayload parse_payload_typed(const std::string& value) {
     const std::string text = trim(value);
+    ParsedPayload result;
 
     if (text.starts_with("P1:")) {
         std::istringstream image(
             "P1 " + text.substr(3)
         );
 
-        return parse_pbm(image);
+        result.values = parse_pbm(image);
+        result.image_rows = result.values;
+        result.image = true;
+        return result;
     }
 
-    return parse_numbers(text);
+    result.values = parse_numbers(text);
+    return result;
 }
+
+
 
 // The input constraints guarantee that all six
 // operations below fit into signed 64-bit integers.
@@ -496,24 +838,125 @@ std::size_t expert_id(const std::string& name) {
     );
 }
 
-struct Example {
+struct ChallengeRecord {
     std::string instruction;
+    std::set<std::string> tokens;
+    bool image = false;
     Values values;
+    Values image_rows;
     Integer expected = 0;
+    std::optional<std::size_t> expert_label;
 };
 
-std::vector<Example> load_examples(
-    const std::string& path
-) {
-    std::ifstream input(path);
+struct PromptRecord {
+    std::string instruction;
+    std::set<std::string> tokens;
+    bool image = false;
+    Values values;
+    Values image_rows;
+};
 
-    if (!input) {
+ChallengeRecord parse_challenge_line(
+    const std::string& raw_line
+) {
+    const std::string line = trim(raw_line);
+    const auto first = line.find('|');
+
+    if (first == std::string::npos) {
         throw std::runtime_error(
-            "Cannot open challenge dataset"
+            "Missing first separator"
         );
     }
 
-    std::vector<Example> result;
+    const auto second = line.find('|', first + 1);
+
+    if (second == std::string::npos) {
+        throw std::runtime_error(
+            "Invalid challenge format"
+        );
+    }
+
+    const auto third = line.find('|', second + 1);
+
+    if (
+        third != std::string::npos &&
+        line.find('|', third + 1) != std::string::npos
+    ) {
+        throw std::runtime_error(
+            "Invalid challenge format"
+        );
+    }
+
+    ChallengeRecord record;
+
+    record.instruction = trim(
+        line.substr(0, first)
+    );
+
+    record.tokens = features(record.instruction);
+
+    if (record.tokens.empty()) {
+        throw std::runtime_error(
+            "Instruction has no features"
+        );
+    }
+
+    const auto payload = parse_payload_typed(
+        line.substr(
+            first + 1,
+            second - first - 1
+        )
+    );
+
+    record.image = payload.image;
+    record.values = payload.values;
+    record.image_rows = payload.image_rows;
+
+    const std::string expected_text = third == std::string::npos
+        ? line.substr(second + 1)
+        : line.substr(
+            second + 1,
+            third - second - 1
+        );
+
+    record.expected = parse_integer(
+        trim(expected_text)
+    );
+
+    if (third != std::string::npos) {
+        std::string label = trim(
+            line.substr(third + 1)
+        );
+
+        if (label.starts_with("EXPERT=")) {
+            label = label.substr(7);
+        }
+
+        if (!label.empty()) {
+            const std::size_t id = expert_id(label);
+
+            if (
+                execute(
+                    static_cast<Expert>(id),
+                    record.values
+                ) != record.expected
+            ) {
+                throw std::runtime_error(
+                    "Challenge label mismatch"
+                );
+            }
+
+            record.expert_label = id;
+        }
+    }
+
+    return record;
+}
+
+std::vector<ChallengeRecord> parse_challenge_block(
+    std::istream& input
+) {
+    std::vector<ChallengeRecord> result;
 
     std::string line;
     std::size_t total_bytes = 0;
@@ -539,56 +982,83 @@ std::vector<Example> load_examples(
             );
         }
 
-        const auto first = line.find('|');
-
-        if (first == std::string::npos) {
-            throw std::runtime_error(
-                "Missing first separator"
-            );
-        }
-
-        const auto second =
-            line.find('|', first + 1);
-
-        if (
-            second == std::string::npos ||
-            line.find('|', second + 1)
-                != std::string::npos
-        ) {
-            throw std::runtime_error(
-                "Invalid challenge format"
-            );
-        }
-
-        Example example;
-
-        example.instruction = trim(
-            line.substr(0, first)
-        );
-
-        if (features(example.instruction).empty()) {
-            throw std::runtime_error(
-                "Instruction has no features"
-            );
-        }
-
-        example.values = parse_payload(
-            line.substr(
-                first + 1,
-                second - first - 1
-            )
-        );
-
-        example.expected = parse_integer(
-            trim(line.substr(second + 1))
-        );
-
-        result.push_back(std::move(example));
+        result.push_back(parse_challenge_line(line));
     }
 
     if (result.empty()) {
         throw std::runtime_error(
             "No challenge examples"
+        );
+    }
+
+    return result;
+}
+
+std::vector<ChallengeRecord> load_challenge_records(
+    const std::string& path
+) {
+    std::ifstream input(path);
+
+    if (!input) {
+        throw std::runtime_error(
+            "Cannot open challenge dataset"
+        );
+    }
+
+    return parse_challenge_block(input);
+}
+
+PromptRecord parse_prompt_line(
+    const std::string& raw_line
+) {
+    const auto separator = raw_line.find('|');
+
+    if (separator == std::string::npos) {
+        throw std::runtime_error(
+            "INVALID_REQUEST"
+        );
+    }
+
+    PromptRecord record;
+
+    record.instruction = trim(
+        raw_line.substr(0, separator)
+    );
+
+    record.tokens = features(record.instruction);
+
+    const auto payload = parse_payload_typed(
+        raw_line.substr(separator + 1)
+    );
+
+    record.image = payload.image;
+    record.values = payload.values;
+    record.image_rows = payload.image_rows;
+
+    return record;
+}
+
+struct Example {
+    std::string instruction;
+    Values values;
+    Integer expected = 0;
+};
+
+std::vector<Example> load_examples(
+    const std::string& path
+) {
+    const auto records = load_challenge_records(path);
+
+    std::vector<Example> result;
+    result.reserve(records.size());
+
+    for (const auto& record : records) {
+        result.push_back(
+            Example{
+                record.instruction,
+                record.values,
+                record.expected
+            }
         );
     }
 
@@ -1268,32 +1738,7 @@ public:
         return router;
     }
 
-    static Router load(const std::string& path) {
-        std::ifstream input(path, std::ios::binary);
-
-        if (!input) {
-            throw std::runtime_error(
-                "Cannot open RBN model"
-            );
-        }
-
-        char magic[5] = {};
-
-        input.read(magic, 5);
-
-        const bool packed =
-            input.gcount() == 5 &&
-            std::string_view(magic, 5) == "RB1W1";
-
-        input.clear();
-        input.seekg(0);
-
-        if (packed) {
-            input.read(magic, 5);
-
-            return load_packed(input);
-        }
-
+    static Router load_text(std::istream& input) {
         std::string line;
 
         if (
@@ -1410,6 +1855,55 @@ public:
         return router;
     }
 
+    static Router load_bytes(
+        const std::vector<std::uint8_t>& bytes
+    ) {
+        if (bytes.empty()) {
+            throw std::runtime_error(
+                "Unsupported RBN profile"
+            );
+        }
+
+        const std::string_view data(
+            reinterpret_cast<const char*>(bytes.data()),
+            bytes.size()
+        );
+
+        if (data.starts_with("RB1W1")) {
+            std::istringstream input(
+                std::string(
+                    reinterpret_cast<const char*>(bytes.data()),
+                    bytes.size()
+                )
+            );
+
+            input.seekg(5);
+
+            return load_packed(input);
+        }
+
+        if (data.starts_with("RBN3CORE")) {
+            throw std::runtime_error(
+                "RBN3CORE is not a router model"
+            );
+        }
+
+        std::istringstream input(
+            std::string(
+                reinterpret_cast<const char*>(bytes.data()),
+                bytes.size()
+            )
+        );
+
+        return load_text(input);
+    }
+
+    static Router load(const std::string& path) {
+        return load_bytes(
+            read_file_bytes(path, MAX_DATA_BYTES)
+        );
+    }
+
     std::size_t feature_count() const {
         return weights_.size();
     }
@@ -1442,6 +1936,561 @@ private:
     Storage weights_;
     std::string profile_ = "RB1_ROUTER_LAB_V1";
 };
+
+const char* rbn3_modality_name(std::uint8_t modality) {
+    switch (modality) {
+        case 1: return "text";
+        case 2: return "code";
+        case 3: return "cad";
+        case 4: return "audio";
+        case 5: return "vision";
+        case 6: return "agent";
+        case 7: return "tool";
+        default: return "unknown";
+    }
+}
+
+struct RbnDocument {
+    std::string profile;
+    std::uint32_t version = 1;
+    std::string sections;
+    std::optional<Router> router;
+    std::size_t blocks = 0;
+    std::string modalities;
+    std::string tip_hash;
+    bool valid = false;
+};
+
+class RbnReader {
+public:
+    static RbnDocument read_file(const std::string& path) {
+        return read_bytes(
+            read_file_bytes(path, MAX_DATA_BYTES)
+        );
+    }
+
+    static RbnDocument read_bytes(
+        const std::vector<std::uint8_t>& bytes
+    ) {
+        if (bytes.empty()) {
+            throw std::runtime_error(
+                "Unsupported RBN profile"
+            );
+        }
+
+        const std::string_view data(
+            reinterpret_cast<const char*>(bytes.data()),
+            bytes.size()
+        );
+
+        if (data.starts_with("RB1W1")) {
+            RbnDocument document;
+            document.profile = "RB1W1";
+            document.version = 1;
+            document.sections = "router_weights";
+            document.router = Router::load_bytes(bytes);
+            document.valid = true;
+            return document;
+        }
+
+        if (data.starts_with("RBN3CORE")) {
+            return parse_rbn3core(bytes);
+        }
+
+        RbnDocument document;
+        document.profile = "RB1_ROUTER_LAB_V1";
+        document.version = 1;
+        document.sections = "router_weights";
+        document.router = Router::load_bytes(bytes);
+        document.valid = true;
+        return document;
+    }
+
+private:
+    static RbnDocument parse_rbn3core(
+        const std::vector<std::uint8_t>& bytes
+    ) {
+        constexpr std::size_t HEADER_SIZE = 64;
+        constexpr std::size_t METADATA_SIZE = 84;
+        constexpr std::size_t TRAILER_SIZE = 48;
+
+        constexpr std::array<std::uint8_t, 21>
+            GENESIS_LABEL = {
+                'R', 'B', 'N', '3', ' ', 'g', 'e', 'n',
+                'e', 's', 'i', 's', ' ', 'v', '1',
+                0, 0, 0, 0, 0, 0
+            };
+
+        constexpr std::array<std::uint8_t, 8>
+            END_BLOCK = {
+                'E', 'N', 'D', 'B', 'L', 'O', 'C', 'K'
+            };
+
+        if (bytes.size() < HEADER_SIZE) {
+            throw std::runtime_error(
+                "Truncated RBN3CORE header"
+            );
+        }
+
+        std::size_t pos = 8;
+
+        const std::uint32_t version =
+            read_u32_le_bytes(
+                bytes,
+                pos,
+                "Truncated RBN3CORE header"
+            );
+
+        const std::uint32_t flags =
+            read_u32_le_bytes(
+                bytes,
+                pos,
+                "Truncated RBN3CORE header"
+            );
+
+        const std::uint64_t genesis_timestamp =
+            read_u64_le_bytes(
+                bytes,
+                pos,
+                "Truncated RBN3CORE header"
+            );
+
+        const std::uint64_t total_blocks =
+            read_u64_le_bytes(
+                bytes,
+                pos,
+                "Truncated RBN3CORE header"
+            );
+
+        if (bytes.size() - pos < 32) {
+            throw std::runtime_error(
+                "Truncated RBN3CORE header"
+            );
+        }
+
+        Sha256Digest genesis_hash{};
+
+        std::copy_n(
+            bytes.begin() + static_cast<std::ptrdiff_t>(pos),
+            32,
+            genesis_hash.begin()
+        );
+
+        pos += 32;
+
+        if (version != 1) {
+            throw std::runtime_error(
+                "Unsupported RBN3CORE version"
+            );
+        }
+
+        if (flags != 0) {
+            throw std::runtime_error(
+                "Invalid RBN3CORE flags"
+            );
+        }
+
+        if (genesis_timestamp != 0) {
+            throw std::runtime_error(
+                "Invalid RBN3CORE genesis timestamp"
+            );
+        }
+
+        if (
+            genesis_hash !=
+            sha256(
+                GENESIS_LABEL.data(),
+                GENESIS_LABEL.size()
+            )
+        ) {
+            throw std::runtime_error(
+                "Invalid RBN3CORE genesis hash"
+            );
+        }
+
+        if (
+            total_blocks >
+            (bytes.size() - HEADER_SIZE) /
+                (METADATA_SIZE + TRAILER_SIZE)
+        ) {
+            throw std::runtime_error(
+                "Invalid RBN3CORE block count"
+            );
+        }
+
+        Sha256Digest expected_prev = genesis_hash;
+        std::string modalities;
+        std::string tip_hash = to_hex(genesis_hash);
+
+        for (
+            std::uint64_t i = 0;
+            i < total_blocks;
+            ++i
+        ) {
+            if (bytes.size() - pos < METADATA_SIZE) {
+                throw std::runtime_error(
+                    "Truncated RBN3CORE block"
+                );
+            }
+
+            const std::size_t metadata_start = pos;
+
+            const std::uint64_t block_index =
+                read_u64_le_bytes(
+                    bytes,
+                    pos,
+                    "Truncated RBN3CORE block"
+                );
+
+            if (pos >= bytes.size()) {
+                throw std::runtime_error(
+                    "Truncated RBN3CORE block"
+                );
+            }
+
+            const std::uint8_t modality = bytes[pos++];
+
+            const std::uint16_t confidence =
+                read_u16_le_bytes(
+                    bytes,
+                    pos,
+                    "Truncated RBN3CORE block"
+                );
+
+            (void)confidence;
+
+            if (pos >= bytes.size()) {
+                throw std::runtime_error(
+                    "Truncated RBN3CORE block"
+                );
+            }
+
+            const std::uint8_t reserved = bytes[pos++];
+
+            const std::uint64_t payload_size =
+                read_u64_le_bytes(
+                    bytes,
+                    pos,
+                    "Truncated RBN3CORE block"
+                );
+
+            if (bytes.size() - pos < 64) {
+                throw std::runtime_error(
+                    "Truncated RBN3CORE block"
+                );
+            }
+
+            Sha256Digest prev_hash{};
+
+            std::copy_n(
+                bytes.begin() +
+                    static_cast<std::ptrdiff_t>(pos),
+                32,
+                prev_hash.begin()
+            );
+
+            pos += 32;
+
+            Sha256Digest payload_hash{};
+
+            std::copy_n(
+                bytes.begin() +
+                    static_cast<std::ptrdiff_t>(pos),
+                32,
+                payload_hash.begin()
+            );
+
+            pos += 32;
+
+            if (pos - metadata_start != METADATA_SIZE) {
+                throw std::runtime_error(
+                    "Invalid RBN3CORE metadata"
+                );
+            }
+
+            if (block_index != i) {
+                throw std::runtime_error(
+                    "Invalid RBN3CORE block index"
+                );
+            }
+
+            if (reserved != 0) {
+                throw std::runtime_error(
+                    "Invalid RBN3CORE reserved byte"
+                );
+            }
+
+            if (modality < 1 || modality > 7) {
+                throw std::runtime_error(
+                    "Invalid RBN3CORE modality"
+                );
+            }
+
+            if (payload_size > bytes.size() - pos) {
+                throw std::runtime_error(
+                    "Truncated RBN3CORE payload"
+                );
+            }
+
+            const std::size_t payload_len =
+                static_cast<std::size_t>(payload_size);
+
+            if (
+                bytes.size() - pos - payload_len <
+                TRAILER_SIZE
+            ) {
+                throw std::runtime_error(
+                    "Truncated RBN3CORE trailer"
+                );
+            }
+
+            const std::uint8_t* payload_ptr =
+                bytes.data() + pos;
+
+            if (
+                sha256(payload_ptr, payload_len) !=
+                payload_hash
+            ) {
+                throw std::runtime_error(
+                    "Invalid RBN3CORE payload hash"
+                );
+            }
+
+            const std::uint64_t actual_crc =
+                crc64_xz(payload_ptr, payload_len);
+
+            pos += payload_len;
+
+            const std::uint64_t stored_crc =
+                read_u64_le_bytes(
+                    bytes,
+                    pos,
+                    "Truncated RBN3CORE trailer"
+                );
+
+            if (actual_crc != stored_crc) {
+                throw std::runtime_error(
+                    "Invalid RBN3CORE payload CRC"
+                );
+            }
+
+            if (bytes.size() - pos < 40) {
+                throw std::runtime_error(
+                    "Truncated RBN3CORE trailer"
+                );
+            }
+
+            Sha256Digest stored_block_hash{};
+
+            std::copy_n(
+                bytes.begin() +
+                    static_cast<std::ptrdiff_t>(pos),
+                32,
+                stored_block_hash.begin()
+            );
+
+            pos += 32;
+
+            if (
+                !std::equal(
+                    END_BLOCK.begin(),
+                    END_BLOCK.end(),
+                    bytes.begin() +
+                        static_cast<std::ptrdiff_t>(pos)
+                )
+            ) {
+                throw std::runtime_error(
+                    "Missing RBN3CORE ENDBLOCK"
+                );
+            }
+
+            pos += 8;
+
+            if (prev_hash != expected_prev) {
+                throw std::runtime_error(
+                    "Invalid RBN3CORE chain"
+                );
+            }
+
+            Sha256 block_hasher;
+
+            block_hasher.update(
+                bytes.data() + metadata_start,
+                METADATA_SIZE
+            );
+
+            if (payload_len > 0) {
+                block_hasher.update(
+                    payload_ptr,
+                    payload_len
+                );
+            }
+
+            std::array<std::uint8_t, 8> crc_bytes{};
+
+            for (unsigned b = 0; b < 8; ++b) {
+                crc_bytes[b] =
+                    static_cast<std::uint8_t>(
+                        stored_crc >> (8 * b)
+                    );
+            }
+
+            block_hasher.update(
+                crc_bytes.data(),
+                crc_bytes.size()
+            );
+
+            if (
+                block_hasher.final() !=
+                stored_block_hash
+            ) {
+                throw std::runtime_error(
+                    "Invalid RBN3CORE block hash"
+                );
+            }
+
+            expected_prev = stored_block_hash;
+            tip_hash = to_hex(stored_block_hash);
+
+            if (i < 64) {
+                if (!modalities.empty()) {
+                    modalities += ',';
+                }
+
+                modalities += rbn3_modality_name(modality);
+            } else if (i == 64) {
+                modalities += ",...";
+            }
+        }
+
+        if (pos != bytes.size()) {
+            throw std::runtime_error(
+                "Unexpected trailing RBN3CORE data"
+            );
+        }
+
+        RbnDocument document;
+        document.profile = "RBN3CORE";
+        document.version = version;
+        document.sections = "vault_blocks";
+        document.blocks =
+            static_cast<std::size_t>(total_blocks);
+        document.modalities = modalities;
+        document.tip_hash = tip_hash;
+        document.valid = true;
+        return document;
+    }
+};
+
+void print_manifest(const RbnDocument& document) {
+    std::cout
+        << "PROFILE=" << document.profile << '\n'
+        << "VERSION=" << document.version << '\n'
+        << "SECTIONS=" << document.sections << '\n';
+
+    if (document.router) {
+        std::cout
+            << "FEATURES="
+            << document.router->feature_count() << '\n'
+            << "NONZERO_WEIGHTS="
+            << document.router->nonzero_weights() << '\n';
+    } else {
+        std::cout
+            << "BLOCKS=" << document.blocks << '\n'
+            << "MODALITIES=" << document.modalities << '\n'
+            << "TIP_HASH=" << document.tip_hash << '\n';
+    }
+
+    std::cout
+        << "VALID=" << (document.valid ? 1 : 0) << '\n';
+}
+
+struct FuzzResult {
+    std::size_t mutations = 0;
+    std::size_t accepted = 0;
+    std::size_t rejected = 0;
+};
+
+FuzzResult fuzz_rbn_bytes(
+    const std::vector<std::uint8_t>& original
+) {
+    if (original.empty()) {
+        throw std::runtime_error(
+            "Cannot fuzz empty input"
+        );
+    }
+
+    if (original.size() > 4096) {
+        throw std::runtime_error(
+            "Fuzz input too large"
+        );
+    }
+
+    FuzzResult result;
+
+    const auto check = [&](
+        const std::vector<std::uint8_t>& bytes
+    ) {
+        ++result.mutations;
+
+        try {
+            const auto document =
+                RbnReader::read_bytes(bytes);
+
+            if (!document.valid) {
+                throw std::runtime_error(
+                    "Invalid manifest"
+                );
+            }
+
+            ++result.accepted;
+        } catch (const std::exception&) {
+            ++result.rejected;
+        }
+    };
+
+    for (
+        std::size_t length = 0;
+        length < original.size();
+        ++length
+    ) {
+        check(
+            std::vector<std::uint8_t>(
+                original.begin(),
+                original.begin() +
+                    static_cast<std::ptrdiff_t>(length)
+            )
+        );
+    }
+
+    for (std::size_t i = 0; i < original.size(); ++i) {
+        for (unsigned bit = 0; bit < 8; ++bit) {
+            auto mutated = original;
+            mutated[i] ^=
+                static_cast<std::uint8_t>(1U << bit);
+            check(mutated);
+        }
+    }
+
+    for (std::size_t i = 0; i < original.size(); ++i) {
+        auto inserted = original;
+        inserted.insert(
+            inserted.begin() +
+                static_cast<std::ptrdiff_t>(i),
+            std::uint8_t{0}
+        );
+        check(inserted);
+
+        auto deleted = original;
+        deleted.erase(
+            deleted.begin() +
+                static_cast<std::ptrdiff_t>(i)
+        );
+        check(deleted);
+    }
+
+    return result;
+}
 
 struct Evaluation {
     std::size_t total = 0;
@@ -1686,6 +2735,331 @@ void selftest() {
 
     require(rejected, "Ambiguous challenges");
 
+    const std::string abc = "abc";
+    const auto abc_digest = sha256(
+        reinterpret_cast<const std::uint8_t*>(abc.data()),
+        abc.size()
+    );
+
+    require(
+        to_hex(abc_digest) ==
+            "ba7816bf8f01cfea414140de5dae2223"
+            "b00361a396177a9cb410ff61f20015ad",
+        "SHA-256 vector"
+    );
+
+    const std::string crc_input = "123456789";
+
+    require(
+        crc64_xz(
+            reinterpret_cast<const std::uint8_t*>(
+                crc_input.data()
+            ),
+            crc_input.size()
+        ) == 0x995DC9BBDF1939FAULL,
+        "CRC-64/XZ vector"
+    );
+
+    const std::string text_model =
+        "RB1_ROUTER_LAB_V1\n"
+        "jumlahkan SUM 1\n"
+        "jumlahkan MAX -1\n"
+        "END_RB1\n";
+
+    const std::vector<std::uint8_t> text_bytes(
+        text_model.begin(),
+        text_model.end()
+    );
+
+    const auto text_doc = RbnReader::read_bytes(text_bytes);
+
+    require(
+        text_doc.profile == "RB1_ROUTER_LAB_V1" &&
+        text_doc.router &&
+        text_doc.router->feature_count() == 1 &&
+        text_doc.router->nonzero_weights() == 2 &&
+        text_doc.valid,
+        "Unified text RBN reader"
+    );
+
+    const std::string packed_token = "jumlahkan";
+
+    std::vector<std::uint8_t> packed_model = {
+        'R', 'B', '1', 'W', '1',
+        1, 0, 6,
+        static_cast<std::uint8_t>(packed_token.size())
+    };
+
+    packed_model.insert(
+        packed_model.end(),
+        packed_token.begin(),
+        packed_token.end()
+    );
+
+    packed_model.push_back(
+        static_cast<std::uint8_t>(0 | (2 << 3))
+    );
+
+    const auto packed_doc =
+        RbnReader::read_bytes(packed_model);
+
+    require(
+        packed_doc.profile == "RB1W1" &&
+        packed_doc.router &&
+        packed_doc.router->feature_count() == 1 &&
+        packed_doc.router->nonzero_weights() == 2 &&
+        packed_doc.valid,
+        "Unified RB1W1 reader"
+    );
+
+    const auto append_u32 = [](
+        std::vector<std::uint8_t>& out,
+        std::uint32_t value
+    ) {
+        for (unsigned i = 0; i < 4; ++i) {
+            out.push_back(
+                static_cast<std::uint8_t>(
+                    value >> (8 * i)
+                )
+            );
+        }
+    };
+
+    const auto append_u64 = [](
+        std::vector<std::uint8_t>& out,
+        std::uint64_t value
+    ) {
+        for (unsigned i = 0; i < 8; ++i) {
+            out.push_back(
+                static_cast<std::uint8_t>(
+                    value >> (8 * i)
+                )
+            );
+        }
+    };
+
+    const std::array<std::uint8_t, 21> genesis_label = {
+        'R', 'B', 'N', '3', ' ', 'g', 'e', 'n',
+        'e', 's', 'i', 's', ' ', 'v', '1',
+        0, 0, 0, 0, 0, 0
+    };
+
+    const Sha256Digest genesis = sha256(
+        genesis_label.data(),
+        genesis_label.size()
+    );
+
+    const std::string vault_payload =
+        "RBFACT1\nfact: red bean\n";
+
+    const std::vector<std::uint8_t> vault_payload_bytes(
+        vault_payload.begin(),
+        vault_payload.end()
+    );
+
+    const Sha256Digest vault_payload_hash = sha256(
+        vault_payload_bytes.data(),
+        vault_payload_bytes.size()
+    );
+
+    const std::uint64_t vault_payload_crc = crc64_xz(
+        vault_payload_bytes.data(),
+        vault_payload_bytes.size()
+    );
+
+    std::vector<std::uint8_t> metadata;
+    append_u64(metadata, 0);
+    metadata.push_back(1);
+    metadata.push_back(0);
+    metadata.push_back(0);
+    metadata.push_back(0);
+    append_u64(
+        metadata,
+        static_cast<std::uint64_t>(
+            vault_payload_bytes.size()
+        )
+    );
+    metadata.insert(
+        metadata.end(),
+        genesis.begin(),
+        genesis.end()
+    );
+    metadata.insert(
+        metadata.end(),
+        vault_payload_hash.begin(),
+        vault_payload_hash.end()
+    );
+
+    Sha256 block_hasher;
+    block_hasher.update(metadata.data(), metadata.size());
+    block_hasher.update(
+        vault_payload_bytes.data(),
+        vault_payload_bytes.size()
+    );
+
+    std::array<std::uint8_t, 8> crc_bytes{};
+
+    for (unsigned i = 0; i < 8; ++i) {
+        crc_bytes[i] = static_cast<std::uint8_t>(
+            vault_payload_crc >> (8 * i)
+        );
+    }
+
+    block_hasher.update(crc_bytes.data(), crc_bytes.size());
+
+    const Sha256Digest block_hash = block_hasher.final();
+
+    std::vector<std::uint8_t> vault = {
+        'R', 'B', 'N', '3', 'C', 'O', 'R', 'E'
+    };
+
+    append_u32(vault, 1);
+    append_u32(vault, 0);
+    append_u64(vault, 0);
+    append_u64(vault, 1);
+    vault.insert(vault.end(), genesis.begin(), genesis.end());
+    vault.insert(vault.end(), metadata.begin(), metadata.end());
+    vault.insert(
+        vault.end(),
+        vault_payload_bytes.begin(),
+        vault_payload_bytes.end()
+    );
+    append_u64(vault, vault_payload_crc);
+    vault.insert(
+        vault.end(),
+        block_hash.begin(),
+        block_hash.end()
+    );
+
+    const std::array<std::uint8_t, 8> end_block = {
+        'E', 'N', 'D', 'B', 'L', 'O', 'C', 'K'
+    };
+
+    vault.insert(
+        vault.end(),
+        end_block.begin(),
+        end_block.end()
+    );
+
+    const auto vault_doc = RbnReader::read_bytes(vault);
+
+    require(
+        vault_doc.profile == "RBN3CORE" &&
+        vault_doc.version == 1 &&
+        vault_doc.blocks == 1 &&
+        vault_doc.modalities == "text" &&
+        vault_doc.tip_hash == to_hex(block_hash) &&
+        vault_doc.valid,
+        "Unified RBN3CORE reader"
+    );
+
+    auto tampered_vault = vault;
+    tampered_vault[64 + 84] ^= std::uint8_t{1};
+
+    rejected = false;
+
+    try {
+        (void)RbnReader::read_bytes(tampered_vault);
+    } catch (const std::exception&) {
+        rejected = true;
+    }
+
+    require(rejected, "RBN3CORE tamper rejection");
+
+    const auto challenge = parse_challenge_line(
+        "jumlahkan | 2 3 4 | 9"
+    );
+
+    require(
+        challenge.tokens.contains("jumlahkan") &&
+        challenge.values == Values({2, 3, 4}) &&
+        challenge.expected == 9 &&
+        !challenge.image &&
+        !challenge.expert_label,
+        "Challenge parser numeric"
+    );
+
+    const auto image_challenge = parse_challenge_line(
+        "piksel | P1:3 2 1 1 0 1 1 1 | 5"
+    );
+
+    require(
+        image_challenge.image &&
+        image_challenge.image_rows == Values({2, 3}) &&
+        image_challenge.values == Values({2, 3}),
+        "Challenge parser PBM"
+    );
+
+    const auto labeled_challenge = parse_challenge_line(
+        "jumlahkan | 2 3 4 | 9 | EXPERT=SUM"
+    );
+
+    require(
+        labeled_challenge.expert_label &&
+        *labeled_challenge.expert_label ==
+            static_cast<std::size_t>(Expert::Sum),
+        "Challenge parser label"
+    );
+
+    rejected = false;
+
+    try {
+        (void)parse_challenge_line(
+            "jumlahkan | 2 3 4 | 9 | MAX"
+        );
+    } catch (const std::exception&) {
+        rejected = true;
+    }
+
+    require(rejected, "Challenge label mismatch");
+
+    const auto prompt = parse_prompt_line(
+        "jumlahkan | 2 3 4"
+    );
+
+    require(
+        prompt.tokens.contains("jumlahkan") &&
+        prompt.values == Values({2, 3, 4}),
+        "Prompt parser"
+    );
+
+    rejected = false;
+
+    try {
+        (void)parse_prompt_line("no separator");
+    } catch (const std::exception&) {
+        rejected = true;
+    }
+
+    require(rejected, "Prompt separator rejection");
+
+    const auto text_fuzz = fuzz_rbn_bytes(text_bytes);
+
+    require(
+        text_fuzz.mutations > 0 &&
+        text_fuzz.accepted + text_fuzz.rejected ==
+            text_fuzz.mutations,
+        "Text RBN fuzz"
+    );
+
+    const auto packed_fuzz = fuzz_rbn_bytes(packed_model);
+
+    require(
+        packed_fuzz.mutations > 0 &&
+        packed_fuzz.accepted + packed_fuzz.rejected ==
+            packed_fuzz.mutations,
+        "RB1W1 fuzz"
+    );
+
+    const auto vault_fuzz = fuzz_rbn_bytes(vault);
+
+    require(
+        vault_fuzz.mutations > 0 &&
+        vault_fuzz.accepted + vault_fuzz.rejected ==
+            vault_fuzz.mutations,
+        "RBN3CORE fuzz"
+    );
+
     std::cout << "SELFTEST PASS\n";
 }
 
@@ -1718,6 +3092,12 @@ void usage() {
 
         << "  rb1 inspect <model.rbn>\n"
 
+        << "  rb1 rbn <file.rbn>\n"
+
+        << "  rb1 parse <dataset.txt>\n"
+
+        << "  rb1 fuzz <file.rbn>\n"
+
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
         << "  rb1 unpack <in.rbn1> <out.rbn>\n"
@@ -1741,7 +3121,7 @@ int main(int argc, char** argv) {
         if (command == "version" && argc == 2) {
             std::cout
                 << "Red Bean 1 v0.1.0\n"
-                << "Profiles: RB1_ROUTER_LAB_V1, RB1W1\n"
+                << "Profiles: RB1_ROUTER_LAB_V1, RB1W1, RBN3CORE\n"
                 << "Runtime: C++20 CPU\n"
                 << "Experts: 6\n";
 
@@ -1852,25 +3232,13 @@ int main(int argc, char** argv) {
 
             while (read_bounded_line(std::cin, line)) {
                 try {
-                    const auto separator = line.find('|');
-
-                    if (separator == std::string::npos) {
-                        std::cout
-                            << "ERROR=INVALID_REQUEST\n";
-
-                        continue;
-                    }
-
-                    const auto instruction =
-                        trim(line.substr(0, separator));
-
-                    const auto payload =
-                        trim(line.substr(separator + 1));
+                    const auto prompt =
+                        parse_prompt_line(line);
 
                     infer(
                         router,
-                        instruction,
-                        parse_payload(payload)
+                        prompt.instruction,
+                        prompt.values
                     );
                 } catch (const std::exception& error) {
                     std::cout
@@ -1899,16 +3267,69 @@ int main(int argc, char** argv) {
                 : 2;
         }
 
-        if (command == "inspect" && argc == 3) {
-            const auto router = Router::load(argv[2]);
+        if (
+            (command == "inspect" || command == "rbn") &&
+            argc == 3
+        ) {
+            const auto document =
+                RbnReader::read_file(argv[2]);
+
+            print_manifest(document);
+
+            return 0;
+        }
+
+        if (command == "parse" && argc == 3) {
+            const auto records =
+                load_challenge_records(argv[2]);
+
+            for (
+                std::size_t i = 0;
+                i < records.size();
+                ++i
+            ) {
+                const auto& record = records[i];
+
+                std::string tokens;
+
+                for (const auto& token : record.tokens) {
+                    if (!tokens.empty()) {
+                        tokens += ',';
+                    }
+
+                    tokens += token;
+                }
+
+                std::cout
+                    << "RECORD=" << (i + 1)
+                    << " TOKENS=" << tokens
+                    << " IMAGE=" << (record.image ? 1 : 0)
+                    << " VALUES=" << record.values.size()
+                    << " ROWS=" << record.image_rows.size()
+                    << " EXPECTED=" << record.expected
+                    << " LABEL="
+                    << (record.expert_label
+                            ? EXPERT_NAMES[*record.expert_label]
+                            : std::string_view("NONE"))
+                    << '\n';
+            }
+
+            return 0;
+        }
+
+        if (command == "fuzz" && argc == 3) {
+            const auto bytes = read_file_bytes(
+                argv[2],
+                MAX_DATA_BYTES
+            );
+
+            const auto result = fuzz_rbn_bytes(bytes);
 
             std::cout
-                << "PROFILE="
-                << router.profile() << '\n'
-                << "FEATURES="
-                << router.feature_count() << '\n'
-                << "NONZERO_WEIGHTS="
-                << router.nonzero_weights() << '\n';
+                << "FUZZ_OK mutations=" << result.mutations
+                << " accepted=" << result.accepted
+                << " rejected=" << result.rejected
+                << '\n';
 
             return 0;
         }
