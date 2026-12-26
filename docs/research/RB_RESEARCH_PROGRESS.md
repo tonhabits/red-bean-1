@@ -1,13 +1,13 @@
 # Tabel Progres Riset Red Bean
 
 Dokumen hidup — diperbarui setiap kali ada kemajuan pada generasi mana pun.
-Terakhir diperbarui: **2026-12-26** (RB1 T15 normalisasi imbuhan/alias; T14 SSE + api-key; T13 HTTP OpenAI-compatible; T12 popcount/LUT6; benchmark v0.3; RB3 fondasi terverifikasi).
+Terakhir diperbarui: **2026-12-26** (RB1 T16 benchmark v0.4 alias/parafrase 32.940 tantangan; T15 normalisasi imbuhan/alias; T14 SSE + api-key; T13 HTTP OpenAI-compatible; T12 popcount/LUT6; RB3 fondasi terverifikasi).
 
 ## 1. Matriks status lintas generasi
 
 | Generasi | Nama | Pertanyaan riset utama | Status | Bukti / artefak | Repo | Langkah berikutnya |
 |---|---|---|---|---|---|---|
-| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.3 + T10–T15 — Level 1** (routing + RBN + 28.800 tugas sintetis + parser RBN terpadu + skor popcount/LUT6 + server HTTP/SSE + normalisasi imbuhan/alias) | T01–T15 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V03.md`; `reports/RBN_PARSER_V1.md`; `reports/POPCOUNT_LUT6_V1.md`; `reports/RB1_SERVE_V1.md`; `reports/RB1_SERVE_SSE_V1.md`; `reports/RB1_AFFIX_ALIASES_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; 12.000/12.000 dikenal; v0.3: unknown 8.600 → 0 diterima, negasi 2.400 → 0, campuran 2.000 → 0, parafrase 2.400 benar, alias/imbuhan 1.400 benar; kalibrasi margin 1 (12.000) & 2 (500) accuracy 1,0; `RbnReader` tiga profil; fuzz 13.079 mutasi; LUT6-ROM 192/6 LUT; popcount identik tetapi tidak lebih cepat pada query jarang; `rb1 serve` (`/health`, `/v1/models`, `/v1/chat/completions`, SSE, `--api-key`); normalisasi imbuhan/alias (`data/aliases.txt`); biner Linux 225.360 B | `tonhabits/red-bean-1` | **T16** benchmark v0.4 alias/parafrase bahasa; 10+ expert menunggu keputusan format `RB1W1` |
+| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.4 + T10–T16 — Level 1** (routing + RBN + 32.940 tugas sintetis + parser RBN terpadu + skor popcount/LUT6 + server HTTP/SSE + normalisasi imbuhan/alias) | T01–T16 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V03.md`; `reports/BENCHMARK_V04.md`; `reports/RBN_PARSER_V1.md`; `reports/POPCOUNT_LUT6_V1.md`; `reports/RB1_SERVE_V1.md`; `reports/RB1_SERVE_SSE_V1.md`; `reports/RB1_AFFIX_ALIASES_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; v0.4: dikenal 12.000 benar, unknown 8.600 → 0, negasi 2.400 → 0, negasi berimbuhan 880 → 0, campuran 2.000 → 0, alias 4.400 benar, parafrase 2.400 benar, parafrase+alias 440 benar; kalibrasi margin 1 (12.000) & 2 (500) accuracy 1,0; `RbnReader` tiga profil; fuzz 13.079 mutasi; LUT6-ROM 192/6 LUT; popcount identik tetapi tidak lebih cepat pada query jarang; `rb1 serve` (`/health`, `/v1/models`, `/v1/chat/completions`, SSE, `--api-key`); normalisasi imbuhan/alias (`data/aliases.txt`); biner Linux 225.360 B | `tonhabits/red-bean-1` | **T17** legacy `/v1/completions` + batas body + graceful shutdown; 10+ expert menunggu keputusan format `RB1W1` |
 | **RB2** | The Composer | Bagaimana kemampuan sederhana disusun menjadi kemampuan kompleks? | **Belum dimulai** | — | — | RPL/CoRE, komposisi operasi, skill crystallization |
 | **RB3** | The Sovereign / **Hullian** | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji; hipotesis MDCI belum diuji** | 7/7 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI; RB1 T11 kini dapat membaca/memverifikasi manifest `RBN3CORE` (belum eksekusi pengetahuan) | `tonhabits/red-bean-3` @ `aec16bb` | retrieval/indeks, planner, pengukuran RSS/latensi/akurasi, interoperabilitas eksekusi dengan RB1 |
 | **RB4** | The Architect / **Ataris** | Bagaimana sistem menemukan dan menguji strategi yang lebih baik? | **Konsep** (comparement §19–24) | — | — | setelah RB3 punya bukti empiris; target: MirrorCode-like ≥90%, kernel speedup ≥4×, discovery per Wh/$ 100×, persistent reasoning 10.000+ langkah |
@@ -33,6 +33,7 @@ Terakhir diperbarui: **2026-12-26** (RB1 T15 normalisasi imbuhan/alias; T14 SSE 
 | T13 | agent | M8: `rb1 serve` — server HTTP OpenAI-compatible minimal | ✅ | commit `e70eef4`; `tests/accept/T13.sh` lulus; `reports/RB1_SERVE_V1.md` |
 | T14 | agent | M8: `rb1 serve` SSE streaming + `--api-key` opsional | ✅ | commit `c04372f`; `tests/accept/T14.sh` lulus; `reports/RB1_SERVE_SSE_V1.md` |
 | T15 | agent | M8: normalisasi imbuhan/alias bahasa Indonesia | ✅ | commit `d18048c`; `tests/accept/T15.sh` lulus; `reports/RB1_AFFIX_ALIASES_V1.md` |
+| T16 | agent | M8: benchmark v0.4 alias/parafrase bahasa + kalibrasi margin | ✅ | commit `75dc2c4`; `scripts/benchmark_v04.sh`; `reports/BENCHMARK_V04.md` |
 | — | fix | Determinisme `.rbn` lintas platform (mode biner) | ✅ | commit `26747be`; model Windows = Linux byte-identik |
 
 ## 3. Temuan riset RB1 (format comparement §45)
@@ -100,6 +101,12 @@ Terakhir diperbarui: **2026-12-26** (RB1 T15 normalisasi imbuhan/alias; T14 SSE 
 - **Bukti:** commit `d18048c`; `tests/accept/T15.sh`; `reports/RB1_AFFIX_ALIASES_V1.md`
 - **Batas:** bukan stemmer Indonesia umum; alias dimuat dari `data/aliases.txt` relatif cwd; kata dasar baru tetap `UNKNOWN`
 
+### RB-FIND-000019 — Benchmark v0.4 alias/parafrase bahasa + kalibrasi margin (T16)
+
+- **Status:** `TESTED` — `scripts/benchmark_v04.sh` (LCG seed 20261226, model upgraded 383 B, Linux `tesoci`): 32.940 tantangan — dikenal 12.000/12.000 benar; unknown 8.600 → 0 diterima; negasi 2.400 → 0; negasi berimbuhan 880 → 0; campuran 2.000 → 0; alias/imbuhan sah 22 bentuk 4.400 → 4.400 benar; parafrase 2.400 → 2.400 benar; parafrase+alias 440 → 440 benar; kalibrasi margin 1 (12.000) & 2 (500) accuracy 1,0
+- **Bukti:** commit `75dc2c4`; `scripts/benchmark_v04.sh`; `reports/BENCHMARK_V04.md`
+- **Batas:** sintetis; 22 alias menurut daftar skrip; kalibrasi degenerate (semua benar di margin 1 & 2); tidak menambah expert/format `RB1W1`
+
 ### RB-FIND-000012 — Profil RB1W1 native di engine C++20 (T10)
 
 - **Status:** `TESTED` — `rb1 pack`/`unpack`/`inspect`/`ask`/`eval` untuk `.rbn1`; base 248→75 B, upgraded 383→113 B; round-trip byte-identik; 8/8 probe identik; kompatibel byte-identik dengan prototipe Node; input rusak ditolak; `verify.sh` menguji di CI
@@ -166,12 +173,11 @@ Terakhir diperbarui: **2026-12-26** (RB1 T15 normalisasi imbuhan/alias; T14 SSE 
 
 ## 6. Berikutnya (2026-12-26)
 
-Berikutnya: **T16 — benchmark v0.4 untuk alias/parafrase bahasa** (`reports/BENCHMARK_V04.md`)
-yang mengukur variasi alias/imbuhan lebih luas (prefix/suffix, campuran, negasi+imbuhan) dan
-melaporkan false acceptance/rejection per kategori.
-Alasan: T15 menambah normalisasi imbuhan/alias (1.400 contoh alias di v0.3 sudah lulus semua);
-dibutuhkan suite yang mengukurnya lebih luas dan memisahkan kategori "alias sah" dari "kata asing".
-Risiko: rendah–sedang — penambahan alias baru bisa menabrak daftar unknown; benchmark v0.4
-harus memisahkan kategori.
-Butuh keputusan: tidak untuk T16; ya bila ingin menambah expert baru (> 6) / mengubah format
-`RB1W1`.
+Berikutnya: **T17 — legacy `/v1/completions` + batas ukuran body + graceful shutdown**
+(`POST /v1/completions` dengan `prompt`, batas body 1 MiB → 413 JSON, SIGTERM berhenti rapi;
+tes `tests/accept/T17.sh`).
+Alasan: klien OpenAI-compatible lama masih memanggil `/v1/completions`; batas body dan shutdown
+menambah ketahanan `rb1 serve`.
+Risiko: rendah–sedang — penanganan sinyal POSIX (SIGTERM) harus menghentikan loop accept tanpa
+crash; tidak mengubah format model.
+Butuh keputusan: tidak untuk T17; ya bila ingin menambah expert (> 6) / mengubah format `RB1W1`.

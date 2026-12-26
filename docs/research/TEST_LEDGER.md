@@ -37,6 +37,7 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `e70eef4` | 2026-12-26 | feat(rb1): T13 server HTTP OpenAI-compatible minimal (rb1 serve) |
 | `c04372f` | 2026-12-26 | feat(rb1): T14 SSE streaming + --api-key opsional pada rb1 serve |
 | `d18048c` | 2026-12-26 | feat(rb1): T15 normalisasi imbuhan dan alias bahasa Indonesia |
+| `75dc2c4` | 2026-12-26 | feat(bench): T16 benchmark v0.4 alias/parafrase bahasa + kalibrasi margin |
 
 ## 2. Daftar run CI (GitHub Actions `autonomous-rb1`)
 
@@ -62,7 +63,7 @@ PR #1 (T11) dan PR #2 (T12) di-merge owner ke `main` (merge `3c202c0` dan `460b2
 verifikasi T12 dijalankan di Instabox `tesoci` dengan
 `bash scripts/verify.sh` → `LULUS T07`, `LULUS T08`, `LULUS T11`, `LULUS T12`, `VERIFIKASI LULUS`.
 
-## 3. Task T01–T15
+## 3. Task T01–T16
 
 | ID | Jenis | Isi | Status | Bukti |
 |---|---|---|---|---|
@@ -81,6 +82,7 @@ verifikasi T12 dijalankan di Instabox `tesoci` dengan
 | T13 | agent | M8: `rb1 serve` — server HTTP OpenAI-compatible minimal | ✅ | commit `e70eef4`; `tests/accept/T13.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_SERVE_V1.md` |
 | T14 | agent | M8: `rb1 serve` SSE streaming + `--api-key` opsional | ✅ | commit `c04372f`; `tests/accept/T14.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_SERVE_SSE_V1.md` |
 | T15 | agent | M8: normalisasi imbuhan/alias bahasa Indonesia | ✅ | commit `d18048c`; `tests/accept/T15.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_AFFIX_ALIASES_V1.md` |
+| T16 | agent | M8: benchmark v0.4 alias/parafrase bahasa + kalibrasi margin | ✅ | commit `75dc2c4`; `scripts/benchmark_v04.sh`; `reports/BENCHMARK_V04.md` |
 
 ### 3.1 Implementasi T07 (`bad7093`)
 
@@ -592,7 +594,57 @@ benchmark v0.4 harus memisahkan kategori "alias sah" dari "kata asing".
 Butuh keputusan: ya bila ingin menambah expert baru (> 6) / mengubah format `RB1W1`; tidak
 untuk T16.
 
-## 15. Insiden & catatan
+## 15. T16 — Benchmark v0.4: alias/parafrase bahasa + kalibrasi margin (2026-12-26)
+
+Skrip `scripts/benchmark_v04.sh` (commit `75dc2c4`), laporan `reports/BENCHMARK_V04.md`.
+Dijalankan di Instabox `tesoci` (Linux x86_64, g++ 14.2.0, model upgraded 383 B, LCG seed
+20261226). Tidak ada perubahan `src/`; tidak menambah expert.
+
+### 15.1 Hasil (32.940 tantangan sintetis)
+
+| Kategori | Total | Hasil | Metrik |
+|---|---:|---|---|
+| Tugas dikenal (12 × 1.000) | 12.000 | 12.000 benar | accuracy 1,0; unknown 0 |
+| Instruksi tak dikenal (43 stem × 200) | 8.600 | 0 diterima | false acceptance 0,0 |
+| Negasi (4 × 12 × 50) | 2.400 | 0 diterima | false acceptance 0,0 |
+| Negasi berimbuhan (4 × 22 × 10) | 880 | 0 diterima | false acceptance 0,0 |
+| Campuran konflik (2.000 pasangan) | 2.000 | 0 diterima | false acceptance 0,0 |
+| Alias/imbuhan sah (22 × 200) | 4.400 | 4.400 benar | false rejection 0,0; accuracy 1,0 |
+| Parafrase valid (`tolong`/`mohon`/`!`/KAPITAL; 12 × 4 × 50) | 2.400 | 2.400 benar | false rejection 0,0; accuracy 1,0 |
+| Parafrase + alias (`tolong <alias>`; 22 × 20) | 440 | 440 benar | false rejection 0,0; accuracy 1,0 |
+| Kalibrasi margin: 12.000 satu token (margin 1) + 500 pasangan sinonim (margin 2) | 12.500 | 12.500 benar | accuracy 1,0 di kedua bucket |
+
+Alias yang diuji (22): `jumlahkanlah`, `menjumlahkan`, `dijumlahkan`, `terbesarnya`, `tertinggi`,
+`terkecilnya`, `terendah`, `banyak`, `rentangan`, `range`, `energinya`, `energy`, `pikselnya`,
+`pixel`, `maximumnya`, `maximumlah`, `minimumnya`, `minimumlah`, `countnya`, `countlah`,
+`spreadnya`, `spreadlah` (lihat `scripts/benchmark_v04.sh` untuk expert yang diharapkan).
+
+### 15.2 Verifikasi
+
+| Uji | Hasil |
+|---|---|
+| `bash scripts/verify.sh` | `LULUS T07`–`LULUS T15`, `VERIFIKASI LULUS` (tidak ada perubahan `src/`) |
+| `bash scripts/benchmark_v04.sh` | tabel di atas; angka nyata dari keluaran skrip |
+| `bash scripts/benchmark.sh` (v0.2) / `benchmark_v03.sh` | tidak diubah; regresi tetap 0 false acceptance |
+
+### 15.3 Batasan
+
+- Suite sintetis (LCG seed 20261226); alias diuji sesuai daftar 22 bentuk, bukan stemmer umum.
+- Kalibrasi masih degenerate (semua prediksi benar pada margin 1 dan 2).
+- Tidak menambah expert atau mengubah format `RB1W1`.
+
+### Berikutnya
+
+Berikutnya: **T17 — legacy `/v1/completions` + batas ukuran body + graceful shutdown**
+(`POST /v1/completions` dengan `prompt`, batas body 1 MiB → 413 JSON, SIGTERM berhenti rapi;
+tes `tests/accept/T17.sh`).
+Alasan: klien OpenAI-compatible lama masih memanggil `/v1/completions`; batas body & shutdown
+menambah ketahanan server yang sudah ada (`rb1 serve`).
+Risiko: rendah–sedang — socket dan sinyal POSIX (`SIGTERM`) perlu penanganan agar loop accept
+berhenti tanpa crash; tidak mengubah format model.
+Butuh keputusan: tidak untuk T17; ya bila ingin menambah expert (> 6) / mengubah format `RB1W1`.
+
+## 16. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
   di-mangle Git Bash menjadi path relatif → file `Userslenovo.git-credentials` (70 B, berisi token)
