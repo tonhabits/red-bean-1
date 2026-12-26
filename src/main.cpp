@@ -34,6 +34,7 @@
 #include <cerrno>
 #include <csignal>
 #include <netinet/in.h>
+#include <signal.h>
 #include <sys/socket.h>
 #include <sys/time.h>
 #include <unistd.h>
@@ -3770,6 +3771,8 @@ std::string json_escape(const std::string& value) {
     return out;
 }
 
+constexpr std::size_t MAX_HTTP_BODY = 1024 * 1024;
+
 std::string http_response(
     int status,
     const char* reason,
@@ -4081,6 +4084,88 @@ std::string http_sse_response(const std::string& body) {
     return out.str();
 }
 
+std::string format_answer(
+    const Router& router,
+    const std::string& instruction,
+    const Values& values
+) {
+    const auto decision = router.predict(instruction);
+
+    if (!decision.known) {
+        return "UNKNOWN";
+    }
+
+    const Integer result = execute(
+        static_cast<Expert>(decision.expert),
+        values
+    );
+
+    std::ostringstream out;
+    out
+        << "EXPERT="
+        << EXPERT_NAMES[decision.expert]
+        << " RESULT="
+        << result
+        << " ROUTER_MARGIN="
+        << decision.margin;
+
+    return out.str();
+}
+
+std::string handle_completion(
+    const Router& router,
+    const std::string& body
+) {
+    std::string prompt;
+    std::size_t end_pos = 0;
+
+    if (!json_string_field(body, 0, "prompt", prompt, end_pos)) {
+        return http_error(
+            400,
+            "Bad Request",
+            "Invalid request: missing prompt"
+        );
+    }
+
+    std::string instruction;
+    Values values;
+
+    try {
+        if (!split_chat_prompt(prompt, instruction, values)) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid prompt: expected '<instruction> | <numbers>'"
+            );
+        }
+    } catch (const std::exception& error) {
+        return http_error(400, "Bad Request", error.what());
+    }
+
+    const std::string answer = format_answer(
+        router,
+        instruction,
+        values
+    );
+
+    std::ostringstream json;
+
+    json
+        << "{\"id\":\"cmpl-rb1\","
+        << "\"object\":\"text_completion\","
+        << "\"created\":0,"
+        << "\"model\":\"rb1\","
+        << "\"choices\":[{\"text\":\""
+        << json_escape(answer)
+        << "\",\"index\":0,\"logprobs\":null,"
+        << "\"finish_reason\":\"stop\"}],"
+        << "\"usage\":{\"prompt_tokens\":0,"
+        << "\"completion_tokens\":0,"
+        << "\"total_tokens\":0}}";
+
+    return http_response(200, "OK", json.str());
+}
+
 std::string handle_chat_completion(
     const Router& router,
     const std::string& body
@@ -4110,28 +4195,11 @@ std::string handle_chat_completion(
         return http_error(400, "Bad Request", error.what());
     }
 
-    const auto decision = router.predict(instruction);
-    std::string answer;
-
-    if (!decision.known) {
-        answer = "UNKNOWN";
-    } else {
-        const Integer result = execute(
-            static_cast<Expert>(decision.expert),
-            values
-        );
-
-        std::ostringstream out;
-        out
-            << "EXPERT="
-            << EXPERT_NAMES[decision.expert]
-            << " RESULT="
-            << result
-            << " ROUTER_MARGIN="
-            << decision.margin;
-
-        answer = out.str();
-    }
+    const std::string answer = format_answer(
+        router,
+        instruction,
+        values
+    );
 
     if (json_stream_requested(body)) {
         std::ostringstream sse;
@@ -4256,8 +4324,16 @@ std::string handle_http_request(
                     trim(line.substr(colon + 1))
                 );
 
-                if (parsed < 0 || parsed > 1024 * 1024) {
+                if (parsed < 0) {
                     return http_error(400, "Bad Request", "Invalid Content-Length");
+                }
+
+                if (parsed > static_cast<Integer>(MAX_HTTP_BODY)) {
+                    return http_error(
+                        413,
+                        "Payload Too Large",
+                        "Request body exceeds 1 MiB"
+                    );
                 }
 
                 content_length = static_cast<std::size_t>(parsed);
@@ -4283,8 +4359,12 @@ std::string handle_http_request(
 
         buffer.append(chunk.data(), static_cast<std::size_t>(count));
 
-        if (buffer.size() > 2 * 1024 * 1024) {
-            return http_error(413, "Payload Too Large", "Request too large");
+        if (buffer.size() > body_start + MAX_HTTP_BODY) {
+            return http_error(
+                413,
+                "Payload Too Large",
+                "Request body exceeds 1 MiB"
+            );
         }
     }
 
@@ -4328,7 +4408,17 @@ std::string handle_http_request(
         return handle_chat_completion(router, body);
     }
 
+    if (method == "POST" && path == "/v1/completions") {
+        return handle_completion(router, body);
+    }
+
     return http_error(404, "Not Found", "Not found");
+}
+
+volatile std::sig_atomic_t shutdown_requested = 0;
+
+void handle_shutdown_signal(int) {
+    shutdown_requested = 1;
 }
 
 int serve_http(
@@ -4393,7 +4483,16 @@ int serve_http(
 
     ::signal(SIGPIPE, SIG_IGN);
 
-    while (true) {
+    {
+        struct sigaction action{};
+        action.sa_handler = handle_shutdown_signal;
+        sigemptyset(&action.sa_mask);
+        action.sa_flags = 0;
+        ::sigaction(SIGTERM, &action, nullptr);
+        ::sigaction(SIGINT, &action, nullptr);
+    }
+
+    while (!shutdown_requested) {
         sockaddr_in client{};
         socklen_t client_len = sizeof(client);
         const int fd = ::accept(
@@ -4403,6 +4502,10 @@ int serve_http(
         );
 
         if (fd < 0) {
+            if (shutdown_requested) {
+                break;
+            }
+
             if (errno == EINTR) {
                 continue;
             }
