@@ -1,7 +1,7 @@
 # Tabel Progres Riset Red Bean
 
 Dokumen hidup — diperbarui setiap kali ada kemajuan pada generasi mana pun.
-Terakhir diperbarui: **2026-12-26** (RB1 T18 benchmark latency/throughput `rb1 serve`; T17 legacy /v1/completions + batas body + graceful shutdown; T16 benchmark v0.4; T15 normalisasi imbuhan/alias; T14 SSE + api-key; T13 HTTP OpenAI-compatible; T12 popcount/LUT6; RB3 fondasi terverifikasi).
+Terakhir diperbarui: **2026-12-26** (C04 RB3 retrieval index v0; RB1 T18 benchmark latency/throughput `rb1 serve`; T17 legacy /v1/completions + batas body + graceful shutdown; T16 benchmark v0.4; T15 normalisasi imbuhan/alias; T14 SSE + api-key; T13 HTTP OpenAI-compatible; T12 popcount/LUT6; RB3 fondasi terverifikasi).
 
 ## 1. Matriks status lintas generasi
 
@@ -9,7 +9,7 @@ Terakhir diperbarui: **2026-12-26** (RB1 T18 benchmark latency/throughput `rb1 s
 |---|---|---|---|---|---|---|
 | **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.4 + T10–T18 — Level 1** (routing + RBN + 32.940 tugas sintetis + parser RBN terpadu + skor popcount/LUT6 + server HTTP/SSE + normalisasi imbuhan/alias + benchmark serve) | T01–T18 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V03.md`; `reports/BENCHMARK_V04.md`; `reports/RBN_PARSER_V1.md`; `reports/POPCOUNT_LUT6_V1.md`; `reports/RB1_SERVE_V1.md`; `reports/RB1_SERVE_SSE_V1.md`; `reports/RB1_SERVE_T17_V1.md`; `reports/SERVE_BENCH_V1.md`; `reports/RB1_AFFIX_ALIASES_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; v0.4: dikenal 12.000 benar, unknown 8.600 → 0, negasi 2.400 → 0, negasi berimbuhan 880 → 0, campuran 2.000 → 0, alias 4.400 benar, parafrase 2.400 benar, parafrase+alias 440 benar; kalibrasi margin 1 (12.000) & 2 (500) accuracy 1,0; `RbnReader` tiga profil; fuzz 13.079 mutasi; LUT6-ROM 192/6 LUT; popcount identik tetapi tidak lebih cepat pada query jarang; `rb1 serve` (`/health`, `/v1/models`, `/v1/chat/completions`, SSE, `--api-key`, `/v1/completions`, batas body 1 MiB → 413, graceful shutdown); benchmark serve: 55–116 req/detik berurutan pada vCPU bersama; normalisasi imbuhan/alias (`data/aliases.txt`); biner Linux 230.000 B | `tonhabits/red-bean-1` | **RB3 retrieval/indeks**; 10+ expert menunggu keputusan format `RB1W1` |
 | **RB2** | The Composer | Bagaimana kemampuan sederhana disusun menjadi kemampuan kompleks? | **Belum dimulai** | — | — | RPL/CoRE, komposisi operasi, skill crystallization |
-| **RB3** | The Sovereign / **Hullian** | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji; hipotesis MDCI belum diuji** | 7/7 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI; RB1 T11 kini dapat membaca/memverifikasi manifest `RBN3CORE` (belum eksekusi pengetahuan) | `tonhabits/red-bean-3` @ `aec16bb` | retrieval/indeks, planner, pengukuran RSS/latensi/akurasi, interoperabilitas eksekusi dengan RB1 |
+| **RB3** | The Sovereign / **Hullian** | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji + retrieval indeks v0; hipotesis MDCI belum diuji** | 8/8 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI; `RetrievalIndex` (inverted index token→fact/rule, CLI `redbean retrieve`, 60/60 query hit, avg 2,278 ms/CLI call incl. startup) | `tonhabits/red-bean-3` @ `aec16bb` (+ PR #3) | retrieval in-process + skala ribuan blok, planner, pengukuran RSS/latensi/akurasi, interoperabilitas eksekusi dengan RB1 |
 | **RB4** | The Architect / **Ataris** | Bagaimana sistem menemukan dan menguji strategi yang lebih baik? | **Konsep** (comparement §19–24) | — | — | setelah RB3 punya bukti empiris; target: MirrorCode-like ≥90%, kernel speedup ≥4×, discovery per Wh/$ 100×, persistent reasoning 10.000+ langkah |
 | **RB5** | The Ecosystem / **Ofcomosin** | Ekosistem kecerdasan modular, efisien, independen | **Konsep** (comparement §25–29) | — | — | setelah RB4 |
 | **RB6+** | The Frontier | Ditentukan hasil riset sebelumnya | **Gagasan** | — | — | — |
@@ -158,6 +158,12 @@ Terakhir diperbarui: **2026-12-26** (RB1 T18 benchmark latency/throughput `rb1 s
 - **Bukti:** `scripts/substrate_scaling.sh`; `reports/SUBSTRATE_SCALING_V0.md`
 - **Batas:** hanya routing alias (6 expert); knowledge substrate RB3 (fakta/aturan Horn) belum diuji
 
+### RB-FIND-000022 — RB3 retrieval index v0 (C04)
+
+- **Status:** `TESTED` — `RetrievalIndex` inverted index token→record atas `KnowledgeBase` (fakta + aturan Horn; aturan mengindeks kesimpulan & premis); `redbean retrieve <vault> <query> [limit]`; `ctest` 8/8 lulus (baru: `test_retrieval_index`); benchmark 30 negara→ibu kota (60 blok): 60/60 query hit rate 1,0000, avg 2,278 ms per panggilan CLI termasuk startup; repo `red-bean-3` PR #3
+- **Bukti:** `red-bean-3` `src/core/retrieval_index.{hpp,cpp}`, `tests/test_retrieval_index.cpp`, `scripts/retrieval_bench.sh`, `reports/RETRIEVAL_INDEX_V0.md`
+- **Batas:** indeks leksikal deterministik (belum semantik/embedding); dataset 60 blok; latensi termasuk startup proses; belum ada planner
+
 ### RB-FIND-000006 — RB3 foundation: integrity vault + Horn inference
 
 - **Status:** `TESTED` untuk infrastruktur; hipotesis MDCI `NOT_TESTED`
@@ -187,11 +193,9 @@ Terakhir diperbarui: **2026-12-26** (RB1 T18 benchmark latency/throughput `rb1 s
 
 ## 6. Berikutnya (2026-12-26)
 
-Berikutnya: **RB3 retrieval/indeks** (repo `red-bean-3`: indeks fakta/aturan + kueri, ukur
-latensi/akurasi) — seluruh rencana M8 RB1 (T13–T18) sudah selesai; 10+ keluarga expert
-menunggu keputusan owner tentang format `RB1W1`.
-Alasan: seluruh backlog RB1 di Drive `PLAN_RB1.md` (T01–T18) sudah dicentang; langkah bernilai
-berikutnya ada di generasi RB3 (retrieval/indeks) yang saat ini belum punya indeks.
-Risiko: sedang — RB3 adalah repo terpisah (`tonhabits/red-bean-3`) dengan build sendiri; perlu
-clone terpisah dan pembandingan baseline.
-Butuh keputusan: ya — pilih RB3 retrieval vs menambah expert RB1 (> 6, butuh format `RB1W1` baru).
+Berikutnya: **perluas C04 — retrieval in-process + skala ribuan blok + rencana planner RB3**
+(ukur latensi in-process, akurasi dataset lebih besar, lalu susun rencana planner di atas indeks).
+Alasan: indeks RB3 baru berjalan lewat CLI dan dataset 60 blok; agar menjadi bagian engine RB3,
+retrieval perlu bisa dipanggil in-process dan diukur pada skala lebih besar.
+Risiko: sedang — perlu generator dataset besar; arah planner belum diputuskan.
+Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan expert >6 RB1.
