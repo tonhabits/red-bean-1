@@ -168,8 +168,8 @@ awk '
     }
     END {
         print "MARGIN TOTAL CORRECT ACCURACY"
-        for (m in margin_total) {
-            printf "%s %d %d %.6f\n", m, margin_total[m], margin_correct[m], margin_correct[m] / margin_total[m]
+        for (k in margin_total) {
+            printf "%s %d %d %.6f\n", k, margin_total[k], margin_correct[k], margin_correct[k] / margin_total[k]
         }
         printf "UNKNOWN %d\n", unknown + 0
     }
