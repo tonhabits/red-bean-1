@@ -28,15 +28,17 @@ enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Negasi & instruksi campuran (T07/T08) | ditolak → `UNKNOWN` |
 | Benchmark sintetis v0.2 | 12.000/12.000 benar; 4.400 tantangan (unknown/negasi/campuran/parafrase) → 0 false acceptance, 0 false rejection |
 | Baseline dictionary (12 entri) | setara 100% pada semua set di atas |
-| Ukuran biner / model | 115 KB (Linux) / 111 KB (Windows); 248 B base, 383 B upgraded |
+| Ukuran biner / model | 163 KB (Linux, setelah T11) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
 
     bash scripts/verify.sh
 
-Profil model: `RB1_ROUTER_LAB_V1` (teks) dan `RB1W1` (biner 1-bit per bobot; `rb1 pack <in.rbn> <out.rbn1>`,
-`rb1 unpack <in.rbn1> <out.rbn>`; semua perintah `ask`/`eval`/`stream`/`inspect` menerima `.rbn1`).
+Profil model: `RB1_ROUTER_LAB_V1` (teks), `RB1W1` (biner 1-bit per bobot; `rb1 pack <in.rbn> <out.rbn1>`,
+`rb1 unpack <in.rbn1> <out.rbn>`; semua perintah `ask`/`eval`/`stream`/`inspect` menerima `.rbn1`),
+dan `RBN3CORE` (vault RB3; `rb1 rbn <file>` memvalidasi dan mencetak manifest). Parser blok
+tantangan/prompt: `rb1 parse <dataset.txt>`; fuzz deterministik: `rb1 fuzz <file.rbn>`.
 
 Butuh CMake 3.20+, compiler C++20, dan bash (Linux; di Windows pakai WSL).
 

@@ -1,15 +1,15 @@
 # Tabel Progres Riset Red Bean
 
 Dokumen hidup — diperbarui setiap kali ada kemajuan pada generasi mana pun.
-Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 + benchmark sintetis v0.2, RB3 fondasi terverifikasi).
+Terakhir diperbarui: **2026-12-26** (RB1 T11 parser RBN terpadu: `RbnReader` tiga profil, parser tantangan/prompt, fuzz; RB3 fondasi terverifikasi).
 
 ## 1. Matriks status lintas generasi
 
 | Generasi | Nama | Pertanyaan riset utama | Status | Bukti / artefak | Repo | Langkah berikutnya |
 |---|---|---|---|---|---|---|
-| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.2 — Level 1** (routing + RBN + benchmark 16.400 tugas sintetis) | `PLAN_RB1.md` T01–T09 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V02.md`; model 248 B / 383 B; akurasi 12/12, 11/11, 12/12; 12.000/12.000 tugas sintetis; determinisme lintas platform | `tonhabits/red-bean-1` | **Sprint 5 jam** (lihat [`RB_RESEARCH_NEEDS.md`](RB_RESEARCH_NEEDS.md)): server OpenAI-compatible, fitur bahasa, benchmark v0.3 (10.000+ tantangan, 10+ expert, kalibrasi), rilis v0.2.0 |
+| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.2 + T10/T11 — Level 1** (routing + RBN + benchmark 16.400 tugas sintetis + parser RBN terpadu) | `PLAN_RB1.md` T01–T11 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V02.md`; `reports/RBN_PARSER_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; 12.000/12.000 tugas sintetis; determinisme lintas platform; `RbnReader` membaca `RB1_ROUTER_LAB_V1`/`RB1W1`/`RBN3CORE` (fixture 2 blok, tip `a5c461b6…`); fuzz 13.079 mutasi tanpa crash; biner Linux 163.104 B | `tonhabits/red-bean-1` | **T12** skor popcount native + logic-gate/LUT6; lalu benchmark v0.3 (10.000+ tantangan, 10+ expert, kalibrasi) dan server OpenAI-compatible |
 | **RB2** | The Composer | Bagaimana kemampuan sederhana disusun menjadi kemampuan kompleks? | **Belum dimulai** | — | — | RPL/CoRE, komposisi operasi, skill crystallization |
-| **RB3** | The Sovereign / **Hullian** | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji; hipotesis MDCI belum diuji** | 7/7 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI | `tonhabits/red-bean-3` @ `aec16bb` | retrieval/indeks, planner, pengukuran RSS/latensi/akurasi, interoperabilitas dengan RB1 |
+| **RB3** | The Sovereign / **Hullian** | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji; hipotesis MDCI belum diuji** | 7/7 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI; RB1 T11 kini dapat membaca/memverifikasi manifest `RBN3CORE` (belum eksekusi pengetahuan) | `tonhabits/red-bean-3` @ `aec16bb` | retrieval/indeks, planner, pengukuran RSS/latensi/akurasi, interoperabilitas eksekusi dengan RB1 |
 | **RB4** | The Architect / **Ataris** | Bagaimana sistem menemukan dan menguji strategi yang lebih baik? | **Konsep** (comparement §19–24) | — | — | setelah RB3 punya bukti empiris; target: MirrorCode-like ≥90%, kernel speedup ≥4×, discovery per Wh/$ 100×, persistent reasoning 10.000+ langkah |
 | **RB5** | The Ecosystem / **Ofcomosin** | Ekosistem kecerdasan modular, efisien, independen | **Konsep** (comparement §25–29) | — | — | setelah RB4 |
 | **RB6+** | The Frontier | Ditentukan hasil riset sebelumnya | **Gagasan** | — | — | — |
@@ -27,6 +27,8 @@ Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 + benchmark sintetis v0.2, RB3 f
 | T07 | agent | M5: instruksi bernegasi ditolak | ✅ | commit `bad7093`; `LULUS T07` |
 | T08 | agent | M5: instruksi campuran ditolak | ✅ | commit `afdc2ed`; `LULUS T08` |
 | T09 | auto | M6: `reports/RB1_REPORT.md` dan handover | ✅ | commit `21aba08` (publish CI) |
+| T10 | auto | M7: profil `RB1W1` (1-bit) native | ✅ | commit `bc595c6`; CI `51813409213` |
+| T11 | agent | M7: parser RBN terpadu (`RbnReader`, parser tantangan/prompt, fuzz) | ✅ | commit `5ee8c5b`, `63344ca`; `tests/accept/T11.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci` |
 | — | fix | Determinisme `.rbn` lintas platform (mode biner) | ✅ | commit `26747be`; model Windows = Linux byte-identik |
 
 ## 3. Temuan riset RB1 (format comparement §45)
@@ -75,6 +77,12 @@ Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 + benchmark sintetis v0.2, RB3 f
 - **Status:** `TESTED` — `rb1 pack`/`unpack`/`inspect`/`ask`/`eval` untuk `.rbn1`; base 248→75 B, upgraded 383→113 B; round-trip byte-identik; 8/8 probe identik; kompatibel byte-identik dengan prototipe Node; input rusak ditolak; `verify.sh` menguji di CI
 - **Bukti:** `src/main.cpp`, `scripts/verify.sh`, `PLAN_RB1.md` T10, `reports/ULTRALIGHT_WEIGHTS_V1.md`
 
+### RB-FIND-000013 — Parser RBN terpadu + parser tantangan + fuzz (T11)
+
+- **Status:** `TESTED` — `RbnReader` membaca `RB1_ROUTER_LAB_V1` (teks), `RB1W1` (biner 1-bit), dan `RBN3CORE` (vault berantai SHA-256 + CRC-64/XZ) dengan manifest `PROFILE`/`VERSION`/`SECTIONS`/`VALID`; fixture RBN3CORE 370 B (2 blok, tip `a5c461b68359a8b317aabf7c2797b8bfb06bcb5c173960351c2844bb279b9f0d`) lolos verifikasi silang RB3 + Node; parser blok tantangan/prompt bertipe (`rb1 parse`, `rb1 stream`); fuzz deterministik 13.079 mutasi tanpa crash; `verify.sh` lulus di Instabox `tesoci`; benchmark v0.2 tidak berubah (12.000/12.000 benar, 0 false acceptance, 1.200/1.200 parafrase); biner Linux 163.104 B (+48.064 B)
+- **Bukti:** commit `5ee8c5b`, `63344ca`; `tests/accept/T11.sh`; `tests/accept/rbn3core_sample.rbn`; `reports/RBN_PARSER_V1.md`
+- **Batas:** `RB1W1`/teks belum ber-checksum; RBN3CORE baru divalidasi/diringkas, belum dieksekusi; fuzz ≤ 4.096 B
+
 ### RB-FIND-000010 — Popcount router scoring vs loop bobot
 
 - **Status:** `TESTED` (microbenchmark) — loop 18,28 ns/query vs bitmask+popcount 8,81 ns/query → **2,07×** (Windows x64, MSVC /O2, 50 juta iterasi, skor identik)
@@ -111,7 +119,7 @@ Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 + benchmark sintetis v0.2, RB3 f
 | Kontrak | Status | Catatan |
 |---|---|---|
 | RB1 → RB2 | **Belum memenuhi promotion gate** | Artefak siap: `data/`, `tests/accept/`, `.rbn` (`RB1_ROUTER_LAB_V1`), laporan. Gate benchmark 10.000+ dan generalisasi bahasa belum terpenuhi |
-| RB1 → RB3 | **Belum interoperabel** | RB1 memakai `.rbn` teks `RB1_ROUTER_LAB_V1`; RB3 memakai biner `RBN3CORE`. Perlu keputusan format/adapter |
+| RB1 → RB3 | **Sebagian interoperabel (baca/manifest)** | RB1 T11 dapat membaca dan memverifikasi vault `RBN3CORE` (header, rantai SHA-256, CRC-64/XZ, manifest) tetapi belum mengeksekusi fakta/aturan Horn; format router RB1 tetap teks `RB1_ROUTER_LAB_V1`/`RB1W1` |
 | RB2 → RB3 | Belum ada | RB2 belum dimulai |
 | RB3 → RB4 | Belum ada | RB3 belum mencapai hipotesis MDCI |
 
@@ -121,3 +129,15 @@ Terakhir diperbarui: **2026-12-23** (RB1 v0.1.0 + benchmark sintetis v0.2, RB3 f
 2. Cantumkan tautan commit/run CI di kolom bukti.
 3. Jangan menulis angka prediksi; gunakan `null`/`NOT_TESTED` bila belum diukur.
 4. Perbarui tanggal "Terakhir diperbarui" di atas.
+
+## 6. Berikutnya (2026-12-26)
+
+Berikutnya: **T12 — skor popcount native + logic-gate/LUT6**.
+Alasan: `RbnReader` kini membaca ketiga profil dan `RB1W1` sudah native; jalur skor bitmask +
+`std::popcount` (microbenchmark 2,07×) belum dipakai di engine, dan sintesis LUT6/logic-gate
+adalah langkah terukur berikutnya untuk router 6 expert.
+Risiko: sedang — skor popcount harus identik dengan loop bobot untuk semua kasus (termasuk
+`UNKNOWN`/margin), dan eksperimen LUT6 bisa tidak menghasilkan keuntungan praktis; jangan
+mengubah format `RB1W1` tanpa keputusan owner.
+Butuh keputusan: tidak untuk implementasi skor popcount; ya bila ingin menambah checksum/Merkle
+ke `RB1W1` (memutus kompatibilitas byte dengan prototipe Node dan berkas `.rbn1` lama).

@@ -75,8 +75,9 @@ karena seluruh bobot terlatihnya ±1, dan prototipe RB1W1 membuktikan jalur (a) 
    (Light DLGN / TLG2LUT6 / BitLogic); ukur gate count & latensi vs loop bobot.
 4. **Format RBN padat-nol (RB3):** adopsi gagasan BITCOS (presence bitmap + sign vector) untuk
    aturan/fakta vault yang sparse; ukur bit/bobot efektif dan kecepatan unpack.
-5. **Parser RBN terpadu:** `RB1_ROUTER_LAB_V1` (teks), `RB1W1` (biner), `RBN3CORE` (vault) —
-   satu antarmuka + fuzz/round-trip test.
+5. **Parser RBN terpadu (selesai 2026-12-26):** `RB1_ROUTER_LAB_V1` (teks), `RB1W1` (biner),
+   `RBN3CORE` (vault) — satu antarmuka `RbnReader` + fuzz/round-trip test; lihat
+   `reports/RBN_PARSER_V1.md`.
 
 ---
 

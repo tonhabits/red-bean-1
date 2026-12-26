@@ -18,6 +18,8 @@ Aturan (dibaca CI dan agen):
 - [x] T08 (agent) M5: instruksi campuran ditolak
 - [x] T09 (auto) M6: tulis `reports/RB1_REPORT.md` dan handover
 - [x] T10 (auto) M7: profil `RB1W1` (1-bit) native: `pack`/`unpack`/`ask`/`eval`
+- [x] T11 (agent) M7: parser RBN terpadu (`RbnReader` untuk `RB1_ROUTER_LAB_V1`, `RB1W1`, `RBN3CORE`; parser blok tantangan/prompt; fuzz test)
+- [x] T12 (agent) M7: skor popcount native + sintesis LUT6 (bitmask + `std::popcount`; `rb1 bench`, `rb1 lut`)
 
 ## Rincian tugas agen
 
@@ -33,3 +35,19 @@ Di `Router::predict`, periksa tiap fitur yang dikenal secara terpisah. Fitur "me
 bila bobot tertingginya positif dan tidak seri. Bila dua fitur memilih expert berbeda,
 kembalikan `known = false`. Fitur yang tidak dikenal tetap diabaikan.
 Tes: `tests/accept/T08.sh`.
+
+### T11 Parser RBN terpadu
+Implementasi `RbnReader` terpadu untuk profil `RB1_ROUTER_LAB_V1` (teks), `RB1W1` (biner 1-bit),
+dan `RBN3CORE` (vault biner berantai SHA-256 + CRC-64/XZ) dengan manifest profil; parser blok
+tantangan/prompt bertipe (token instruksi, deret integer, baris gambar PBM, label expert opsional);
+perintah `rb1 rbn`/`rb1 inspect`, `rb1 parse`, `rb1 fuzz`; tes penerimaan `tests/accept/T11.sh`
+(round-trip, input rusak, fuzz deterministik).
+
+### T12 Skor popcount native + sintesis LUT6
+Di `Router`, bangun indeks bit dari bobot ±1 (maksimum satu +1 dan satu −1 per fitur): skor tiap
+expert = `popcount(mask & positive[e]) − popcount(mask & negative[e])`. Skor harus identik dengan
+loop bobot untuk semua instruksi; model dengan bobot di luar ±1 jatuh kembali ke loop. Perintah
+`rb1 bench <model.rbn> [iterations]` membandingkan ns/panggilan loop vs popcount dan memverifikasi
+skor/keputusan identik; `rb1 lut <model.rbn>` menyintesis tabel kebenaran semua 2^n state fitur
+(n ≤ 16) dan melaporkan jumlah state, distribusi expert, ukuran tabel, dan jumlah LUT6. Tes:
+`tests/accept/T12.sh`.

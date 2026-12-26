@@ -51,5 +51,5 @@ cmp models/base.rbn models/base.unpacked.rbn
 
 - `RB1W1` belum memiliki checksum/tanda tangan; integritas masih mengandalkan validasi struktur.
 - Skor router pada model packed saat ini direkonstruksi ke `weights_` (map) agar semua perintah
-  yang ada bekerja; jalur skor popcount native (2,07×) masih kandidat T11.
+  yang ada bekerja; jalur skor popcount native (2,07×) masih kandidat T12.
 - `verify.sh` kini menguji pack/unpack/eval/ask/inspect `RB1W1` di CI Linux.
