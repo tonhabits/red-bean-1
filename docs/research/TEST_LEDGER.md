@@ -38,6 +38,7 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `c04372f` | 2026-12-26 | feat(rb1): T14 SSE streaming + --api-key opsional pada rb1 serve |
 | `d18048c` | 2026-12-26 | feat(rb1): T15 normalisasi imbuhan dan alias bahasa Indonesia |
 | `75dc2c4` | 2026-12-26 | feat(bench): T16 benchmark v0.4 alias/parafrase bahasa + kalibrasi margin |
+| `aa745a5` | 2026-12-26 | feat(rb1): T17 legacy /v1/completions, batas body 1 MiB, graceful shutdown |
 
 ## 2. Daftar run CI (GitHub Actions `autonomous-rb1`)
 
@@ -63,7 +64,7 @@ PR #1 (T11) dan PR #2 (T12) di-merge owner ke `main` (merge `3c202c0` dan `460b2
 verifikasi T12 dijalankan di Instabox `tesoci` dengan
 `bash scripts/verify.sh` → `LULUS T07`, `LULUS T08`, `LULUS T11`, `LULUS T12`, `VERIFIKASI LULUS`.
 
-## 3. Task T01–T16
+## 3. Task T01–T17
 
 | ID | Jenis | Isi | Status | Bukti |
 |---|---|---|---|---|
@@ -83,6 +84,7 @@ verifikasi T12 dijalankan di Instabox `tesoci` dengan
 | T14 | agent | M8: `rb1 serve` SSE streaming + `--api-key` opsional | ✅ | commit `c04372f`; `tests/accept/T14.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_SERVE_SSE_V1.md` |
 | T15 | agent | M8: normalisasi imbuhan/alias bahasa Indonesia | ✅ | commit `d18048c`; `tests/accept/T15.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_AFFIX_ALIASES_V1.md` |
 | T16 | agent | M8: benchmark v0.4 alias/parafrase bahasa + kalibrasi margin | ✅ | commit `75dc2c4`; `scripts/benchmark_v04.sh`; `reports/BENCHMARK_V04.md` |
+| T17 | agent | M8: legacy `/v1/completions` + batas body 1 MiB + graceful shutdown | ✅ | commit `aa745a5`; `tests/accept/T17.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_SERVE_T17_V1.md` |
 
 ### 3.1 Implementasi T07 (`bad7093`)
 
@@ -644,7 +646,57 @@ Risiko: rendah–sedang — socket dan sinyal POSIX (`SIGTERM`) perlu penanganan
 berhenti tanpa crash; tidak mengubah format model.
 Butuh keputusan: tidak untuk T17; ya bila ingin menambah expert (> 6) / mengubah format `RB1W1`.
 
-## 16. Insiden & catatan
+## 16. T17 — Legacy `/v1/completions`, batas body 1 MiB, graceful shutdown (2026-12-26)
+
+Implementasi di `src/main.cpp` (commit `aa745a5`), tes `tests/accept/T17.sh`, laporan
+`reports/RB1_SERVE_T17_V1.md`. Diverifikasi di Instabox `tesoci` (Linux x86_64, g++ 14.2.0,
+CMake 3.31.6).
+
+### 16.1 Cakupan
+
+- `POST /v1/completions` (legacy) memetakan field `prompt` ke router/ask; respons
+  `object: text_completion` dengan `choices[0].text` = `EXPERT=... RESULT=... ROUTER_MARGIN=...`
+  atau `UNKNOWN`; tanpa prompt / prompt rusak → 400 JSON; tetap dilindungi `--api-key` untuk `/v1/*`.
+- Batas body 1 MiB: `Content-Length` > 1 MiB → `413 Payload Too Large` JSON
+  `{"error":{"message":"Request body exceeds 1 MiB","type":"invalid_request_error"}}`;
+  pembacaan body > 1 MiB dihentikan.
+- Graceful shutdown: `SIGTERM`/`SIGINT` via `sigaction` menghentikan loop accept (EINTR
+  ditangani), listener ditutup, proses exit 0.
+- Refactor: `format_answer` dipakai bersama chat dan completions.
+
+### 16.2 Hasil verifikasi
+
+| Uji | Hasil |
+|---|---|
+| `bash scripts/verify.sh` | `LULUS T07`–`LULUS T15`, `LULUS T17`, `VERIFIKASI LULUS` |
+| `ctest` (`rb1_selftest`) | `100% tests passed, 0 tests failed out of 1` |
+| Baris peringatan kompilasi | 0 |
+| Ukuran biner `build/rb1` | **230.000 byte** (T15: 225.360 byte; +4.640 byte) |
+| `POST /v1/completions` (`jumlahkan \| 2 3 9`) | `200`, `object=text_completion`, `text="EXPERT=SUM RESULT=14 ROUTER_MARGIN=1"`, `finish_reason=stop` |
+| `Content-Length: 2000000` | `413 Payload Too Large`, JSON `Request body exceeds 1 MiB` |
+| `SIGTERM` | proses berhenti, `exit=0` |
+
+`tests/accept/T17.sh`: completions valid, negasi → `UNKNOWN`, tanpa prompt → 400, prompt rusak
+→ 400, header `Content-Length: 2000000` → 413 JSON (via `/dev/tcp`), `/health` tetap 200 setelah
+413, `SIGTERM` berhenti exit 0, port tertutup setelah shutdown.
+
+### 16.3 Batasan
+
+- `/v1/completions` belum mendukung `stream` SSE (hanya `/v1/chat/completions`).
+- Server single-threaded; belum ada chunked transfer encoding; belum diuji di Windows.
+
+### Berikutnya
+
+Berikutnya: **T18 — benchmark latency/throughput `rb1 serve` + laporan `reports/SERVE_BENCH_V1.md`**
+(ukuran nyata: req/detik dan latensi p50/p95 untuk `GET /health`, `GET /v1/models`,
+`POST /v1/chat/completions`, `POST /v1/completions`; tanpa mengubah format model).
+Alasan: server kini punya `/health`, `/v1/models`, chat (JSON/SSE), dan legacy completions;
+perlu angka latensi/throughput nyata untuk melaporkan kapabilitas `rb1 serve`.
+Risiko: rendah–sedang — pengukuran pada vCPU bersama bisa bervariasi; laporkan rentang dan
+metode pengukuran secara eksplisit (mis. `curl` loop / klien Python).
+Butuh keputusan: tidak untuk T18; ya bila ingin menambah expert (> 6) / mengubah format `RB1W1`.
+
+## 17. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
   di-mangle Git Bash menjadi path relatif → file `Userslenovo.git-credentials` (70 B, berisi token)

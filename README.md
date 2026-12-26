@@ -30,7 +30,7 @@ enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark sintetis v0.2 | 12.000/12.000 benar; 4.400 tantangan (unknown/negasi/campuran/parafrase) → 0 false acceptance, 0 false rejection |
 | Benchmark sintetis v0.3 | 12.000/12.000 dikenal benar; 10.000 unknown + 2.400 negasi + 2.000 campuran → 0 diterima; 2.400/2.400 parafrase benar; kalibrasi margin 1/2 accuracy 1,0 |
 | Baseline dictionary (12 entri) | setara 100% pada semua set di atas |
-| Ukuran biner / model | 225 KB (Linux, setelah T15) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded |
+| Ukuran biner / model | 230 KB (Linux, setelah T17) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
