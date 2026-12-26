@@ -82,17 +82,43 @@ BEGIN {
         }
     }
 
-    # 2) Unknown instructions: 50 stems x 200 = 10.000.
-    split("jumlah sum tambah total max min hitung kali rata modus jumlahkanlah terbesarnya \
-terkecilnya banyaknye hitungan rentangan energinya pikselnya added adding maximums \
+    # 2) Unknown instructions: 43 stems x 200 = 8.600.
+    #    (7 imbuhan/alias yang kini didukung T15 dipindah ke kategori ALIAS.)
+    split("jumlah sum tambah total max min hitung kali rata modus \
+banyaknye hitungan added adding maximums \
 minimums counted counts spreaded spreading deret angka nilai daftar urut besar kecil \
 semua masing totalnya jumlahan penjumlahan pengurangan perkalian pembagian rata-rata \
-median selisih jarak beda kuat kuadrat akar pangkat persen modusnya maksimum minimumnya",
+median selisih jarak beda kuat kuadrat akar pangkat persen modusnya maksimum",
          unk, " ")
-    unk_n = 50
+    unk_n = 43
     for (i = 1; i <= unk_n; i++) {
         for (j = 0; j < 200; j++) {
             print unk[i] " | " numbers(1 + (next_rand() % 8)) > (work "/unknown.txt")
+        }
+    }
+
+    # 2b) Alias/imbuhan yang sah (T15): 7 alias x 200 = 1.400; harus diterima.
+    split("jumlahkanlah:SUM terbesarnya:MAX terkecilnya:MIN rentangan:RANGE energinya:SQUARE_SUM pikselnya:SUM minimumnya:MIN", affix, " ")
+    for (i = 1; i <= 7; i++) {
+        split(affix[i], aa, ":")
+        for (j = 0; j < 200; j++) {
+            len = 1 + (next_rand() % 12)
+            line = numbers(len)
+            split(line, vals, " ")
+            sum = 0; mn = 1000001; mx = -1000001; sq = 0
+            for (k = 1; k <= len; k++) {
+                v = vals[k] + 0
+                sum += v; if (v < mn) mn = v; if (v > mx) mx = v; sq += v * v
+            }
+            e = aa[2]
+            if (e == "SUM") r = sum
+            else if (e == "MIN") r = mn
+            else if (e == "MAX") r = mx
+            else if (e == "COUNT") r = len
+            else if (e == "RANGE") r = mx - mn
+            else r = sq
+            print aa[1] " | " line > (work "/affix.txt")
+            print r > (work "/affix_expected.txt")
         }
     }
 
@@ -147,6 +173,7 @@ awk '
 "$RB1" stream "$MODEL" <"$WORK/negation.txt" >"$WORK/negation.out"
 "$RB1" stream "$MODEL" <"$WORK/mixed.txt" >"$WORK/mixed.out"
 "$RB1" stream "$MODEL" <"$WORK/paraphrase.txt" >"$WORK/paraphrase.out"
+"$RB1" stream "$MODEL" <"$WORK/affix.txt" >"$WORK/affix.out"
 
 reject_summary() {
     awk -v label="$1" '
@@ -179,6 +206,24 @@ awk -v label="PARAPHRASE" '
             (total ? correct / total : 0)
     }
 ' "$WORK/paraphrase_expected.txt" "$WORK/paraphrase.out" >"$WORK/paraphrase.summary"
+
+awk -v label="ALIAS" '
+    NR==FNR { expected[FNR] = $1; next }
+    {
+        total++
+        if ($0 ~ /^EXPERT=/) {
+            split($2, r, "=")
+            if (r[2] + 0 == expected[FNR] + 0) correct++
+            else incorrect++
+        } else unknown++
+    }
+    END {
+        printf "%s total=%d correct=%d incorrect=%d unknown=%d false_rejection=%.6f accuracy=%.6f\n",
+            label, total, correct, incorrect, unknown,
+            (total ? unknown / total : 0),
+            (total ? correct / total : 0)
+    }
+' "$WORK/affix_expected.txt" "$WORK/affix.out" >"$WORK/affix.summary"
 
 # Calibration: stream known tasks, bucket accuracy by ROUTER_MARGIN.
 cat "$WORK/known_a.txt" "$WORK/known_b.txt" "$WORK/paired.txt" >"$WORK/known_all.txt"
@@ -243,6 +288,12 @@ awk '$1 == "UNKNOWN" { print }' "$WORK/calibration.raw" >"$WORK/calibration.unkn
                 $3, $5, $11, $13
         }
     ' FS='[ =]' "$WORK/paraphrase.summary"
+    awk '
+        $1 == "ALIAS" {
+            printf "| Alias/imbuhan sah (T15) | %d | %d benar | false rejection = %.6f; accuracy = %.6f |\n",
+                $3, $5, $11, $13
+        }
+    ' FS='[ =]' "$WORK/affix.summary"
     echo
     echo "## Kalibrasi margin (tugas dikenal)"
     echo
@@ -253,7 +304,8 @@ awk '$1 == "UNKNOWN" { print }' "$WORK/calibration.raw" >"$WORK/calibration.unkn
     echo "## Catatan"
     echo
     echo "- Suite memakai 6 expert dan 12 instruksi yang dikenal router; belum ada keluarga expert baru."
-    echo '- Instruksi tak dikenal mencakup imbuhan/sinonim umum (`jumlahkanlah`, `terbesarnya`, `sum`, ...).'
+    echo '- Instruksi tak dikenal: 43 stem (8.600) termasuk sinonim/imbuhan yang tidak didukung (`jumlah`, `sum`, `penjumlahan`, ...).'
+    echo '- Sejak T15 (2026-12-26), 7 imbuhan/alias sah (`jumlahkanlah`, `terbesarnya`, ...; 1.400) diuji di kategori Alias.'
     echo '- Kalibrasi memakai `ROUTER_MARGIN` dari `rb1 stream`; 12.000 tugas satu token + 500 tugas pasangan sinonim yang disepakati.'
     echo '- Angka dihasilkan oleh `scripts/benchmark_v03.sh`; tidak ada angka yang ditulis manual.'
 } > "$OUT"

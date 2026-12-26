@@ -526,6 +526,51 @@ std::set<std::string> features(
     return result;
 }
 
+const std::map<std::string, std::string>& alias_table() {
+    static const std::map<std::string, std::string> table = []() {
+        std::map<std::string, std::string> aliases;
+        std::ifstream input("data/aliases.txt");
+
+        if (!input) {
+            return aliases;
+        }
+
+        std::string line;
+
+        while (std::getline(input, line)) {
+            const auto hash = line.find('#');
+
+            if (hash != std::string::npos) {
+                line = line.substr(0, hash);
+            }
+
+            const auto equals = line.find('=');
+
+            if (equals == std::string::npos) {
+                continue;
+            }
+
+            std::string key = trim(line.substr(0, equals));
+            std::string value = trim(line.substr(equals + 1));
+
+            const auto lower = [](unsigned char c) {
+                return static_cast<char>(std::tolower(c));
+            };
+
+            std::transform(key.begin(), key.end(), key.begin(), lower);
+            std::transform(value.begin(), value.end(), value.begin(), lower);
+
+            if (!key.empty() && !value.empty()) {
+                aliases[key] = value;
+            }
+        }
+
+        return aliases;
+    }();
+
+    return table;
+}
+
 void validate_values(const Values& values) {
     if (values.empty()) {
         throw std::runtime_error(
@@ -1260,19 +1305,19 @@ public:
     Weights scores(
         const std::string& instruction
     ) const {
-        return scores_from_tokens(features(instruction));
+        return scores_from_tokens(token_features(instruction));
     }
 
     Weights scores_loop_of(
         const std::string& instruction
     ) const {
-        return scores_loop(features(instruction));
+        return scores_loop(token_features(instruction));
     }
 
     Weights scores_popcount_of(
         const std::string& instruction
     ) const {
-        return scores_popcount(features(instruction));
+        return scores_popcount(token_features(instruction));
     }
 
     RoutingDecision predict(
@@ -1308,9 +1353,9 @@ private:
         const std::string& instruction,
         bool prefer_popcount
     ) const {
-        const auto tokens = features(instruction);
+        const auto raw_tokens = features(instruction);
 
-        for (const auto& token : tokens) {
+        for (const auto& token : raw_tokens) {
             if (
                 token == "jangan" ||
                 token == "bukan" ||
@@ -1320,6 +1365,8 @@ private:
                 return RoutingDecision{};
             }
         }
+
+        const auto tokens = token_features(instruction);
 
         std::optional<std::size_t> chosen;
 
@@ -1421,7 +1468,7 @@ public:
             );
         }
 
-        const auto tokens = features(instruction);
+        const auto tokens = token_features(instruction);
 
         if (tokens.empty()) {
             throw std::runtime_error(
@@ -2081,6 +2128,107 @@ public:
     }
 
 private:
+    std::string normalize_token(
+        const std::string& token
+    ) const {
+        if (weights_.contains(token)) {
+            return token;
+        }
+
+        const auto& aliases = alias_table();
+        const auto alias = aliases.find(token);
+
+        if (
+            alias != aliases.end() &&
+            weights_.contains(alias->second)
+        ) {
+            return alias->second;
+        }
+
+        static constexpr std::array<std::string_view, 7>
+            PREFIXES = {
+                "me", "men", "meng", "mem", "di", "ber", "pe"
+            };
+
+        static constexpr std::array<std::string_view, 6>
+            SUFFIXES = {
+                "kanlah", "kan", "lah", "nya", "i", "an"
+            };
+
+        std::vector<std::string> bases{token};
+
+        for (std::string_view prefix : PREFIXES) {
+            if (
+                token.size() > prefix.size() + 2 &&
+                token.starts_with(prefix)
+            ) {
+                bases.push_back(token.substr(prefix.size()));
+            }
+        }
+
+        std::set<std::string> candidates;
+
+        for (const auto& base : bases) {
+            if (weights_.contains(base)) {
+                candidates.insert(base);
+            }
+
+            const auto base_alias = aliases.find(base);
+
+            if (
+                base_alias != aliases.end() &&
+                weights_.contains(base_alias->second)
+            ) {
+                candidates.insert(base_alias->second);
+            }
+
+            for (std::string_view suffix : SUFFIXES) {
+                if (
+                    base.size() <= suffix.size() + 2 ||
+                    !base.ends_with(suffix)
+                ) {
+                    continue;
+                }
+
+                const std::string stem = base.substr(
+                    0,
+                    base.size() - suffix.size()
+                );
+
+                if (weights_.contains(stem)) {
+                    candidates.insert(stem);
+                }
+
+                const auto stem_alias = aliases.find(stem);
+
+                if (
+                    stem_alias != aliases.end() &&
+                    weights_.contains(stem_alias->second)
+                ) {
+                    candidates.insert(stem_alias->second);
+                }
+            }
+        }
+
+        if (candidates.size() == 1) {
+            return *candidates.begin();
+        }
+
+        return token;
+    }
+
+    std::set<std::string> token_features(
+        const std::string& instruction
+    ) const {
+        std::set<std::string> result;
+
+        for (const auto& token : features(instruction)) {
+            result.insert(normalize_token(token));
+        }
+
+        return result;
+    }
+
     static constexpr std::size_t MAX_PACKED_WORDS =
         (MAX_FEATURES + 63) / 64;
 

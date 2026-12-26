@@ -1,0 +1,11 @@
+# Tabel alias instruksi RB1 (v0.6)
+# Format: alias = kanonik
+# Alias dipetakan ke fitur kanonik yang sudah ada di model; tidak menambah expert.
+menjumlahkan = jumlahkan
+dijumlahkan = jumlahkan
+tertinggi = terbesar
+terendah = terkecil
+banyak = banyaknya
+range = rentang
+pixel = piksel
+energy = energi
