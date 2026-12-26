@@ -492,6 +492,15 @@
     const s = getSettings();
     if (!s.capyKey || !s.automationId) { log("Isi Capy API key dan automation ID dulu.", "err"); return; }
     try {
+      const a = await api(`${CAPY}/automations/${encodeURIComponent(s.automationId)}`, { headers: capyHeaders() }, "Capy automation");
+      const targetThread = a.singleJamId || s.threadId;
+      if (targetThread) {
+        const t = await api(`${CAPY}/threads/${encodeURIComponent(targetThread)}`, { headers: capyHeaders() }, "Capy thread");
+        if (t.status === "working" || t.status === "waiting") {
+          log(`Thread ${targetThread} masih ${t.status}; tunggu idle sebelum trigger automation.`, "err");
+          return;
+        }
+      }
       const r = await api(`${CAPY}/automations/${encodeURIComponent(s.automationId)}/trigger`, {
         method: "POST", headers: capyHeaders(), body: JSON.stringify({ requestId: uuid() }),
       }, "Capy automation");
