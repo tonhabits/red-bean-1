@@ -201,8 +201,17 @@ expect_error "RB1W1 token terpotong" 'Truncated RB1W1 token' "$RB1" rbn "$TMP/tr
 head -c 32 "$VAULT" >"$TMP/vault_trunc_header.rbn"
 expect_error "RBN3CORE header terpotong" 'Truncated RBN3CORE header' "$RB1" rbn "$TMP/vault_trunc_header.rbn"
 
-head -c 100 "$VAULT" >"$TMP/vault_trunc_block.rbn"
-expect_error "RBN3CORE blok terpotong" 'Truncated RBN3CORE block' "$RB1" rbn "$TMP/vault_trunc_block.rbn"
+head -c 100 "$VAULT" >"$TMP/vault_trunc_count.rbn"
+expect_error "RBN3CORE jumlah blok terpotong" 'Invalid RBN3CORE block count' "$RB1" rbn "$TMP/vault_trunc_count.rbn"
+
+head -c 196 "$VAULT" >"$TMP/vault_trunc_trailer.rbn"
+printf '\001' | dd of="$TMP/vault_trunc_trailer.rbn" bs=1 seek=24 conv=notrunc status=none
+expect_error "RBN3CORE trailer terpotong" 'Truncated RBN3CORE trailer' "$RB1" rbn "$TMP/vault_trunc_trailer.rbn"
+
+head -c 196 "$VAULT" >"$TMP/vault_trunc_payload.rbn"
+printf '\001' | dd of="$TMP/vault_trunc_payload.rbn" bs=1 seek=24 conv=notrunc status=none
+printf '\144' | dd of="$TMP/vault_trunc_payload.rbn" bs=1 seek=76 conv=notrunc status=none
+expect_error "RBN3CORE payload terpotong" 'Truncated RBN3CORE payload' "$RB1" rbn "$TMP/vault_trunc_payload.rbn"
 
 cp "$VAULT" "$TMP/vault_bad_version.rbn"
 printf '\002' | dd of="$TMP/vault_bad_version.rbn" bs=1 seek=8 conv=notrunc status=none
