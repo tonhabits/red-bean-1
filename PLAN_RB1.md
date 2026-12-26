@@ -20,6 +20,7 @@ Aturan (dibaca CI dan agen):
 - [x] T10 (auto) M7: profil `RB1W1` (1-bit) native: `pack`/`unpack`/`ask`/`eval`
 - [x] T11 (agent) M7: parser RBN terpadu (`RbnReader` untuk `RB1_ROUTER_LAB_V1`, `RB1W1`, `RBN3CORE`; parser blok tantangan/prompt; fuzz test)
 - [x] T12 (agent) M7: skor popcount native + sintesis LUT6 (bitmask + `std::popcount`; `rb1 bench`, `rb1 lut`)
+- [ ] T13 (agent) M8: `rb1 serve` — server HTTP OpenAI-compatible minimal (`/health`, `/v1/models`, `/v1/chat/completions`) memakai router yang ada; tes `tests/accept/T13.sh`
 
 ## Rincian tugas agen
 
@@ -42,6 +43,9 @@ dan `RBN3CORE` (vault biner berantai SHA-256 + CRC-64/XZ) dengan manifest profil
 tantangan/prompt bertipe (token instruksi, deret integer, baris gambar PBM, label expert opsional);
 perintah `rb1 rbn`/`rb1 inspect`, `rb1 parse`, `rb1 fuzz`; tes penerimaan `tests/accept/T11.sh`
 (round-trip, input rusak, fuzz deterministik).
+
+### T13 Server OpenAI-compatible minimal
+Implementasi `rb1 serve [--port N]` dengan socket C++20 stdlib tanpa dependensi eksternal; bind `127.0.0.1` secara default. Endpoint: `GET /health`, `GET /v1/models` (model `rb1`), `POST /v1/chat/completions` (JSON OpenAI-compatible: ambil pesan user terakhir, jalankan router/ask yang ada, kembalikan `choices[0].message.content` dan `finish_reason`). Request tidak valid dijawab 400 JSON; server tidak boleh crash. Tes `tests/accept/T13.sh` menjalankan server di port acak, memanggil endpoint dengan curl, memeriksa respons, lalu mematikan server. Tidak mengubah format `RB1W1` dan tidak menambah expert.
 
 ### T12 Skor popcount native + sintesis LUT6
 Di `Router`, bangun indeks bit dari bobot ±1 (maksimum satu +1 dan satu −1 per fitur): skor tiap
