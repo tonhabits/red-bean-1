@@ -1,6 +1,8 @@
 name: instabox-wake
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "50 1-22/3 * * *"
   workflow_dispatch:
