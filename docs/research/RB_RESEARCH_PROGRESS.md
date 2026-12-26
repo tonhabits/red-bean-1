@@ -79,7 +79,7 @@ Terakhir diperbarui: **2026-12-26** (RB1 T11 parser RBN terpadu: `RbnReader` tig
 
 ### RB-FIND-000013 — Parser RBN terpadu + parser tantangan + fuzz (T11)
 
-- **Status:** `TESTED` — `RbnReader` membaca `RB1_ROUTER_LAB_V1` (teks), `RB1W1` (biner 1-bit), dan `RBN3CORE` (vault berantai SHA-256 + CRC-64/XZ) dengan manifest `PROFILE`/`VERSION`/`SECTIONS`/`VALID`; fixture RBN3CORE 370 B (2 blok, tip `a5c461b68359a8b317aabf7c2797b8bfb06bcb5c173960351c2844bb279b9f0d`) lolos verifikasi silang RB3 + Node; parser blok tantangan/prompt bertipe (`rb1 parse`, `rb1 stream`); fuzz deterministik 13.079 mutasi tanpa crash; `verify.sh` lulus di Instabox `tesoci`; biner Linux 163.104 B (+48.064 B)
+- **Status:** `TESTED` — `RbnReader` membaca `RB1_ROUTER_LAB_V1` (teks), `RB1W1` (biner 1-bit), dan `RBN3CORE` (vault berantai SHA-256 + CRC-64/XZ) dengan manifest `PROFILE`/`VERSION`/`SECTIONS`/`VALID`; fixture RBN3CORE 370 B (2 blok, tip `a5c461b68359a8b317aabf7c2797b8bfb06bcb5c173960351c2844bb279b9f0d`) lolos verifikasi silang RB3 + Node; parser blok tantangan/prompt bertipe (`rb1 parse`, `rb1 stream`); fuzz deterministik 13.079 mutasi tanpa crash; `verify.sh` lulus di Instabox `tesoci`; benchmark v0.2 tidak berubah (12.000/12.000 benar, 0 false acceptance, 1.200/1.200 parafrase); biner Linux 163.104 B (+48.064 B)
 - **Bukti:** commit `5ee8c5b`, `63344ca`; `tests/accept/T11.sh`; `tests/accept/rbn3core_sample.rbn`; `reports/RBN_PARSER_V1.md`
 - **Batas:** `RB1W1`/teks belum ber-checksum; RBN3CORE baru divalidasi/diringkas, belum dieksekusi; fuzz ≤ 4.096 B
 

@@ -40,6 +40,7 @@
 | `rb1 unpack` + `cmp` | identik byte-per-byte dengan `upgraded.rbn` |
 | `rb1 pack` ulang + `cmp` | identik byte-per-byte (idempoten) |
 | `rb1 eval upgraded.rbn1 data/upgrade_validation.txt` | `TOTAL=11 CORRECT=11 INCORRECT=0 UNKNOWN=0 ACCURACY=1 COVERAGE=1` |
+| `bash scripts/benchmark.sh` (regression, output ke `/tmp`) | 12.000/12.000 benar; 0 false acceptance (unknown/negasi/campuran); 1.200/1.200 parafrase benar |
 
 ### Fixture `RBN3CORE`
 
