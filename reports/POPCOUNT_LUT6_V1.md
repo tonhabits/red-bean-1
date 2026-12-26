@@ -3,7 +3,7 @@
 - Waktu (UTC): 2026-12-26T06:46Z
 - Sistem: Instabox `tesoci`, Linux x86_64 (AMD EPYC, 4 vCPU), g++ 14.2.0, CMake 3.31.6
 - Commit kode: `e3750ed` … `cc57011` (merge `460b25b`)
-- Berkas: `src/main.cpp`, `tests/accept/T12.sh`, `PLAN_RB1.md`
+- Berkas: `src/main.cpp`, `tests/accept/T12.sh`
 
 ## 1. Perubahan
 

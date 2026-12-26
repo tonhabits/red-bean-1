@@ -7,14 +7,14 @@ Terakhir diperbarui: **2026-12-26** (RB1 T12 popcount/LUT6 + benchmark sintetis 
 
 | Generasi | Nama | Pertanyaan riset utama | Status | Bukti / artefak | Repo | Langkah berikutnya |
 |---|---|---|---|---|---|---|
-| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.3 + T10–T12 — Level 1** (routing + RBN + 28.800 tugas sintetis + parser RBN terpadu + skor popcount/LUT6) | `PLAN_RB1.md` T01–T12 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V03.md`; `reports/RBN_PARSER_V1.md`; `reports/POPCOUNT_LUT6_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; 12.000/12.000 dikenal; 10.000 tak dikenal + 2.400 negasi + 2.000 campuran → 0 diterima; kalibrasi margin 1 (12.000) & 2 (500) accuracy 1,0; `RbnReader` tiga profil; fuzz 13.079 mutasi; LUT6-ROM 192/6 LUT; popcount identik tetapi tidak lebih cepat pada query jarang; biner Linux 181.728 B | `tonhabits/red-bean-1` | **`rb1 serve`** (server OpenAI-compatible minimal); 10+ expert menunggu keputusan format `RB1W1` |
+| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.3 + T10–T12 — Level 1** (routing + RBN + 28.800 tugas sintetis + parser RBN terpadu + skor popcount/LUT6) | T01–T12 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V03.md`; `reports/RBN_PARSER_V1.md`; `reports/POPCOUNT_LUT6_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; 12.000/12.000 dikenal; 10.000 tak dikenal + 2.400 negasi + 2.000 campuran → 0 diterima; kalibrasi margin 1 (12.000) & 2 (500) accuracy 1,0; `RbnReader` tiga profil; fuzz 13.079 mutasi; LUT6-ROM 192/6 LUT; popcount identik tetapi tidak lebih cepat pada query jarang; biner Linux 181.728 B | `tonhabits/red-bean-1` | **`rb1 serve`** (server OpenAI-compatible minimal); 10+ expert menunggu keputusan format `RB1W1` |
 | **RB2** | The Composer | Bagaimana kemampuan sederhana disusun menjadi kemampuan kompleks? | **Belum dimulai** | — | — | RPL/CoRE, komposisi operasi, skill crystallization |
 | **RB3** | The Sovereign / **Hullian** | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji; hipotesis MDCI belum diuji** | 7/7 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI; RB1 T11 kini dapat membaca/memverifikasi manifest `RBN3CORE` (belum eksekusi pengetahuan) | `tonhabits/red-bean-3` @ `aec16bb` | retrieval/indeks, planner, pengukuran RSS/latensi/akurasi, interoperabilitas eksekusi dengan RB1 |
 | **RB4** | The Architect / **Ataris** | Bagaimana sistem menemukan dan menguji strategi yang lebih baik? | **Konsep** (comparement §19–24) | — | — | setelah RB3 punya bukti empiris; target: MirrorCode-like ≥90%, kernel speedup ≥4×, discovery per Wh/$ 100×, persistent reasoning 10.000+ langkah |
 | **RB5** | The Ecosystem / **Ofcomosin** | Ekosistem kecerdasan modular, efisien, independen | **Konsep** (comparement §25–29) | — | — | setelah RB4 |
 | **RB6+** | The Frontier | Ditentukan hasil riset sebelumnya | **Gagasan** | — | — | — |
 
-## 2. Log milestone RB1 (`PLAN_RB1.md`)
+## 2. Log milestone RB1
 
 | ID | Jenis | Milestone | Status | Bukti |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ Terakhir diperbarui: **2026-12-26** (RB1 T12 popcount/LUT6 + benchmark sintetis 
 ### RB-FIND-000012 — Profil RB1W1 native di engine C++20 (T10)
 
 - **Status:** `TESTED` — `rb1 pack`/`unpack`/`inspect`/`ask`/`eval` untuk `.rbn1`; base 248→75 B, upgraded 383→113 B; round-trip byte-identik; 8/8 probe identik; kompatibel byte-identik dengan prototipe Node; input rusak ditolak; `verify.sh` menguji di CI
-- **Bukti:** `src/main.cpp`, `scripts/verify.sh`, `PLAN_RB1.md` T10, `reports/ULTRALIGHT_WEIGHTS_V1.md`
+- **Bukti:** `src/main.cpp`, `scripts/verify.sh`, T10, `reports/ULTRALIGHT_WEIGHTS_V1.md`
 
 ### RB-FIND-000013 — Parser RBN terpadu + parser tantangan + fuzz (T11)
 
@@ -151,7 +151,7 @@ batas request, dan tes lokal/CI; ekspansi 10+ keluarga expert ditunda sampai kep
 `RB1W1` (indeks expert 3 bit).
 Alasan: benchmark v0.3 sudah menjalankan 28.800 tantangan dengan 6 expert dan hasil sempurna
 (12.000 dikenal benar, 0 false acceptance, kalibrasi margin 1/2 akurasi 1,0), sehingga gate
-kuantitas benchmark v0.3 tercapai tanpa expert baru; sisa pekerjaan sprint `RB_RESEARCH_NEEDS.md`
+kuantitas benchmark v0.3 tercapai tanpa expert baru; sisa pekerjaan
 adalah antarmuka HTTP/OpenAI-compatible dan fitur bahasa.
 Risiko: sedang — server C++20 stdlib (socket POSIX/Winsock) menambah kode & permukaan I/O;
 perlu tes lokal/CI; tidak mengubah format model.

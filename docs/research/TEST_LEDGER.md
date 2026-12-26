@@ -19,7 +19,7 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `ff73b0c` | 2026-12-23 | docs(rb1): tambah docs/research, artefak rilis v0.1.0, dan tabel progres lintas generasi |
 | `e6fb68c` | 2026-12-23 | docs: add Apache-2.0 LICENSE |
 | `4dd2486` | 2026-12-23 | feat(rb1): benchmark sintetis v0.2 (16.400 tugas) dan update docs riset |
-| `5dcbbf1` | 2026-12-23 | docs(research): tambah catatan LLM MoE terkini, kebutuhan riset, dan rencana sprint 5 jam |
+| `5dcbbf1` | 2026-12-23 | docs(research): tambah catatan LLM MoE terkini dan kebutuhan riset |
 | `7bec5f2` | 2026-12-23 | docs(research): tambah hipotesis Engine-Substrate Decoupling dan rancangan Substrate Scaling |
 | `2920884` | 2026-12-25 | feat(research): packing bobot 1-bit (RB1W1), Substrate Scaling v0, dan docs GPT-Ada covering |
 | `8dcabdb` | 2026-12-25 | docs(research): ledger lengkap, audit klaim, referensi sub-ternary, protokol persistensi, dan popcount bench |
@@ -59,7 +59,7 @@ PR #1 (T11) dan PR #2 (T12) di-merge owner ke `main` (merge `3c202c0` dan `460b2
 verifikasi T12 dijalankan di Instabox `tesoci` dengan
 `bash scripts/verify.sh` → `LULUS T07`, `LULUS T08`, `LULUS T11`, `LULUS T12`, `VERIFIKASI LULUS`.
 
-## 3. Task T01–T12 (`PLAN_RB1.md`)
+## 3. Task T01–T12
 
 | ID | Jenis | Isi | Status | Bukti |
 |---|---|---|---|---|
@@ -398,7 +398,7 @@ ini (12 fitur, 1–2 token query); jalur adaptif mempertahankan loop untuk query
 ### Berikutnya
 
 Berikutnya: **benchmark v0.3** (10.000+ tantangan, 10+ keluarga expert, kalibrasi margin) —
-lihat `RB_RESEARCH_NEEDS.md` §2 baris 3:00–4:00.
+lihat `reports/BENCHMARK_V03.md`.
 Alasan: T11 dan T12 selesai; suite benchmark masih 6 expert dan 12 instruksi, sementara gate
 promosi RB1 → RB2 mensyaratkan benchmark 10.000+ dan generalisasi lebih luas. T12 juga
 menunjukkan bottleneck ada di tokenisasi/fitur (≈ 50–60 ns/panggilan vs 11–20 ns core), bukan

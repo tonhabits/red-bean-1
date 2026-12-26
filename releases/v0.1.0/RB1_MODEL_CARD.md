@@ -5,7 +5,7 @@
 - **Model:** Red Bean 1 (RB1) — The Seed
 - **Version:** 0.1.0
 - **Architecture:** Multiclass perceptron router (integer weights, unigram token features) + 6 deterministic arithmetic experts (SUM, MIN, MAX, COUNT, RANGE, SQUARE_SUM)
-- **Release Date:** 2026-12-23 (research artifact; not yet a published GitHub Release)
+- **Release Date:** 2026-12-23 (research artifact; published as GitHub Release v0.1.0)
 - **Source Commit:** `26747be` — `github.com/tonhabits/red-bean-1`
 - **RBN Profile:** `RB1_ROUTER_LAB_V1` (plain text, LF line endings, no checksum/signature)
 - **License:** Apache-2.0 (see `LICENSE`)

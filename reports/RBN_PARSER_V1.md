@@ -3,7 +3,7 @@
 - Waktu (UTC): 2026-12-26T05:31:54Z
 - Sistem: Instabox `tesoci`, Linux x86_64, g++ 14.2.0, CMake 3.31.6
 - Commit kode: `5ee8c5b` (+ perbaikan tes `63344ca`)
-- Berkas: `src/main.cpp`, `tests/accept/T11.sh`, `tests/accept/rbn3core_sample.rbn`, `PLAN_RB1.md`
+- Berkas: `src/main.cpp`, `tests/accept/T11.sh`, `tests/accept/rbn3core_sample.rbn`
 
 ## Ringkasan perubahan
 

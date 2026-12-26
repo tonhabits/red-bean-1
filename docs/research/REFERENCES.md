@@ -8,9 +8,8 @@ metodologi, dan lisensi sebelum dikutip dalam publikasi formal.
 
 | Dokumen | Keterangan |
 |---|---|
-| `source/masterprompt.md` | Spesifikasi asal RB1 (identik dengan `MASTER_PROMPT.md`) |
+| `source/masterprompt.md` | Spesifikasi asal RB1 |
 | `source/comparement.md` | *RB-MASTER-RESEARCH-001* rev 1.0.0 — laporan riset induk RB1 → RB5+ |
-| `PLAN_RB1.md` | Rencana tugas M2–M6 RB1 |
 | `reports/RB1_REPORT.md` | Laporan empiris RB1 v0.1.0 (dihasilkan `scripts/report.sh` di CI) |
 | `docs/research/RB_RESEARCH_PROGRESS.md` | Tabel progres riset lintas generasi |
 | `docs/research/BENCHMARK_ANALYSIS.md` | Analisis benchmark terkini |

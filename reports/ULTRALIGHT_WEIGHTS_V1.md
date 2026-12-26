@@ -4,7 +4,7 @@
 - Sistem: Windows x64 (MINGW64_NT-10.0-22621), MSVC 19.51, Release
 - Perubahan: `src/main.cpp` (deteksi profil `RB1W1` di `Router::load`, `save_packed`, `load_packed`,
   perintah `rb1 pack` / `rb1 unpack`, `inspect` menampilkan `PROFILE=RB1W1`), `scripts/verify.sh`
-  (gerbang baru), `PLAN_RB1.md` (T10).
+  (gerbang baru), T10.
 
 ## Hasil
 

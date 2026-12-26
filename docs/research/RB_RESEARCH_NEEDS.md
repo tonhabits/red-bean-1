@@ -1,11 +1,10 @@
-# Kebutuhan Riset Red Bean & Rencana Sprint 5 Jam
+# Kebutuhan Riset Red Bean
 
 Disusun: **2026-12-23/24 (UTC)** · Basis: [`MOE_LLM_LANDSCAPE_2026.md`](MOE_LLM_LANDSCAPE_2026.md),
 [`BENCHMARK_ANALYSIS.md`](BENCHMARK_ANALYSIS.md), [`RB_RESEARCH_PROGRESS.md`](RB_RESEARCH_PROGRESS.md).
 
-Dokumen ini menjawab dua hal: (1) apa yang akan dikerjakan jika tersedia **≥5 jam penuh** untuk
-melanjutkan Red Bean, dan (2) daftar kebutuhan riset "base ultra" agar Red Bean bergerak dari
-router 6 expert menuju kapabilitas yang diukur benchmark kelas LLM MoE (termasuk Artificial Analysis).
+Dokumen ini memetakan kebutuhan riset "base ultra" agar Red Bean bergerak dari router 6 expert
+menuju kapabilitas yang diukur benchmark kelas LLM MoE (termasuk Artificial Analysis).
 
 ---
 
@@ -29,29 +28,7 @@ diperlukan generasi bahasa, tool calling, konteks panjang, dan multimodal — se
 
 ---
 
-## 2. Jika diberi 5 jam penuh — rencana sprint (usulan untuk besok)
-
-Prinsip: satu increment yang bisa diverifikasi, di-push, dan diukur; tidak mengejar skor AA palsu.
-
-| Waktu | Pekerjaan | Deliverable | Verifikasi |
-|---|---|---|---|
-| 0:00–0:30 | **Baseline & guardrail**: tarik `main`, jalankan `verify.sh` + `benchmark.sh`, catat commit & metrik | log baseline | CI + lokal |
-| 0:30–2:00 | **Server OpenAI-compatible `rb1 serve`** (C++20 stdlib saja: socket POSIX/Winsock): `GET /v1/models`, `POST /v1/chat/completions` (non-stream + SSE), `GET /health`; API key opsional (`--api-key`); memetakan pesan chat → instruksi + deret angka → hasil deterministik / `UNKNOWN`; batas request | `src/main.cpp` + `tests/accept/T10.sh` + `docs/openai-compatible.md` | tes lokal + CI; `curl` contoh di README |
-| 2:00–3:00 | **Fitur bahasa v0.6**: normalisasi imbuhan Indonesia (`-kan`, `-lah`, `-nya`, `-i`), tabel alias di `data/aliases.txt`, fitur n-gram; tes T11 | `src/main.cpp` + `data/aliases.txt` + `tests/accept/T11.sh` | benchmark v0.2 + set parafrase baru |
-| 3:00–4:00 | **Benchmark v0.3**: 10.000+ tantangan tak dikenal, 10+ keluarga expert (tambah PRODUCT, MEAN, MEDIAN, GCD, LCM, dll.), kalibrasi confidence (reliability curve, selective accuracy vs margin), false acceptance/rejection | `scripts/benchmark.sh` v2 + `reports/BENCHMARK_V03.md` | angka nyata, tanpa prediksi |
-| 4:00–4:45 | **Rilis v0.2.0**: model card, laporan, update docs riset, tag `v0.2.0`, GitHub Release (source + bobot + docs) | release + docs | CI hijau, checksum |
-| 4:45–5:00 | **Review & handover**: update tabel progres, catat kegagalan, rencana berikutnya | commit docs | review manual |
-
-**Eksperimen tambahan (jika waktu cukup / geser ke sesi berikutnya): Substrate Scaling v0** — engine
-dibekukan, substrat RBN diperbesar (alias/instruksi di RB1 atau fakta/aturan Horn di RB3), ukur kurva
-kemampuan vs ukuran substrat. Rancangan lengkap di [`ENGINE_SUBSTRATE_DECOUPLING.md`](ENGINE_SUBSTRATE_DECOUPLING.md) §3.3–3.4.
-
-**Yang sengaja TIDAK dikerjakan dalam 5 jam:** training LLM skala besar, multimodal penuh, menulis ulang
-RB2/RB3, atau mengejar skor Artificial Analysis — semuanya butuh gate bukti dan waktu lebih panjang.
-
----
-
-## 3. Kebutuhan riset "base ultra" (peta jalan kapabilitas)
+## 2. Kebutuhan riset "base ultra" (peta jalan kapabilitas)
 
 ### A. Bobot sistematis paling minimalis (weights)
 
@@ -110,7 +87,7 @@ RB2/RB3, atau mengejar skor Artificial Analysis — semuanya butuh gate bukti da
 
 ---
 
-## 4. Perkiraan tahap (berbasis gate bukti, bukan janji kalender)
+## 3. Perkiraan tahap (berbasis gate bukti, bukan janji kalender)
 
 | Tahap | Isi utama | Perkiraan usaha | Gate |
 |---|---|---|---|
@@ -131,6 +108,6 @@ RB2/RB3, atau mengejar skor Artificial Analysis — semuanya butuh gate bukti da
 
 ---
 
-## 5. Sumber
+## 4. Sumber
 
 Lihat [`MOE_LLM_LANDSCAPE_2026.md`](MOE_LLM_LANDSCAPE_2026.md) §4 dan [`REFERENCES.md`](REFERENCES.md).

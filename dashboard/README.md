@@ -28,4 +28,4 @@ Dashboard statis satu file (`index.html`) untuk:
 - `instabox-control.yml` memakai `instabox` CLI di runner GitHub; `exec` menjalankan shell string di machine Instabox.
 - Workflow dispatch hanya bekerja jika file workflow ada di branch `main`.
 - Capy API dan GitHub API mengizinkan CORS dari browser; Instabox API tidak, karena itu ada proxy workflow.
-- Untuk loop otonom, lihat `docs/research/AUTONOMOUS_LOOP.md` dan `docs/research/INSTABOX_AUTONOMY.md`.
+- Protokol loop dan setup operasional disimpan di Drive proyek (`project-red-bean-1/ops/`).

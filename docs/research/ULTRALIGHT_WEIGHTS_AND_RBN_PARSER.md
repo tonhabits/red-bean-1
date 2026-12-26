@@ -97,7 +97,7 @@ query jarang (0,45× pada kernel; core 27–43 ns vs loop 11–20 ns) — lihat
 
 ---
 
-## 5. Rencana riset berikutnya (kandidat sprint)
+## 5. Rencana riset berikutnya (kandidat berikutnya)
 
 1. **T10 — Profil `RB1W1` native di `rb1`:** `load`/`save`/`inspect`/`ask` untuk `.rbn1`, skor
    berbasis popcount, tes round-trip + probe; target: model 113 B terbaca tanpa konversi.

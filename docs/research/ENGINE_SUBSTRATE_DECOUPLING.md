@@ -111,7 +111,7 @@ expert), ukur kurva kemampuan:
 
 **Bisa, bertahap — jangan diklaim sudah jadi.**
 
-- **Besok (dalam sprint 5 jam):** tambahkan **Substrate Scaling v0** (30–45 menit):
+- **Langkah awal:** tambahkan **Substrate Scaling v0** (30–45 menit):
   - RB1: engine tetap, tambah alias/instruksi di substrat (mis. 10 → 100 → 1.000 → 10.000 alias) dan
     ukur akurasi/coverage vs ukuran `.rbn`; atau
   - RB3: engine `redbean` tetap, tambah fakta/aturan Horn di vault (10 → 100 → 1.000 → 10.000) dan ukur

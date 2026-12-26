@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Gerbang verifikasi RB1. Dipakai CI dan bisa dijalankan manual.
-# Pemakaian: bash scripts/verify.sh [ID_TUGAS_AGEN]
+# Pemakaian: bash scripts/verify.sh [ID_TES]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TASK="${1:-}"
@@ -61,11 +61,14 @@ if [[ $rc -ne 2 || -e "$M/rejected.rbn" ]]; then
 fi
 
 echo "== tes penerimaan"
-ids=$(sed -nE 's/^- \[x\] (T[0-9]+) \(agent\).*/\1/p' PLAN_RB1.md)
-for id in $ids $TASK; do
-    if [[ -f tests/accept/$id.sh ]]; then
-        bash "tests/accept/$id.sh" "$RB1" "$M/upgraded.rbn"
-        echo "LULUS $id"
-    fi
+if [[ -n "$TASK" ]]; then
+    tests=("tests/accept/$TASK.sh")
+else
+    tests=(tests/accept/T*.sh)
+fi
+for test in "${tests[@]}"; do
+    id=$(basename "$test" .sh)
+    bash "$test" "$RB1" "$M/upgraded.rbn"
+    echo "LULUS $id"
 done
 echo "VERIFIKASI LULUS"
