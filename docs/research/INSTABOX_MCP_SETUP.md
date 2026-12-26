@@ -20,6 +20,34 @@ Status: **DRAFT** — 2026-12-26.
    - Key: `instabox` → tool menjadi `instabox__list_machines`, `instabox__exec`, dst.
    - Simpan, lalu **Test connection**.
 
+## API key vs SSH token
+
+- **API key (`ibk_...`)** — dibuat di dashboard → **API keys** (atau `instabox keys create`). Ini kredensial yang dipakai **MCP, REST API, CLI, dan GitHub Actions**. Key milik satu workspace (personal/team) dan punya scope; key tidak bisa membuat key lain (hanya sign-in yang bisa).
+- **SSH token (`ibssh_...`)** — dibuat di machine → **Connect → SSH tokens** (atau `instabox ssh-token <machine>`). Bentuknya satu baris `ssh ibssh_...@<host>`; default berlaku 7 hari, bisa diatur sampai 30 hari atau `never`. Fungsinya untuk shell/IDE manual tanpa CLI. Ini **bukan** key untuk MCP/API.
+- **Machine identity** — JWT bertanda tangan yang ditambahkan proxy ke request machine → service Anda; bukan untuk MCP.
+
+Jadi halaman **API keys** yang Anda buka sudah benar; yang dibutuhkan MCP adalah API key, bukan SSH token. API key juga diterima CLI/SSH, tetapi SSH token satu baris adalah kredensial terpisah untuk koneksi manual.
+
+## Full access vs Restricted
+
+**Full access tidak diperlukan.** Pilih **Restricted** dengan scope berikut:
+
+| Scope | Untuk apa | Perlu? |
+|---|---|---|
+| `machines:read` | list/get machine, usage | ya (default) |
+| `machines:write` | create/start/stop/pause/resume/exec/files/SSH | ya untuk MCP & workflow |
+| `machines:delete` | hapus machine | hanya jika perlu |
+| `images:read` | list snapshot | ya jika ingin snapshot |
+| `images:write` | save snapshot | ya jika ingin snapshot |
+| `images:delete` | hapus snapshot | hanya jika perlu |
+| `workspace:admin` | member/invite/Secrets workspace | tidak perlu untuk MCP |
+
+Catatan:
+- `machines:write` sudah mencakup read; `images:write`/`images:delete` mencakup read.
+- Key terikat ke **workspace yang dipilih di sidebar**. Pastikan workspace itu yang berisi machine `rb1`; key workspace lain tidak bisa melihat machine tersebut.
+- Untuk GitHub Actions secret cukup `machines:read` + `machines:write` (tambah `images:read`/`images:write` jika workflow nanti memakai snapshot).
+- **Expires**: pilih 90 hari atau 1 tahun. Jika expired, MCP akan error `expired_key` dan perlu key baru.
+
 ## Yang boleh dikirim ke chat / saya
 - Konfirmasi "MCP server sudah ditambahkan".
 - Nama key/label (mis. `capy-mcp`), scope yang dipilih, nama workspace/org.
