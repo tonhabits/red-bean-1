@@ -1,4 +1,4 @@
-# Ledger Lengkap Task & Data Uji — RB1 (23–25 Des 2026)
+# Ledger Lengkap Task & Data Uji — RB1 (23–26 Des 2026)
 
 Dokumen ini mencatat **setiap task, commit, run CI, perintah, dan angka hasil pengujian** tanpa
 diringkas. Semua angka berasal dari keluaran nyata (CI Linux, build lokal Windows MSVC 19.51,
@@ -24,6 +24,8 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `2920884` | 2026-12-25 | feat(research): packing bobot 1-bit (RB1W1), Substrate Scaling v0, dan docs GPT-Ada covering |
 | `8dcabdb` | 2026-12-25 | docs(research): ledger lengkap, audit klaim, referensi sub-ternary, protokol persistensi, dan popcount bench |
 | `bc595c6` | 2026-12-25 | feat(rb1): profil RB1W1 (1-bit) native di engine C++20 + gerbang verify |
+| `5ee8c5b` | 2026-12-26 | feat(rb1): T11 parser RBN terpadu (RbnReader, challenge parser, fuzz) |
+| `63344ca` | 2026-12-26 | test(rb1): perbaiki ekspektasi truncation RBN3CORE di T11 |
 
 ## 2. Daftar run CI (GitHub Actions `autonomous-rb1`)
 
@@ -42,7 +44,11 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `51813409213` | `bc595c6` | push | success — `== profil RB1W1 (1-bit)`, `PACKED=`, `PROFILE=RB1W1`, `UNPACKED=`, `VERIFIKASI LULUS` |
 | `51415361107`, `51483756820`, `51568035736`, `51648447272`, `51701861513`, `51773284254` | `7bec5f2` | schedule | success (6 run terjadwal) |
 
-## 3. Task T01–T09 (`PLAN_RB1.md`)
+Catatan 2026-12-26: branch kerja `loop/t11-rbn-parser` belum memicu workflow `autonomous-rb1`
+(trigger push hanya `main`); verifikasi T11 dijalankan di Instabox `tesoci` dengan
+`bash scripts/verify.sh` → `LULUS T07`, `LULUS T08`, `LULUS T11`, `VERIFIKASI LULUS`.
+
+## 3. Task T01–T11 (`PLAN_RB1.md`)
 
 | ID | Jenis | Isi | Status | Bukti |
 |---|---|---|---|---|
@@ -55,6 +61,8 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | T07 | agent | M5: instruksi bernegasi ditolak | ✅ | commit `bad7093`; `tests/accept/T07.sh` lulus |
 | T08 | agent | M5: instruksi campuran ditolak | ✅ | commit `afdc2ed`; `tests/accept/T08.sh` lulus |
 | T09 | auto | M6: `reports/RB1_REPORT.md` dan handover | ✅ | commit `21aba08` (publish CI) |
+| T10 | auto | M7: profil `RB1W1` (1-bit) native | ✅ | commit `bc595c6`; CI `51813409213` |
+| T11 | agent | M7: parser RBN terpadu (`RbnReader`, parser tantangan/prompt, fuzz) | ✅ | commit `5ee8c5b`, `63344ca`; `tests/accept/T11.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci` |
 
 ### 3.1 Implementasi T07 (`bad7093`)
 
@@ -211,7 +219,97 @@ Engine tetap 111.104 B; substrat RBN diperbesar dengan alias instruksi (validasi
 - Input rusak: `trunc.rbn1` → `RB1 ERROR: Truncated RB1W1 token`; expert count 5 → `RB1 ERROR: Unsupported RB1W1 expert count`.
 - CI Linux: `verify.sh` menjalankan bagian `== profil RB1W1 (1-bit)` dan lulus (`VERIFIKASI LULUS`).
 
-## 10. Insiden & catatan
+## 10. T11 — Parser RBN terpadu (2026-12-26)
+
+Implementasi di `src/main.cpp` (commit `5ee8c5b`, perbaikan tes `63344ca`), tes penerimaan
+`tests/accept/T11.sh`, fixture `tests/accept/rbn3core_sample.rbn` (370 B), laporan
+`reports/RBN_PARSER_V1.md`. Diverifikasi di Instabox `tesoci` (Linux x86_64, g++ 14.2.0,
+CMake 3.31.6).
+
+### 10.1 Cakupan
+
+- `RbnReader` terpadu untuk `RB1_ROUTER_LAB_V1` (teks), `RB1W1` (biner 1-bit), dan `RBN3CORE`
+  (vault biner berantai SHA-256 + CRC-64/XZ); manifest profil via `rb1 rbn`/`rb1 inspect`.
+- Parser blok tantangan/prompt bertipe: `ChallengeRecord` (token instruksi, deret integer,
+  baris gambar PBM, expected, label expert opsional `SUM`/`EXPERT=SUM`) dan `PromptRecord`;
+  `rb1 parse <dataset.txt>`; `rb1 stream` memakai parser prompt yang sama.
+- Fuzz deterministik in-process `rb1 fuzz <file>`: truncation, bit-flip 8 bit per byte,
+  insert/delete byte; input ≤ 4.096 byte.
+- Validasi `RBN3CORE`: header 64 B, metadata blok 84 B, trailer 48 B (`CRC64` + `block_hash` +
+  `ENDBLOCK`), rantai `prev_block_hash`, SHA-256 payload, CRC-64/XZ payload, batas byte 32 MiB.
+
+### 10.2 Hasil verifikasi
+
+| Uji | Hasil |
+|---|---|
+| `bash scripts/verify.sh` | `LULUS T07`, `LULUS T08`, `LULUS T11`, `VERIFIKASI LULUS` |
+| `ctest` (`rb1_selftest`) | `100% tests passed, 0 tests failed out of 1` |
+| Ukuran biner `build/rb1` | **163.104 byte** (sebelum T11: 115.040 byte; +48.064 byte) |
+| Baris peringatan kompilasi | 0 |
+| `rb1 rbn base.rbn` | `PROFILE=RB1_ROUTER_LAB_V1`, `FEATURES=7`, `NONZERO_WEIGHTS=14`, `VALID=1` |
+| `rb1 rbn base.rbn1` | `PROFILE=RB1W1`, `FEATURES=7`, `NONZERO_WEIGHTS=14`, `VALID=1` |
+| `rb1 rbn upgraded.rbn` | `PROFILE=RB1_ROUTER_LAB_V1`, `FEATURES=12`, `NONZERO_WEIGHTS=24`, `VALID=1` |
+| `rb1 rbn upgraded.rbn1` | `PROFILE=RB1W1`, `FEATURES=12`, `NONZERO_WEIGHTS=24`, `VALID=1` |
+| `rb1 rbn tests/accept/rbn3core_sample.rbn` | `PROFILE=RBN3CORE`, `VERSION=1`, `BLOCKS=2`, `MODALITIES=text,text`, `TIP_HASH=a5c461b68359a8b317aabf7c2797b8bfb06bcb5c173960351c2844bb279b9f0d`, `VALID=1` |
+| `rb1 unpack` + `cmp` | identik byte-per-byte dengan `upgraded.rbn` |
+| `rb1 pack` ulang + `cmp` | identik byte-per-byte (idempoten) |
+| `rb1 eval upgraded.rbn1 data/upgrade_validation.txt` | `TOTAL=11 CORRECT=11 INCORRECT=0 UNKNOWN=0 ACCURACY=1 COVERAGE=1` |
+
+Fixture `RBN3CORE` dibuat dengan CLI RB3 (`redbean vault-init` + dua `vault-add` modalitas
+`text`, payload `RBFACT1` 23 B dan `RBRULE1` 19 B). Verifikasi silang: RB3 `redbean vault-verify`
+→ `OK: 2 blocks, tip a5c461b6...`; pemeriksaan independen Node.js (SHA-256) cocok untuk kedua
+payload hash, CRC, `prev_block_hash`, `block_hash`, `ENDBLOCK`, dan tip hash.
+
+### 10.3 Fuzz deterministik
+
+| Berkas | Mutasi | Diterima | Ditolak |
+|---|---:|---:|---:|
+| `base.rbn` (248 B) | 2.728 | 652 | 2.076 |
+| `base.rbn1` (75 B) | 825 | 288 | 537 |
+| `upgraded.rbn` (383 B) | 4.213 | 1.000 | 3.213 |
+| `upgraded.rbn1` (113 B) | 1.243 | 444 | 799 |
+| `rbn3core_sample.rbn` (370 B) | 4.070 | 0 | 4.070 |
+
+Semua mutasi berakhir dengan manifest valid atau `RB1 ERROR:` terkendali; tidak ada crash.
+Mutasi yang diterima pada model teks/RB1W1 adalah perubahan yang tetap memenuhi struktur
+(mis. bobot teks berubah nilai tetapi masih dalam rentang, atau token RB1W1 berubah menjadi
+token valid lain). Pada RBN3CORE, setiap perubahan bit merusak integritas sehingga ditolak.
+
+### 10.4 Parser blok tantangan/prompt
+
+| Perintah | Keluaran |
+|---|---|
+| `rb1 parse data/train.txt` (record 1) | `RECORD=1 TOKENS=jumlahkan IMAGE=0 VALUES=3 ROWS=0 EXPECTED=9 LABEL=NONE` |
+| `rb1 parse data/train.txt` (record 19, PBM) | `RECORD=19 TOKENS=piksel IMAGE=1 VALUES=2 ROWS=2 EXPECTED=5 LABEL=NONE` |
+| `rb1 parse data/upgrade_validation.txt` (record 11) | `RECORD=11 TOKENS=spread IMAGE=0 VALUES=3 ROWS=0 EXPECTED=400 LABEL=NONE` |
+| `rb1 parse` label `SUM` / `EXPERT=MAX` | `LABEL=SUM` / `LABEL=MAX` |
+| `rb1 stream` prompt valid | `EXPERT=SUM RESULT=9 ROUTER_MARGIN=1` |
+| `rb1 stream` tanpa pemisah | `ERROR=INVALID_REQUEST` |
+| `rb1 stream` payload rusak | `ERROR=Invalid integer: x` |
+
+### 10.5 Batasan
+
+- `RB1W1` belum memiliki checksum/CRC atau Merkle root; integritas masih struktural.
+- `RB1_ROUTER_LAB_V1` teks juga belum memiliki checksum.
+- `RbnReader` untuk `RBN3CORE` memvalidasi dan meringkas vault (manifest), tetapi RB1 belum
+  mengeksekusi fakta/aturan Horn di dalamnya.
+- Fuzz dibatasi input ≤ 4.096 byte; bukan fuzzer coverage-guided.
+- Ukuran biner naik 48.064 byte (115.040 → 163.104 byte); masih di bawah 1 MB.
+
+### Berikutnya
+
+Berikutnya: **T12 — skor popcount native + logic-gate/LUT6** (lanjut dari backlog
+`ULTRALIGHT_WEIGHTS_AND_RBN_PARSER.md` §5).
+Alasan: `RbnReader` kini membaca ketiga profil dan `RB1W1` sudah native; jalur skor bitmask +
+`std::popcount` (microbenchmark 2,07×) belum dipakai di engine, dan sintesis LUT6/logic-gate
+adalah langkah berikutnya yang terukur untuk router 6 expert.
+Risiko: sedang — skor popcount harus identik dengan loop bobot untuk semua kasus (termasuk
+`UNKNOWN`/margin), dan eksperimen LUT6 bisa tidak menghasilkan keuntungan praktis; jangan
+mengubah format `RB1W1` tanpa keputusan owner.
+Butuh keputusan: tidak untuk implementasi skor popcount; ya bila ingin menambah checksum/Merkle
+ke `RB1W1` (memutus kompatibilitas byte dengan prototipe Node dan berkas `.rbn1` lama).
+
+## 11. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
   di-mangle Git Bash menjadi path relatif → file `Userslenovo.git-credentials` (70 B, berisi token)

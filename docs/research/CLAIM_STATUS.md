@@ -6,7 +6,7 @@ diberi status `TERBUKTI`; sisanya `PARSIAL`, `VISI`, atau `BELUM`.
 | Klaim | Status | Bukti / catatan |
 |---|---|---|
 | RB1 bukan LLM; tidak ada bobot bahasa/pengetahuan di dalam model | **TERBUKTI** | 6 expert deterministik + router perceptron 248/383 B (14/24 bobot nonzero); tidak ada generasi token; `src/main.cpp`, `reports/RB1_REPORT.md` |
-| Ultralight size | **TERBUKTI (terukur)** | Model 248 B (base) / 383 B (upgraded); `RB1W1` 75 B / 113 B (1 bit/bobot); biner 111.104 B (Windows) / 115.040 B (Linux) |
+| Ultralight size | **TERBUKTI (terukur)** | Model 248 B (base) / 383 B (upgraded); `RB1W1` 75 B / 113 B (1 bit/bobot); biner 111.104 B (Windows, v0.1.0) / 115.040 B (Linux, T10) / 163.104 B (Linux, T11 2026-12-26) |
 | "Ultracode" | **VISI / istilah** | Belum ada definisi terukur; kode saat ini C++20 stdlib ~1.600 baris; tidak ada benchmark "ultracode" |
 | Fastest computing | **PARSIAL** | Stream ~39.087 req/s (12.000 request/307 ms, Windows x64); popcount vs loop 2,07× (8,81 vs 18,28 ns/query); belum ada benchmark head-to-head dengan sistem lain |
 | Pemisahan mesin logika dan database | **TERBUKTI di fondasi RB3** | `core/logic_engine` + `core/grounded_reasoner` vs `vault/merkle_vault` + `vault/knowledge_codec`; RB1 tidak punya DB pengetahuan; format `.rbn` RB1 vs RB3 belum interoperabel |
