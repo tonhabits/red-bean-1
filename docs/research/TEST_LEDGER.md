@@ -36,6 +36,7 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `460b25b` | 2026-12-26 | Merge pull request #2 (loop/t12-popcount-lut6) |
 | `e70eef4` | 2026-12-26 | feat(rb1): T13 server HTTP OpenAI-compatible minimal (rb1 serve) |
 | `c04372f` | 2026-12-26 | feat(rb1): T14 SSE streaming + --api-key opsional pada rb1 serve |
+| `d18048c` | 2026-12-26 | feat(rb1): T15 normalisasi imbuhan dan alias bahasa Indonesia |
 
 ## 2. Daftar run CI (GitHub Actions `autonomous-rb1`)
 
@@ -61,7 +62,7 @@ PR #1 (T11) dan PR #2 (T12) di-merge owner ke `main` (merge `3c202c0` dan `460b2
 verifikasi T12 dijalankan di Instabox `tesoci` dengan
 `bash scripts/verify.sh` → `LULUS T07`, `LULUS T08`, `LULUS T11`, `LULUS T12`, `VERIFIKASI LULUS`.
 
-## 3. Task T01–T14
+## 3. Task T01–T15
 
 | ID | Jenis | Isi | Status | Bukti |
 |---|---|---|---|---|
@@ -79,6 +80,7 @@ verifikasi T12 dijalankan di Instabox `tesoci` dengan
 | T12 | agent | M7: skor popcount native + sintesis LUT6 (`rb1 bench`, `rb1 lut`) | ✅ | commit `e3750ed` … `cc57011` (merge `460b25b`); `tests/accept/T12.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/POPCOUNT_LUT6_V1.md` |
 | T13 | agent | M8: `rb1 serve` — server HTTP OpenAI-compatible minimal | ✅ | commit `e70eef4`; `tests/accept/T13.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_SERVE_V1.md` |
 | T14 | agent | M8: `rb1 serve` SSE streaming + `--api-key` opsional | ✅ | commit `c04372f`; `tests/accept/T14.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_SERVE_SSE_V1.md` |
+| T15 | agent | M8: normalisasi imbuhan/alias bahasa Indonesia | ✅ | commit `d18048c`; `tests/accept/T15.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_AFFIX_ALIASES_V1.md` |
 
 ### 3.1 Implementasi T07 (`bad7093`)
 
@@ -186,7 +188,8 @@ Total 16.400 tugas sintetis.
 
 ### 6.1 Benchmark v0.3 (`scripts/benchmark_v03.sh`, `reports/BENCHMARK_V03.md`, 2026-12-26)
 
-Generator LCG seed 20261226; model upgraded 383 B; Linux x86_64 (Instabox `tesoci`), commit `5fd6060`.
+Generator LCG seed 20261226; model upgraded 383 B; Linux x86_64 (Instabox `tesoci`), commit `5fd6060`
+(versi T15: commit `d18048c`, lihat §14).
 
 | Kategori | Total | Hasil | Metrik |
 |---|---:|---|---|
@@ -200,6 +203,11 @@ Generator LCG seed 20261226; model upgraded 383 B; Linux x86_64 (Instabox `tesoc
 Total 28.800 tantangan sintetis. Catatan: suite masih memakai 6 expert dan 12 instruksi;
 keluarga expert ke-7+ belum ada (butuh keputusan format `RB1W1`). Kalibrasi saat ini
 degenerate (semua prediksi benar pada margin 1 dan 2).
+
+Versi T15 (2026-12-26, setelah normalisasi imbuhan/alias): 7 stem yang kini didukung
+(`jumlahkanlah`, `terbesarnya`, `terkecilnya`, `rentangan`, `energinya`, `pikselnya`,
+`minimumnya`) dipindah dari kategori unknown ke kategori baru **Alias/imbuhan sah**
+(1.400; 1.400 benar). Unknown tersisa 43 stem × 200 = 8.600 → 0 diterima. Total tetap 28.800.
 
 ## 7. Rilis v0.1.0 & lisensi
 
@@ -521,7 +529,70 @@ rerun semua tes penerimaan dan benchmark v0.3.
 Butuh keputusan: tidak untuk tabel alias/normalisasi ringan; ya bila ingin memperluas data
 latih/format `RB1W1` (expert > 6).
 
-## 14. Insiden & catatan
+## 14. T15 — Normalisasi imbuhan dan alias bahasa Indonesia (2026-12-26)
+
+Implementasi di `src/main.cpp` (commit `d18048c`), `data/aliases.txt`, tes
+`tests/accept/T15.sh`, update `scripts/benchmark_v03.sh`, laporan `reports/RB1_AFFIX_ALIASES_V1.md`.
+Diverifikasi di Instabox `tesoci` (Linux x86_64, g++ 14.2.0, CMake 3.31.6).
+
+### 14.1 Cakupan
+
+- `Router::token_features` menormalisasi token sebelum routing tanpa menambah expert atau
+  mengubah format `RB1W1`:
+  - tabel alias `data/aliases.txt`: `menjumlahkan`/`dijumlahkan` → `jumlahkan`, `tertinggi` →
+    `terbesar`, `terendah` → `terkecil`, `banyak` → `banyaknya`, `range` → `rentang`,
+    `pixel` → `piksel`, `energy` → `energi`;
+  - imbuhan struktural: prefiks `me/men/meng/mem/di/ber/pe`, sufiks `kanlah/kan/lah/nya/i/an`
+    ke fitur kanonik bila kandidatnya tunggal dan ada di bobot.
+- Negasi diperiksa pada token mentah sebelum normalisasi (`jangan jumlahkanlah` → `UNKNOWN`).
+
+### 14.2 Hasil verifikasi
+
+| Uji | Hasil |
+|---|---|
+| `bash scripts/verify.sh` | `LULUS T07`–`LULUS T15`, `VERIFIKASI LULUS` |
+| `ctest` (`rb1_selftest`) | `100% tests passed, 0 tests failed out of 1` |
+| Baris peringatan kompilasi | 0 |
+| Ukuran biner `build/rb1` | **225.360 byte** (T14: 211.088 byte; +14.272 byte) |
+| `bash scripts/benchmark.sh` (v0.2) | 12.000/12.000 benar; 0 false acceptance (unknown/negasi/campuran); 1.200/1.200 parafrase benar |
+| `bash scripts/benchmark_v03.sh` (v0.3) | dikenal 12.000/12.000; unknown 8.600 → 0 diterima; negasi 2.400 → 0; campuran 2.000 → 0; parafrase 2.400 → 2.400 benar; alias 1.400 → 1.400 benar; kalibrasi margin 1 & 2 accuracy 1,0 |
+
+Probe `ask` (input `2 3 9`): `jumlahkanlah`, `menjumlahkan`, `dijumlahkan`, `pikselnya`, `pixel` →
+`EXPERT=SUM RESULT=14 ROUTER_MARGIN=1`; `terbesarnya`, `tertinggi` → `EXPERT=MAX RESULT=9
+ROUTER_MARGIN=1`; `terkecilnya`, `terendah`, `minimumnya` → `EXPERT=MIN RESULT=2 ROUTER_MARGIN=1`;
+`banyak` → `EXPERT=COUNT RESULT=3 ROUTER_MARGIN=1`; `rentangan`, `range` →
+`EXPERT=RANGE RESULT=7 ROUTER_MARGIN=1`; `energinya`, `energy` → `EXPERT=SQUARE_SUM RESULT=94
+ROUTER_MARGIN=1`; `jangan jumlahkanlah` / `tidak terbesarnya` / `bukan terkecilnya` /
+`not tertinggi` / `jumlahkanlah terbesar` / `terbesarnya terkecilnya` / `energinya rentangan` →
+`UNKNOWN`; `jumlah`, `sum`, `tambah`, `penjumlahan`, `banyaknye`, `hitungan`, `totalnya` → `UNKNOWN`.
+
+### 14.3 Catatan konflik benchmark
+
+Benchmark v0.3 sebelumnya memasukkan 7 imbuhan sah sebagai "instruksi tak dikenal". Karena
+T15 sengaja mendukungnya, 7 stem dipindah ke kategori baru **Alias/imbuhan sah** (1.400) di
+`scripts/benchmark_v03.sh`; unknown tersisa 43 stem = 8.600 → 0 diterima. Total task tetap 28.800.
+Benchmark v0.2 tidak berubah.
+
+### 14.4 Batasan
+
+- Alias dimuat dari `data/aliases.txt` relatif terhadap direktori kerja; tanpa file itu
+  normalisasi imbuhan struktural tetap jalan.
+- Bukan stemmer Indonesia umum (kata dasar baru seperti `jumlah`, `sum`, `tambah` tetap `UNKNOWN`).
+- Belum diuji di Windows.
+
+### Berikutnya
+
+Berikutnya: **T16 — benchmark v0.4 untuk alias/parafrase bahasa** (`reports/BENCHMARK_V04.md`)
+yang menguji variasi alias/imbuhan lebih luas (prefix/suffix, kode campuran, negasi+imbuhan)
+dan melaporkan false acceptance/rejection per kategori.
+Alasan: T15 menambah normalisasi imbuhan/alias, sehingga dibutuhkan suite yang mengukurnya
+secara sistematis melampaui 1.400 contoh alias yang kini ada di v0.3.
+Risiko: rendah–sedang — penambahan alias baru di masa depan bisa menabrak daftar unknown;
+benchmark v0.4 harus memisahkan kategori "alias sah" dari "kata asing".
+Butuh keputusan: ya bila ingin menambah expert baru (> 6) / mengubah format `RB1W1`; tidak
+untuk T16.
+
+## 15. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
   di-mangle Git Bash menjadi path relatif → file `Userslenovo.git-credentials` (70 B, berisi token)
