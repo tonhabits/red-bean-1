@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <bit>
 #include <charconv>
 #include <chrono>
@@ -2356,6 +2357,9 @@ void run_bench(
                 }
 
                 sink += scores[0];
+                std::atomic_signal_fence(
+                    std::memory_order_seq_cst
+                );
             }
         }
 
