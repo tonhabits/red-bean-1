@@ -211,7 +211,7 @@ Catatan: Capy tidak perlu plan berbayar untuk MCP; yang dibutuhkan hanya API key
 - **MCP Instabox**: terhubung (12 tools: `listMachines`, `getMachine`, `createMachine`, `deleteMachine`, `exec`, `readFile`, `writeFile`, `suspendMachine`, `resumeMachine`, `saveSnapshot`, `listSnapshots`, `getUsage`).
 - **Verifikasi**: `bash scripts/verify.sh` lulus di Instabox (build + ctest + semua tes penerimaan); snapshot `rb1-base` dibuat.
 - **Workflow**: `instabox-control.yml` `status` sukses di GitHub Actions; `exec` memakai `--cwd /data/workspace/red-bean-1`.
-- **Berikutnya**: T11 parser RBN terpadu selesai 2026-12-26 (branch `loop/t11-rbn-parser`; `verify.sh` lulus di `tesoci`; lihat `reports/RBN_PARSER_V1.md`); lanjut T12 popcount native + logic-gate/LUT6; uji workflow `exec` dan perbaiki automation (`max_runs_per_day`, thread private terpisah, error `Run message was removed from the thread before it ran`).
+- **Berikutnya**: T11 (parser RBN terpadu) dan T12 (skor popcount native + LUT6) selesai 2026-12-26 dan sudah di-merge ke `main` (PR #1, PR #2; `verify.sh` lulus di `tesoci`; lihat `reports/RBN_PARSER_V1.md`, `reports/POPCOUNT_LUT6_V1.md`); lanjut benchmark v0.3; uji workflow `exec` dan perbaiki automation (`max_runs_per_day`, thread private terpisah, error `Run message was removed from the thread before it ran`).
 - **Opsional**: uji Captain di device dengan model gratis; uji `capy dock` di Instabox; uji Instabox CI `runs-on: instabox-medium`.
 
 ## 6b. Evaluasi usulan arsitektur 4 pilar (dari AI lain)

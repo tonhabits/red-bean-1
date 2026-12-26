@@ -27,6 +27,13 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `5ee8c5b` | 2026-12-26 | feat(rb1): T11 parser RBN terpadu (RbnReader, challenge parser, fuzz) |
 | `63344ca` | 2026-12-26 | test(rb1): perbaiki ekspektasi truncation RBN3CORE di T11 |
 | `3863904` | 2026-12-26 | docs(research): catat T11 parser RBN terpadu di ledger, progres, dan laporan |
+| `e3750ed` | 2026-12-26 | feat(rb1): T12 skor popcount native + sintesis LUT6 |
+| `c8dbba7` | 2026-12-26 | fix(rb1): zero hanya word terpakai dan cegah hoisting di bench popcount |
+| `0de9cfb` | 2026-12-26 | test(rb1): bench popcount pisahkan instr-level dan core scoring |
+| `661c6ce` | 2026-12-26 | fix(rb1): tambah compiler fence di bench agar pengukuran tidak dihoist |
+| `9843271` | 2026-12-26 | test(rb1): tambah query padat di bench skor |
+| `cc57011` | 2026-12-26 | perf(rb1): pilih skor popcount hanya untuk query padat (adaptif) |
+| `460b25b` | 2026-12-26 | Merge pull request #2 (loop/t12-popcount-lut6) |
 
 ## 2. Daftar run CI (GitHub Actions `autonomous-rb1`)
 
@@ -48,8 +55,11 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 Catatan 2026-12-26: branch kerja `loop/t11-rbn-parser` belum memicu workflow `autonomous-rb1`
 (trigger push hanya `main`); verifikasi T11 dijalankan di Instabox `tesoci` dengan
 `bash scripts/verify.sh` → `LULUS T07`, `LULUS T08`, `LULUS T11`, `VERIFIKASI LULUS`.
+PR #1 (T11) dan PR #2 (T12) di-merge owner ke `main` (merge `3c202c0` dan `460b25b`);
+verifikasi T12 dijalankan di Instabox `tesoci` dengan
+`bash scripts/verify.sh` → `LULUS T07`, `LULUS T08`, `LULUS T11`, `LULUS T12`, `VERIFIKASI LULUS`.
 
-## 3. Task T01–T11 (`PLAN_RB1.md`)
+## 3. Task T01–T12 (`PLAN_RB1.md`)
 
 | ID | Jenis | Isi | Status | Bukti |
 |---|---|---|---|---|
@@ -64,6 +74,7 @@ Catatan 2026-12-26: branch kerja `loop/t11-rbn-parser` belum memicu workflow `au
 | T09 | auto | M6: `reports/RB1_REPORT.md` dan handover | ✅ | commit `21aba08` (publish CI) |
 | T10 | auto | M7: profil `RB1W1` (1-bit) native | ✅ | commit `bc595c6`; CI `51813409213` |
 | T11 | agent | M7: parser RBN terpadu (`RbnReader`, parser tantangan/prompt, fuzz) | ✅ | commit `5ee8c5b`, `63344ca`; `tests/accept/T11.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci` |
+| T12 | agent | M7: skor popcount native + sintesis LUT6 (`rb1 bench`, `rb1 lut`) | ✅ | commit `e3750ed` … `cc57011` (merge `460b25b`); `tests/accept/T12.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/POPCOUNT_LUT6_V1.md` |
 
 ### 3.1 Implementasi T07 (`bad7093`)
 
@@ -168,6 +179,23 @@ Generator LCG seed 20261223; model upgraded 383 B; sistem MINGW64 Windows x64.
 | Parafrase valid (`tolong`/`mohon`/`!`/KAPITAL) | 1.200 | 1.200 benar | false rejection 0,0; accuracy 1,0 |
 
 Total 16.400 tugas sintetis.
+
+### 6.1 Benchmark v0.3 (`scripts/benchmark_v03.sh`, `reports/BENCHMARK_V03.md`, 2026-12-26)
+
+Generator LCG seed 20261226; model upgraded 383 B; Linux x86_64 (Instabox `tesoci`), commit `5fd6060`.
+
+| Kategori | Total | Hasil | Metrik |
+|---|---:|---|---|
+| Tugas dikenal (12 instruksi × 1.000) | 12.000 | 12.000 benar | accuracy 1,0; unknown 0 |
+| Instruksi tak dikenal (50 stem × 200, termasuk imbuhan/sinonim) | 10.000 | 0 diterima | false acceptance 0,0 |
+| Negasi (4 kata × 12 × 50) | 2.400 | 0 diterima | false acceptance 0,0 |
+| Campuran konflik (2.000 pasangan) | 2.000 | 0 diterima | false acceptance 0,0 |
+| Parafrase valid (`tolong`/`mohon`/`!`/KAPITAL; 12 × 4 × 50) | 2.400 | 2.400 benar | false rejection 0,0; accuracy 1,0 |
+| Kalibrasi margin: 12.000 tugas satu token (margin 1) + 500 pasangan sinonim (margin 2) | 12.500 | 12.500 benar | accuracy 1,0 di kedua bucket |
+
+Total 28.800 tantangan sintetis. Catatan: suite masih memakai 6 expert dan 12 instruksi;
+keluarga expert ke-7+ belum ada (butuh keputusan format `RB1W1`). Kalibrasi saat ini
+degenerate (semua prediksi benar pada margin 1 dan 2).
 
 ## 7. Rilis v0.1.0 & lisensi
 
@@ -300,18 +328,89 @@ token valid lain). Pada RBN3CORE, setiap perubahan bit merusak integritas sehing
 
 ### Berikutnya
 
-Berikutnya: **T12 — skor popcount native + logic-gate/LUT6** (lanjut dari backlog
-`ULTRALIGHT_WEIGHTS_AND_RBN_PARSER.md` §5).
-Alasan: `RbnReader` kini membaca ketiga profil dan `RB1W1` sudah native; jalur skor bitmask +
-`std::popcount` (microbenchmark 2,07×) belum dipakai di engine, dan sintesis LUT6/logic-gate
-adalah langkah berikutnya yang terukur untuk router 6 expert.
-Risiko: sedang — skor popcount harus identik dengan loop bobot untuk semua kasus (termasuk
-`UNKNOWN`/margin), dan eksperimen LUT6 bisa tidak menghasilkan keuntungan praktis; jangan
-mengubah format `RB1W1` tanpa keputusan owner.
-Butuh keputusan: tidak untuk implementasi skor popcount; ya bila ingin menambah checksum/Merkle
-ke `RB1W1` (memutus kompatibilitas byte dengan prototipe Node dan berkas `.rbn1` lama).
+Berikutnya (saat T11 selesai): **T12 — skor popcount native + logic-gate/LUT6** — kini selesai,
+lihat §11.
 
-## 11. Insiden & catatan
+## 11. T12 — Skor popcount native + sintesis LUT6 (2026-12-26)
+
+Implementasi di `src/main.cpp` (commit `e3750ed` … `cc57011`, merge `460b25b`), tes
+`tests/accept/T12.sh`, laporan `reports/POPCOUNT_LUT6_V1.md`. Diverifikasi di Instabox
+`tesoci` (Linux x86_64, g++ 14.2.0, CMake 3.31.6).
+
+### 11.1 Cakupan
+
+- Indeks bit di `Router` dari bobot ±1 (maks. satu +1 dan satu −1 per fitur):
+  `score[e] = popcount(mask & positive[e]) − popcount(mask & negative[e])`.
+- `scores_from_tokens` adaptif: popcount hanya untuk query padat (`tokens > 2 × words`),
+  loop bobot untuk query jarang; model dengan bobot di luar ±1 selalu loop.
+- `rb1 bench <model.rbn> [iterations]`: bandingkan ns/panggilan loop vs popcount
+  (instr-level dan core scoring) serta verifikasi skor/keputusan identik.
+- `rb1 lut <model.rbn>`: sintesis tabel kebenaran semua 2^n state fitur (n ≤ 16).
+
+### 11.2 Hasil verifikasi
+
+| Uji | Hasil |
+|---|---|
+| `bash scripts/verify.sh` | `LULUS T07`, `LULUS T08`, `LULUS T11`, `LULUS T12`, `VERIFIKASI LULUS` |
+| `ctest` (`rb1_selftest`) | `100% tests passed, 0 tests failed out of 1` |
+| Baris peringatan kompilasi | 0 |
+| Ukuran biner `build/rb1` | **181.728 byte** (T11: 163.104 byte; +18.624 byte) |
+| `rb1 bench` (teks & RB1W1) | `SCORES_IDENTICAL=1`, `PREDICTIONS_IDENTICAL=1` |
+| Fallback model bobot `2` | `BENCH_USES_POPCOUNT=0`, skor identik, `ask` benar |
+| `bash scripts/benchmark.sh` (regresi) | 12.000/12.000 benar; 0 false acceptance; 1.200/1.200 parafrase benar |
+
+### 11.3 Sintesis LUT6 (`rb1 lut`)
+
+| Model | Fitur | State | Known | Unknown | Tabel | LUT6 (ROM) | Equivalent |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `base.rbn` | 7 | 128 | 8 | 120 | 48 B | 6 | 1 |
+| `upgraded.rbn` | 12 | 4.096 | 20 | 4.076 | 1.536 B | 192 | 1 |
+
+Distribusi outcome `upgraded.rbn`: SUM 7, MIN 3, MAX 3, COUNT 3, RANGE 3, SQUARE_SUM 1,
+UNKNOWN 4.076. `base.rbn`: SUM 3, MIN 1, MAX 1, COUNT 1, RANGE 1, SQUARE_SUM 1, UNKNOWN 120.
+`LUT_EQUIVALENT=1`: semua 2^n state cocok antara jalur popcount dan loop; keputusan router
+adalah fungsi Boolean murni dari bit fitur.
+
+### 11.4 Pengukuran latensi (`rb1 bench`, 1.000.000 iterasi)
+
+Pengukuran pada vCPU bersama `tesoci` bervariasi antar-run; rentang teramati:
+
+| Fase | Loop (ns/panggilan) | Popcount (ns/panggilan) | Rasio teramati |
+|---|---:|---:|---|
+| Query jarang (6 query tanpa query padat) | 53–64 | 69–82 | 0,68–0,83× |
+| Query padat ikut (7 query) | 70–160 | 145–198 | 0,35–0,98× |
+| Core scoring, query jarang | 11–20 | 27–43 | 0,43–0,57× |
+| Core scoring, 7 query | 24–64 | 33–54 | 0,45–1,05× |
+
+Kernel terpisah `scripts/popcount_bench.cpp` di Linux g++ 14.2.0: loop **6,72 ns/query** vs
+popcount **14,88 ns/query** → **0,45×** (berbanding laporan Windows MSVC sebelumnya
+18,28 vs 8,81 ns → 2,07×). Kesimpulan: popcount native tidak mempercepat beban kerja RB1 saat
+ini (12 fitur, 1–2 token query); jalur adaptif mempertahankan loop untuk query jarang.
+
+### 11.5 Batasan
+
+- Benchmark in-process bervariasi pada vCPU bersama (AMD EPYC 4 vCPU); bukan angka tunggal.
+- `rb1 bench` mengukur jalur skor, bukan throughput end-to-end `stream`/server.
+- Sintesis LUT6 adalah tabel kebenaran langsung (ROM), bukan minimalisasi gerbang/FPGA.
+- `rb1 lut` menolak model > 16 fitur (eksponensial 2^n).
+- Format `RB1W1` tidak berubah (6 expert, indeks 3 bit).
+
+### Berikutnya
+
+Berikutnya: **benchmark v0.3** (10.000+ tantangan, 10+ keluarga expert, kalibrasi margin) —
+lihat `RB_RESEARCH_NEEDS.md` §2 baris 3:00–4:00.
+Alasan: T11 dan T12 selesai; suite benchmark masih 6 expert dan 12 instruksi, sementara gate
+promosi RB1 → RB2 mensyaratkan benchmark 10.000+ dan generalisasi lebih luas. T12 juga
+menunjukkan bottleneck ada di tokenisasi/fitur (≈ 50–60 ns/panggilan vs 11–20 ns core), bukan
+di jalur skor.
+Risiko: sedang–tinggi — menambah keluarga expert (> 6) menyentuh format `RB1W1` (indeks expert
+3 bit) dan konstanta `EXPERT_COUNT`; perlu keputusan owner bila format harus diubah. Sebagai
+langkah aman: perluas benchmark dulu dengan 6 expert yang ada (10.000+ tantangan tak dikenal +
+kalibrasi berbasis `ROUTER_MARGIN`).
+Butuh keputusan: ya bila ingin menambah expert baru (> 6) — butuh perubahan format `RB1W1` dan
+data latih baru; tidak untuk ekspansi benchmark dengan 6 expert yang ada.
+
+## 12. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
   di-mangle Git Bash menjadi path relatif → file `Userslenovo.git-credentials` (70 B, berisi token)
