@@ -1,0 +1,68 @@
+name: instabox-resume
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instabox-resume
+  cancel-in-progress: false
+
+jobs:
+  resume:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Instabox CLI
+        run: npm install -g instabox
+      - name: Resume Instabox and restore headless Capy
+        env:
+          INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY }}
+          MACHINE: tesoci
+        run: |
+          set -euo pipefail
+          if [ -z "${INSTABOX_API_KEY:-}" ]; then
+            echo "::error::Secret INSTABOX_API_KEY is missing."
+            exit 1
+          fi
+          info=$(instabox get "$MACHINE" --json)
+          state=$(jq -r '.state // empty' <<<"$info")
+          cooldown=$(jq -r '.cooldownUntil // empty' <<<"$info")
+          echo "state=$state cooldownUntil=$cooldown"
+          if [ "$state" = "suspended" ]; then
+            if [ -n "$cooldown" ]; then
+              echo "Cooldown until $cooldown; waiting up to 10 minutes."
+              for i in $(seq 1 20); do
+                sleep 30
+                info=$(instabox get "$MACHINE" --json)
+                state=$(jq -r '.state // empty' <<<"$info")
+                cooldown=$(jq -r '.cooldownUntil // empty' <<<"$info")
+                echo "poll $i state=$state cooldownUntil=$cooldown"
+                [ "$state" = "running" ] && break
+                [ -z "$cooldown" ] && break
+              done
+            fi
+            if [ "$state" = "suspended" ]; then
+              echo "Resuming machine."
+              instabox resume "$MACHINE"
+            fi
+          fi
+          for i in $(seq 1 30); do
+            info=$(instabox get "$MACHINE" --json)
+            state=$(jq -r '.state // empty' <<<"$info")
+            echo "ready poll $i state=$state"
+            [ "$state" = "running" ] && break
+            sleep 10
+          done
+          if [ "$state" != "running" ]; then
+            echo "::error::Machine did not reach running state."
+            exit 1
+          fi
+          instabox exec "$MACHINE" --cwd /data/workspace/red-bean-1 -- "systemctl --user is-active capy-dock.service >/dev/null || systemctl --user start capy-dock.service; pgrep -f '/opt/Capy/capy --disable-gpu' >/dev/null || (sudo -u capyapp env HOME=/home/capyapp DISPLAY=:1 XDG_RUNTIME_DIR=/tmp/capyapp-runtime nohup /opt/Capy/capy --disable-gpu --disable-dev-shm-usage >/tmp/capy-app.log 2>&1 &); sleep 2; systemctl --user is-active capy-dock.service; pgrep -af '/opt/Capy/capy --disable-gpu' | head -1"
