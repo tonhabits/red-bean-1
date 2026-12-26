@@ -1,13 +1,13 @@
 # Tabel Progres Riset Red Bean
 
 Dokumen hidup — diperbarui setiap kali ada kemajuan pada generasi mana pun.
-Terakhir diperbarui: **2026-12-26** (RB1 T12 popcount/LUT6 + benchmark sintetis v0.3 28.800 tantangan + kalibrasi margin; RB3 fondasi terverifikasi).
+Terakhir diperbarui: **2026-12-26** (RB1 T13 `rb1 serve` HTTP OpenAI-compatible minimal; T12 popcount/LUT6; benchmark sintetis v0.3; RB3 fondasi terverifikasi).
 
 ## 1. Matriks status lintas generasi
 
 | Generasi | Nama | Pertanyaan riset utama | Status | Bukti / artefak | Repo | Langkah berikutnya |
 |---|---|---|---|---|---|---|
-| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.3 + T10–T12 — Level 1** (routing + RBN + 28.800 tugas sintetis + parser RBN terpadu + skor popcount/LUT6) | T01–T12 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V03.md`; `reports/RBN_PARSER_V1.md`; `reports/POPCOUNT_LUT6_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; 12.000/12.000 dikenal; 10.000 tak dikenal + 2.400 negasi + 2.000 campuran → 0 diterima; kalibrasi margin 1 (12.000) & 2 (500) accuracy 1,0; `RbnReader` tiga profil; fuzz 13.079 mutasi; LUT6-ROM 192/6 LUT; popcount identik tetapi tidak lebih cepat pada query jarang; biner Linux 181.728 B | `tonhabits/red-bean-1` | **`rb1 serve`** (server OpenAI-compatible minimal); 10+ expert menunggu keputusan format `RB1W1` |
+| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.3 + T10–T13 — Level 1** (routing + RBN + 28.800 tugas sintetis + parser RBN terpadu + skor popcount/LUT6 + server HTTP) | T01–T13 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V03.md`; `reports/RBN_PARSER_V1.md`; `reports/POPCOUNT_LUT6_V1.md`; `reports/RB1_SERVE_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; 12.000/12.000 dikenal; 10.000 tak dikenal + 2.400 negasi + 2.000 campuran → 0 diterima; kalibrasi margin 1 (12.000) & 2 (500) accuracy 1,0; `RbnReader` tiga profil; fuzz 13.079 mutasi; LUT6-ROM 192/6 LUT; popcount identik tetapi tidak lebih cepat pada query jarang; `rb1 serve` (`/health`, `/v1/models`, `/v1/chat/completions`); biner Linux 210.136 B | `tonhabits/red-bean-1` | **T14** fitur bahasa v0.6 (normalisasi imbuhan/alias); 10+ expert menunggu keputusan format `RB1W1` |
 | **RB2** | The Composer | Bagaimana kemampuan sederhana disusun menjadi kemampuan kompleks? | **Belum dimulai** | — | — | RPL/CoRE, komposisi operasi, skill crystallization |
 | **RB3** | The Sovereign / **Hullian** | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji; hipotesis MDCI belum diuji** | 7/7 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI; RB1 T11 kini dapat membaca/memverifikasi manifest `RBN3CORE` (belum eksekusi pengetahuan) | `tonhabits/red-bean-3` @ `aec16bb` | retrieval/indeks, planner, pengukuran RSS/latensi/akurasi, interoperabilitas eksekusi dengan RB1 |
 | **RB4** | The Architect / **Ataris** | Bagaimana sistem menemukan dan menguji strategi yang lebih baik? | **Konsep** (comparement §19–24) | — | — | setelah RB3 punya bukti empiris; target: MirrorCode-like ≥90%, kernel speedup ≥4×, discovery per Wh/$ 100×, persistent reasoning 10.000+ langkah |
@@ -30,6 +30,7 @@ Terakhir diperbarui: **2026-12-26** (RB1 T12 popcount/LUT6 + benchmark sintetis 
 | T10 | auto | M7: profil `RB1W1` (1-bit) native | ✅ | commit `bc595c6`; CI `51813409213` |
 | T11 | agent | M7: parser RBN terpadu (`RbnReader`, parser tantangan/prompt, fuzz) | ✅ | commit `5ee8c5b`, `63344ca`; `tests/accept/T11.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci` |
 | T12 | agent | M7: skor popcount native + sintesis LUT6 | ✅ | commit `e3750ed` … `cc57011` (merge `460b25b`); `tests/accept/T12.sh` lulus; `reports/POPCOUNT_LUT6_V1.md` |
+| T13 | agent | M8: `rb1 serve` — server HTTP OpenAI-compatible minimal | ✅ | commit `e70eef4`; `tests/accept/T13.sh` lulus; `reports/RB1_SERVE_V1.md` |
 | — | fix | Determinisme `.rbn` lintas platform (mode biner) | ✅ | commit `26747be`; model Windows = Linux byte-identik |
 
 ## 3. Temuan riset RB1 (format comparement §45)
@@ -78,6 +79,12 @@ Terakhir diperbarui: **2026-12-26** (RB1 T12 popcount/LUT6 + benchmark sintetis 
 - **Status:** `TESTED` — 12.000 tugas dikenal benar semua; 10.000 instruksi tak dikenal (50 stem × 200, termasuk imbuhan/sinonim), 2.400 negasi, 2.000 campuran konflik → 0 diterima (false acceptance 0,0); 2.400 parafrase valid → 2.400 benar (false rejection 0,0); kalibrasi: 12.000 tugas satu token (margin 1) dan 500 pasangan sinonim (margin 2) keduanya accuracy 1,0
 - **Bukti:** `scripts/benchmark_v03.sh`; `reports/BENCHMARK_V03.md`; commit `5fd6060` (Linux x86_64, Instabox `tesoci`)
 - **Batas:** masih 6 expert dan 12 instruksi; kalibrasi degenerate (semua prediksi benar pada margin 1 dan 2); keluarga expert ke-7+ menunggu keputusan format `RB1W1`
+
+### RB-FIND-000016 — `rb1 serve`: server HTTP OpenAI-compatible minimal (T13)
+
+- **Status:** `TESTED` — `rb1 serve <model.rbn> [--port N]` (socket POSIX, C++20 stdlib, bind `127.0.0.1`): `GET /health` → `{"status":"ok"}`; `GET /v1/models` → model `rb1`; `POST /v1/chat/completions` → `EXPERT=SUM RESULT=14 ROUTER_MARGIN=1` untuk `jumlahkan | 2 3 9`, `UNKNOWN` untuk negasi; JSON rusak/payload rusak/tanpa `messages` → 400 JSON, route asing → 404, server tetap hidup; 12 kasus di `tests/accept/T13.sh` lulus; biner Linux 210.136 B
+- **Bukti:** commit `e70eef4`; `tests/accept/T13.sh`; `reports/RB1_SERVE_V1.md`
+- **Batas:** single-threaded, tanpa SSE/autentikasi/usage nyata; hanya pesan `user` terakhir; belum ada backend Winsock
 
 ### RB-FIND-000012 — Profil RB1W1 native di engine C++20 (T10)
 
@@ -145,15 +152,13 @@ Terakhir diperbarui: **2026-12-26** (RB1 T12 popcount/LUT6 + benchmark sintetis 
 
 ## 6. Berikutnya (2026-12-26)
 
-Berikutnya: **server OpenAI-compatible minimal `rb1 serve`** (`GET /health`, `GET /v1/models`,
-`POST /v1/chat/completions` non-stream) dengan pemetaan pesan chat → instruksi + deret angka,
-batas request, dan tes lokal/CI; ekspansi 10+ keluarga expert ditunda sampai keputusan format
-`RB1W1` (indeks expert 3 bit).
-Alasan: benchmark v0.3 sudah menjalankan 28.800 tantangan dengan 6 expert dan hasil sempurna
-(12.000 dikenal benar, 0 false acceptance, kalibrasi margin 1/2 akurasi 1,0), sehingga gate
-kuantitas benchmark v0.3 tercapai tanpa expert baru; sisa pekerjaan
-adalah antarmuka HTTP/OpenAI-compatible dan fitur bahasa.
-Risiko: sedang — server C++20 stdlib (socket POSIX/Winsock) menambah kode & permukaan I/O;
-perlu tes lokal/CI; tidak mengubah format model.
-Butuh keputusan: ya bila ingin menambah expert baru (> 6) / mengubah format `RB1W1`; tidak untuk
-`rb1 serve`.
+Berikutnya: **T14 — fitur bahasa v0.6**: normalisasi imbuhan Indonesia (`-kan`, `-lah`, `-nya`,
+`-i`) atau tabel alias di `data/aliases.txt`, tes `tests/accept/T14.sh`, regresi
+`tests/accept/T07`–`T13` dan benchmark v0.3.
+Alasan: `rb1 serve` sudah menyediakan antarmuka HTTP; kosakata di luar 12 instruksi masih
+`UNKNOWN` (`jumlah`, `sum`, `jumlahkanlah`, `tambah`, ...) dan T12 menunjukkan tokenisasi/fitur
+adalah bottleneck, sehingga normalisasi ringan adalah langkah berikutnya yang bernilai tinggi.
+Risiko: sedang — normalisasi imbuhan bisa menciptakan tabrakan dengan rejeksi negasi/campuran;
+wajib rerun semua tes penerimaan dan benchmark.
+Butuh keputusan: tidak untuk tabel alias/normalisasi ringan; ya bila ingin memperluas data
+latih/format `RB1W1` (expert > 6).

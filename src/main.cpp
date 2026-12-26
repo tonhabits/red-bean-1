@@ -11,6 +11,7 @@
 #include <bit>
 #include <charconv>
 #include <chrono>
+#include <cctype>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -27,6 +28,16 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+
+#if !defined(_WIN32)
+#include <arpa/inet.h>
+#include <cerrno>
+#include <csignal>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#include <sys/time.h>
+#include <unistd.h>
+#endif
 
 namespace rb1 {
 
@@ -3578,6 +3589,641 @@ void selftest() {
     std::cout << "SELFTEST PASS\n";
 }
 
+std::string json_escape(const std::string& value) {
+    std::string out;
+
+    for (char c : value) {
+        switch (c) {
+            case '"': out += "\\\""; break;
+            case '\\': out += "\\\\"; break;
+            case '\n': out += "\\n"; break;
+            case '\r': out += "\\r"; break;
+            case '\t': out += "\\t"; break;
+            default: {
+                const unsigned char byte =
+                    static_cast<unsigned char>(c);
+
+                if (byte < 0x20) {
+                    char buffer[8];
+                    std::snprintf(
+                        buffer,
+                        sizeof(buffer),
+                        "\\u%04x",
+                        byte
+                    );
+                    out += buffer;
+                } else {
+                    out += c;
+                }
+            }
+        }
+    }
+
+    return out;
+}
+
+std::string http_response(
+    int status,
+    const char* reason,
+    const std::string& body
+) {
+    std::ostringstream out;
+
+    out
+        << "HTTP/1.1 " << status << ' ' << reason << "\r\n"
+        << "Content-Type: application/json\r\n"
+        << "Content-Length: " << body.size() << "\r\n"
+        << "Connection: close\r\n"
+        << "\r\n"
+        << body;
+
+    return out.str();
+}
+
+std::string http_error(int status, const char* reason, const std::string& message) {
+    return http_response(
+        status,
+        reason,
+        "{\"error\":{\"message\":\"" +
+            json_escape(message) +
+            "\",\"type\":\"invalid_request_error\"}}"
+    );
+}
+
+std::size_t json_skip_ws(
+    const std::string& text,
+    std::size_t pos
+) {
+    while (
+        pos < text.size() &&
+        (
+            text[pos] == ' ' ||
+            text[pos] == '\n' ||
+            text[pos] == '\r' ||
+            text[pos] == '\t'
+        )
+    ) {
+        ++pos;
+    }
+
+    return pos;
+}
+
+bool parse_json_string(
+    const std::string& text,
+    std::size_t& pos,
+    std::string& out
+) {
+    if (pos >= text.size() || text[pos] != '"') {
+        return false;
+    }
+
+    ++pos;
+    out.clear();
+
+    while (pos < text.size()) {
+        const char c = text[pos++];
+
+        if (c == '"') {
+            return true;
+        }
+
+        if (c != '\\') {
+            out.push_back(c);
+            continue;
+        }
+
+        if (pos >= text.size()) {
+            return false;
+        }
+
+        const char escape = text[pos++];
+
+        switch (escape) {
+            case '"': out.push_back('"'); break;
+            case '\\': out.push_back('\\'); break;
+            case '/': out.push_back('/'); break;
+            case 'b': out.push_back('\b'); break;
+            case 'f': out.push_back('\f'); break;
+            case 'n': out.push_back('\n'); break;
+            case 'r': out.push_back('\r'); break;
+            case 't': out.push_back('\t'); break;
+            case 'u': {
+                if (pos + 4 > text.size()) {
+                    return false;
+                }
+
+                unsigned code = 0;
+
+                for (int i = 0; i < 4; ++i) {
+                    const char digit = text[pos++];
+                    code <<= 4;
+
+                    if (digit >= '0' && digit <= '9') {
+                        code |= static_cast<unsigned>(digit - '0');
+                    } else if (digit >= 'a' && digit <= 'f') {
+                        code |= static_cast<unsigned>(digit - 'a' + 10);
+                    } else if (digit >= 'A' && digit <= 'F') {
+                        code |= static_cast<unsigned>(digit - 'A' + 10);
+                    } else {
+                        return false;
+                    }
+                }
+
+                out.push_back(
+                    code <= 0x7F
+                        ? static_cast<char>(code)
+                        : '?'
+                );
+                break;
+            }
+            default:
+                return false;
+        }
+    }
+
+    return false;
+}
+
+bool json_string_field(
+    const std::string& body,
+    std::size_t start,
+    const std::string& key,
+    std::string& value,
+    std::size_t& end_pos
+) {
+    const std::string needle = "\"" + key + "\"";
+    const std::size_t at = body.find(needle, start);
+
+    if (at == std::string::npos) {
+        return false;
+    }
+
+    std::size_t pos = json_skip_ws(body, at + needle.size());
+
+    if (pos >= body.size() || body[pos] != ':') {
+        return false;
+    }
+
+    pos = json_skip_ws(body, pos + 1);
+
+    if (!parse_json_string(body, pos, value)) {
+        return false;
+    }
+
+    end_pos = pos;
+    return true;
+}
+
+bool extract_last_user_content(
+    const std::string& body,
+    std::string& content
+) {
+    const std::string key = "\"messages\"";
+    const std::size_t at = body.find(key);
+
+    if (at == std::string::npos) {
+        return false;
+    }
+
+    std::size_t pos = json_skip_ws(body, at + key.size());
+
+    if (pos >= body.size() || body[pos] != ':') {
+        return false;
+    }
+
+    pos = json_skip_ws(body, pos + 1);
+
+    if (pos >= body.size() || body[pos] != '[') {
+        return false;
+    }
+
+    ++pos;
+    bool found = false;
+
+    while (pos < body.size()) {
+        std::string role;
+        std::string value;
+        std::size_t after_role = 0;
+        std::size_t after_content = 0;
+
+        if (!json_string_field(body, pos, "role", role, after_role)) {
+            break;
+        }
+
+        if (!json_string_field(body, after_role, "content", value, after_content)) {
+            break;
+        }
+
+        if (role == "user") {
+            content = value;
+            found = true;
+        }
+
+        pos = after_content;
+    }
+
+    return found;
+}
+
+bool split_chat_prompt(
+    const std::string& content,
+    std::string& instruction,
+    Values& values
+) {
+    const auto bar = content.find('|');
+
+    if (bar != std::string::npos) {
+        instruction = trim(content.substr(0, bar));
+        values = parse_numbers(trim(content.substr(bar + 1)));
+        return true;
+    }
+
+    std::istringstream input(content);
+    std::vector<std::string> tokens;
+    std::string token;
+
+    while (input >> token) {
+        tokens.push_back(token);
+    }
+
+    std::size_t first_number = tokens.size();
+
+    while (first_number > 0) {
+        Integer dummy = 0;
+        const std::string& candidate = tokens[first_number - 1];
+        const auto result = std::from_chars(
+            candidate.data(),
+            candidate.data() + candidate.size(),
+            dummy
+        );
+
+        if (
+            result.ec != std::errc{} ||
+            result.ptr != candidate.data() + candidate.size()
+        ) {
+            break;
+        }
+
+        --first_number;
+    }
+
+    if (
+        first_number == tokens.size() ||
+        first_number == 0
+    ) {
+        return false;
+    }
+
+    instruction.clear();
+
+    for (std::size_t i = 0; i < first_number; ++i) {
+        if (i > 0) {
+            instruction += ' ';
+        }
+
+        instruction += tokens[i];
+    }
+
+    std::string payload;
+
+    for (std::size_t i = first_number; i < tokens.size(); ++i) {
+        if (i > first_number) {
+            payload += ' ';
+        }
+
+        payload += tokens[i];
+    }
+
+    values = parse_numbers(payload);
+    return true;
+}
+
+std::string handle_chat_completion(
+    const Router& router,
+    const std::string& body
+) {
+    std::string content;
+
+    if (!extract_last_user_content(body, content)) {
+        return http_error(
+            400,
+            "Bad Request",
+            "Invalid request: missing user message"
+        );
+    }
+
+    std::string instruction;
+    Values values;
+
+    try {
+        if (!split_chat_prompt(content, instruction, values)) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid prompt: expected '<instruction> | <numbers>'"
+            );
+        }
+    } catch (const std::exception& error) {
+        return http_error(400, "Bad Request", error.what());
+    }
+
+    const auto decision = router.predict(instruction);
+    std::string answer;
+
+    if (!decision.known) {
+        answer = "UNKNOWN";
+    } else {
+        const Integer result = execute(
+            static_cast<Expert>(decision.expert),
+            values
+        );
+
+        std::ostringstream out;
+        out
+            << "EXPERT="
+            << EXPERT_NAMES[decision.expert]
+            << " RESULT="
+            << result
+            << " ROUTER_MARGIN="
+            << decision.margin;
+
+        answer = out.str();
+    }
+
+    std::ostringstream json;
+
+    json
+        << "{\"id\":\"chatcmpl-rb1\","
+        << "\"object\":\"chat.completion\","
+        << "\"created\":0,"
+        << "\"model\":\"rb1\","
+        << "\"choices\":[{\"index\":0,"
+        << "\"message\":{\"role\":\"assistant\","
+        << "\"content\":\"" << json_escape(answer) << "\"},"
+        << "\"finish_reason\":\"stop\"}],"
+        << "\"usage\":{\"prompt_tokens\":0,"
+        << "\"completion_tokens\":0,"
+        << "\"total_tokens\":0}}";
+
+    return http_response(200, "OK", json.str());
+}
+
+#if !defined(_WIN32)
+std::string handle_http_request(
+    const Router& router,
+    int fd
+) {
+    std::string buffer;
+    std::array<char, 4096> chunk{};
+    std::size_t header_end = std::string::npos;
+
+    while (header_end == std::string::npos) {
+        const ssize_t count = ::recv(
+            fd,
+            chunk.data(),
+            chunk.size(),
+            0
+        );
+
+        if (count <= 0) {
+            return http_error(400, "Bad Request", "Empty request");
+        }
+
+        buffer.append(chunk.data(), static_cast<std::size_t>(count));
+
+        if (buffer.size() > 1024 * 1024) {
+            return http_error(413, "Payload Too Large", "Request too large");
+        }
+
+        header_end = buffer.find("\r\n\r\n");
+    }
+
+    const std::size_t line_end = buffer.find("\r\n");
+
+    if (line_end == std::string::npos) {
+        return http_error(400, "Bad Request", "Malformed request line");
+    }
+
+    std::istringstream request_line(buffer.substr(0, line_end));
+    std::string method;
+    std::string target;
+
+    if (!(request_line >> method >> target)) {
+        return http_error(400, "Bad Request", "Malformed request line");
+    }
+
+    std::size_t content_length = 0;
+
+    {
+        std::istringstream headers(
+            buffer.substr(
+                line_end + 2,
+                header_end - line_end - 2
+            )
+        );
+        std::string line;
+
+        while (std::getline(headers, line)) {
+            if (!line.empty() && line.back() == '\r') {
+                line.pop_back();
+            }
+
+            const auto colon = line.find(':');
+
+            if (colon == std::string::npos) {
+                continue;
+            }
+
+            std::string name = line.substr(0, colon);
+
+            std::transform(
+                name.begin(),
+                name.end(),
+                name.begin(),
+                [](unsigned char c) {
+                    return static_cast<char>(std::tolower(c));
+                }
+            );
+
+            if (name == "content-length") {
+                const Integer parsed = parse_integer(
+                    trim(line.substr(colon + 1))
+                );
+
+                if (parsed < 0 || parsed > 1024 * 1024) {
+                    return http_error(400, "Bad Request", "Invalid Content-Length");
+                }
+
+                content_length = static_cast<std::size_t>(parsed);
+            }
+        }
+    }
+
+    const std::size_t body_start = header_end + 4;
+
+    while (buffer.size() < body_start + content_length) {
+        const ssize_t count = ::recv(
+            fd,
+            chunk.data(),
+            chunk.size(),
+            0
+        );
+
+        if (count <= 0) {
+            return http_error(400, "Bad Request", "Truncated body");
+        }
+
+        buffer.append(chunk.data(), static_cast<std::size_t>(count));
+
+        if (buffer.size() > 2 * 1024 * 1024) {
+            return http_error(413, "Payload Too Large", "Request too large");
+        }
+    }
+
+    const std::string body = buffer.substr(body_start, content_length);
+    const auto query = target.find('?');
+    const std::string path = query == std::string::npos
+        ? target
+        : target.substr(0, query);
+
+    if (method == "GET" && path == "/health") {
+        return http_response(
+            200,
+            "OK",
+            "{\"status\":\"ok\"}"
+        );
+    }
+
+    if (method == "GET" && path == "/v1/models") {
+        return http_response(
+            200,
+            "OK",
+            "{\"object\":\"list\",\"data\":[{\"id\":\"rb1\","
+            "\"object\":\"model\",\"created\":0,"
+            "\"owned_by\":\"red-bean\"}]}"
+        );
+    }
+
+    if (method == "POST" && path == "/v1/chat/completions") {
+        return handle_chat_completion(router, body);
+    }
+
+    return http_error(404, "Not Found", "Not found");
+}
+
+int serve_http(const Router& router, int port) {
+    const int listener = ::socket(AF_INET, SOCK_STREAM, 0);
+
+    if (listener < 0) {
+        throw std::runtime_error("Cannot create socket");
+    }
+
+    int reuse = 1;
+    ::setsockopt(
+        listener,
+        SOL_SOCKET,
+        SO_REUSEADDR,
+        &reuse,
+        sizeof(reuse)
+    );
+
+    sockaddr_in address{};
+    address.sin_family = AF_INET;
+    address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    address.sin_port = htons(static_cast<std::uint16_t>(port));
+
+    if (
+        ::bind(
+            listener,
+            reinterpret_cast<sockaddr*>(&address),
+            sizeof(address)
+        ) != 0
+    ) {
+        const int error_code = errno;
+        ::close(listener);
+        throw std::runtime_error(
+            "Cannot bind 127.0.0.1:" +
+            std::to_string(port) +
+            " (" +
+            std::strerror(error_code) +
+            ")"
+        );
+    }
+
+    if (::listen(listener, 16) != 0) {
+        ::close(listener);
+        throw std::runtime_error("Cannot listen");
+    }
+
+    sockaddr_in bound{};
+    socklen_t bound_len = sizeof(bound);
+    ::getsockname(
+        listener,
+        reinterpret_cast<sockaddr*>(&bound),
+        &bound_len
+    );
+    const int actual_port = ntohs(bound.sin_port);
+
+    std::cout
+        << "LISTENING port=" << actual_port << std::endl;
+
+    ::signal(SIGPIPE, SIG_IGN);
+
+    while (true) {
+        sockaddr_in client{};
+        socklen_t client_len = sizeof(client);
+        const int fd = ::accept(
+            listener,
+            reinterpret_cast<sockaddr*>(&client),
+            &client_len
+        );
+
+        if (fd < 0) {
+            if (errno == EINTR) {
+                continue;
+            }
+
+            break;
+        }
+
+        timeval timeout{5, 0};
+        ::setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
+        ::setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
+
+        std::string response;
+
+        try {
+            response = handle_http_request(router, fd);
+        } catch (const std::exception& error) {
+            response = http_error(400, "Bad Request", error.what());
+        }
+
+        std::size_t sent = 0;
+
+        while (sent < response.size()) {
+            const ssize_t count = ::send(
+                fd,
+                response.data() + sent,
+                response.size() - sent,
+                0
+            );
+
+            if (count <= 0) {
+                break;
+            }
+
+            sent += static_cast<std::size_t>(count);
+        }
+
+        ::close(fd);
+    }
+
+    ::close(listener);
+    return 0;
+}
+#endif
+
 void usage() {
     std::cout
         << "Red Bean 1 v0.1.0 — THE SEED\n\n"
@@ -3616,6 +4262,8 @@ void usage() {
         << "  rb1 bench <model.rbn> [iterations]\n"
 
         << "  rb1 lut <model.rbn>\n"
+
+        << "  rb1 serve <model.rbn> [--port N]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
@@ -3906,6 +4554,41 @@ int main(int argc, char** argv) {
                 << "PROFILE=RB1_ROUTER_LAB_V1\n";
 
             return 0;
+        }
+
+        if (
+            command == "serve" &&
+            (
+                argc == 3 ||
+                (
+                    argc == 5 &&
+                    std::string(argv[3]) == "--port"
+                )
+            )
+        ) {
+#if defined(_WIN32)
+            (void)argv;
+            throw std::runtime_error(
+                "serve is not supported on this platform"
+            );
+#else
+            const auto router = Router::load(argv[2]);
+            int port = 8080;
+
+            if (argc == 5) {
+                const Integer parsed = parse_integer(argv[4]);
+
+                if (parsed < 0 || parsed > 65535) {
+                    throw std::runtime_error(
+                        "Invalid port"
+                    );
+                }
+
+                port = static_cast<int>(parsed);
+            }
+
+            return serve_http(router, port);
+#endif
         }
 
         if (command == "core" && argc == 4) {
