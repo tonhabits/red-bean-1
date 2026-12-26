@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Bean Control — Capy × Instabox</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #121821;
+    --panel2: #0f141c;
+    --border: #1f2a37;
+    --text: #e6edf3;
+    --muted: #8b98a8;
+    --accent: #7c5cff;
+    --accent2: #22d3ee;
+    --green: #22c55e;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 10% -10%, #1a1235 0%, transparent 60%),
+                radial-gradient(900px 500px at 100% 0%, #062a33 0%, transparent 55%),
+                var(--bg);
+    color: var(--text);
+    font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 22px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: grid; place-items: center; font-weight: 800; color: #0b0f14; letter-spacing: -0.5px;
+  }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -0.3px; }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    border: 1px solid var(--border); background: rgba(18,24,33,.8);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; color: var(--muted);
+  }
+  .pill.ok { color: #bbf7d0; border-color: #14532d; background: rgba(20,83,45,.35); }
+  .pill.bad { color: #fecaca; border-color: #7f1d1d; background: rgba(127,29,29,.35); }
+  .card {
+    background: linear-gradient(180deg, rgba(18,24,33,.96), rgba(15,20,28,.96));
+    border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+  .card h2 { font-size: 14px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 12px var(--accent2); }
+  .grid { display: grid; grid-template-columns: 1.15fr .95fr .9fr; gap: 14px; align-items: start; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+  .settings { margin-bottom: 14px; }
+  .settings summary { cursor: pointer; color: var(--muted); font-size: 13px; user-select: none; }
+  .settings summary:hover { color: var(--text); }
+  .fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  @media (max-width: 900px) { .fields { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  input, textarea, select {
+    width: 100%; background: #0b1118; color: var(--text);
+    border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px;
+    font: inherit; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,92,255,.18); }
+  textarea { resize: vertical; min-height: 64px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    border: 1px solid var(--border); background: #0f1620; color: var(--text);
+    padding: 7px 11px; border-radius: 9px; cursor: pointer; font: inherit; font-size: 12.5px;
+    transition: .15s ease; white-space: nowrap;
+  }
+  .btn:hover { border-color: #334155; background: #141d29; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), #5b8cff); border-color: transparent; color: #fff; font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.good { border-color: #14532d; color: #bbf7d0; background: rgba(20,83,45,.25); }
+  .btn.warn { border-color: #78350f; color: #fde68a; background: rgba(120,53,15,.22); }
+  .btn.danger { border-color: #7f1d1d; color: #fecaca; background: rgba(127,29,29,.22); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .hint { color: var(--muted); font-size: 11.5px; margin-top: 8px; }
+  .statusline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; border: 1px solid var(--border); color: var(--muted); }
+  .badge.working { color: #c4b5fd; border-color: #4c1d95; background: rgba(76,29,149,.3); }
+  .badge.waiting { color: #fde68a; border-color: #78350f; background: rgba(120,53,15,.25); }
+  .badge.idle { color: #bbf7d0; border-color: #14532d; background: rgba(20,83,45,.25); }
+  .badge.failed { color: #fecaca; border-color: #7f1d1d; background: rgba(127,29,29,.3); }
+  .badge.archived { color: #cbd5e1; border-color: #334155; background: rgba(51,65,85,.3); }
+  .meta { color: var(--muted); font-size: 12px; margin-bottom: 10px; word-break: break-word; }
+  .messages { max-height: 330px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: #0a0f15; padding: 8px; }
+  .msg { border-left: 3px solid #334155; padding: 6px 8px; margin: 6px 0; background: rgba(255,255,255,.015); border-radius: 0 8px 8px 0; }
+  .msg.user { border-left-color: var(--accent2); }
+  .msg.assistant { border-left-color: var(--accent); }
+  .msg.tool { border-left-color: #64748b; }
+  .msg .who { font-size: 11px; color: var(--muted); display: flex; gap: 8px; justify-content: space-between; margin-bottom: 3px; }
+  .msg .body { white-space: pre-wrap; word-break: break-word; font-size: 12.5px; }
+  .empty { color: var(--muted); font-size: 12px; padding: 10px; text-align: center; }
+  .runs { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow: auto; }
+  .run { display: flex; justify-content: space-between; gap: 8px; align-items: center; border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; background: #0a0f15; font-size: 12px; }
+  .run a { color: #93c5fd; text-decoration: none; }
+  .run a:hover { text-decoration: underline; }
+  .run .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 190px; }
+  .run .right { color: var(--muted); white-space: nowrap; }
+  .log { font-family: var(--mono); font-size: 11.5px; background: #070b10; border: 1px solid var(--border); border-radius: 10px; padding: 8px; max-height: 170px; overflow: auto; }
+  .log .line { padding: 1px 0; color: #a7b4c4; }
+  .log .line.err { color: #fca5a5; }
+  .log .line.ok { color: #86efac; }
+  .log .line .t { color: #64748b; margin-right: 6px; }
+  .console { margin-top: 14px; }
+  .footer { color: var(--muted); font-size: 11.5px; text-align: center; margin: 18px 0 4px; }
+  .split { display: flex; gap: 8px; align-items: center; }
+  .split > * { flex: 1; }
+  .split > .btn { flex: 0 0 auto; }
+  .stack { display: flex; flex-direction: column; gap: 8px; }
+  .check { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+  .check input { width: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">RB</div>
+      <div>
+        <h1>Red Bean Control</h1>
+        <div class="sub">Capy × Instabox · static control plane · keys stay in this browser</div>
+      </div>
+    </div>
+    <div class="pills" id="keyPills"></div>
+  </header>
+
+  <div class="card settings">
+    <details open>
+      <summary>Kredensial &amp; konfigurasi (disimpan di localStorage browser ini)</summary>
+      <div class="fields">
+        <div class="field">
+          <label for="capyKey">Capy API key</label>
+          <input id="capyKey" type="password" autocomplete="off" placeholder="capy_...">
+        </div>
+        <div class="field">
+          <label for="threadId">Capy thread ID</label>
+          <input id="threadId" type="text" placeholder="jam_...">
+        </div>
+        <div class="field">
+          <label for="automationId">Capy automation ID</label>
+          <input id="automationId" type="text" placeholder="automation_...">
+        </div>
+        <div class="field">
+          <label for="ghPat">GitHub fine-grained PAT</label>
+          <input id="ghPat" type="password" autocomplete="off" placeholder="github_pat_... (Actions: read/write)">
+        </div>
+        <div class="field">
+          <label for="repo">Repo (owner/name)</label>
+          <input id="repo" type="text" placeholder="tonhabits/red-bean-1">
+        </div>
+        <div class="field">
+          <label for="workflow">Workflow file</label>
+          <input id="workflow" type="text" placeholder="instabox-control.yml">
+        </div>
+        <div class="field">
+          <label for="machine">Instabox machine</label>
+          <input id="machine" type="text" placeholder="rb1">
+        </div>
+        <div class="field">
+          <label for="autoRefresh">Auto-refresh</label>
+          <label class="check"><input id="autoRefresh" type="checkbox" checked> polling 8 detik</label>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="btnSave">Simpan</button>
+        <button class="btn" id="btnRefreshAll">Refresh semua</button>
+        <button class="btn danger" id="btnClearKeys">Hapus kunci</button>
+        <span class="hint" style="margin:0">Kunci tidak pernah dikirim ke halaman ini; hanya ke api.capy.ai / api.github.com dari browser Anda.</span>
+      </div>
+    </details>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2><span class="dot"></span>Capy AI</h2>
+      <div class="statusline">
+        <span class="badge" id="capyStatus">belum dicek</span>
+        <span class="meta" id="capyTitle" style="margin:0"></span>
+      </div>
+      <div class="meta" id="capyMeta"></div>
+      <div class="messages" id="capyMessages"><div class="empty">Belum ada pesan.</div></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="btnLanjut">Lanjut</button>
+        <button class="btn" id="btnStatus">Status</button>
+        <button class="btn" id="btnLoop">Jalankan loop</button>
+        <button class="btn warn" id="btnTriggerAuto">Trigger automation</button>
+      </div>
+      <div class="stack" style="margin-top:10px">
+        <textarea id="capyText" placeholder="Tulis pesan untuk Capy AI..."></textarea>
+        <div class="row">
+          <button class="btn primary" id="btnSend">Kirim ke Capy</button>
+          <span class="hint" style="margin:0">Delivery: queue (menunggu giliran).</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot" style="background:#f59e0b;box-shadow:0 0 12px #f59e0b"></span>Instabox</h2>
+      <div class="field">
+        <label for="machineInput">Machine</label>
+        <input id="machineInput" type="text" placeholder="rb1">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="btnIbStatus">Status</button>
+        <button class="btn good" id="btnIbWake">Wake</button>
+        <button class="btn warn" id="btnIbPause">Pause</button>
+        <button class="btn" id="btnIbResume">Resume</button>
+      </div>
+      <div class="field" style="margin-top:10px">
+        <label for="ibCommand">Exec command (shell string)</label>
+        <input id="ibCommand" type="text" value="bash scripts/verify.sh">
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn primary" id="btnIbExec">Exec di Instabox</button>
+      </div>
+      <div class="meta" id="ibRun" style="margin-top:10px">Belum ada dispatch.</div>
+      <div class="hint">Lewat GitHub Actions <code>instabox-control.yml</code>; kunci Instabox ada di GitHub Secrets (<code>INSTABOX_API_KEY</code>), bukan di browser ini. API Instabox tidak mengizinkan CORS browser, jadi dispatch lewat GitHub API.</div>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot" style="background:#22c55e;box-shadow:0 0 12px #22c55e"></span>GitHub Actions</h2>
+      <div class="row" style="margin-bottom:8px">
+        <button class="btn" id="btnGhRefresh">Refresh runs</button>
+      </div>
+      <div class="runs" id="ghRuns"><div class="empty">Belum ada data.</div></div>
+      <div class="hint">Butuh fine-grained PAT dengan izin <b>Actions: Read and write</b> untuk repo ini.</div>
+    </section>
+  </div>
+
+  <section class="card console">
+    <h2><span class="dot" style="background:#64748b;box-shadow:none"></span>Console</h2>
+    <div class="log" id="logBox"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="btnClearLog">Clear log</button>
+    </div>
+  </section>
+
+  <div class="footer">Red Bean Control · static page · tidak ada backend · jangan pakai di komputer bersama</div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const LS = {
+    capyKey: "rb_capy_key",
+    threadId: "rb_thread_id",
+    automationId: "rb_automation_id",
+    ghPat: "rb_gh_pat",
+    repo: "rb_repo",
+    workflow: "rb_workflow",
+    machine: "rb_machine",
+    autoRefresh: "rb_auto_refresh",
+  };
+  const DEFAULTS = {
+    threadId: "jam_01MAHTWSZN8KKQ0NBXNJ4EXKTM",
+    automationId: "automation_01MAQ2NR4487M2VRJS4J12BAYG",
+    repo: "tonhabits/red-bean-1",
+    workflow: "instabox-control.yml",
+    machine: "rb1",
+  };
+  const CAPY = "https://api.capy.ai/api/v1";
+  const GH = "https://api.github.com";
+  let busy = false;
+
+  function getSettings() {
+    return {
+      capyKey: $("capyKey").value.trim(),
+      threadId: $("threadId").value.trim(),
+      automationId: $("automationId").value.trim(),
+      ghPat: $("ghPat").value.trim(),
+      repo: $("repo").value.trim(),
+      workflow: $("workflow").value.trim(),
+      machine: $("machine").value.trim(),
+      autoRefresh: $("autoRefresh").checked,
+    };
+  }
+
+  function loadSettings() {
+    const s = getSettings();
+    for (const k of Object.keys(LS)) {
+      const v = localStorage.getItem(LS[k]);
+      if (v !== null) {
+        if (k === "autoRefresh") $("autoRefresh").checked = v === "1";
+        else $(k).value = v;
+      }
+    }
+    if (!$("threadId").value) $("threadId").value = DEFAULTS.threadId;
+    if (!$("automationId").value) $("automationId").value = DEFAULTS.automationId;
+    if (!$("repo").value) $("repo").value = DEFAULTS.repo;
+    if (!$("workflow").value) $("workflow").value = DEFAULTS.workflow;
+    if (!$("machine").value) $("machine").value = DEFAULTS.machine;
+    $("machineInput").value = $("machine").value;
+    updatePills();
+  }
+
+  function saveSettings() {
+    const s = getSettings();
+    localStorage.setItem(LS.capyKey, s.capyKey);
+    localStorage.setItem(LS.threadId, s.threadId);
+    localStorage.setItem(LS.automationId, s.automationId);
+    localStorage.setItem(LS.ghPat, s.ghPat);
+    localStorage.setItem(LS.repo, s.repo);
+    localStorage.setItem(LS.workflow, s.workflow);
+    localStorage.setItem(LS.machine, s.machine);
+    localStorage.setItem(LS.autoRefresh, s.autoRefresh ? "1" : "0");
+    $("machineInput").value = s.machine;
+    updatePills();
+    log("Settings disimpan di localStorage.", "ok");
+  }
+
+  function clearKeys() {
+    for (const k of Object.keys(LS)) localStorage.removeItem(LS[k]);
+    $("capyKey").value = "";
+    $("ghPat").value = "";
+    updatePills();
+    log("Kunci dihapus dari localStorage.", "ok");
+  }
+
+  function updatePills() {
+    const s = getSettings();
+    const box = $("keyPills");
+    box.textContent = "";
+    const mk = (text, ok) => {
+      const el = document.createElement("span");
+      el.className = "pill " + (ok ? "ok" : "bad");
+      el.textContent = text;
+      box.appendChild(el);
+    };
+    mk("Capy key: " + (s.capyKey ? "set" : "missing"), !!s.capyKey);
+    mk("GitHub PAT: " + (s.ghPat ? "set" : "missing"), !!s.ghPat);
+    mk("Thread: " + (s.threadId || "-"), !!s.threadId);
+  }
+
+  function log(msg, kind = "info") {
+    const box = $("logBox");
+    const line = document.createElement("div");
+    line.className = "line " + (kind === "err" ? "err" : kind === "ok" ? "ok" : "");
+    const t = document.createElement("span");
+    t.className = "t";
+    t.textContent = new Date().toLocaleTimeString();
+    line.appendChild(t);
+    line.appendChild(document.createTextNode(String(msg)));
+    box.appendChild(line);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return "";
+    try { return new Date(iso).toLocaleString(); } catch { return iso; }
+  }
+
+  function truncate(s, n) {
+    s = String(s ?? "");
+    return s.length > n ? s.slice(0, n) + "…" : s;
+  }
+
+  function uuid() {
+    if (globalThis.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "req-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+  }
+
+  async function api(url, opts, label) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 25000);
+    try {
+      const res = await fetch(url, { ...opts, signal: ctrl.signal });
+      if (!res.ok) {
+        let body = "";
+        try { body = await res.text(); } catch {}
+        throw new Error(`${label}: HTTP ${res.status} ${truncate(body, 300)}`);
+      }
+      if (res.status === 204) return null;
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function capyHeaders() {
+    const s = getSettings();
+    return {
+      "Authorization": "Bearer " + s.capyKey,
+      "Content-Type": "application/json",
+    };
+  }
+
+  function ghHeaders() {
+    const s = getSettings();
+    return {
+      "Authorization": "Bearer " + s.ghPat,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json",
+    };
+  }
+
+  function setBadge(el, text, kind) {
+    el.textContent = text;
+    el.className = "badge " + (kind || "");
+  }
+
+  function renderMessages(items) {
+    const box = $("capyMessages");
+    box.textContent = "";
+    if (!items || !items.length) {
+      const e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = "Belum ada pesan.";
+      box.appendChild(e);
+      return;
+    }
+    for (const m of items) {
+      const div = document.createElement("div");
+      div.className = "msg " + (m.source || "");
+      const who = document.createElement("div");
+      who.className = "who";
+      const left = document.createElement("span");
+      left.textContent = (m.source || "?") + (m.tool ? " · " + m.tool : "") + (m.authorName ? " · " + m.authorName : "");
+      const right = document.createElement("span");
+      right.textContent = fmtTime(m.createdAt);
+      who.appendChild(left);
+      who.appendChild(right);
+      const body = document.createElement("div");
+      body.className = "body";
+      body.textContent = truncate(m.text, 2000);
+      div.appendChild(who);
+      div.appendChild(body);
+      box.appendChild(div);
+    }
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function refreshCapy() {
+    const s = getSettings();
+    if (!s.capyKey || !s.threadId) {
+      setBadge($("capyStatus"), "butuh key/thread", "");
+      return;
+    }
+    try {
+      const t = await api(`${CAPY}/threads/${encodeURIComponent(s.threadId)}`, { headers: capyHeaders() }, "Capy thread");
+      setBadge($("capyStatus"), t.status || "?", t.status || "");
+      $("capyTitle").textContent = t.title || "(tanpa judul)";
+      const credits = t.usage && t.usage.totalCredits !== undefined ? t.usage.totalCredits : "-";
+      $("capyMeta").textContent = `model: ${t.lastModelId || "-"} · credits: ${credits} · needsYou: ${t.needsYou ? "ya" : "tidak"} · visibility: ${t.visibility || "-"}`;
+
+      let items = [];
+      let after = null;
+      for (let page = 0; page < 10; page++) {
+        const q = new URLSearchParams({ limit: "200" });
+        if (after) q.set("after", after);
+        const res = await api(`${CAPY}/threads/${encodeURIComponent(s.threadId)}/messages?${q}`, { headers: capyHeaders() }, "Capy messages");
+        items = items.concat(res.items || []);
+        if (!res.cursor) break;
+        after = res.cursor;
+      }
+      renderMessages(items.slice(-20));
+    } catch (e) {
+      setBadge($("capyStatus"), "error", "failed");
+      log(e.message || String(e), "err");
+    }
+  }
+
+  async function sendCapy(text) {
+    const s = getSettings();
+    if (!s.capyKey || !s.threadId) { log("Isi Capy API key dan thread ID dulu.", "err"); return; }
+    const body = { text: String(text || "").trim(), delivery: "queue" };
+    if (!body.text) { log("Pesan kosong.", "err"); return; }
+    try {
+      const r = await api(`${CAPY}/threads/${encodeURIComponent(s.threadId)}/message`, {
+        method: "POST", headers: capyHeaders(), body: JSON.stringify(body),
+      }, "Capy send");
+      log(`Terkirim ke Capy: ${r.id}${r.deduped ? " (deduped)" : ""}`, "ok");
+      setTimeout(refreshCapy, 900);
+    } catch (e) {
+      log(e.message || String(e), "err");
+    }
+  }
+
+  async function triggerAutomation() {
+    const s = getSettings();
+    if (!s.capyKey || !s.automationId) { log("Isi Capy API key dan automation ID dulu.", "err"); return; }
+    try {
+      const r = await api(`${CAPY}/automations/${encodeURIComponent(s.automationId)}/trigger`, {
+        method: "POST", headers: capyHeaders(), body: JSON.stringify({ requestId: uuid() }),
+      }, "Capy automation");
+      log(`Automation run: ${r.id || "?"} status=${r.status || "?"}`, "ok");
+    } catch (e) {
+      log(e.message || String(e), "err");
+    }
+  }
+
+  function renderRuns(runs) {
+    const box = $("ghRuns");
+    box.textContent = "";
+    if (!runs || !runs.length) {
+      const e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = "Belum ada run.";
+      box.appendChild(e);
+      return;
+    }
+    for (const r of runs) {
+      const row = document.createElement("div");
+      row.className = "run";
+      const left = document.createElement("div");
+      left.className = "name";
+      left.textContent = r.name || r.display_title || "workflow";
+      const right = document.createElement("div");
+      right.className = "right";
+      const status = r.status === "completed" ? (r.conclusion || "completed") : (r.status || "?");
+      const a = document.createElement("a");
+      a.href = (r.html_url && r.html_url.startsWith("https://github.com/")) ? r.html_url : `https://github.com/${getSettings().repo}/actions/runs/${r.id}`;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = status;
+      right.appendChild(a);
+      right.appendChild(document.createTextNode(" · " + fmtTime(r.created_at)));
+      row.appendChild(left);
+      row.appendChild(right);
+      box.appendChild(row);
+    }
+  }
+
+  async function refreshGithub() {
+    const s = getSettings();
+    if (!s.ghPat || !s.repo) return;
+    try {
+      const res = await api(`${GH}/repos/${s.repo}/actions/runs?per_page=8`, { headers: ghHeaders() }, "GitHub runs");
+      renderRuns(res.workflow_runs || []);
+    } catch (e) {
+      log(e.message || String(e), "err");
+    }
+  }
+
+  async function pollWorkflowRun() {
+    const s = getSettings();
+    const el = $("ibRun");
+    for (let i = 0; i < 12; i++) {
+      try {
+        const res = await api(`${GH}/repos/${s.repo}/actions/workflows/${encodeURIComponent(s.workflow)}/runs?per_page=1`, { headers: ghHeaders() }, "GitHub workflow runs");
+        const run = (res.workflow_runs || [])[0];
+        if (run) {
+          const status = run.status === "completed" ? (run.conclusion || "completed") : run.status;
+          el.textContent = `Run #${run.run_number || run.id}: ${status} · ${fmtTime(run.created_at)}`;
+          if (run.status === "completed") {
+            const a = document.createElement("a");
+            a.href = run.html_url;
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.textContent = " buka log";
+            a.style.color = "#93c5fd";
+            el.appendChild(a);
+            return;
+          }
+        }
+      } catch (e) {
+        log(e.message || String(e), "err");
+        return;
+      }
+      await new Promise(r => setTimeout(r, 3000));
+    }
+  }
+
+  async function dispatchInstabox(action) {
+    const s = getSettings();
+    if (!s.ghPat || !s.repo || !s.workflow) { log("Isi GitHub PAT, repo, dan workflow dulu.", "err"); return; }
+    const machine = ($("machineInput").value || s.machine || "").trim();
+    const command = ($("ibCommand").value || "").trim();
+    if (!machine) { log("Nama machine kosong.", "err"); return; }
+    $("ibRun").textContent = `Mengirim ${action} ke ${machine}...`;
+    try {
+      await api(`${GH}/repos/${s.repo}/actions/workflows/${encodeURIComponent(s.workflow)}/dispatches`, {
+        method: "POST", headers: ghHeaders(),
+        body: JSON.stringify({ ref: "main", inputs: { action, machine, command } }),
+      }, "GitHub dispatch");
+      log(`Dispatch ${action} → ${machine}`, "ok");
+      pollWorkflowRun();
+    } catch (e) {
+      $("ibRun").textContent = "Dispatch gagal: " + (e.message || e);
+      log(e.message || String(e), "err");
+    }
+  }
+
+  async function refreshAll() {
+    if (busy) return;
+    busy = true;
+    try {
+      await Promise.allSettled([refreshCapy(), refreshGithub()]);
+    } finally {
+      busy = false;
+    }
+  }
+
+  $("btnSave").addEventListener("click", () => { saveSettings(); refreshAll(); });
+  $("btnClearKeys").addEventListener("click", clearKeys);
+  $("btnRefreshAll").addEventListener("click", refreshAll);
+  $("btnSend").addEventListener("click", () => sendCapy($("capyText").value).then(() => { $("capyText").value = ""; }));
+  $("btnLanjut").addEventListener("click", () => sendCapy("lanjut"));
+  $("btnStatus").addEventListener("click", () => sendCapy("status"));
+  $("btnLoop").addEventListener("click", () => sendCapy("Jalankan docs/research/AUTONOMOUS_LOOP.md."));
+  $("btnTriggerAuto").addEventListener("click", triggerAutomation);
+  $("btnGhRefresh").addEventListener("click", refreshGithub);
+  $("btnIbStatus").addEventListener("click", () => dispatchInstabox("status"));
+  $("btnIbWake").addEventListener("click", () => dispatchInstabox("wake"));
+  $("btnIbPause").addEventListener("click", () => dispatchInstabox("pause"));
+  $("btnIbResume").addEventListener("click", () => dispatchInstabox("resume"));
+  $("btnIbExec").addEventListener("click", () => dispatchInstabox("exec"));
+  $("btnClearLog").addEventListener("click", () => { $("logBox").textContent = ""; });
+  $("machineInput").addEventListener("change", () => { $("machine").value = $("machineInput").value.trim(); saveSettings(); });
+
+  loadSettings();
+  log("Dashboard siap. Isi kredensial lalu klik Simpan.", "ok");
+  if (getSettings().capyKey || getSettings().ghPat) refreshAll();
+  setInterval(() => {
+    if ($("autoRefresh").checked && !busy) refreshAll();
+  }, 8000);
+})();
+</script>
+</body>
+</html>

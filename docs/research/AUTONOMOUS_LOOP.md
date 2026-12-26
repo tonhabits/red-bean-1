@@ -1,0 +1,36 @@
+# Protokol Loop Otonom Red Bean
+
+Status: **DRAFT** — 2026-12-26. Dokumen ini adalah instruksi tetap untuk setiap run otonom (Capy automation, Captain, atau sesi manual "lanjut").
+
+## Tujuan
+Setiap run harus menghasilkan **satu kemajuan terverifikasi** dan **satu rekomendasi tugas berikutnya**, sehingga loop tidak berhenti setelah satu tugas.
+
+## Langkah baku setiap run
+1. **Baca state**: `docs/research/RB_RESEARCH_PROGRESS.md`, `PLAN_RB1.md`, `docs/research/TEST_LEDGER.md`, `docs/research/CLAIM_STATUS.md`.
+2. **Pilih tugas**: ambil tugas teratas yang belum selesai. Jika tidak ada di `PLAN_RB1.md`, pilih dari backlog di `RB_RESEARCH_PROGRESS.md` (mis. T11 parser RBN terpadu, T12 popcount native + logic-gate/LUT6, benchmark v0.3, RB3 retrieval).
+3. **Siapkan eksekusi**: jika memakai Instabox, pastikan mesin ada (`instabox__list_machines`), atau buat dari snapshot `rb1-base`; jika di laptop, gunakan repo `red-bean-1`.
+4. **Kerjakan**: implementasi kecil yang terverifikasi; jalankan `bash scripts/verify.sh` (Linux/Instabox) atau build MSVC di Windows; catat angka dari `scripts/report.sh`/benchmark.
+5. **Bukti**: commit + push ke branch kerja (bukan `main` jika butuh review); update `TEST_LEDGER.md` dan `RB_RESEARCH_PROGRESS.md`; jangan mengklaim angka tanpa output.
+6. **Rekomendasi berikutnya**: tulis satu paragraf "Berikutnya" di ledger dan di pesan akhir: tugas berikutnya, alasan, perkiraan risiko, dan apakah butuh keputusan owner.
+7. **Berhenti hanya jika**: butuh keputusan owner (merge, biaya, akses, perubahan besar), verifikasi gagal dan tidak bisa diperbaiki dalam run ini, atau batas biaya/waktu tercapai. Dalam hal itu, tulis blocker dan langkah yang sudah dicoba.
+
+## Aturan keras
+- Jangan pernah mengekspos/menulis secret di chat, repo, atau log.
+- Jangan merge PR atau mengaktifkan auto-merge tanpa izin owner.
+- Jangan memakai model berbayar/cloud machine tanpa izin owner; hormati `max_runs_per_day` dan batas Instabox free plan.
+- Jangan mengubah `source/masterprompt.md` dan `source/comparement.md`.
+- Jangan mengklaim "paling ringan di dunia", "kepintaran mutlak", "0% halusinasi" umum, "GPT-Ada-level", atau "bukan eksperimental"; ikuti `CLAIM_STATUS.md`.
+- Jika gagal, simpan log dan laporkan error utama; jangan memperbaiki dengan menurunkan tes.
+
+## Format rekomendasi berikutnya
+```
+Berikutnya: <ID/nama tugas>
+Alasan: <1–2 kalimat>
+Risiko: <rendah/sedang/tinggi; apa yang bisa gagal>
+Butuh keputusan: <ya/tidak; jika ya, apa>
+```
+
+## Integrasi
+- **Capy automation**: prompt pendek `Jalankan docs/research/AUTONOMOUS_LOOP.md.`; trigger `on_demand` + `schedule`; `thread_mode: single` di thread private khusus loop; `max_runs_per_day` 4–8.
+- **Instabox MCP**: `instabox__create_machine`, `instabox__exec`, `instabox__save_snapshot`, `instabox__suspend_machine`; snapshot `rb1-base` berisi repo + toolchain.
+- **Captain** (opsional): Captain "Red Bean Director" di device/VPS; crew thread per tugas; `CREW.md` berisi aturan ini.

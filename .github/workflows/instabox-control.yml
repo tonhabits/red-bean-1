@@ -1,0 +1,75 @@
+name: instabox-control
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "status | wake | pause | resume | exec"
+        required: true
+        default: "status"
+        type: choice
+        options:
+          - status
+          - wake
+          - pause
+          - resume
+          - exec
+      machine:
+        description: "Instabox machine name or id"
+        required: true
+        default: "rb1"
+      command:
+        description: "Command for exec (shell string)"
+        required: false
+        default: "bash scripts/verify.sh"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instabox-control
+  cancel-in-progress: false
+
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Instabox CLI
+        run: npm install -g instabox
+      - name: Run Instabox action
+        env:
+          INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY }}
+          ACTION: ${{ inputs.action }}
+          MACHINE: ${{ inputs.machine }}
+          COMMAND: ${{ inputs.command }}
+        run: |
+          set -euo pipefail
+          if [ -z "${INSTABOX_API_KEY:-}" ]; then
+            echo "::error::Secret INSTABOX_API_KEY is missing. Add it in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          case "$ACTION" in
+            status)
+              instabox get "$MACHINE"
+              ;;
+            wake)
+              instabox wake "$MACHINE"
+              ;;
+            pause)
+              instabox suspend "$MACHINE"
+              ;;
+            resume)
+              instabox resume "$MACHINE"
+              ;;
+            exec)
+              instabox exec "$MACHINE" -- "$COMMAND"
+              ;;
+            *)
+              echo "::error::Unknown action: $ACTION"
+              exit 2
+              ;;
+          esac
