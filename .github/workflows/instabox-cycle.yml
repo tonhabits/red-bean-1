@@ -1,0 +1,60 @@
+name: instabox-cycle
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instabox-cycle
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Instabox CLI
+        run: npm install -g instabox
+      - name: Keep Instabox awake and reset max-run before 120m
+        env:
+          INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY }}
+          MACHINE: tesoci
+        run: |
+          set -euo pipefail
+          if [ -z "${INSTABOX_API_KEY:-}" ]; then
+            echo "::error::Secret INSTABOX_API_KEY is missing."
+            exit 1
+          fi
+          info=$(instabox get "$MACHINE" --json)
+          state=$(jq -r '.state // empty' <<<"$info")
+          run_started=$(jq -r '.runStartedAt // empty' <<<"$info")
+          cooldown=$(jq -r '.cooldownUntil // empty' <<<"$info")
+          auto_suspended=$(jq -r '.autoSuspendedAt // empty' <<<"$info")
+          echo "state=$state runStartedAt=$run_started cooldownUntil=$cooldown autoSuspendedAt=$auto_suspended"
+          if [ "$state" = "running" ] && [ -n "$run_started" ]; then
+            now=$(date -u +%s)
+            started=$(date -u -d "$run_started" +%s)
+            age=$(( (now - started) / 60 ))
+            echo "run age=${age}m"
+            if [ "$age" -ge 100 ]; then
+              echo "Cycling: suspend then resume to reset max-run window"
+              instabox suspend "$MACHINE"
+              sleep 10
+              instabox resume "$MACHINE"
+              echo "Cycled."
+            else
+              echo "No cycle needed."
+            fi
+          elif [ "$state" = "suspended" ] && [ -z "$cooldown" ] && [ -n "$auto_suspended" ]; then
+            echo "Auto-suspended; waking to keep dock online"
+            instabox wake "$MACHINE"
+          else
+            echo "No action."
+          fi
