@@ -110,9 +110,14 @@ median selisih jarak beda kuat kuadrat akar pangkat persen modusnya maksimum min
 
 "$RB1" eval "$MODEL" "$WORK/known_a.txt" >"$WORK/known_a.log" 2>&1 || true
 "$RB1" eval "$MODEL" "$WORK/known_b.txt" >"$WORK/known_b.log" 2>&1 || true
-awk '/^TOTAL=/{t+=$2} /^CORRECT=/{c+=$2} /^INCORRECT=/{i+=$2} /^UNKNOWN=/{u+=$2}
-     END {printf "KNOWN total=%d correct=%d incorrect=%d unknown=%d\n", t, c, i, u}' \
-     "$WORK/known_a.log" "$WORK/known_b.log" >"$WORK/known.summary"
+awk '
+    { split($1, p, "=") }
+    p[1] == "TOTAL" { t += p[2] }
+    p[1] == "CORRECT" { c += p[2] }
+    p[1] == "INCORRECT" { i += p[2] }
+    p[1] == "UNKNOWN" { u += p[2] }
+    END { printf "KNOWN total=%d correct=%d incorrect=%d unknown=%d\n", t, c, i, u }
+' "$WORK/known_a.log" "$WORK/known_b.log" >"$WORK/known.summary"
 
 "$RB1" stream "$MODEL" <"$WORK/unknown.txt" >"$WORK/unknown.out"
 "$RB1" stream "$MODEL" <"$WORK/negation.txt" >"$WORK/negation.out"
@@ -153,7 +158,8 @@ awk -v label="PARAPHRASE" '
 
 # Calibration: stream known tasks, bucket accuracy by ROUTER_MARGIN.
 cat "$WORK/known_a.txt" "$WORK/known_b.txt" >"$WORK/known_all.txt"
-"$RB1" stream "$MODEL" <"$WORK/known_all.txt" >"$WORK/known.stream.out"
+awk -F'|' '{ print $1 "|" $2 }' "$WORK/known_all.txt" >"$WORK/known_stream_in.txt"
+"$RB1" stream "$MODEL" <"$WORK/known_stream_in.txt" >"$WORK/known.stream.out"
 awk '
     NR==FNR { expected[FNR] = $NF; next }
     {
@@ -164,7 +170,7 @@ awk '
         split($3, m, "=")
         mval = m[2] + 0
         margin_total[mval]++
-        if (r[2] == expected[FNR]) margin_correct[mval]++
+        if (r[2] + 0 == expected[FNR] + 0) margin_correct[mval]++
     }
     END {
         print "MARGIN TOTAL CORRECT ACCURACY"
@@ -174,6 +180,7 @@ awk '
         printf "UNKNOWN %d\n", unknown + 0
     }
 ' "$WORK/known_all.txt" "$WORK/known.stream.out" >"$WORK/calibration.raw"
+
 awk 'NR == 1 && $1 == "MARGIN" { header = $0; next } $1 != "MARGIN" && $1 != "UNKNOWN" { print }' \
     "$WORK/calibration.raw" | sort -n >"$WORK/calibration.rows"
 awk '$1 == "UNKNOWN" { print }' "$WORK/calibration.raw" >"$WORK/calibration.unknown"
@@ -222,9 +229,9 @@ awk '$1 == "UNKNOWN" { print }' "$WORK/calibration.raw" >"$WORK/calibration.unkn
     echo "## Catatan"
     echo
     echo "- Suite memakai 6 expert dan 12 instruksi yang dikenal router; belum ada keluarga expert baru."
-    echo "- Instruksi tak dikenal mencakup imbuhan/sinonim umum (`jumlahkanlah`, `terbesarnya`, `sum`, ...)."
-    echo "- Kalibrasi memakai `ROUTER_MARGIN` dari `rb1 stream`; margin 1 dan 2 dipisah per bucket."
-    echo "- Angka dihasilkan oleh \`scripts/benchmark_v03.sh\`; tidak ada angka yang ditulis manual."
+    echo '- Instruksi tak dikenal mencakup imbuhan/sinonim umum (`jumlahkanlah`, `terbesarnya`, `sum`, ...).'
+    echo '- Kalibrasi memakai `ROUTER_MARGIN` dari `rb1 stream`; margin 1 dan 2 dipisah per bucket.'
+    echo '- Angka dihasilkan oleh `scripts/benchmark_v03.sh`; tidak ada angka yang ditulis manual.'
 } > "$OUT"
 
 cat "$OUT"
