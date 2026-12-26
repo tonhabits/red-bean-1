@@ -26,6 +26,7 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `bc595c6` | 2026-12-25 | feat(rb1): profil RB1W1 (1-bit) native di engine C++20 + gerbang verify |
 | `5ee8c5b` | 2026-12-26 | feat(rb1): T11 parser RBN terpadu (RbnReader, challenge parser, fuzz) |
 | `63344ca` | 2026-12-26 | test(rb1): perbaiki ekspektasi truncation RBN3CORE di T11 |
+| `3863904` | 2026-12-26 | docs(research): catat T11 parser RBN terpadu di ledger, progres, dan laporan |
 
 ## 2. Daftar run CI (GitHub Actions `autonomous-rb1`)
 
