@@ -3899,6 +3899,40 @@ bool split_chat_prompt(
     return true;
 }
 
+bool json_stream_requested(const std::string& body) {
+    const std::string key = "\"stream\"";
+    const std::size_t at = body.find(key);
+
+    if (at == std::string::npos) {
+        return false;
+    }
+
+    std::size_t pos = json_skip_ws(body, at + key.size());
+
+    if (pos >= body.size() || body[pos] != ':') {
+        return false;
+    }
+
+    pos = json_skip_ws(body, pos + 1);
+
+    return body.compare(pos, 4, "true") == 0;
+}
+
+std::string http_sse_response(const std::string& body) {
+    std::ostringstream out;
+
+    out
+        << "HTTP/1.1 200 OK\r\n"
+        << "Content-Type: text/event-stream\r\n"
+        << "Cache-Control: no-cache\r\n"
+        << "Content-Length: " << body.size() << "\r\n"
+        << "Connection: close\r\n"
+        << "\r\n"
+        << body;
+
+    return out.str();
+}
+
 std::string handle_chat_completion(
     const Router& router,
     const std::string& body
@@ -3951,6 +3985,27 @@ std::string handle_chat_completion(
         answer = out.str();
     }
 
+    if (json_stream_requested(body)) {
+        std::ostringstream sse;
+
+        sse
+            << "data: {\"id\":\"chatcmpl-rb1\","
+            << "\"object\":\"chat.completion.chunk\","
+            << "\"created\":0,\"model\":\"rb1\","
+            << "\"choices\":[{\"index\":0,"
+            << "\"delta\":{\"role\":\"assistant\","
+            << "\"content\":\"" << json_escape(answer) << "\"},"
+            << "\"finish_reason\":null}]}\n\n"
+            << "data: {\"id\":\"chatcmpl-rb1\","
+            << "\"object\":\"chat.completion.chunk\","
+            << "\"created\":0,\"model\":\"rb1\","
+            << "\"choices\":[{\"index\":0,\"delta\":{},"
+            << "\"finish_reason\":\"stop\"}]}\n\n"
+            << "data: [DONE]\n\n";
+
+        return http_sse_response(sse.str());
+    }
+
     std::ostringstream json;
 
     json
@@ -3972,7 +4027,8 @@ std::string handle_chat_completion(
 #if !defined(_WIN32)
 std::string handle_http_request(
     const Router& router,
-    int fd
+    int fd,
+    const std::string& api_key
 ) {
     std::string buffer;
     std::array<char, 4096> chunk{};
@@ -4014,6 +4070,7 @@ std::string handle_http_request(
     }
 
     std::size_t content_length = 0;
+    std::string authorization;
 
     {
         std::istringstream headers(
@@ -4056,6 +4113,8 @@ std::string handle_http_request(
                 }
 
                 content_length = static_cast<std::size_t>(parsed);
+            } else if (name == "authorization") {
+                authorization = trim(line.substr(colon + 1));
             }
         }
     }
@@ -4087,6 +4146,18 @@ std::string handle_http_request(
         ? target
         : target.substr(0, query);
 
+    if (
+        !api_key.empty() &&
+        path.starts_with("/v1/") &&
+        authorization != "Bearer " + api_key
+    ) {
+        return http_error(
+            401,
+            "Unauthorized",
+            "Invalid or missing API key"
+        );
+    }
+
     if (method == "GET" && path == "/health") {
         return http_response(
             200,
@@ -4112,7 +4183,11 @@ std::string handle_http_request(
     return http_error(404, "Not Found", "Not found");
 }
 
-int serve_http(const Router& router, int port) {
+int serve_http(
+    const Router& router,
+    int port,
+    const std::string& api_key
+) {
     const int listener = ::socket(AF_INET, SOCK_STREAM, 0);
 
     if (listener < 0) {
@@ -4194,7 +4269,7 @@ int serve_http(const Router& router, int port) {
         std::string response;
 
         try {
-            response = handle_http_request(router, fd);
+            response = handle_http_request(router, fd, api_key);
         } catch (const std::exception& error) {
             response = http_error(400, "Bad Request", error.what());
         }
@@ -4263,7 +4338,7 @@ void usage() {
 
         << "  rb1 lut <model.rbn>\n"
 
-        << "  rb1 serve <model.rbn> [--port N]\n"
+        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
@@ -4556,16 +4631,7 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        if (
-            command == "serve" &&
-            (
-                argc == 3 ||
-                (
-                    argc == 5 &&
-                    std::string(argv[3]) == "--port"
-                )
-            )
-        ) {
+        if (command == "serve" && argc >= 3) {
 #if defined(_WIN32)
             (void)argv;
             throw std::runtime_error(
@@ -4574,20 +4640,41 @@ int main(int argc, char** argv) {
 #else
             const auto router = Router::load(argv[2]);
             int port = 8080;
+            std::string api_key;
 
-            if (argc == 5) {
-                const Integer parsed = parse_integer(argv[4]);
+            for (int i = 3; i < argc; ++i) {
+                const std::string flag = argv[i];
 
-                if (parsed < 0 || parsed > 65535) {
+                if (flag == "--port" && i + 1 < argc) {
+                    const Integer parsed =
+                        parse_integer(argv[++i]);
+
+                    if (parsed < 0 || parsed > 65535) {
+                        throw std::runtime_error(
+                            "Invalid port"
+                        );
+                    }
+
+                    port = static_cast<int>(parsed);
+                } else if (
+                    flag == "--api-key" &&
+                    i + 1 < argc
+                ) {
+                    api_key = argv[++i];
+
+                    if (api_key.empty()) {
+                        throw std::runtime_error(
+                            "Empty API key"
+                        );
+                    }
+                } else {
                     throw std::runtime_error(
-                        "Invalid port"
+                        "Unknown serve option: " + flag
                     );
                 }
-
-                port = static_cast<int>(parsed);
             }
 
-            return serve_http(router, port);
+            return serve_http(router, port, api_key);
 #endif
         }
 

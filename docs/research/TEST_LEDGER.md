@@ -35,6 +35,7 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `cc57011` | 2026-12-26 | perf(rb1): pilih skor popcount hanya untuk query padat (adaptif) |
 | `460b25b` | 2026-12-26 | Merge pull request #2 (loop/t12-popcount-lut6) |
 | `e70eef4` | 2026-12-26 | feat(rb1): T13 server HTTP OpenAI-compatible minimal (rb1 serve) |
+| `c04372f` | 2026-12-26 | feat(rb1): T14 SSE streaming + --api-key opsional pada rb1 serve |
 
 ## 2. Daftar run CI (GitHub Actions `autonomous-rb1`)
 
@@ -60,7 +61,7 @@ PR #1 (T11) dan PR #2 (T12) di-merge owner ke `main` (merge `3c202c0` dan `460b2
 verifikasi T12 dijalankan di Instabox `tesoci` dengan
 `bash scripts/verify.sh` → `LULUS T07`, `LULUS T08`, `LULUS T11`, `LULUS T12`, `VERIFIKASI LULUS`.
 
-## 3. Task T01–T13
+## 3. Task T01–T14
 
 | ID | Jenis | Isi | Status | Bukti |
 |---|---|---|---|---|
@@ -77,6 +78,7 @@ verifikasi T12 dijalankan di Instabox `tesoci` dengan
 | T11 | agent | M7: parser RBN terpadu (`RbnReader`, parser tantangan/prompt, fuzz) | ✅ | commit `5ee8c5b`, `63344ca`; `tests/accept/T11.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci` |
 | T12 | agent | M7: skor popcount native + sintesis LUT6 (`rb1 bench`, `rb1 lut`) | ✅ | commit `e3750ed` … `cc57011` (merge `460b25b`); `tests/accept/T12.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/POPCOUNT_LUT6_V1.md` |
 | T13 | agent | M8: `rb1 serve` — server HTTP OpenAI-compatible minimal | ✅ | commit `e70eef4`; `tests/accept/T13.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_SERVE_V1.md` |
+| T14 | agent | M8: `rb1 serve` SSE streaming + `--api-key` opsional | ✅ | commit `c04372f`; `tests/accept/T14.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_SERVE_SSE_V1.md` |
 
 ### 3.1 Implementasi T07 (`bad7093`)
 
@@ -467,7 +469,59 @@ wajib rerun `tests/accept/T07`–`T13` dan benchmark v0.3.
 Butuh keputusan: tidak untuk tabel alias/normalisasi ringan; ya bila ingin memperluas model
 latih/format `RB1W1` (expert > 6).
 
-## 13. Insiden & catatan
+## 13. T14 — `rb1 serve`: SSE streaming + `--api-key` opsional (2026-12-26)
+
+Implementasi di `src/main.cpp` (commit `c04372f`), tes `tests/accept/T14.sh`, laporan
+`reports/RB1_SERVE_SSE_V1.md`. Diverifikasi di Instabox `tesoci` (Linux x86_64, g++ 14.2.0,
+CMake 3.31.6).
+
+### 13.1 Cakupan
+
+- `POST /v1/chat/completions` dengan `"stream": true` menjawab `Content-Type: text/event-stream`
+  berisi tiga event: `chat.completion.chunk` dengan `delta.content`, `chat.completion.chunk`
+  dengan `finish_reason: "stop"`, dan `data: [DONE]`. Tanpa `stream` tetap JSON seperti T13.
+- Opsi `--api-key KEY` pada `rb1 serve <model.rbn> [--port N] [--api-key KEY]`: bila diisi,
+  semua path `/v1/*` wajib header `Authorization: Bearer KEY`; tanpa key / key salah → 401 JSON.
+  `GET /health` tetap terbuka. Tanpa `--api-key`, perilaku sama seperti T13.
+- Opsi `serve` tak dikenal ditolak `RB1 ERROR: Unknown serve option: ...`.
+
+### 13.2 Hasil verifikasi
+
+| Uji | Hasil |
+|---|---|
+| `bash scripts/verify.sh` | `LULUS T07`, `LULUS T08`, `LULUS T11`, `LULUS T12`, `LULUS T13`, `LULUS T14`, `VERIFIKASI LULUS` |
+| `ctest` (`rb1_selftest`) | `100% tests passed, 0 tests failed out of 1` |
+| Baris peringatan kompilasi | 0 |
+| Ukuran biner `build/rb1` | **211.088 byte** (T13: 210.136 byte; +952 byte) |
+| SSE `jumlahkan \| 2 3 9` (dengan key) | `200`, `Content-Type: text/event-stream`, `Content-Length: 371`, `delta.content = "EXPERT=SUM RESULT=14 ROUTER_MARGIN=1"`, `finish_reason: "stop"`, `data: [DONE]` |
+| `GET /v1/models` tanpa key (server `--api-key testkey123`) | `401 {"error":{"message":"Invalid or missing API key","type":"invalid_request_error"}}` |
+| `GET /health` tanpa key | `200 {"status":"ok"}` |
+
+`tests/accept/T14.sh` menjalankan dua server di port acak dan menguji SSE (header, chunk,
+content, finish, `[DONE]`, non-stream tetap 200) serta API key (tanpa key 401, dengan key 200,
+key salah 401, `/health` tetap 200).
+
+### 13.3 Batasan
+
+- SSE mengirim jawaban penuh dalam satu chunk `delta` (bukan token-by-token); respons ditutup
+  dengan `Connection: close`, bukan chunked transfer encoding.
+- Server single-threaded; perbandingan API key bukan constant-time; tanpa rate-limit.
+- Belum diuji di Windows.
+
+### Berikutnya
+
+Berikutnya: **T15 — normalisasi imbuhan/alias bahasa Indonesia** (`-kan`, `-lah`, `-nya`, `-i`,
+tabel alias di `data/aliases.txt`) tanpa mengubah format `RB1W1`; tes `tests/accept/T15.sh`;
+regresi `T07`–`T14` dan benchmark v0.3.
+Alasan: server HTTP + SSE sudah lengkap untuk klien OpenAI-compatible; kosakata di luar 12
+instruksi masih `UNKNOWN` (`jumlah`, `sum`, `jumlahkanlah`, `tambah`, ...) sehingga parafrase
+dan imbuhan perlu didukung. T12 menunjukkan tokenisasi/fitur adalah bottleneck.
+Risiko: sedang — normalisasi bisa membuat tabrakan dengan rejeksi negasi/campuran; wajib
+rerun semua tes penerimaan dan benchmark v0.3.
+Butuh keputusan: tidak untuk tabel alias/normalisasi ringan; ya bila ingin memperluas data
+latih/format `RB1W1` (expert > 6).
+
+## 14. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
   di-mangle Git Bash menjadi path relatif → file `Userslenovo.git-credentials` (70 B, berisi token)
