@@ -30,7 +30,7 @@ enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark sintetis v0.2 | 12.000/12.000 benar; 4.400 tantangan (unknown/negasi/campuran/parafrase) → 0 false acceptance, 0 false rejection |
 | Benchmark sintetis v0.3 | 12.000/12.000 dikenal benar; 10.000 unknown + 2.400 negasi + 2.000 campuran → 0 diterima; 2.400/2.400 parafrase benar; kalibrasi margin 1/2 accuracy 1,0 |
 | Baseline dictionary (12 entri) | setara 100% pada semua set di atas |
-| Ukuran biner / model | 182 KB (Linux, setelah T12) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded |
+| Ukuran biner / model | 210 KB (Linux, setelah T13) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
@@ -41,7 +41,8 @@ Profil model: `RB1_ROUTER_LAB_V1` (teks), `RB1W1` (biner 1-bit per bobot; `rb1 p
 `rb1 unpack <in.rbn1> <out.rbn>`; semua perintah `ask`/`eval`/`stream`/`inspect` menerima `.rbn1`),
 dan `RBN3CORE` (vault RB3; `rb1 rbn <file>` memvalidasi dan mencetak manifest). Parser blok
 tantangan/prompt: `rb1 parse <dataset.txt>`; fuzz deterministik: `rb1 fuzz <file.rbn>`;
-skor popcount native & sintesis LUT6: `rb1 bench <model.rbn>` dan `rb1 lut <model.rbn>`.
+skor popcount native & sintesis LUT6: `rb1 bench <model.rbn>` dan `rb1 lut <model.rbn>`;
+server HTTP OpenAI-compatible minimal: `rb1 serve <model.rbn> [--port N]`.
 
 Butuh CMake 3.20+, compiler C++20, dan bash (Linux; di Windows pakai WSL).
 

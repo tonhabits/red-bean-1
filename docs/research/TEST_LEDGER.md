@@ -34,6 +34,7 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `9843271` | 2026-12-26 | test(rb1): tambah query padat di bench skor |
 | `cc57011` | 2026-12-26 | perf(rb1): pilih skor popcount hanya untuk query padat (adaptif) |
 | `460b25b` | 2026-12-26 | Merge pull request #2 (loop/t12-popcount-lut6) |
+| `e70eef4` | 2026-12-26 | feat(rb1): T13 server HTTP OpenAI-compatible minimal (rb1 serve) |
 
 ## 2. Daftar run CI (GitHub Actions `autonomous-rb1`)
 
@@ -59,7 +60,7 @@ PR #1 (T11) dan PR #2 (T12) di-merge owner ke `main` (merge `3c202c0` dan `460b2
 verifikasi T12 dijalankan di Instabox `tesoci` dengan
 `bash scripts/verify.sh` → `LULUS T07`, `LULUS T08`, `LULUS T11`, `LULUS T12`, `VERIFIKASI LULUS`.
 
-## 3. Task T01–T12
+## 3. Task T01–T13
 
 | ID | Jenis | Isi | Status | Bukti |
 |---|---|---|---|---|
@@ -75,6 +76,7 @@ verifikasi T12 dijalankan di Instabox `tesoci` dengan
 | T10 | auto | M7: profil `RB1W1` (1-bit) native | ✅ | commit `bc595c6`; CI `51813409213` |
 | T11 | agent | M7: parser RBN terpadu (`RbnReader`, parser tantangan/prompt, fuzz) | ✅ | commit `5ee8c5b`, `63344ca`; `tests/accept/T11.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci` |
 | T12 | agent | M7: skor popcount native + sintesis LUT6 (`rb1 bench`, `rb1 lut`) | ✅ | commit `e3750ed` … `cc57011` (merge `460b25b`); `tests/accept/T12.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/POPCOUNT_LUT6_V1.md` |
+| T13 | agent | M8: `rb1 serve` — server HTTP OpenAI-compatible minimal | ✅ | commit `e70eef4`; `tests/accept/T13.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_SERVE_V1.md` |
 
 ### 3.1 Implementasi T07 (`bad7093`)
 
@@ -410,7 +412,62 @@ kalibrasi berbasis `ROUTER_MARGIN`).
 Butuh keputusan: ya bila ingin menambah expert baru (> 6) — butuh perubahan format `RB1W1` dan
 data latih baru; tidak untuk ekspansi benchmark dengan 6 expert yang ada.
 
-## 12. Insiden & catatan
+## 12. T13 — `rb1 serve`: server HTTP OpenAI-compatible minimal (2026-12-26)
+
+Implementasi di `src/main.cpp` (commit `e70eef4`), tes `tests/accept/T13.sh`, laporan
+`reports/RB1_SERVE_V1.md`. Diverifikasi di Instabox `tesoci` (Linux x86_64, g++ 14.2.0,
+CMake 3.31.6).
+
+### 12.1 Cakupan
+
+- `rb1 serve <model.rbn> [--port N]`: socket POSIX (C++20 stdlib), bind `127.0.0.1`; default
+  port 8080; `--port 0` memilih port acak dan mencetak `LISTENING port=<n>`.
+- Endpoint: `GET /health`, `GET /v1/models` (model `rb1`), `POST /v1/chat/completions`
+  (JSON OpenAI-compatible; pesan `user` terakhir dipetakan ke router/ask; `finish_reason`
+  `stop`, `usage` nol).
+- Request tidak valid dijawab 400/404 JSON `invalid_request_error`; server tetap hidup.
+- Batas: header+body ≤ 1 MiB / total ≤ 2 MiB, timeout socket 5 detik, `Connection: close`.
+- Di `_WIN32`, perintah `serve` mengembalikan error (belum ada backend Winsock).
+
+### 12.2 Hasil verifikasi
+
+| Uji | Hasil |
+|---|---|
+| `bash scripts/verify.sh` | `LULUS T07`, `LULUS T08`, `LULUS T11`, `LULUS T12`, `LULUS T13`, `VERIFIKASI LULUS` |
+| `ctest` (`rb1_selftest`) | `100% tests passed, 0 tests failed out of 1` |
+| Baris peringatan kompilasi | 0 |
+| Ukuran biner `build/rb1` | **210.136 byte** (T12: 181.728 byte; +28.408 byte) |
+| `GET /health` | `200 {"status":"ok"}` |
+| `GET /v1/models` | `200 {"object":"list","data":[{"id":"rb1",...}]}` |
+| Chat `jumlahkan \| 2 3 9` | `content: "EXPERT=SUM RESULT=14 ROUTER_MARGIN=1"`, `finish_reason: "stop"` |
+| Chat `jangan jumlahkan \| 2 3 9` | `content: "UNKNOWN"` |
+| Body `not json` | `400 {"error":{"message":"Invalid request: missing user message","type":"invalid_request_error"}}` |
+
+`tests/accept/T13.sh` menjalankan server di port acak dan menguji 12 kasus: `/health`,
+`/v1/models`, chat SUM/MAX/MIN, negasi → `UNKNOWN`, format tanpa pipa, JSON rusak → 400,
+tanpa `messages` → 400, payload rusak → 400, route asing → 404, dan server tetap hidup
+setelah semua request buruk.
+
+### 12.3 Batasan
+
+- Server single-threaded (satu koneksi per waktu); tanpa streaming SSE, autentikasi, atau
+  token usage nyata.
+- Hanya pesan `user` terakhir yang diproses; riwayat percakapan diabaikan.
+- Belum diuji di Windows.
+
+### Berikutnya
+
+Berikutnya: **T14 — fitur bahasa v0.6** (normalisasi imbuhan Indonesia `-kan`/`-lah`/`-nya`/`-i`
+atau tabel alias di `data/aliases.txt`; tes `tests/accept/T14.sh`; benchmark v0.2/v0.3 regresi).
+Alasan: `rb1 serve` sudah menyediakan antarmuka HTTP; kosakata di luar 12 instruksi masih
+`UNKNOWN` (`jumlah`, `sum`, `jumlahkanlah`, `tambah`, ...) sehingga parafrase/imbuhan perlu
+didukung tanpa mengubah bobot inti. Hasil T12 menunjukkan tokenisasi/fitur adalah bottleneck.
+Risiko: sedang — normalisasi imbuhan bisa menciptakan tabrakan dengan rejeksi negasi/campuran;
+wajib rerun `tests/accept/T07`–`T13` dan benchmark v0.3.
+Butuh keputusan: tidak untuk tabel alias/normalisasi ringan; ya bila ingin memperluas model
+latih/format `RB1W1` (expert > 6).
+
+## 13. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
   di-mangle Git Bash menjadi path relatif → file `Userslenovo.git-credentials` (70 B, berisi token)
