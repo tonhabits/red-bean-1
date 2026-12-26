@@ -745,7 +745,32 @@ Risiko: sedang — RB3 adalah repo terpisah (`tonhabits/red-bean-3`) dengan buil
 sesi/clone terpisah dan pembandingan baseline.
 Butuh keputusan: ya — pilih RB3 retrieval vs menambah expert RB1 (> 6, butuh format `RB1W1` baru).
 
-## 18. Insiden & catatan
+## 18. C04 — RB3 retrieval index v0 (2026-12-26, repo `red-bean-3`)
+
+Dikerjakan di repo `tonhabits/red-bean-3` (PR #3, branch `loop/c04-retrieval-index`), karena arah
+owner memilih C04 (RB3 retrieval/indeks). Berkas: `src/core/retrieval_index.hpp/.cpp`,
+`tests/test_retrieval_index.cpp`, `src/main.cpp` (CLI `redbean retrieve`), `CMakeLists.txt`,
+`scripts/retrieval_bench.sh`, `reports/RETRIEVAL_INDEX_V0.md`.
+
+- Inverted index token → record (fact `RBFACT1` / rule `RBRULE1`; aturan mengindeks kesimpulan +
+  premis); skor exact +1000, token cocok +10; urutan deterministik.
+- Verifikasi di `tesoci` (g++ 14.2.0, Release, `-Wall -Wextra -Werror`): build 0 warning;
+  `ctest` **8/8 lulus** (termasuk `test_retrieval_index`); `scripts/retrieval_bench.sh build/redbean`:
+  `vault_blocks=60`, `queries=60 hits=60 hit_rate=1.0000`, `avg_query_ms=2.278`
+  (30 negara→ibu kota, 60 blok, latensi per panggilan CLI termasuk startup).
+- Batasan: indeks leksikal deterministik (belum semantik/embedding), dataset 60 blok; skala
+  ribuan blok dan pengukuran in-process belum ada.
+
+### Berikutnya
+
+Berikutnya: **perluas C04 — retrieval in-process + skala ribuan blok + planner RB3** (ukur
+latensi in-process, akurasi pada dataset lebih besar, lalu susun rencana planner di atas indeks).
+Alasan: indeks baru berjalan lewat CLI; untuk menjadi bagian engine RB3, retrieval perlu bisa
+dipanggil in-process dan diukur pada skala yang lebih besar.
+Risiko: sedang — dataset & generator besar perlu waktu; belum ada keputusan area planner.
+Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan expert >6 RB1.
+
+## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
   di-mangle Git Bash menjadi path relatif → file `Userslenovo.git-credentials` (70 B, berisi token)
