@@ -1236,7 +1236,10 @@ public:
     Weights scores_from_tokens(
         const std::set<std::string>& tokens
     ) const {
-        if (packed_.valid) {
+        if (
+            packed_.valid &&
+            tokens.size() > 2 * packed_.words
+        ) {
             return scores_popcount(tokens);
         }
 
