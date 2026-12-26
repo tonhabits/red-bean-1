@@ -1,13 +1,13 @@
 # Tabel Progres Riset Red Bean
 
 Dokumen hidup — diperbarui setiap kali ada kemajuan pada generasi mana pun.
-Terakhir diperbarui: **2026-12-26** (RB1 T17 legacy /v1/completions + batas body + graceful shutdown; T16 benchmark v0.4; T15 normalisasi imbuhan/alias; T14 SSE + api-key; T13 HTTP OpenAI-compatible; T12 popcount/LUT6; RB3 fondasi terverifikasi).
+Terakhir diperbarui: **2026-12-26** (RB1 T18 benchmark latency/throughput `rb1 serve`; T17 legacy /v1/completions + batas body + graceful shutdown; T16 benchmark v0.4; T15 normalisasi imbuhan/alias; T14 SSE + api-key; T13 HTTP OpenAI-compatible; T12 popcount/LUT6; RB3 fondasi terverifikasi).
 
 ## 1. Matriks status lintas generasi
 
 | Generasi | Nama | Pertanyaan riset utama | Status | Bukti / artefak | Repo | Langkah berikutnya |
 |---|---|---|---|---|---|---|
-| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.4 + T10–T17 — Level 1** (routing + RBN + 32.940 tugas sintetis + parser RBN terpadu + skor popcount/LUT6 + server HTTP/SSE + normalisasi imbuhan/alias) | T01–T17 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V03.md`; `reports/BENCHMARK_V04.md`; `reports/RBN_PARSER_V1.md`; `reports/POPCOUNT_LUT6_V1.md`; `reports/RB1_SERVE_V1.md`; `reports/RB1_SERVE_SSE_V1.md`; `reports/RB1_SERVE_T17_V1.md`; `reports/RB1_AFFIX_ALIASES_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; v0.4: dikenal 12.000 benar, unknown 8.600 → 0, negasi 2.400 → 0, negasi berimbuhan 880 → 0, campuran 2.000 → 0, alias 4.400 benar, parafrase 2.400 benar, parafrase+alias 440 benar; kalibrasi margin 1 (12.000) & 2 (500) accuracy 1,0; `RbnReader` tiga profil; fuzz 13.079 mutasi; LUT6-ROM 192/6 LUT; popcount identik tetapi tidak lebih cepat pada query jarang; `rb1 serve` (`/health`, `/v1/models`, `/v1/chat/completions`, SSE, `--api-key`, `/v1/completions`, batas body 1 MiB → 413, graceful shutdown); normalisasi imbuhan/alias (`data/aliases.txt`); biner Linux 230.000 B | `tonhabits/red-bean-1` | **T18** benchmark latency/throughput `rb1 serve` (`reports/SERVE_BENCH_V1.md`); 10+ expert menunggu keputusan format `RB1W1` |
+| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.4 + T10–T18 — Level 1** (routing + RBN + 32.940 tugas sintetis + parser RBN terpadu + skor popcount/LUT6 + server HTTP/SSE + normalisasi imbuhan/alias + benchmark serve) | T01–T18 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V03.md`; `reports/BENCHMARK_V04.md`; `reports/RBN_PARSER_V1.md`; `reports/POPCOUNT_LUT6_V1.md`; `reports/RB1_SERVE_V1.md`; `reports/RB1_SERVE_SSE_V1.md`; `reports/RB1_SERVE_T17_V1.md`; `reports/SERVE_BENCH_V1.md`; `reports/RB1_AFFIX_ALIASES_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; v0.4: dikenal 12.000 benar, unknown 8.600 → 0, negasi 2.400 → 0, negasi berimbuhan 880 → 0, campuran 2.000 → 0, alias 4.400 benar, parafrase 2.400 benar, parafrase+alias 440 benar; kalibrasi margin 1 (12.000) & 2 (500) accuracy 1,0; `RbnReader` tiga profil; fuzz 13.079 mutasi; LUT6-ROM 192/6 LUT; popcount identik tetapi tidak lebih cepat pada query jarang; `rb1 serve` (`/health`, `/v1/models`, `/v1/chat/completions`, SSE, `--api-key`, `/v1/completions`, batas body 1 MiB → 413, graceful shutdown); benchmark serve: 55–116 req/detik berurutan pada vCPU bersama; normalisasi imbuhan/alias (`data/aliases.txt`); biner Linux 230.000 B | `tonhabits/red-bean-1` | **RB3 retrieval/indeks**; 10+ expert menunggu keputusan format `RB1W1` |
 | **RB2** | The Composer | Bagaimana kemampuan sederhana disusun menjadi kemampuan kompleks? | **Belum dimulai** | — | — | RPL/CoRE, komposisi operasi, skill crystallization |
 | **RB3** | The Sovereign / **Hullian** | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji; hipotesis MDCI belum diuji** | 7/7 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI; RB1 T11 kini dapat membaca/memverifikasi manifest `RBN3CORE` (belum eksekusi pengetahuan) | `tonhabits/red-bean-3` @ `aec16bb` | retrieval/indeks, planner, pengukuran RSS/latensi/akurasi, interoperabilitas eksekusi dengan RB1 |
 | **RB4** | The Architect / **Ataris** | Bagaimana sistem menemukan dan menguji strategi yang lebih baik? | **Konsep** (comparement §19–24) | — | — | setelah RB3 punya bukti empiris; target: MirrorCode-like ≥90%, kernel speedup ≥4×, discovery per Wh/$ 100×, persistent reasoning 10.000+ langkah |
@@ -35,6 +35,7 @@ Terakhir diperbarui: **2026-12-26** (RB1 T17 legacy /v1/completions + batas body
 | T15 | agent | M8: normalisasi imbuhan/alias bahasa Indonesia | ✅ | commit `d18048c`; `tests/accept/T15.sh` lulus; `reports/RB1_AFFIX_ALIASES_V1.md` |
 | T16 | agent | M8: benchmark v0.4 alias/parafrase bahasa + kalibrasi margin | ✅ | commit `75dc2c4`; `scripts/benchmark_v04.sh`; `reports/BENCHMARK_V04.md` |
 | T17 | agent | M8: legacy `/v1/completions` + batas body 1 MiB + graceful shutdown | ✅ | commit `aa745a5`; `tests/accept/T17.sh` lulus; `reports/RB1_SERVE_T17_V1.md` |
+| T18 | agent | M8: benchmark latency/throughput `rb1 serve` | ✅ | commit `3c344c5`; `scripts/benchmark_serve.sh`; `reports/SERVE_BENCH_V1.md` |
 | — | fix | Determinisme `.rbn` lintas platform (mode biner) | ✅ | commit `26747be`; model Windows = Linux byte-identik |
 
 ## 3. Temuan riset RB1 (format comparement §45)
@@ -114,6 +115,12 @@ Terakhir diperbarui: **2026-12-26** (RB1 T17 legacy /v1/completions + batas body
 - **Bukti:** commit `aa745a5`; `tests/accept/T17.sh`; `reports/RB1_SERVE_T17_V1.md`
 - **Batas:** `/v1/completions` belum mendukung SSE; server single-threaded; belum diuji di Windows
 
+### RB-FIND-000021 — Benchmark latency/throughput `rb1 serve` (T18)
+
+- **Status:** `TESTED` — `scripts/benchmark_serve.sh` (curl berurutan, koneksi baru, N=300, Linux `tesoci`): health p50 0,00 ms/p95 2,27 ms/avg 4,65 ms/85,32 req/detik; models p50 0,00/p95 4,00/avg 10,37/55,47 req/detik; chat p50 0,00/p95 20,00/avg 3,56/86,31 req/detik (satu run; run N=100: 90,25/114,16/113,64 req/detik); tanpa perubahan `src/`
+- **Bukti:** commit `3c344c5`; `scripts/benchmark_serve.sh`; `reports/SERVE_BENCH_V1.md`
+- **Batas:** server single-threaded, klien berurutan tanpa keep-alive; variasi besar di vCPU bersama; p50 tercetak 0,00 karena pembulatan < 5 µs
+
 ### RB-FIND-000012 — Profil RB1W1 native di engine C++20 (T10)
 
 - **Status:** `TESTED` — `rb1 pack`/`unpack`/`inspect`/`ask`/`eval` untuk `.rbn1`; base 248→75 B, upgraded 383→113 B; round-trip byte-identik; 8/8 probe identik; kompatibel byte-identik dengan prototipe Node; input rusak ditolak; `verify.sh` menguji di CI
@@ -180,10 +187,11 @@ Terakhir diperbarui: **2026-12-26** (RB1 T17 legacy /v1/completions + batas body
 
 ## 6. Berikutnya (2026-12-26)
 
-Berikutnya: **T18 — benchmark latency/throughput `rb1 serve` + laporan `reports/SERVE_BENCH_V1.md`**
-(latensi p50/p95 dan req/detik untuk `GET /health`, `GET /v1/models`, `POST /v1/chat/completions`,
-`POST /v1/completions`; tanpa mengubah format model).
-Alasan: server kini punya `/health`, `/v1/models`, chat JSON/SSE, dan legacy completions;
-perlu angka nyata untuk melaporkan kapabilitas `rb1 serve`.
-Risiko: rendah–sedang — pengukuran di vCPU bersama bervariasi; laporkan rentang dan metode.
-Butuh keputusan: tidak untuk T18; ya bila ingin menambah expert (> 6) / mengubah format `RB1W1`.
+Berikutnya: **RB3 retrieval/indeks** (repo `red-bean-3`: indeks fakta/aturan + kueri, ukur
+latensi/akurasi) — seluruh rencana M8 RB1 (T13–T18) sudah selesai; 10+ keluarga expert
+menunggu keputusan owner tentang format `RB1W1`.
+Alasan: seluruh backlog RB1 di Drive `PLAN_RB1.md` (T01–T18) sudah dicentang; langkah bernilai
+berikutnya ada di generasi RB3 (retrieval/indeks) yang saat ini belum punya indeks.
+Risiko: sedang — RB3 adalah repo terpisah (`tonhabits/red-bean-3`) dengan build sendiri; perlu
+clone terpisah dan pembandingan baseline.
+Butuh keputusan: ya — pilih RB3 retrieval vs menambah expert RB1 (> 6, butuh format `RB1W1` baru).
