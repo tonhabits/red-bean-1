@@ -38,9 +38,12 @@ out=$(expect_ok "bench teks" "$RB1" bench "$MODEL" 1000)
 expect_grep "uses popcount" '^BENCH_USES_POPCOUNT=1$' "$out"
 expect_grep "scores identik" '^SCORES_IDENTICAL=1$' "$out"
 expect_grep "prediksi identik" '^PREDICTIONS_IDENTICAL=1$' "$out"
-expect_grep "loop ns" '^BENCH_LOOP_NS=[0-9]' "$out"
-expect_grep "popcount ns" '^BENCH_POPCOUNT_NS=[0-9]' "$out"
-expect_grep "speedup" '^BENCH_SPEEDUP=[0-9]' "$out"
+expect_grep "instr loop ns" '^BENCH_INSTR_LOOP_NS=[0-9]' "$out"
+expect_grep "instr popcount ns" '^BENCH_INSTR_POPCOUNT_NS=[0-9]' "$out"
+expect_grep "instr speedup" '^BENCH_INSTR_SPEEDUP=[0-9]' "$out"
+expect_grep "core loop ns" '^BENCH_CORE_LOOP_NS=[0-9]' "$out"
+expect_grep "core popcount ns" '^BENCH_CORE_POPCOUNT_NS=[0-9]' "$out"
+expect_grep "core speedup" '^BENCH_CORE_SPEEDUP=[0-9]' "$out"
 
 # 2) Bench pada model RB1W1 terpacking.
 expect_ok "pack" "$RB1" pack "$MODEL" "$TMP/upgraded.rbn1" >/dev/null

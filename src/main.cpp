@@ -2293,6 +2293,8 @@ void run_bench(
 
     bool scores_same = true;
     bool decisions_same = true;
+    std::vector<std::set<std::string>> token_sets;
+    token_sets.reserve(queries.size());
 
     for (const auto& query : queries) {
         if (
@@ -2312,15 +2314,17 @@ void run_bench(
         ) {
             decisions_same = false;
         }
+
+        token_sets.push_back(features(query));
     }
 
     volatile Integer sink = 0;
 
-    const auto phase = [&](
+    const auto measure = [&](
         bool popcount_phase,
-        std::chrono::steady_clock::time_point& start
+        bool core_only
     ) {
-        start = std::chrono::steady_clock::now();
+        const auto start = std::chrono::steady_clock::now();
 
         for (
             long long it = 0;
@@ -2339,49 +2343,59 @@ void run_bench(
                      )) %
                     queries.size();
 
-                const auto& query = queries[index];
+                Weights scores;
 
-                const Weights scores = popcount_phase
-                    ? router.scores_popcount_of(query)
-                    : router.scores_loop_of(query);
+                if (core_only) {
+                    scores = popcount_phase
+                        ? router.scores_popcount(token_sets[index])
+                        : router.scores_loop(token_sets[index]);
+                } else {
+                    scores = popcount_phase
+                        ? router.scores_popcount_of(queries[index])
+                        : router.scores_loop_of(queries[index]);
+                }
 
                 sink += scores[0];
             }
         }
+
+        const auto finish =
+            std::chrono::steady_clock::now();
+
+        const double calls =
+            static_cast<double>(iterations) *
+            static_cast<double>(queries.size());
+
+        return std::chrono::duration<double, std::nano>(
+            finish - start
+        ).count() / calls;
     };
 
-    std::chrono::steady_clock::time_point start;
-    std::chrono::steady_clock::time_point middle;
-    std::chrono::steady_clock::time_point finish;
-
-    phase(false, start);
-    phase(true, middle);
-
-    finish = std::chrono::steady_clock::now();
-
-    const double calls =
-        static_cast<double>(iterations) *
-        static_cast<double>(queries.size());
-
-    const double loop_ns =
-        std::chrono::duration<double, std::nano>(
-            middle - start
-        ).count() / calls;
-
-    const double popcount_ns =
-        std::chrono::duration<double, std::nano>(
-            finish - middle
-        ).count() / calls;
+    const double instr_loop = measure(false, false);
+    const double instr_popcount = measure(true, false);
+    const double core_loop = measure(false, true);
+    const double core_popcount = measure(true, true);
 
     std::cout
         << "BENCH_USES_POPCOUNT="
         << (router.uses_popcount() ? 1 : 0) << '\n'
         << "BENCH_QUERIES=" << queries.size() << '\n'
         << "BENCH_ITERATIONS=" << iterations << '\n'
-        << "BENCH_LOOP_NS=" << loop_ns << '\n'
-        << "BENCH_POPCOUNT_NS=" << popcount_ns << '\n'
-        << "BENCH_SPEEDUP="
-        << (popcount_ns > 0 ? loop_ns / popcount_ns : 0.0)
+        << "BENCH_INSTR_LOOP_NS=" << instr_loop << '\n'
+        << "BENCH_INSTR_POPCOUNT_NS="
+        << instr_popcount << '\n'
+        << "BENCH_INSTR_SPEEDUP="
+        << (instr_popcount > 0
+                ? instr_loop / instr_popcount
+                : 0.0)
+        << '\n'
+        << "BENCH_CORE_LOOP_NS=" << core_loop << '\n'
+        << "BENCH_CORE_POPCOUNT_NS="
+        << core_popcount << '\n'
+        << "BENCH_CORE_SPEEDUP="
+        << (core_popcount > 0
+                ? core_loop / core_popcount
+                : 0.0)
         << '\n'
         << "SCORES_IDENTICAL="
         << (scores_same ? 1 : 0) << '\n'
