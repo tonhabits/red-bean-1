@@ -44,7 +44,7 @@ Jadi halaman **API keys** yang Anda buka sudah benar; yang dibutuhkan MCP adalah
 
 Catatan:
 - `machines:write` sudah mencakup read; `images:write`/`images:delete` mencakup read.
-- Key terikat ke **workspace yang dipilih di sidebar**. Pastikan workspace itu yang berisi machine `rb1`; key workspace lain tidak bisa melihat machine tersebut.
+- Key terikat ke **workspace yang dipilih di sidebar**. Pastikan workspace itu yang berisi machine `tesoci`; key workspace lain tidak bisa melihat machine tersebut.
 - Untuk GitHub Actions secret cukup `machines:read` + `machines:write` (tambah `images:read`/`images:write` jika workflow nanti memakai snapshot).
 - **Expires**: pilih 90 hari atau 1 tahun. Jika expired, MCP akan error `expired_key` dan perlu key baru.
 
@@ -57,14 +57,14 @@ Catatan:
 
 - Keduanya **Restricted**, bukan Full access; `workspace:admin` tidak dicentang.
 - Expires: 1 tahun (atau 90 hari bila ingin lebih ketat); rotasi saat expired.
-- Workspace: pilih workspace yang sama dengan machine `rb1`.
-- `machines:delete`/`images:delete` di key MCP dipakai untuk bersih-bersih resource sementara; jangan hapus `rb1`/`rb1-base` tanpa izin owner (lihat `AUTONOMOUS_LOOP.md`).
+- Workspace: pilih workspace yang sama dengan machine `tesoci`.
+- `machines:delete`/`images:delete` di key MCP dipakai untuk bersih-bersih resource sementara; jangan hapus `tesoci`/`rb1-base` tanpa izin owner (lihat `AUTONOMOUS_LOOP.md`).
 - Kalau ingin satu key saja, pakai scope `capy-mcp` untuk keduanya; tidak perlu ubah lagi nanti.
 
 ## Yang boleh dikirim ke chat / saya
 - Konfirmasi "MCP server sudah ditambahkan".
 - Nama key/label (mis. `capy-mcp`), scope yang dipilih, nama workspace/org.
-- Nama atau ID machine Instabox (mis. `rb1` / `m_...`) bila ingin saya memakai machine tertentu.
+- Nama atau ID machine Instabox (mis. `tesoci` / `m_...`) bila ingin saya memakai machine tertentu.
 - Status/error dari **Test connection** — tanpa nilai key.
 
 ## Yang TIDAK boleh dikirim ke chat / repo / log

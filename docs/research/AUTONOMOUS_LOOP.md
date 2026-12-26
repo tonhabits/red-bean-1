@@ -8,7 +8,7 @@ Setiap run harus menghasilkan **satu kemajuan terverifikasi** dan **satu rekomen
 ## Langkah baku setiap run
 1. **Baca state**: `docs/research/RB_RESEARCH_PROGRESS.md`, `PLAN_RB1.md`, `docs/research/TEST_LEDGER.md`, `docs/research/CLAIM_STATUS.md`.
 2. **Pilih tugas**: ambil tugas teratas yang belum selesai. Jika tidak ada di `PLAN_RB1.md`, pilih dari backlog di `RB_RESEARCH_PROGRESS.md` (mis. T11 parser RBN terpadu, T12 popcount native + logic-gate/LUT6, benchmark v0.3, RB3 retrieval).
-3. **Siapkan eksekusi**: jika memakai Instabox, pastikan mesin ada (`instabox__list_machines`), atau buat dari snapshot `rb1-base`; jika di laptop, gunakan repo `red-bean-1`.
+3. **Siapkan eksekusi**: jika memakai Instabox, pastikan mesin ada (`instabox__list_machines`; saat ini `tesoci`), atau buat dari snapshot `rb1-base`; jika di laptop, gunakan repo `red-bean-1`.
 4. **Kerjakan**: implementasi kecil yang terverifikasi; jalankan `bash scripts/verify.sh` (Linux/Instabox) atau build MSVC di Windows; catat angka dari `scripts/report.sh`/benchmark.
 5. **Bukti**: commit + push ke branch kerja (bukan `main` jika butuh review); update `TEST_LEDGER.md` dan `RB_RESEARCH_PROGRESS.md`; jangan mengklaim angka tanpa output.
 6. **Rekomendasi berikutnya**: tulis satu paragraf "Berikutnya" di ledger dan di pesan akhir: tugas berikutnya, alasan, perkiraan risiko, dan apakah butuh keputusan owner.
@@ -16,7 +16,7 @@ Setiap run harus menghasilkan **satu kemajuan terverifikasi** dan **satu rekomen
 
 ## Aturan keras
 - Jangan pernah mengekspos/menulis secret di chat, repo, atau log.
-- Jangan menghapus machine `rb1` atau snapshot `rb1-base` tanpa izin owner; `machines:delete`/`images:delete` hanya untuk resource sementara yang dibuat loop.
+- Jangan menghapus machine `tesoci` atau snapshot `rb1-base` tanpa izin owner; `machines:delete`/`images:delete` hanya untuk resource sementara yang dibuat loop.
 - Jangan merge PR atau mengaktifkan auto-merge tanpa izin owner.
 - Jangan memakai model berbayar/cloud machine tanpa izin owner; hormati `max_runs_per_day` dan batas Instabox free plan.
 - Jangan mengubah `source/masterprompt.md` dan `source/comparement.md`.

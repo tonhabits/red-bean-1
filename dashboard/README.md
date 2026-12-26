@@ -21,7 +21,7 @@ Dashboard statis satu file (`index.html`) untuk:
 5. **GitHub PAT**: GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token:
    - Repository access: `tonhabits/red-bean-1`
    - Permissions: **Actions: Read and write** (cukup untuk dispatch + baca run); Metadata: Read (otomatis).
-6. Buka dashboard, isi Capy API key, thread ID (`jam_01MAHTWSZN8KKQ0NBXNJ4EXKTM`), automation ID (`automation_01MAQ2NR4487M2VRJS4J12BAYG`), GitHub PAT, repo, workflow, machine; klik **Simpan**.
+6. Buka dashboard, isi Capy API key, thread ID (`jam_01MAHTWSZN8KKQ0NBXNJ4EXKTM`), automation ID (`automation_01MAQ2NR4487M2VRJS4J12BAYG`), GitHub PAT, repo, workflow, machine (`tesoci`); klik **Simpan**.
 7. Uji: **Refresh semua** (Capy + GitHub), lalu **Status** di panel Instabox (dispatch workflow; butuh secret `INSTABOX_API_KEY`).
 
 ## Catatan

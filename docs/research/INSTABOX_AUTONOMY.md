@@ -205,11 +205,14 @@ Catatan: Capy tidak perlu plan berbayar untuk MCP; yang dibutuhkan hanya API key
 
 ---
 
-## 6. Langkah berikutnya
-1. **Anda**: buat API key Instabox (scope `machines:read`, `machines:write`, `images:read`, `images:write`) dan tambahkan MCP server di Capy Settings → MCP & plugins dengan URL `https://api.instabox.sh/mcp` + header `X-API-Key`. Jangan kirim key ke chat.
-2. **Saya**: setelah MCP terhubung, uji `instabox__list_machines`/`get_usage`; buat snapshot `rb1-base`; uji `exec` `bash scripts/verify.sh` di mesin Instabox (Linux, jadi path `build/rb1` benar).
-3. **Saya**: tulis `docs/research/AUTONOMOUS_LOOP.md` + `AGENTS.md`; perbaiki `verify.sh` untuk Windows; naikkan `max_runs_per_day`; uji automation di thread private terpisah / saat idle.
-4. **Opsional**: uji Captain di device dengan model gratis; uji `capy dock` di Instabox; uji Instabox CI `runs-on: instabox-medium`.
+## 6. Status & langkah berikutnya (2026-12-26)
+
+- **Machine aktual**: `tesoci` (`m_agrjzzhx6v6tuja457tmbrrqri`), template `agent-browser`, 4 vCPU / 8 GiB / 20 GiB; repo di `/data/workspace/red-bean-1`; `cmake 3.31.6`, `g++ 14.2.0`, `node 22.23.5`.
+- **MCP Instabox**: terhubung (12 tools: `listMachines`, `getMachine`, `createMachine`, `deleteMachine`, `exec`, `readFile`, `writeFile`, `suspendMachine`, `resumeMachine`, `saveSnapshot`, `listSnapshots`, `getUsage`).
+- **Verifikasi**: `bash scripts/verify.sh` lulus di Instabox (build + ctest + semua tes penerimaan); snapshot `rb1-base` dibuat.
+- **Workflow**: `instabox-control.yml` `status` sukses di GitHub Actions; `exec` memakai `--cwd /data/workspace/red-bean-1`.
+- **Berikutnya**: uji workflow `exec`; perbaiki automation (`max_runs_per_day`, thread private terpisah, error `Run message was removed from the thread before it ran`); mulai loop `AUTONOMOUS_LOOP.md` → T11 parser RBN terpadu, lalu T12 popcount native + logic-gate/LUT6.
+- **Opsional**: uji Captain di device dengan model gratis; uji `capy dock` di Instabox; uji Instabox CI `runs-on: instabox-medium`.
 
 ## 6b. Evaluasi usulan arsitektur 4 pilar (dari AI lain)
 
