@@ -7,7 +7,9 @@
 
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <charconv>
+#include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -21,6 +23,7 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -1140,12 +1143,22 @@ class Router {
 public:
     using Storage = std::map<std::string, Weights>;
 
-    Weights scores(
-        const std::string& instruction
+    struct PackedIndex {
+        bool valid = false;
+        std::size_t words = 0;
+        std::array<std::vector<std::uint64_t>, EXPERT_COUNT>
+            positive{};
+        std::array<std::vector<std::uint64_t>, EXPERT_COUNT>
+            negative{};
+        std::unordered_map<std::string, std::size_t> index;
+    };
+
+    Weights scores_loop(
+        const std::set<std::string>& tokens
     ) const {
         Weights result{};
 
-        for (const auto& token : features(instruction)) {
+        for (const auto& token : tokens) {
             const auto it = weights_.find(token);
 
             if (it == weights_.end()) {
@@ -1164,8 +1177,113 @@ public:
         return result;
     }
 
+    Weights scores_popcount(
+        const std::set<std::string>& tokens
+    ) const {
+        if (!packed_.valid) {
+            return scores_loop(tokens);
+        }
+
+        Weights result{};
+        std::array<std::uint64_t, MAX_PACKED_WORDS> mask{};
+
+        for (const auto& token : tokens) {
+            const auto it = packed_.index.find(token);
+
+            if (it == packed_.index.end()) {
+                continue;
+            }
+
+            mask[it->second >> 6] |=
+                1ULL << (it->second & 63);
+        }
+
+        for (
+            std::size_t e = 0;
+            e < EXPERT_COUNT;
+            ++e
+        ) {
+            Integer score = 0;
+
+            for (
+                std::size_t w = 0;
+                w < packed_.words;
+                ++w
+            ) {
+                score += std::popcount(
+                    mask[w] & packed_.positive[e][w]
+                );
+                score -= std::popcount(
+                    mask[w] & packed_.negative[e][w]
+                );
+            }
+
+            result[e] = score;
+        }
+
+        return result;
+    }
+
+    Weights scores_from_tokens(
+        const std::set<std::string>& tokens
+    ) const {
+        if (packed_.valid) {
+            return scores_popcount(tokens);
+        }
+
+        return scores_loop(tokens);
+    }
+
+    Weights scores(
+        const std::string& instruction
+    ) const {
+        return scores_from_tokens(features(instruction));
+    }
+
+    Weights scores_loop_of(
+        const std::string& instruction
+    ) const {
+        return scores_loop(features(instruction));
+    }
+
+    Weights scores_popcount_of(
+        const std::string& instruction
+    ) const {
+        return scores_popcount(features(instruction));
+    }
+
     RoutingDecision predict(
         const std::string& instruction
+    ) const {
+        return predict_mode(instruction, true);
+    }
+
+    RoutingDecision predict_loop(
+        const std::string& instruction
+    ) const {
+        return predict_mode(instruction, false);
+    }
+
+    bool uses_popcount() const {
+        return packed_.valid;
+    }
+
+    std::vector<std::string> feature_names() const {
+        std::vector<std::string> names;
+        names.reserve(weights_.size());
+
+        for (const auto& [token, row] : weights_) {
+            (void)row;
+            names.push_back(token);
+        }
+
+        return names;
+    }
+
+private:
+    RoutingDecision predict_mode(
+        const std::string& instruction,
+        bool prefer_popcount
     ) const {
         const auto tokens = features(instruction);
 
@@ -1228,7 +1346,9 @@ public:
             chosen = top;
         }
 
-        const Weights current = scores(instruction);
+        const Weights current = prefer_popcount
+            ? scores_from_tokens(tokens)
+            : scores_loop(tokens);
 
         std::size_t best = 0;
 
@@ -1267,6 +1387,7 @@ public:
         return decision;
     }
 
+public:
     bool learn(
         const std::string& instruction,
         std::size_t target
@@ -1338,6 +1459,7 @@ public:
             --row[competitor];
         }
 
+        rebuild_packed();
         return true;
     }
 
@@ -1412,6 +1534,7 @@ public:
                     << epoch + 1
                     << " epochs\n";
 
+                rebuild_packed();
                 return;
             }
         }
@@ -1735,6 +1858,7 @@ public:
             );
         }
 
+        router.rebuild_packed();
         return router;
     }
 
@@ -1852,6 +1976,7 @@ public:
             );
         }
 
+        router.rebuild_packed();
         return router;
     }
 
@@ -1933,9 +2058,311 @@ public:
     }
 
 private:
+    static constexpr std::size_t MAX_PACKED_WORDS =
+        (MAX_FEATURES + 63) / 64;
+
+    void rebuild_packed() {
+        packed_ = PackedIndex{};
+
+        if (
+            weights_.empty() ||
+            weights_.size() > MAX_FEATURES
+        ) {
+            return;
+        }
+
+        const std::size_t words =
+            (weights_.size() + 63) / 64;
+
+        for (
+            std::size_t e = 0;
+            e < EXPERT_COUNT;
+            ++e
+        ) {
+            packed_.positive[e].assign(words, 0);
+            packed_.negative[e].assign(words, 0);
+        }
+
+        std::size_t feature = 0;
+
+        for (const auto& [token, row] : weights_) {
+            std::size_t positives = 0;
+            std::size_t negatives = 0;
+
+            for (Integer weight : row) {
+                if (weight == 1) {
+                    ++positives;
+                } else if (weight == -1) {
+                    ++negatives;
+                } else if (weight != 0) {
+                    packed_ = PackedIndex{};
+                    return;
+                }
+            }
+
+            if (positives > 1 || negatives > 1) {
+                packed_ = PackedIndex{};
+                return;
+            }
+
+            const std::size_t word = feature >> 6;
+            const std::uint64_t bit =
+                1ULL << (feature & 63);
+
+            for (
+                std::size_t e = 0;
+                e < EXPERT_COUNT;
+                ++e
+            ) {
+                if (row[e] == 1) {
+                    packed_.positive[e][word] |= bit;
+                } else if (row[e] == -1) {
+                    packed_.negative[e][word] |= bit;
+                }
+            }
+
+            packed_.index[token] = feature;
+            ++feature;
+        }
+
+        packed_.words = words;
+        packed_.valid = true;
+    }
+
     Storage weights_;
+    PackedIndex packed_;
     std::string profile_ = "RB1_ROUTER_LAB_V1";
 };
+
+struct LutSummary {
+    std::size_t features = 0;
+    std::size_t states = 0;
+    std::size_t known = 0;
+    std::size_t unknown = 0;
+    std::array<std::size_t, EXPERT_COUNT> per_expert{};
+    std::size_t table_bytes = 0;
+    std::size_t lut6_table = 0;
+    bool equivalent = false;
+};
+
+std::string lut_instruction(
+    const std::vector<std::string>& names,
+    std::size_t state
+) {
+    std::string instruction;
+
+    for (
+        std::size_t i = 0;
+        i < names.size();
+        ++i
+    ) {
+        if (((state >> i) & 1ULL) == 0) {
+            continue;
+        }
+
+        if (!instruction.empty()) {
+            instruction += ' ';
+        }
+
+        instruction += names[i];
+    }
+
+    return instruction;
+}
+
+LutSummary synthesize_lut(const Router& router) {
+    const auto names = router.feature_names();
+
+    if (names.empty() || names.size() > 16) {
+        throw std::runtime_error(
+            "LUT synthesis requires 1..16 features"
+        );
+    }
+
+    for (const auto& name : names) {
+        const auto parsed = features(name);
+
+        if (
+            parsed.size() != 1 ||
+            *parsed.begin() != name ||
+            name == "jangan" ||
+            name == "bukan" ||
+            name == "tidak" ||
+            name == "not"
+        ) {
+            throw std::runtime_error(
+                "LUT synthesis requires plain features"
+            );
+        }
+    }
+
+    LutSummary summary;
+    summary.features = names.size();
+    summary.states = std::size_t{1} << names.size();
+
+    bool equivalent = true;
+
+    for (
+        std::size_t state = 0;
+        state < summary.states;
+        ++state
+    ) {
+        const auto instruction =
+            lut_instruction(names, state);
+
+        const auto decision = router.predict(instruction);
+        const auto reference = router.predict_loop(instruction);
+
+        if (
+            decision.known != reference.known ||
+            decision.expert != reference.expert ||
+            decision.margin != reference.margin
+        ) {
+            equivalent = false;
+        }
+
+        if (!decision.known) {
+            ++summary.unknown;
+            continue;
+        }
+
+        ++summary.known;
+        ++summary.per_expert[decision.expert];
+    }
+
+    summary.table_bytes =
+        (summary.states * 3 + 7) / 8;
+    summary.lut6_table =
+        ((summary.states + 63) / 64) * 3;
+    summary.equivalent = equivalent;
+
+    return summary;
+}
+
+void print_lut(const LutSummary& summary) {
+    std::cout
+        << "LUT_FEATURES=" << summary.features << '\n'
+        << "LUT_STATES=" << summary.states << '\n'
+        << "LUT_KNOWN=" << summary.known << '\n'
+        << "LUT_UNKNOWN=" << summary.unknown << '\n'
+        << "LUT_PER_EXPERT=";
+
+    for (
+        std::size_t e = 0;
+        e < EXPERT_COUNT;
+        ++e
+    ) {
+        if (e > 0) {
+            std::cout << ',';
+        }
+
+        std::cout
+            << EXPERT_NAMES[e]
+            << ':'
+            << summary.per_expert[e];
+    }
+
+    std::cout
+        << '\n'
+        << "LUT_TABLE_BYTES=" << summary.table_bytes << '\n'
+        << "LUT6_TABLE=" << summary.lut6_table << '\n'
+        << "LUT_EQUIVALENT="
+        << (summary.equivalent ? 1 : 0) << '\n';
+}
+
+void run_bench(
+    const Router& router,
+    long long iterations
+) {
+    const std::array<std::string, 6> queries = {
+        "jumlahkan",
+        "terbesar",
+        "jumlahkan add",
+        "jangan jumlahkan",
+        "terbesar maximum",
+        "energi jumlahkan"
+    };
+
+    bool scores_same = true;
+    bool decisions_same = true;
+
+    for (const auto& query : queries) {
+        if (
+            router.scores_loop_of(query) !=
+            router.scores_popcount_of(query)
+        ) {
+            scores_same = false;
+        }
+
+        const auto packed_decision = router.predict(query);
+        const auto loop_decision = router.predict_loop(query);
+
+        if (
+            packed_decision.known != loop_decision.known ||
+            packed_decision.expert != loop_decision.expert ||
+            packed_decision.margin != loop_decision.margin
+        ) {
+            decisions_same = false;
+        }
+    }
+
+    volatile Integer sink = 0;
+
+    const auto start = std::chrono::steady_clock::now();
+
+    for (
+        long long it = 0;
+        it < iterations;
+        ++it
+    ) {
+        for (const auto& query : queries) {
+            sink += router.scores_loop_of(query)[0];
+        }
+    }
+
+    const auto middle = std::chrono::steady_clock::now();
+
+    for (
+        long long it = 0;
+        it < iterations;
+        ++it
+    ) {
+        for (const auto& query : queries) {
+            sink += router.scores_popcount_of(query)[0];
+        }
+    }
+
+    const auto finish = std::chrono::steady_clock::now();
+
+    const double calls =
+        static_cast<double>(iterations) *
+        static_cast<double>(queries.size());
+
+    const double loop_ns =
+        std::chrono::duration<double, std::nano>(
+            middle - start
+        ).count() / calls;
+
+    const double popcount_ns =
+        std::chrono::duration<double, std::nano>(
+            finish - middle
+        ).count() / calls;
+
+    std::cout
+        << "BENCH_USES_POPCOUNT="
+        << (router.uses_popcount() ? 1 : 0) << '\n'
+        << "BENCH_QUERIES=" << queries.size() << '\n'
+        << "BENCH_ITERATIONS=" << iterations << '\n'
+        << "BENCH_LOOP_NS=" << loop_ns << '\n'
+        << "BENCH_POPCOUNT_NS=" << popcount_ns << '\n'
+        << "BENCH_SPEEDUP="
+        << (popcount_ns > 0 ? loop_ns / popcount_ns : 0.0)
+        << '\n'
+        << "SCORES_IDENTICAL="
+        << (scores_same ? 1 : 0) << '\n'
+        << "PREDICTIONS_IDENTICAL="
+        << (decisions_same ? 1 : 0) << '\n';
+}
 
 const char* rbn3_modality_name(std::uint8_t modality) {
     switch (modality) {
@@ -3060,6 +3487,46 @@ void selftest() {
         "RBN3CORE fuzz"
     );
 
+    require(
+        router.uses_popcount(),
+        "Popcount index for 1-bit router"
+    );
+
+    for (
+        const char* query : {
+            "jumlahkan",
+            "terbesar",
+            "tolong jumlahkan",
+            "jangan jumlahkan",
+            "energi jumlahkan"
+        }
+    ) {
+        require(
+            router.scores_loop_of(query) ==
+                router.scores_popcount_of(query),
+            "Popcount scores"
+        );
+
+        const auto packed_decision = router.predict(query);
+        const auto loop_decision = router.predict_loop(query);
+
+        require(
+            packed_decision.known == loop_decision.known &&
+            packed_decision.expert == loop_decision.expert &&
+            packed_decision.margin == loop_decision.margin,
+            "Popcount decisions"
+        );
+    }
+
+    const auto lut = synthesize_lut(router);
+
+    require(
+        lut.features == 2 &&
+        lut.states == 4 &&
+        lut.equivalent,
+        "LUT synthesis"
+    );
+
     std::cout << "SELFTEST PASS\n";
 }
 
@@ -3097,6 +3564,10 @@ void usage() {
         << "  rb1 parse <dataset.txt>\n"
 
         << "  rb1 fuzz <file.rbn>\n"
+
+        << "  rb1 bench <model.rbn> [iterations]\n"
+
+        << "  rb1 lut <model.rbn>\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
@@ -3314,6 +3785,37 @@ int main(int argc, char** argv) {
                     << '\n';
             }
 
+            return 0;
+        }
+
+        if (
+            (command == "bench" && argc == 3) ||
+            (command == "bench" && argc == 4)
+        ) {
+            const auto router = Router::load(argv[2]);
+
+            long long iterations = 200000;
+
+            if (argc == 4) {
+                const Integer parsed = parse_integer(argv[3]);
+
+                if (parsed <= 0 || parsed > 100000000) {
+                    throw std::runtime_error(
+                        "Invalid bench iteration count"
+                    );
+                }
+
+                iterations = parsed;
+            }
+
+            run_bench(router, iterations);
+            return 0;
+        }
+
+        if (command == "lut" && argc == 3) {
+            const auto router = Router::load(argv[2]);
+
+            print_lut(synthesize_lut(router));
             return 0;
         }
 
