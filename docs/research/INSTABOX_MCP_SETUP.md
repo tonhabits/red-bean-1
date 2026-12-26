@@ -48,6 +48,19 @@ Catatan:
 - Untuk GitHub Actions secret cukup `machines:read` + `machines:write` (tambah `images:read`/`images:write` jika workflow nanti memakai snapshot).
 - **Expires**: pilih 90 hari atau 1 tahun. Jika expired, MCP akan error `expired_key` dan perlu key baru.
 
+## Rekomendasi key jangka panjang (buat sekali, jarang diubah)
+
+| Key | Dipakai untuk | Scope |
+|---|---|---|
+| `capy-mcp` | MCP server di Capy | `machines:read`, `machines:write`, `machines:delete`, `images:read`, `images:write`, `images:delete` |
+| `gha-control` | GitHub secret `INSTABOX_API_KEY` (workflow dashboard) | `machines:read`, `machines:write`, `images:read`, `images:write` |
+
+- Keduanya **Restricted**, bukan Full access; `workspace:admin` tidak dicentang.
+- Expires: 1 tahun (atau 90 hari bila ingin lebih ketat); rotasi saat expired.
+- Workspace: pilih workspace yang sama dengan machine `rb1`.
+- `machines:delete`/`images:delete` di key MCP dipakai untuk bersih-bersih resource sementara; jangan hapus `rb1`/`rb1-base` tanpa izin owner (lihat `AUTONOMOUS_LOOP.md`).
+- Kalau ingin satu key saja, pakai scope `capy-mcp` untuk keduanya; tidak perlu ubah lagi nanti.
+
 ## Yang boleh dikirim ke chat / saya
 - Konfirmasi "MCP server sudah ditambahkan".
 - Nama key/label (mis. `capy-mcp`), scope yang dipilih, nama workspace/org.

@@ -16,6 +16,7 @@ Setiap run harus menghasilkan **satu kemajuan terverifikasi** dan **satu rekomen
 
 ## Aturan keras
 - Jangan pernah mengekspos/menulis secret di chat, repo, atau log.
+- Jangan menghapus machine `rb1` atau snapshot `rb1-base` tanpa izin owner; `machines:delete`/`images:delete` hanya untuk resource sementara yang dibuat loop.
 - Jangan merge PR atau mengaktifkan auto-merge tanpa izin owner.
 - Jangan memakai model berbayar/cloud machine tanpa izin owner; hormati `max_runs_per_day` dan batas Instabox free plan.
 - Jangan mengubah `source/masterprompt.md` dan `source/comparement.md`.
