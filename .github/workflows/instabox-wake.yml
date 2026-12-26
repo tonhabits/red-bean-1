@@ -1,0 +1,60 @@
+name: instabox-wake
+
+on:
+  schedule:
+    - cron: "50 1-22/3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instabox-wake
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Instabox CLI
+        run: npm install -g instabox
+      - name: Wake Instabox before Capy automation schedule
+        env:
+          INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY }}
+          MACHINE: tesoci
+        run: |
+          set -euo pipefail
+          if [ -z "${INSTABOX_API_KEY:-}" ]; then
+            echo "::error::Secret INSTABOX_API_KEY is missing."
+            exit 1
+          fi
+          info=$(instabox get "$MACHINE" --json)
+          state=$(jq -r '.state // empty' <<<"$info")
+          cooldown=$(jq -r '.cooldownUntil // empty' <<<"$info")
+          echo "state=$state cooldownUntil=$cooldown"
+          if [ "$state" = "running" ]; then
+            echo "Already running."
+            exit 0
+          fi
+          if [ -n "$cooldown" ]; then
+            echo "Cooldown until $cooldown; leaving wake to instabox-cycle."
+            exit 0
+          fi
+          echo "Waking machine."
+          instabox wake "$MACHINE"
+          for i in $(seq 1 30); do
+            info=$(instabox get "$MACHINE" --json)
+            state=$(jq -r '.state // empty' <<<"$info")
+            echo "poll $i state=$state"
+            if [ "$state" = "running" ]; then
+              echo "Ready."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Machine did not reach running state after wake."
+          exit 1
