@@ -1,7 +1,7 @@
 # Benchmark Latensi/Throughput `rb1 serve` v1
 
-- Waktu (UTC): 2026-12-26T10:11:38Z
-- Commit: 568328e
+- Waktu (UTC): 2026-12-26T10:12:21Z
+- Commit: 3c344c5
 - Sistem: Linux x86_64
 - Biner: build/rb1 (230000 byte)
 - Model: reports/local/models/upgraded.rbn (383 byte)
@@ -9,9 +9,9 @@
 
 | Endpoint | Request | N | p50 (ms) | p95 (ms) | avg (ms) | req/detik | total (s) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| health | GET /health | 300 | 0.00 | 0.67 | 1.73 | 116.10 | 2.584000 |
-| models | GET /v1/models | 300 | 0.00 | 4.00 | 3.90 | 97.21 | 3.086124 |
-| chat | POST /v1/chat/completions | 300 | 0.00 | 1.02 | 6.15 | 77.26 | 3.883152 |
+| health | GET /health | 300 | 0.00 | 2.27 | 4.65 | 85.32 | 3.516000 |
+| models | GET /v1/models | 300 | 0.00 | 4.00 | 10.37 | 55.47 | 5.408000 |
+| chat | POST /v1/chat/completions | 300 | 0.00 | 20.00 | 3.56 | 86.31 | 3.476000 |
 
 ## Catatan
 

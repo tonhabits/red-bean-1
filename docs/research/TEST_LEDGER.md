@@ -39,6 +39,7 @@ atau skrip yang dicantumkan). Tidak ada angka prediksi.
 | `d18048c` | 2026-12-26 | feat(rb1): T15 normalisasi imbuhan dan alias bahasa Indonesia |
 | `75dc2c4` | 2026-12-26 | feat(bench): T16 benchmark v0.4 alias/parafrase bahasa + kalibrasi margin |
 | `aa745a5` | 2026-12-26 | feat(rb1): T17 legacy /v1/completions, batas body 1 MiB, graceful shutdown |
+| `3c344c5` | 2026-12-26 | feat(bench): T18 benchmark latency/throughput rb1 serve |
 
 ## 2. Daftar run CI (GitHub Actions `autonomous-rb1`)
 
@@ -64,7 +65,7 @@ PR #1 (T11) dan PR #2 (T12) di-merge owner ke `main` (merge `3c202c0` dan `460b2
 verifikasi T12 dijalankan di Instabox `tesoci` dengan
 `bash scripts/verify.sh` → `LULUS T07`, `LULUS T08`, `LULUS T11`, `LULUS T12`, `VERIFIKASI LULUS`.
 
-## 3. Task T01–T17
+## 3. Task T01–T18
 
 | ID | Jenis | Isi | Status | Bukti |
 |---|---|---|---|---|
@@ -85,6 +86,7 @@ verifikasi T12 dijalankan di Instabox `tesoci` dengan
 | T15 | agent | M8: normalisasi imbuhan/alias bahasa Indonesia | ✅ | commit `d18048c`; `tests/accept/T15.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_AFFIX_ALIASES_V1.md` |
 | T16 | agent | M8: benchmark v0.4 alias/parafrase bahasa + kalibrasi margin | ✅ | commit `75dc2c4`; `scripts/benchmark_v04.sh`; `reports/BENCHMARK_V04.md` |
 | T17 | agent | M8: legacy `/v1/completions` + batas body 1 MiB + graceful shutdown | ✅ | commit `aa745a5`; `tests/accept/T17.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci`; `reports/RB1_SERVE_T17_V1.md` |
+| T18 | agent | M8: benchmark latency/throughput `rb1 serve` + laporan `reports/SERVE_BENCH_V1.md` | ✅ | commit `3c344c5`; `scripts/benchmark_serve.sh`; `reports/SERVE_BENCH_V1.md` |
 
 ### 3.1 Implementasi T07 (`bad7093`)
 
@@ -696,7 +698,54 @@ Risiko: rendah–sedang — pengukuran pada vCPU bersama bisa bervariasi; lapork
 metode pengukuran secara eksplisit (mis. `curl` loop / klien Python).
 Butuh keputusan: tidak untuk T18; ya bila ingin menambah expert (> 6) / mengubah format `RB1W1`.
 
-## 17. Insiden & catatan
+## 17. T18 — Benchmark latency/throughput `rb1 serve` (2026-12-26)
+
+Skrip `scripts/benchmark_serve.sh` (commit `3c344c5`), laporan `reports/SERVE_BENCH_V1.md`.
+Dijalankan di Instabox `tesoci` (Linux x86_64); tidak ada perubahan `src/` (biner 230.000 B).
+
+### 17.1 Metode
+
+Server `rb1 serve reports/local/models/upgraded.rbn --port 0`; klien `curl` berurutan,
+koneksi baru tiap request, 3 warmup, N = 300 per endpoint. Latensi dari `%{time_total}` curl
+(tidak termasuk spawn proses curl); throughput = N / waktu wall total.
+
+### 17.2 Hasil (satu run representatif; angka pada vCPU bersama bervariasi antar-run)
+
+| Endpoint | Request | N | p50 (ms) | p95 (ms) | avg (ms) | req/detik |
+|---|---|---:|---:|---:|---:|---:|
+| health | GET /health | 300 | 0,00 | 2,27 | 4,65 | 85,32 |
+| models | GET /v1/models | 300 | 0,00 | 4,00 | 10,37 | 55,47 |
+| chat | POST /v1/chat/completions | 300 | 0,00 | 20,00 | 3,56 | 86,31 |
+
+Run sebelumnya dengan N=100: health 90,25 req/s (avg 3,04 ms), models 114,16 req/s (avg 0,95 ms),
+chat 113,64 req/s (avg 1,80 ms). Variasi didominasi penjadwalan CPU vCPU bersama.
+
+### 17.3 Verifikasi
+
+| Uji | Hasil |
+|---|---|
+| `bash scripts/verify.sh` (sebelum bench) | `LULUS T07`–`LULUS T15`, `LULUS T17`, `VERIFIKASI LULUS` |
+| smoke check skrip | chat `EXPERT=SUM RESULT=14 ROUTER_MARGIN=1` (gagal → exit 1) |
+
+### 17.4 Batasan
+
+- Server single-threaded; klien berurutan, tanpa keep-alive; p50 tercetak 0,00 ms karena
+  resolusi pembulatan (nilai < 5 µs terukur untuk koneksi loopback).
+- Angka bukan promise performa; pengukuran pada vCPU bersama dan overhead curl.
+- Tidak ada perubahan `src/`.
+
+### Berikutnya
+
+Berikutnya: **RB3 retrieval/indeks** (repo `red-bean-3`: indeks fakta/aturan + kueri, ukur
+latensi/akurasi; lihat kolom RB3 di tabel matriks) — rencana M8 RB1 (T13–T18) sudah seluruhnya
+selesai; 10+ keluarga expert menunggu keputusan owner tentang format `RB1W1`.
+Alasan: seluruh backlog RB1 di Drive `PLAN_RB1.md` (T01–T18) sudah dicentang; langkah bernilai
+berikutnya ada di generasi RB3 (retrieval/indeks) yang saat ini belum punya indeks.
+Risiko: sedang — RB3 adalah repo terpisah (`tonhabits/red-bean-3`) dengan build sendiri; perlu
+sesi/clone terpisah dan pembandingan baseline.
+Butuh keputusan: ya — pilih RB3 retrieval vs menambah expert RB1 (> 6, butuh format `RB1W1` baru).
+
+## 18. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
   di-mangle Git Bash menjadi path relatif → file `Userslenovo.git-credentials` (70 B, berisi token)
