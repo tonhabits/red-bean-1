@@ -45,7 +45,7 @@ jobs:
             started=$(date -u -d "$run_started" +%s)
             age=$(( (now - started) / 60 ))
             echo "run age=${age}m"
-            if [ "$age" -ge 100 ]; then
+            if [ "$age" -ge 90 ]; then
               echo "Cycling: suspend then resume to reset max-run window"
               instabox suspend "$MACHINE"
               sleep 10
@@ -54,9 +54,9 @@ jobs:
             else
               echo "No cycle needed."
             fi
-          elif [ "$state" = "suspended" ] && [ -z "$cooldown" ] && [ -n "$auto_suspended" ]; then
-            echo "Auto-suspended; waking to keep dock online"
-            instabox wake "$MACHINE"
+          elif [ "$state" = "suspended" ] && [ -z "$cooldown" ]; then
+            echo "Suspended without cooldown; resuming to keep dock online"
+            instabox resume "$MACHINE"
           else
             echo "No action."
           fi
