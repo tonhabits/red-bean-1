@@ -9,7 +9,7 @@ Setiap run harus menghasilkan **satu kemajuan terverifikasi** dan **satu rekomen
 1. **Baca state**: `docs/research/RB_RESEARCH_PROGRESS.md`, `PLAN_RB1.md`, `docs/research/TEST_LEDGER.md`, `docs/research/CLAIM_STATUS.md`.
 2. **Pilih tugas**: ambil tugas teratas yang belum selesai. Jika tidak ada di `PLAN_RB1.md`, pilih dari backlog di `RB_RESEARCH_PROGRESS.md` (mis. T11 parser RBN terpadu, T12 popcount native + logic-gate/LUT6, benchmark v0.3, RB3 retrieval).
 3. **Siapkan eksekusi**: jika memakai Instabox, pastikan mesin ada (`instabox__list_machines`; saat ini `tesoci`), atau buat dari snapshot `rb1-base`; jika di laptop, gunakan repo `red-bean-1`.
-4. **Kerjakan**: implementasi kecil yang terverifikasi; jalankan `bash scripts/verify.sh` (Linux/Instabox) atau build MSVC di Windows; catat angka dari `scripts/report.sh`/benchmark.
+4. **Kerjakan**: implementasi kecil yang terverifikasi; jalankan `bash scripts/verify.sh` di Instabox via `instabox__exec` (machine `tesoci`, cwd `/data/workspace/red-bean-1`); di Windows lokal jangan andalkan `verify.sh` (path `build/rb1` vs `build/Release/rb1.exe`); catat angka dari `scripts/report.sh`/benchmark.
 5. **Bukti**: commit + push ke branch kerja (bukan `main` jika butuh review); update `TEST_LEDGER.md` dan `RB_RESEARCH_PROGRESS.md`; jangan mengklaim angka tanpa output.
 6. **Rekomendasi berikutnya**: tulis satu paragraf "Berikutnya" di ledger dan di pesan akhir: tugas berikutnya, alasan, perkiraan risiko, dan apakah butuh keputusan owner.
 7. **Berhenti hanya jika**: butuh keputusan owner (merge, biaya, akses, perubahan besar), verifikasi gagal dan tidak bisa diperbaiki dalam run ini, atau batas biaya/waktu tercapai. Dalam hal itu, tulis blocker dan langkah yang sudah dicoba.
@@ -32,6 +32,6 @@ Butuh keputusan: <ya/tidak; jika ya, apa>
 ```
 
 ## Integrasi
-- **Capy automation**: prompt pendek `Jalankan docs/research/AUTONOMOUS_LOOP.md.`; trigger `on_demand` + `schedule`; `thread_mode: single` di thread private khusus loop; `max_runs_per_day` 4–8.
+- **Capy automation**: prompt pendek `Jalankan docs/research/AUTONOMOUS_LOOP.md.`; trigger `on_demand` + `schedule`; `thread_mode: single` di thread private khusus loop; `max_runs_per_day` 20.
 - **Instabox MCP**: `instabox__create_machine`, `instabox__exec`, `instabox__save_snapshot`, `instabox__suspend_machine`; snapshot `rb1-base` berisi repo + toolchain.
 - **Captain** (opsional): Captain "Red Bean Director" di device/VPS; crew thread per tugas; `CREW.md` berisi aturan ini.
