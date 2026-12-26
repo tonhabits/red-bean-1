@@ -88,7 +88,12 @@ T11 (2026-12-26): `RbnReader` terpadu untuk `RB1_ROUTER_LAB_V1`, `RB1W1`, dan `R
 (validasi rantai SHA-256 + CRC-64/XZ, manifest via `rb1 rbn`/`inspect`); parser blok
 tantangan/prompt bertipe (`rb1 parse`, `rb1 stream`); fuzz deterministik (`rb1 fuzz`);
 `tests/accept/T11.sh` lulus di Instabox `tesoci`; lihat `reports/RBN_PARSER_V1.md`.
-Skor popcount native (T12) dan integritas checksum/Merkle untuk `RB1W1` belum diimplementasikan.
+T12 (2026-12-26): skor popcount native di `Router` (indeks bitmask + `std::popcount`) terpasang dan
+identik dengan loop bobot; `scores_from_tokens` adaptif memakai popcount hanya untuk query padat;
+`rb1 lut` menyintesis tabel kebenaran LUT6 (`upgraded.rbn`: 4096 state, 192 LUT6; `base.rbn`:
+128 state, 6 LUT6); pengukuran Linux g++ 14.2.0 menunjukkan popcount **tidak lebih cepat** untuk
+query jarang (0,45× pada kernel; core 27–43 ns vs loop 11–20 ns) — lihat
+`reports/POPCOUNT_LUT6_V1.md`. Integritas checksum/Merkle untuk `RB1W1` belum diimplementasikan.
 
 ---
 
@@ -99,8 +104,10 @@ Skor popcount native (T12) dan integritas checksum/Merkle untuk `RB1W1` belum di
 2. **T11 — Parser RBN terpadu (selesai 2026-12-26):** `RbnReader` untuk `RB1_ROUTER_LAB_V1`,
    `RB1W1`, `RBN3CORE`; parser blok tantangan/prompt; fuzz test. Bukti:
    `reports/RBN_PARSER_V1.md`, `tests/accept/T11.sh`.
-3. **T12 — Benchmark bare-metal:** bandingkan skor popcount vs loop bobot (latensi, instruksi);
-   eksperimen LUT6/logic-gate untuk router 6 expert.
+3. **T12 — Benchmark bare-metal (selesai 2026-12-26):** bandingkan skor popcount vs loop bobot
+   (latensi, instruksi); sintesis tabel kebenaran LUT6 untuk router 6 expert; hasil: popcount
+   identik tetapi tidak lebih cepat pada query jarang (0,45× di Linux g++), LUT6-ROM 192/6 LUT.
+   Bukti: `reports/POPCOUNT_LUT6_V1.md`.
 4. **RB3:** encoding 1-bit/ternary untuk aturan/fakta di vault; ukur ukuran & kecepatan inferensi.
 
 ---

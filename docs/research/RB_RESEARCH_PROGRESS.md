@@ -1,13 +1,13 @@
 # Tabel Progres Riset Red Bean
 
 Dokumen hidup — diperbarui setiap kali ada kemajuan pada generasi mana pun.
-Terakhir diperbarui: **2026-12-26** (RB1 T11 parser RBN terpadu: `RbnReader` tiga profil, parser tantangan/prompt, fuzz; RB3 fondasi terverifikasi).
+Terakhir diperbarui: **2026-12-26** (RB1 T12 skor popcount native + sintesis LUT6: verifikasi identik, LUT6-ROM 192/6 LUT, pengukuran latensi jujur; RB3 fondasi terverifikasi).
 
 ## 1. Matriks status lintas generasi
 
 | Generasi | Nama | Pertanyaan riset utama | Status | Bukti / artefak | Repo | Langkah berikutnya |
 |---|---|---|---|---|---|---|
-| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.2 + T10/T11 — Level 1** (routing + RBN + benchmark 16.400 tugas sintetis + parser RBN terpadu) | `PLAN_RB1.md` T01–T11 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V02.md`; `reports/RBN_PARSER_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; 12.000/12.000 tugas sintetis; determinisme lintas platform; `RbnReader` membaca `RB1_ROUTER_LAB_V1`/`RB1W1`/`RBN3CORE` (fixture 2 blok, tip `a5c461b6…`); fuzz 13.079 mutasi tanpa crash; biner Linux 163.104 B | `tonhabits/red-bean-1` | **T12** skor popcount native + logic-gate/LUT6; lalu benchmark v0.3 (10.000+ tantangan, 10+ expert, kalibrasi) dan server OpenAI-compatible |
+| **RB1** | The Seed | Seberapa kecil mesin kecerdasan yang masih dapat belajar? | **v0.1.0 + benchmark v0.2 + T10–T12 — Level 1** (routing + RBN + benchmark 16.400 tugas sintetis + parser RBN terpadu + skor popcount/LUT6) | `PLAN_RB1.md` T01–T12 selesai; CI hijau; `reports/RB1_REPORT.md`; `reports/BENCHMARK_V02.md`; `reports/RBN_PARSER_V1.md`; `reports/POPCOUNT_LUT6_V1.md`; model 248 B / 383 B; RB1W1 75 B / 113 B; akurasi 12/12, 11/11, 12/12; 12.000/12.000 tugas sintetis; `RbnReader` tiga profil; fuzz 13.079 mutasi; LUT6-ROM 192 LUT (upgraded, 4096 state) / 6 LUT (base, 128 state); popcount identik tetapi tidak lebih cepat pada query jarang; biner Linux 181.728 B | `tonhabits/red-bean-1` | **benchmark v0.3** (10.000+ tantangan, kalibrasi, 10+ expert bila format diputuskan); lalu server OpenAI-compatible |
 | **RB2** | The Composer | Bagaimana kemampuan sederhana disusun menjadi kemampuan kompleks? | **Belum dimulai** | — | — | RPL/CoRE, komposisi operasi, skill crystallization |
 | **RB3** | The Sovereign / **Hullian** | Seberapa jauh pengetahuan dapat dipisahkan dari mesin penalaran? | **Fondasi teruji; hipotesis MDCI belum diuji** | 7/7 unit test lulus; SHA-256, CRC-64/XZ, vault `.rbn` biner `RBN3CORE` berantai Merkle, codec `RBFACT1`/`RBRULE1`, logic engine Horn, grounded reasoner, CLI; RB1 T11 kini dapat membaca/memverifikasi manifest `RBN3CORE` (belum eksekusi pengetahuan) | `tonhabits/red-bean-3` @ `aec16bb` | retrieval/indeks, planner, pengukuran RSS/latensi/akurasi, interoperabilitas eksekusi dengan RB1 |
 | **RB4** | The Architect / **Ataris** | Bagaimana sistem menemukan dan menguji strategi yang lebih baik? | **Konsep** (comparement §19–24) | — | — | setelah RB3 punya bukti empiris; target: MirrorCode-like ≥90%, kernel speedup ≥4×, discovery per Wh/$ 100×, persistent reasoning 10.000+ langkah |
@@ -29,6 +29,7 @@ Terakhir diperbarui: **2026-12-26** (RB1 T11 parser RBN terpadu: `RbnReader` tig
 | T09 | auto | M6: `reports/RB1_REPORT.md` dan handover | ✅ | commit `21aba08` (publish CI) |
 | T10 | auto | M7: profil `RB1W1` (1-bit) native | ✅ | commit `bc595c6`; CI `51813409213` |
 | T11 | agent | M7: parser RBN terpadu (`RbnReader`, parser tantangan/prompt, fuzz) | ✅ | commit `5ee8c5b`, `63344ca`; `tests/accept/T11.sh` lulus; `VERIFIKASI LULUS` di Instabox `tesoci` |
+| T12 | agent | M7: skor popcount native + sintesis LUT6 | ✅ | commit `e3750ed` … `cc57011` (merge `460b25b`); `tests/accept/T12.sh` lulus; `reports/POPCOUNT_LUT6_V1.md` |
 | — | fix | Determinisme `.rbn` lintas platform (mode biner) | ✅ | commit `26747be`; model Windows = Linux byte-identik |
 
 ## 3. Temuan riset RB1 (format comparement §45)
@@ -83,6 +84,12 @@ Terakhir diperbarui: **2026-12-26** (RB1 T11 parser RBN terpadu: `RbnReader` tig
 - **Bukti:** commit `5ee8c5b`, `63344ca`; `tests/accept/T11.sh`; `tests/accept/rbn3core_sample.rbn`; `reports/RBN_PARSER_V1.md`
 - **Batas:** `RB1W1`/teks belum ber-checksum; RBN3CORE baru divalidasi/diringkas, belum dieksekusi; fuzz ≤ 4.096 B
 
+### RB-FIND-000014 — Skor popcount native + sintesis LUT6 (T12)
+
+- **Status:** `TESTED` (implementasi) + hasil negatif pada latensi — indeks bitmask + `std::popcount` terpasang di `Router` dan identik skor/keputusan dengan loop bobot (semua probe/eval, `SCORES_IDENTICAL=1`, `PREDICTIONS_IDENTICAL=1`); `rb1 lut` menyintesis tabel kebenaran semua 2^n state fitur: `upgraded.rbn` 4096 state (20 known, 4076 unknown), tabel 1.536 B ≈ 192 LUT6, `base.rbn` 128 state, 48 B ≈ 6 LUT6, `LUT_EQUIVALENT=1`; latensi: pada 12 fitur query jarang loop lebih cepat (core 11–20 ns vs popcount 27–43 ns), kernel Linux `popcount_bench` 6,72 vs 14,88 ns (0,45×, berlawanan dengan 2,07× di Windows MSVC) → `scores_from_tokens` adaptif (popcount hanya untuk query padat); biner Linux 181.728 B
+- **Bukti:** commit `e3750ed` … `cc57011` (merge `460b25b`); `tests/accept/T12.sh`; `reports/POPCOUNT_LUT6_V1.md`
+- **Batas:** benchmark in-process bervariasi pada vCPU bersama; LUT6-ROM bukan minimalisasi gerbang/FPGA; `rb1 lut` maksimum 16 fitur; format `RB1W1` tetap 6 expert
+
 ### RB-FIND-000010 — Popcount router scoring vs loop bobot
 
 - **Status:** `TESTED` (microbenchmark) — loop 18,28 ns/query vs bitmask+popcount 8,81 ns/query → **2,07×** (Windows x64, MSVC /O2, 50 juta iterasi, skor identik)
@@ -132,12 +139,13 @@ Terakhir diperbarui: **2026-12-26** (RB1 T11 parser RBN terpadu: `RbnReader` tig
 
 ## 6. Berikutnya (2026-12-26)
 
-Berikutnya: **T12 — skor popcount native + logic-gate/LUT6**.
-Alasan: `RbnReader` kini membaca ketiga profil dan `RB1W1` sudah native; jalur skor bitmask +
-`std::popcount` (microbenchmark 2,07×) belum dipakai di engine, dan sintesis LUT6/logic-gate
-adalah langkah terukur berikutnya untuk router 6 expert.
-Risiko: sedang — skor popcount harus identik dengan loop bobot untuk semua kasus (termasuk
-`UNKNOWN`/margin), dan eksperimen LUT6 bisa tidak menghasilkan keuntungan praktis; jangan
-mengubah format `RB1W1` tanpa keputusan owner.
-Butuh keputusan: tidak untuk implementasi skor popcount; ya bila ingin menambah checksum/Merkle
-ke `RB1W1` (memutus kompatibilitas byte dengan prototipe Node dan berkas `.rbn1` lama).
+Berikutnya: **benchmark v0.3** — perluas suite ke 10.000+ tantangan tak dikenal dan kalibrasi
+`ROUTER_MARGIN` dengan 6 expert yang ada; 10+ keluarga expert baru membutuhkan keputusan
+format (`RB1W1` indeks expert 3 bit).
+Alasan: T11 dan T12 selesai; gate promosi RB1 → RB2 masih mensyaratkan benchmark 10.000+ dan
+generalisasi lebih luas, sedangkan T12 menunjukkan bottleneck ada di tokenisasi/fitur
+(≈ 50–60 ns/panggilan vs 11–20 ns core), bukan di jalur skor.
+Risiko: sedang–tinggi — menambah expert (> 6) menyentuh `EXPERT_COUNT` dan format `RB1W1`;
+ekspansi benchmark dengan 6 expert yang ada berisiko rendah.
+Butuh keputusan: ya bila ingin menambah expert baru (> 6) / mengubah format `RB1W1`;
+tidak untuk ekspansi benchmark dengan 6 expert yang ada.
