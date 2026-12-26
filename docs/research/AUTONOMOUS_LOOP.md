@@ -35,3 +35,11 @@ Butuh keputusan: <ya/tidak; jika ya, apa>
 - **Capy automation**: prompt pendek `Jalankan docs/research/AUTONOMOUS_LOOP.md.`; trigger `on_demand` + `schedule`; `thread_mode: single` di thread private khusus loop; `max_runs_per_day` 20.
 - **Instabox MCP**: `instabox__create_machine`, `instabox__exec`, `instabox__save_snapshot`, `instabox__suspend_machine`; snapshot `rb1-base` berisi repo + toolchain.
 - **Captain** (opsional): Captain "Red Bean Director" di device/VPS; crew thread per tugas; `CREW.md` berisi aturan ini.
+
+## Operasional & batas (2026-12-26)
+- Automation `automation_01MAQ2NR4487M2VRJS4J12BAYG` terikat ke **REDB-3**, cap 20, trigger `on_demand` + `schedule` `0 */3 * * *` Asia/Jakarta, model pinned **`particle/particle-1`** (gratis, tanpa iklan).
+- **Free-with-ads tidak bisa dipakai dari automation, Slack, Linear, API, atau CLI** — hanya dari thread yang dipesan lewat web/desktop app. Karena itu automation di-pin ke Particle-1; thread REDB-3 tetap bisa memakai model lain untuk pesan manual.
+- Automation berjalan di **device**; laptop harus online dan Capy app hidup. Untuk 24/7 tanpa pengaruh lokal perlu cloud machine atau org dock (`capy dock`) di host selalu-online; `capy dock` di Instabox belum diverifikasi.
+- **Instabox free**: idle pause 30 menit fixed; max run mulai 120 menit, tumbuh dengan pemakaian sampai 480 menit; cooldown 5 + acak 0–15 menit setelah max run; pause/resume mereset jendela ke 120 menit; `exec`/MCP wake otomatis. Untuk tugas panjang, pecah <120 menit atau pause/resume sebelum batas; jangan andalkan GitHub cron untuk presisi.
+- **GitHub Actions**: `instabox-control.yml` sudah dites `status` dan `exec`; push memakai `gh auth git-credential` (tanpa popup multi-akun). Cron GitHub bisa delay; jadwal utama tetap di Capy automation.
+- **Slack** (opsional, belum diuji): mention/DM jalan di semua plan Slack; AI assistant butuh plan Slack berbayar. Free-with-ads tidak jalan dari Slack; pakai Particle-1 atau BYOK.
