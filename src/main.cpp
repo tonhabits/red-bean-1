@@ -1185,7 +1185,15 @@ public:
         }
 
         Weights result{};
-        std::array<std::uint64_t, MAX_PACKED_WORDS> mask{};
+        std::array<std::uint64_t, MAX_PACKED_WORDS> mask;
+
+        for (
+            std::size_t w = 0;
+            w < packed_.words;
+            ++w
+        ) {
+            mask[w] = 0;
+        }
 
         for (const auto& token : tokens) {
             const auto it = packed_.index.find(token);
@@ -2308,31 +2316,48 @@ void run_bench(
 
     volatile Integer sink = 0;
 
-    const auto start = std::chrono::steady_clock::now();
-
-    for (
-        long long it = 0;
-        it < iterations;
-        ++it
+    const auto phase = [&](
+        bool popcount_phase,
+        std::chrono::steady_clock::time_point& start
     ) {
-        for (const auto& query : queries) {
-            sink += router.scores_loop_of(query)[0];
+        start = std::chrono::steady_clock::now();
+
+        for (
+            long long it = 0;
+            it < iterations;
+            ++it
+        ) {
+            for (
+                std::size_t i = 0;
+                i < queries.size();
+                ++i
+            ) {
+                const std::size_t index =
+                    (i +
+                     static_cast<std::size_t>(
+                        sink & 1
+                     )) %
+                    queries.size();
+
+                const auto& query = queries[index];
+
+                const Weights scores = popcount_phase
+                    ? router.scores_popcount_of(query)
+                    : router.scores_loop_of(query);
+
+                sink += scores[0];
+            }
         }
-    }
+    };
 
-    const auto middle = std::chrono::steady_clock::now();
+    std::chrono::steady_clock::time_point start;
+    std::chrono::steady_clock::time_point middle;
+    std::chrono::steady_clock::time_point finish;
 
-    for (
-        long long it = 0;
-        it < iterations;
-        ++it
-    ) {
-        for (const auto& query : queries) {
-            sink += router.scores_popcount_of(query)[0];
-        }
-    }
+    phase(false, start);
+    phase(true, middle);
 
-    const auto finish = std::chrono::steady_clock::now();
+    finish = std::chrono::steady_clock::now();
 
     const double calls =
         static_cast<double>(iterations) *
