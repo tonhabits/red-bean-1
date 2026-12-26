@@ -19,6 +19,7 @@ Setiap run harus menghasilkan **satu kemajuan terverifikasi** dan **satu rekomen
 - Jangan menghapus machine `tesoci` atau snapshot `rb1-base` tanpa izin owner; `machines:delete`/`images:delete` hanya untuk resource sementara yang dibuat loop.
 - Jangan merge PR atau mengaktifkan auto-merge tanpa izin owner.
 - Setelah membuka PR, akhiri run; jangan lanjut mengedit file setelah PR dibuka. Tunggu PR di-merge; trigger `pull_request_merged` akan membangunkan run berikutnya. Jika thread masih `working` saat PR di-merge, run event akan `cancelled` (`Run message was removed from the thread before it ran`).
+- Sebelum mengakhiri run, pastikan worktree yang dipakai bersih (`git status --short` kosong); jangan tinggalkan file untracked/duplikat di `/data/workspace/red-bean-1` karena menghalangi handoff workspace ke dock.
 - Jangan memakai model berbayar/cloud machine tanpa izin owner; hormati `max_runs_per_day` dan batas Instabox free plan.
 - Jangan mengubah `source/masterprompt.md` dan `source/comparement.md`.
 - Jangan mengklaim "paling ringan di dunia", "kepintaran mutlak", "0% halusinasi" umum, "GPT-Ada-level", atau "bukan eksperimental"; ikuti `CLAIM_STATUS.md`.
