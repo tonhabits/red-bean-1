@@ -874,6 +874,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   MEDIAN 19 — **7/7 OK**; kalimat templat C03 ikut keluar.
 - Batasan: data masukan nyata tetapi tugasnya 7 agregat sederhana; bukan benchmark bahasa/penalaran.
 
+## 29. C05 — hasil negatif backoff trigram + revert (2026-12-28)
+
+- Eksperimen (tanpa PR kode): inferensi memetakan token tak dikenal ke token terdekat dengan
+  Jaccard trigram karakter (ambang 0.6). `verify.sh` → **GAGAL T15**: `banyaknye` diterima sebagai
+  `EXPERT=COUNT`.
+- Perubahan dibatalkan; `verify.sh` kembali `VERIFIKASI LULUS`. Laporan:
+  `reports/C05_TRIGRAM_BACKOFF_NEGATIVE.md`. Kode error UPDATED.
+- Keputusan: kosakata tertutup dipertahankan (opsi 3); generalisasi semantik dicatat sebagai batasan.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
