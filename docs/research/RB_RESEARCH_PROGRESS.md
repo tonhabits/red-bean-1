@@ -202,7 +202,9 @@ Terakhir diperbarui: **2026-12-26** (C04 RB3 retrieval index v0; RB1 T18 benchma
   ledger §22 — hold-out sintetis 1.320/1.320, templat 11/11, RB1W2 1.320/1.320 (teks 350 B → 100 B).
 - Benchmark v0.6 generalisasi parafrase: `scripts/benchmark_v06.sh`, `reports/BENCHMARK_V06.md`,
   ledger §24 — 6 kategori parafrase 1.320/1.320, kata tak dikenal 11/11 UNKNOWN.
-- Berikutnya: generalisasi ke kalimat bebas/data nyata (di luar parafrase sintetis).
+- Benchmark v0.7 frasa bebas: `scripts/benchmark_v07.sh`, `reports/BENCHMARK_V07.md`,
+  ledger §27 — 5 kategori 1.320/1.320; kata instruksi baru tetap ditolak (kosakata tertutup).
+- Berikutnya: data nyata / generalisasi semantik (di luar parafrase sintetis).
 
 ## 7. Berikutnya (2026-12-26)
 

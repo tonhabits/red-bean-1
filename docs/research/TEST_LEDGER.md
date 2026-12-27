@@ -855,6 +855,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `VERIFIKASI LULUS`.
 - Kesenjangan templat di HTTP kini tertutup (non-stream + stream).
 
+## 27. Benchmark v0.7 — frasa bebas & kata fungsi (2026-12-28)
+
+- Berkas baru: `scripts/benchmark_v07.sh`, `reports/BENCHMARK_V07.md`.
+- Kategori uji baru (7 total termasuk holdout), masing-masing 1.320 baris: `<ins> dari`, `hitung
+  <ins>`, `berapa <ins> dari`, `<ins> semua`, `nilai <ins>` → semuanya **1.320/1.320** benar,
+  `UNKNOWN=0`; 11 kata tak dikenal → `UNKNOWN` 11/11.
+- Temuan: kata fungsi tanpa bobot diabaikan router sehingga akurasi tidak turun, tetapi kata
+  instruksi baru tetap ditolak total (kosakata tertutup) — generalisasi semantik belum ada.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
