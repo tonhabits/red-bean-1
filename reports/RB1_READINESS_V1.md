@@ -49,7 +49,10 @@ menyatakan tahap clear; RB2 belum disentuh.
   v1 7/7 agregat cocok; C05 backoff trigram diuji dan ditolak berbasis bukti (GAGAL T15).
 - Verifikasi ulang di Instabox `tesoci`: `verify.sh` → `LULUS T07 T08 T11 T12 T13 T14 T15 T17 T19
   T20 T21`, `VERIFIKASI LULUS` (1/1 ctest); v0.5 1.320/1.320; v0.6 1.320/1.320 per kategori;
-  v0.7 1.320/1.320 per kategori; data nyata 7/7.
+  v0.7 1.320/1.320 per kategori; data repo 7/7; World Bank 10 negara 7/7.
+- Benchmark tugas data nyata: 70/70 agregat per negara (10 negara x 7 agregat, World Bank
+  2019–2023) — `scripts/benchmark_worldbank_tasks.sh`.
+- Batas nilai dinaikkan ke 10^12 dengan guard overflow (`SQUARE_SUM`), teruji T22.
 - Kesenjangan tersisa: kosakata instruksi tertutup (kata baru ditolak `UNKNOWN`), belum ada
   benchmark AA/Epoch-style/data pihak ketiga, MEAN/MEDIAN truncation integer.
 - Rekomendasi tetap: keputusan clear tahap RB1 oleh owner; pekerjaan lanjutan butuh arahan baru.
