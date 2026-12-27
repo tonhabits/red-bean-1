@@ -880,7 +880,7 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   Jaccard trigram karakter (ambang 0.6). `verify.sh` → **GAGAL T15**: `banyaknye` diterima sebagai
   `EXPERT=COUNT`.
 - Perubahan dibatalkan; `verify.sh` kembali `VERIFIKASI LULUS`. Laporan:
-  `reports/C05_TRIGRAM_BACKOFF_NEGATIVE.md`. Kode error UPDATED.
+  `reports/C05_TRIGRAM_BACKOFF_NEGATIVE.md`.
 - Keputusan: kosakata tertutup dipertahankan (opsi 3); generalisasi semantik dicatat sebagai batasan.
 
 ## 19. Insiden & catatan
