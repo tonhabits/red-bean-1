@@ -56,3 +56,11 @@ menyatakan tahap clear; RB2 belum disentuh.
 - Kesenjangan tersisa: kosakata instruksi tertutup (kata baru ditolak `UNKNOWN`), belum ada
   benchmark AA/Epoch-style/data pihak ketiga, MEAN/MEDIAN truncation integer.
 - Rekomendasi tetap: keputusan clear tahap RB1 oleh owner; pekerjaan lanjutan butuh arahan baru.
+
+## Pembaruan 2026-12-28 (lanjutan, atas arahan owner)
+
+- Expert v3: `MODE`, `DIFF`, `PERCENT`, `RANK` ditambahkan (total 15 expert, batas 4-bit
+  `RB1W2`); pembaca `RB1W2` menerima 6–15 expert sehingga model 11 expert tetap terbaca.
+  Bukti: T23 OK, validasi 19/19, teks 471 B → `RB1W2` 135 B, `VERIFIKASI LULUS`.
+- Kesenjangan yang masih terbuka: kosakata instruksi tertutup, belum ada benchmark AA/Epoch-style,
+  MEAN/MEDIAN truncation integer (belum ada angka desimal).

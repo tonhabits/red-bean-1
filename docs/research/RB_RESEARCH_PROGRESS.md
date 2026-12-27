@@ -229,3 +229,12 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   dan menunggu owner menyatakan RB1 clear atau memberi arahan tahap baru.
 - Kesenjangan yang diterima sebagai batasan RB1: kosakata instruksi tertutup, tanpa benchmark
   AA/Epoch-style, MEAN/MEDIAN truncation integer, belum ada angka desimal.
+
+## 9. Expert v3 — non-agregat + RB1W2 15 expert (2026-12-28)
+
+- Atas arahan owner untuk melanjutkan upgrade, empat expert baru ditambahkan: `MODE`, `DIFF`,
+  `PERCENT`, `RANK` (total 15 expert, batas 4-bit `RB1W2`).
+- Bukti: `tests/accept/T23.sh`, `reports/EXPERTS_V3_RB1W2_V1.md`, ledger §38; `VERIFIKASI LULUS`.
+- Kompatibilitas: pembaca `RB1W2` menerima 6–15 expert; model 11 expert lama tetap terbaca.
+- Berikutnya: dukungan angka desimal (format keluaran `--decimals`), benchmark data nyata untuk
+  expert non-agregat, lalu rilis v0.2.0.

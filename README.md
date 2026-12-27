@@ -1,7 +1,7 @@
 # Red Bean 1: The Seed (v0.1.0)
 
 Prototipe riset C++20: router perceptron kecil yang belajar memetakan instruksi ke
-enam expert deterministik. Ini bukan LLM dan bukan AI umum.
+lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 
 ## Riset & Benchmark (lihat langsung)
 
@@ -19,6 +19,7 @@ enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🧪 **[Laporan Empiris RB1](reports/RB1_REPORT.md)** — keluaran nyata CI (`scripts/report.sh`)
 - 🧮 **[Benchmark Sintetis v0.2](reports/BENCHMARK_V02.md)** · **[v0.3](reports/BENCHMARK_V03.md)** — 16.400 / 28.800 tugas sintetis (`scripts/benchmark.sh`, `scripts/benchmark_v03.sh`)
 - ⚡ **[Popcount & LUT6 v1](reports/POPCOUNT_LUT6_V1.md)** — skor popcount native + sintesis LUT6 (`rb1 bench`, `rb1 lut`)
+- 🧩 **[Expert v3 — MODE/DIFF/PERCENT/RANK + RB1W2 15 expert](reports/EXPERTS_V3_RB1W2_V1.md)** — expert non-agregat, batas 4-bit, kompatibilitas model 11 expert
 - 📦 **[Rilis v0.1.0](releases/v0.1.0/README.md)** — bobot `.rbn`, model card, laporan
 
 | Benchmark RB1 (smoke) | Hasil |
@@ -30,7 +31,8 @@ enam expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark sintetis v0.2 | 12.000/12.000 benar; 4.400 tantangan (unknown/negasi/campuran/parafrase) → 0 false acceptance, 0 false rejection |
 | Benchmark sintetis v0.3 | 12.000/12.000 dikenal benar; 10.000 unknown + 2.400 negasi + 2.000 campuran → 0 diterima; 2.400/2.400 parafrase benar; kalibrasi margin 1/2 accuracy 1,0 |
 | Baseline dictionary (12 entri) | setara 100% pada semua set di atas |
-| Ukuran biner / model | 230 KB (Linux, setelah T17) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded |
+| Expert v3 (15 expert) | validasi 19/19; `RB1W2` 15 expert round-trip byte-identik; teks 471 B → biner 135 B (T23) |
+| Ukuran biner / model | 230 KB (Linux, setelah T17) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
