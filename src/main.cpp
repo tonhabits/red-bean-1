@@ -4463,7 +4463,12 @@ std::string handle_chat_completion(
             << "\"object\":\"chat.completion.chunk\","
             << "\"created\":0,\"model\":\"rb1\","
             << "\"choices\":[{\"index\":0,\"delta\":{},"
-            << "\"finish_reason\":\"stop\"}]}\n\n"
+            << "\"finish_reason\":\"stop\"}],"
+            << "\"sentence\":\""
+            << json_escape(
+                format_sentence_field(router, instruction, values)
+            )
+            << "\"}\n\n"
             << "data: [DONE]\n\n";
 
         return http_sse_response(sse.str());

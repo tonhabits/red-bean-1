@@ -69,6 +69,15 @@ code=$(post "$BASE/v1/chat/completions" \
 if [[ "$code" != "200" ]]; then fail_msg "chat negasi status $code"; fi
 expect "chat negasi sentence" '"sentence":"UNKNOWN"'
 
+code=$(curl -sS -m 5 -o "$TMP/sse" -w '%{http_code}' \
+    -X POST -H 'Content-Type: application/json' \
+    --data-binary '{"model":"rb1","stream":true,"messages":[{"role":"user","content":"jumlahkan | 2 3 9"}]}' \
+    "$BASE/v1/chat/completions" 2>&1) || code="000"
+if [[ "$code" != "200" ]]; then fail_msg "sse status $code"; fi
+if ! grep -qF '"sentence":"jumlah 2+3+9 adalah 14"' "$TMP/sse"; then
+    fail_msg "sse sentence tidak ada -> $(head -c 400 "$TMP/sse" 2>/dev/null)"
+fi
+
 kill -TERM "$SERVER_PID" 2>/dev/null || true
 wait "$SERVER_PID" 2>/dev/null || true
 SERVER_PID=""
