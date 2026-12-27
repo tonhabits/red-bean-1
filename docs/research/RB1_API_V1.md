@@ -1,0 +1,59 @@
+# Kontrak API RB1 v1 (2026-12-28)
+
+Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#34. Semua angka batas diambil dari
+`src/main.cpp`.
+
+## 1. Format model
+
+- **Teks** `RB1_ROUTER_LAB_V1`: baris pertama profil, lalu `fitur EXPERT bobot`, diakhiri `END_RB1`.
+- **Biner** `RB1W2`: `magic 5B` + `count u16 LE` + `experts u8` + per fitur `len u8`, token, `code u8`
+  (4 bit indeks positif | 4 bit indeks negatif, sentinel 15). `RB1W1` (3 bit/sisi, 6 expert) tetap
+  didukung saat dibaca (`VERSION=1`); `RB1W2` dilaporkan `VERSION=2`.
+- **Vault RB3** `RBN3CORE`: hanya bisa diinspeksi/diverifikasi (`inspect`, `rbn`), bukan dieksekusi.
+
+## 2. Expert (11)
+
+`SUM`, `MIN`, `MAX`, `COUNT`, `RANGE`, `SQUARE_SUM`, `PRODUCT`, `MEAN`, `MEDIAN`, `GCD`, `LCM`.
+
+- Nilai integer, `|v| <= 10^12`, jumlah nilai per perintah `<= 65536`.
+- `PRODUCT`/`LCM`/`SQUARE_SUM` melempar error overflow; `MEAN`/`MEDIAN` memotong ke bawah
+  (truncation ke nol).
+
+## 3. Perintah CLI
+
+| Perintah | Argumen | Keluaran |
+|---|---|---|
+| `train` | `<data_latih> <validasi> <model.rbn>` | `DISCOVERED ...`, `TRAINING_CONVERGED n epochs`, `CANDIDATE_SAVED=...` |
+| `upgrade` | `<model> <data_latih> <validasi> <keluaran>` | model baru tanpa menimpa model lama; menolak konflik (exit 2) |
+| `eval` | `<model> <dataset>` | `TOTAL`, `CORRECT`, `INCORRECT`, `UNKNOWN`, `ACCURACY`, `COVERAGE` |
+| `ask` | `<model> <instruksi> <nilai>` | `EXPERT=... RESULT=... ROUTER_MARGIN=...` atau `UNKNOWN` |
+| `ask` | `... --sentence` | baris yang sama + `SENTENCE=<kalimat templat>` |
+| `stream` | `<model>` (stdin baris `instruksi \| nilai`) | satu baris jawaban per input, `ERROR=` bila gagal |
+| `image` | `<model> <instruksi> <pbm>` | agregat atas nilai piksel PBM |
+| `pack` / `unpack` | `<model.rbn> <keluaran>` | `RB1W2` (pack) atau teks (unpack); tidak menimpa berkas yang ada |
+| `inspect` / `rbn` | `<berkas>` | `PROFILE`, `VERSION`, `SECTIONS`, `FEATURES`, `NONZERO_WEIGHTS`, `VALID` |
+| `parse` | `<dataset>` | token per baris untuk inspeksi |
+| `bench` | `<model> [n]` | ringkasan benchmark skor/LUT |
+| `lut` | `<model>` | ringkasan eksplisit state LUT6 |
+| `fuzz` | `<model>` | uji korupsi terbatas (`<= 4096` byte) |
+| `core` | `<EXPERT> <nilai...>` | eksekusi expert langsung tanpa router |
+| `serve` | `<model> [--port N] [--api-key K]` | server HTTP OpenAI-compatible |
+| `version` / `selftest` | — | informasi versi / tes internal (ctest) |
+
+## 4. HTTP (`rb1 serve`)
+
+- `GET /health` → `{"status":"ok"}`.
+- `POST /v1/chat/completions` dan `POST /v1/completions`: body JSON, prompt berbentuk
+  `"<instruksi> | <angka...>"`; `stream: true` memakai SSE.
+- Respons memuat `content`/`text` (`EXPERT=... RESULT=...`) **dan** field `sentence` berisi kalimat
+  templat C03 (atau `UNKNOWN`); chunk SSE terakhir juga memuat `sentence`.
+- Batas body 1 MiB (`413`), `--api-key` opsional (`Authorization: Bearer`), shutdown graceful pada
+  SIGTERM.
+
+## 5. Jaminan yang diuji
+
+- Determinisme: `train` dua kali identik, `pack`/`unpack` round-trip identik (T11, T19).
+- Negasi (`jangan`, `bukan`, `tidak`, `not`) dan instruksi campuran ditolak `UNKNOWN` (T07, T15).
+- Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
+  false acceptance (C05, ledger §29).
+- Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).

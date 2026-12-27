@@ -912,6 +912,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Hasil `tesoci`: T22 OK; worldbank 7/7 dengan nilai mentah (SUM 4.250.630.965, MAX 1.438.069.596,
   MEAN 425.063.096, MEDIAN 219.511.837); `verify.sh` → `VERIFIKASI LULUS` (1/1 ctest).
 
+## 33. C06 — dokumentasi API RB1 + rencana RB2 (2026-12-28)
+
+- Keputusan issue #35 (auto-approve opsi 1): dokumen saja, tanpa perubahan kode.
+- Berkas baru: `docs/research/RB1_API_V1.md` (kontrak format, 11 expert, perintah CLI, HTTP, jaminan
+  yang diuji), `docs/research/RB2_PLAN_V1.md` (pertanyaan owner, kandidat paket, prasyarat).
+- Tidak ada kode yang diubah; `verify.sh` terakhir `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
