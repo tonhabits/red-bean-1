@@ -891,6 +891,17 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `VERIFIKASI LULUS`; v0.5/v0.6/v0.7 masing-masing 1.320/1.320; data nyata 7/7.
 - Kesenjangan tersisa: kosakata tertutup, tanpa benchmark AA/Epoch-style, MEAN/MEDIAN truncation.
 
+## 31. Benchmark data nyata eksternal v1 — populasi World Bank 2023 (2026-12-28)
+
+- Berkas baru: `data/worldbank_population_2023.txt` (10 negara, World Bank API `SP.POP.TOTL`
+  2023, lastupdated 2026-12-16), `scripts/benchmark_worldbank.sh`,
+  `reports/BENCHMARK_WORLDBANK_V1.md`.
+- Temuan batas: parser RB1 menolak nilai mentah > 1.000.000 (`RB1 ERROR: Input value outside
+  supported range`), jadi nilai diskalakan ke juta jiwa (pembagian integer 10^6) dan didokumentasikan.
+- Hasil (Instabox `tesoci`): SUM 4246, MIN 68, MAX 1438, COUNT 10, RANGE 1370, MEAN 424,
+  MEDIAN 219 — **7/7 OK** terhadap ekspektasi awk terpisah.
+- Batasan: tetap 7 agregat aritmetika; bukan AA/Epoch-style atau penalaran umum.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
