@@ -926,6 +926,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   v0.5–v0.7 + data repo + World Bank 10 negara. Klaim "kepintaran mutlak", "ultracode", dan
   benchmark AA/Epoch tetap BELUM/PARSIAL.
 
+## 35. Benchmark tugas data nyata v1 — 70 agregat per negara (2026-12-28)
+
+- Berkas baru: `data/worldbank_population_2019_2023.txt` (10 negara x 5 tahun, World Bank API
+  `SP.POP.TOTL`, lastupdated 2026-12-16), `scripts/benchmark_worldbank_tasks.sh`,
+  `reports/BENCHMARK_WORLDBANK_TASKS_V1.md`.
+- Hasil (Instabox `tesoci`): **70/70** cocok (7 agregat x 10 negara) terhadap ekspektasi awk
+  terpisah; SUM/MIN/MAX/COUNT/RANGE memakai model 6 expert, MEAN/MEDIAN model 5 expert baru.
+- Batasan: tetap agregat aritmetika dari 7 expert, bukan penalaran/bahasa umum.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

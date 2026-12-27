@@ -209,7 +209,10 @@ Terakhir diperbarui: **2026-12-26** (C04 RB3 retrieval index v0; RB1 T18 benchma
 - Benchmark eksternal World Bank 2023: `scripts/benchmark_worldbank.sh`,
   `reports/BENCHMARK_WORLDBANK_V1.md`, ledger §31 — 7/7 agregat (nilai diskalakan ke juta jiwa
   karena batas parser <= 1.000.000).
-- Berikutnya: generalisasi semantik (butuh representasi berbeda) dan benchmark tugas nyata lebih luas.
+- Benchmark tugas data nyata v1: `scripts/benchmark_worldbank_tasks.sh`,
+  `reports/BENCHMARK_WORLDBANK_TASKS_V1.md`, ledger §35 — 70/70 agregat per negara.
+- Berikutnya: generalisasi semantik (butuh representasi berbeda) dan tugas non-agregat (butuh expert
+  baru) setelah arahan owner.
 
 ## 7. Berikutnya (2026-12-26)
 
