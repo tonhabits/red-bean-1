@@ -864,6 +864,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Temuan: kata fungsi tanpa bobot diabaikan router sehingga akurasi tidak turun, tetapi kata
   instruksi baru tetap ditolak total (kosakata tertutup) — generalisasi semantik belum ada.
 
+## 28. Benchmark data nyata v1 — agregat jumlah baris berkas repo (2026-12-28)
+
+- Berkas baru: `scripts/benchmark_realdata.sh`, `reports/BENCHMARK_REALDATA_V1.md`.
+- Masukan nyata: jumlah baris 6 berkas repo (`src/main.cpp`, `data/train.txt`,
+  `data/validation.txt`, `data/upgrade_train.txt`, `data/upgrade_validation.txt`, `data/aliases.txt`)
+  = 11, 30, 18, 12, 20, 5244; ekspektasi dihitung terpisah dengan awk.
+- Hasil (Instabox `tesoci`): SUM 5335, MIN 11, MAX 5244, COUNT 6, RANGE 5233, MEAN 889,
+  MEDIAN 19 — **7/7 OK**; kalimat templat C03 ikut keluar.
+- Batasan: data masukan nyata tetapi tugasnya 7 agregat sederhana; bukan benchmark bahasa/penalaran.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
