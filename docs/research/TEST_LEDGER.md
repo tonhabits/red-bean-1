@@ -827,6 +827,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Kesenjangan dicatat: belum ada benchmark AA/Epoch-style/data nyata; MEAN/MEDIAN truncation;
   templat hanya CLI; fitur kata bersama menghambat training 11 kelas. Bukan klaim clear tahap.
 
+## 24. Benchmark v0.6 — generalisasi parafrase 11 expert (2026-12-28)
+
+- Berkas baru: `scripts/benchmark_v06.sh`, `reports/BENCHMARK_V06.md`.
+- Model dilatih hanya pada instruksi kanonik (seed sama dengan v0.5). Uji kategori baru (tidak ada
+  di data latih), masing-masing 1.320 baris hold-out: `tolong <ins>`, `mohon <ins>`,
+  `berapakah <ins>`, UPPERCASE, `<ins>!`, `<ins>lah` → semuanya **1.320/1.320** benar,
+  `UNKNOWN=0`; probe kata tak dikenal 11/11 → `UNKNOWN`; templat C03 11/11.
+- Batasan: parafrase masih sintetis (prefiks/imbuhan/case), bukan bahasa bebas atau data nyata;
+  generalisasi ke kalimat bebas belum diuji.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
