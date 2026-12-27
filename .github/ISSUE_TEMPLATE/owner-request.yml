@@ -1,32 +1,30 @@
-name: "Remote request → Capy"
-description: "Kirim permintaan langsung ke loop Red Bean (Capy AI): pilih aksi, isi instruksi, Submit."
-title: "[remote] "
+name: "Capy request"
+description: "Jawab request loop Red Bean (Capy AI): pilih opsi atau isi sendiri."
+title: "[request] "
 labels: ["owner-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        ### 🫘 Red Bean Remote
-        Pilih aksi dan/atau tulis instruksi custom, lalu tekan **Submit new issue**.
-        Loop Capy membaca permintaan ini di wake berikutnya (≤ 15–30 menit) dan mengerjakannya.
+        ### 🫘 Capy request
+        Pilih salah satu opsi di bawah, atau pilih **Isi sendiri** lalu tulis jawabanmu.
   - type: dropdown
-    id: aksi
+    id: pilihan
     attributes:
-      label: Aksi
-      description: Pilih satu aksi
+      label: Pilihan
+      description: Pilih satu
       options:
-        - Lanjut sekarang — jalankan paket kerja RB1 berikutnya
-        - Setujui rekomendasi terakhir
-        - Jeda loop
-        - Instruksi custom
+        - Opsi 1 (rekomendasi)
+        - Opsi 2
+        - Opsi 3
+        - Isi sendiri
       default: 0
     validations:
       required: true
   - type: textarea
-    id: instruksi
+    id: isi
     attributes:
-      label: Instruksi custom (opsional)
-      description: Tambahan bebas — diikuti loop bersama aksi di atas.
-      placeholder: "contoh: kerjakan C04 dulu; atau lanjut RB2 setelah C03 selesai"
+      label: Isi sendiri / tambahan (opsional)
+      description: Tulis jawaban atau instruksi custom di sini.
     validations:
       required: false
