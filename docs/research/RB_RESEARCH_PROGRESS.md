@@ -191,14 +191,12 @@ Terakhir diperbarui: **2026-12-26** (C04 RB3 retrieval index v0; RB1 T18 benchma
 3. Jangan menulis angka prediksi; gunakan `null`/`NOT_TESTED` bila belum diukur.
 4. Perbarui tanggal "Terakhir diperbarui" di atas.
 
-## 6. C01/C02/C03 selesai (2026-12-28)
+## 6. C01/C02 selesai (2026-12-28)
 
 - Format `RB1W2` (indeks 4 bit/sisi) aktif untuk `pack`/`unpack`; `RbnReader` tetap membaca
   `RB1W1` lama. 11 expert: SUM, MIN, MAX, COUNT, RANGE, SQUARE_SUM, PRODUCT, MEAN, MEDIAN, GCD, LCM.
 - Bukti: `tests/accept/T19.sh`, `reports/EXPERTS_V2_RB1W2_V1.md`, ledger §20; `VERIFIKASI LULUS`.
-- C03 (generator templat terstruktur, `rb1 ask ... --sentence`): `tests/accept/T20.sh`,
-  `reports/TEMPLATE_GENERATOR_V1.md`, ledger §21.
-- Berikutnya: benchmark v0.5 11 expert (dataset lebih besar/parafrase).
+- Berikutnya: C03 generator templat terstruktur, lalu benchmark v0.5 11 expert.
 
 ## 7. Berikutnya (2026-12-26)
 

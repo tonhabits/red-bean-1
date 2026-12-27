@@ -4213,94 +4213,6 @@ std::string http_sse_response(const std::string& body) {
     return out.str();
 }
 
-std::string format_sentence(
-    Expert expert,
-    const Values& values,
-    Integer result
-) {
-    std::ostringstream list;
-
-    for (std::size_t i = 0; i < values.size(); ++i) {
-        if (i != 0) {
-            list << ", ";
-        }
-
-        list << values[i];
-    }
-
-    const std::string data = list.str();
-
-    switch (expert) {
-        case Expert::Sum: {
-            std::ostringstream sum;
-
-            for (std::size_t i = 0; i < values.size(); ++i) {
-                if (i != 0) {
-                    sum << '+';
-                }
-
-                sum << values[i];
-            }
-
-            return "jumlah " + sum.str() +
-                " adalah " + std::to_string(result);
-        }
-
-        case Expert::Min:
-            return "nilai terkecil dari " + data +
-                " adalah " + std::to_string(result);
-
-        case Expert::Max:
-            return "nilai terbesar dari " + data +
-                " adalah " + std::to_string(result);
-
-        case Expert::Count:
-            return "banyaknya data " + data +
-                " adalah " + std::to_string(result);
-
-        case Expert::Range:
-            return "rentang data " + data +
-                " adalah " + std::to_string(result);
-
-        case Expert::SquareSum:
-            return "jumlah kuadrat data " + data +
-                " adalah " + std::to_string(result);
-
-        case Expert::Product: {
-            std::ostringstream product;
-
-            for (std::size_t i = 0; i < values.size(); ++i) {
-                if (i != 0) {
-                    product << 'x';
-                }
-
-                product << values[i];
-            }
-
-            return "hasil kali " + product.str() +
-                " adalah " + std::to_string(result);
-        }
-
-        case Expert::Mean:
-            return "rata-rata data " + data +
-                " adalah " + std::to_string(result);
-
-        case Expert::Median:
-            return "median data " + data +
-                " adalah " + std::to_string(result);
-
-        case Expert::Gcd:
-            return "FPB data " + data +
-                " adalah " + std::to_string(result);
-
-        case Expert::Lcm:
-            return "KPK data " + data +
-                " adalah " + std::to_string(result);
-    }
-
-    throw std::runtime_error("Unknown expert");
-}
-
 std::string format_answer(
     const Router& router,
     const std::string& instruction,
@@ -4919,35 +4831,6 @@ int main(int argc, char** argv) {
                 argv[3],
                 parse_numbers(argv[4])
             );
-
-            return 0;
-        }
-
-        if (
-            command == "ask" &&
-            argc == 6 &&
-            std::string_view(argv[5]) == "--sentence"
-        ) {
-            const auto router = Router::load(argv[2]);
-            const Values values = parse_numbers(argv[4]);
-            const auto decision = router.predict(argv[3]);
-
-            if (!decision.known) {
-                std::cout << "UNKNOWN\n";
-                return 0;
-            }
-
-            const Expert expert =
-                static_cast<Expert>(decision.expert);
-            const Integer result = execute(expert, values);
-
-            std::cout
-                << "EXPERT=" << EXPERT_NAMES[decision.expert]
-                << " RESULT=" << result
-                << " ROUTER_MARGIN=" << decision.margin
-                << "\nSENTENCE="
-                << format_sentence(expert, values, result)
-                << '\n';
 
             return 0;
         }
