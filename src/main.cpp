@@ -55,7 +55,7 @@ constexpr std::size_t MAX_DATA_BYTES = 32 * 1024 * 1024;
 constexpr Integer MAX_ABS_VALUE = 1000000;
 constexpr Integer MAX_WEIGHT = 1000000;
 
-constexpr std::size_t EXPERT_COUNT = 6;
+constexpr std::size_t EXPERT_COUNT = 11;
 
 constexpr std::array<std::string_view, EXPERT_COUNT>
 EXPERT_NAMES = {
@@ -64,7 +64,12 @@ EXPERT_NAMES = {
     "MAX",
     "COUNT",
     "RANGE",
-    "SQUARE_SUM"
+    "SQUARE_SUM",
+    "PRODUCT",
+    "MEAN",
+    "MEDIAN",
+    "GCD",
+    "LCM"
 };
 
 using Weights = std::array<Integer, EXPERT_COUNT>;
@@ -75,7 +80,12 @@ enum class Expert : std::size_t {
     Max = 2,
     Count = 3,
     Range = 4,
-    SquareSum = 5
+    SquareSum = 5,
+    Product = 6,
+    Mean = 7,
+    Median = 8,
+    Gcd = 9,
+    Lcm = 10
 };
 
 std::string trim(const std::string& input) {
@@ -874,6 +884,105 @@ Integer execute(
 
             for (Integer value : values) {
                 result += value * value;
+            }
+
+            return result;
+        }
+
+        case Expert::Product: {
+            Integer result = 1;
+
+            for (Integer value : values) {
+                if (value != 0) {
+                    const Integer magnitude =
+                        value < 0 ? -value : value;
+
+                    if (
+                        result > INT64_MAX / magnitude ||
+                        result < -(INT64_MAX / magnitude)
+                    ) {
+                        throw std::runtime_error(
+                            "Product overflow"
+                        );
+                    }
+                }
+
+                result *= value;
+            }
+
+            return result;
+        }
+
+        case Expert::Mean: {
+            Integer result = 0;
+
+            for (Integer value : values) {
+                result += value;
+            }
+
+            return result /
+                static_cast<Integer>(values.size());
+        }
+
+        case Expert::Median: {
+            std::vector<Integer> sorted = values;
+
+            std::sort(sorted.begin(), sorted.end());
+
+            const std::size_t middle = sorted.size() / 2;
+
+            if (sorted.size() % 2 == 1) {
+                return sorted[middle];
+            }
+
+            return (sorted[middle - 1] + sorted[middle]) / 2;
+        }
+
+        case Expert::Gcd: {
+            Integer result = 0;
+
+            for (Integer value : values) {
+                Integer current = value < 0 ? -value : value;
+
+                while (current != 0) {
+                    const Integer rest = result % current;
+                    result = current;
+                    current = rest;
+                }
+            }
+
+            return result;
+        }
+
+        case Expert::Lcm: {
+            Integer result = 1;
+
+            for (Integer value : values) {
+                const Integer current =
+                    value < 0 ? -value : value;
+
+                if (current == 0) {
+                    return 0;
+                }
+
+                Integer a = result;
+                Integer b = current;
+
+                while (b != 0) {
+                    const Integer rest = a % b;
+                    a = b;
+                    b = rest;
+                }
+
+                const Integer reduced = result / a;
+
+                if (reduced > INT64_MAX / current) {
+                    throw std::runtime_error(
+                        "LCM overflow"
+                    );
+                }
+
+                result = reduced * current;
             }
 
             return result;
@@ -1737,11 +1846,11 @@ public:
 
         if (!out) {
             throw std::runtime_error(
-                "Cannot create RB1W1 model"
+                "Cannot create RB1W2 model"
             );
         }
 
-        out.write("RB1W1", 5);
+        out.write("RB1W2", 5);
 
         const std::uint16_t count =
             static_cast<std::uint16_t>(weights_.size());
@@ -1760,12 +1869,12 @@ public:
         for (const auto& [token, row] : weights_) {
             if (token.size() > 255) {
                 throw std::runtime_error(
-                    "Token too long for RB1W1"
+                    "Token too long for RB1W2"
                 );
             }
 
-            std::size_t positive = 7;
-            std::size_t negative = 7;
+            std::size_t positive = 15;
+            std::size_t negative = 15;
 
             for (
                 std::size_t i = 0;
@@ -1784,7 +1893,7 @@ public:
 
             const unsigned char code =
                 static_cast<unsigned char>(
-                    positive | (negative << 3)
+                    positive | (negative << 4)
                 );
 
             out.put(static_cast<char>(length));
@@ -1799,7 +1908,7 @@ public:
 
         if (!out) {
             throw std::runtime_error(
-                "RB1W1 write failed"
+                "RB1W2 write failed"
             );
         }
 
@@ -1807,36 +1916,45 @@ public:
 
         if (!out) {
             throw std::runtime_error(
-                "RB1W1 close failed"
+                "RB1W2 close failed"
             );
         }
     }
 
-    static Router load_packed(std::istream& input) {
+    static Router load_packed(
+        std::istream& input,
+        bool wide = true
+    ) {
+        const std::string format = wide ? "RB1W2" : "RB1W1";
+        const std::size_t expected_experts =
+            wide ? EXPERT_COUNT : 6;
+        const std::size_t mask = wide ? 15 : 7;
+        const std::size_t sentinel = mask;
+
         const std::uint16_t count = read_u16_le(input);
         const unsigned char experts = read_u8(input);
 
-        if (experts != EXPERT_COUNT) {
+        if (experts != expected_experts) {
             throw std::runtime_error(
-                "Unsupported RB1W1 expert count"
+                "Unsupported " + format + " expert count"
             );
         }
 
         if (count == 0 || count > MAX_FEATURES) {
             throw std::runtime_error(
-                "Invalid RB1W1 feature count"
+                "Invalid " + format + " feature count"
             );
         }
 
         Router router;
-        router.profile_ = "RB1W1";
+        router.profile_ = format;
 
         for (std::size_t f = 0; f < count; ++f) {
             const unsigned char length = read_u8(input);
 
             if (length == 0 || length > MAX_INSTRUCTION) {
                 throw std::runtime_error(
-                    "Invalid RB1W1 token length"
+                    "Invalid " + format + " token length"
                 );
             }
 
@@ -1852,38 +1970,39 @@ public:
                 static_cast<std::streamsize>(length)
             ) {
                 throw std::runtime_error(
-                    "Truncated RB1W1 token"
+                    "Truncated " + format + " token"
                 );
             }
 
             const unsigned char code = read_u8(input);
-            const std::size_t positive = code & 7;
-            const std::size_t negative = (code >> 3) & 7;
+            const std::size_t positive = code & mask;
+            const std::size_t negative =
+                (code >> (wide ? 4 : 3)) & mask;
 
             if (
-                positive >= EXPERT_COUNT &&
-                positive != 7
+                positive >= expected_experts &&
+                positive != sentinel
             ) {
                 throw std::runtime_error(
-                    "Invalid RB1W1 positive expert"
+                    "Invalid " + format + " positive expert"
                 );
             }
 
             if (
-                negative >= EXPERT_COUNT &&
-                negative != 7
+                negative >= expected_experts &&
+                negative != sentinel
             ) {
                 throw std::runtime_error(
-                    "Invalid RB1W1 negative expert"
+                    "Invalid " + format + " negative expert"
                 );
             }
 
             if (
                 positive == negative &&
-                positive < EXPERT_COUNT
+                positive < expected_experts
             ) {
                 throw std::runtime_error(
-                    "Invalid RB1W1 code"
+                    "Invalid " + format + " code"
                 );
             }
 
@@ -1894,23 +2013,23 @@ public:
                 *parsed.begin() != token
             ) {
                 throw std::runtime_error(
-                    "Invalid RB1W1 feature"
+                    "Invalid " + format + " feature"
                 );
             }
 
             if (router.weights_.contains(token)) {
                 throw std::runtime_error(
-                    "Duplicate RB1W1 feature"
+                    "Duplicate " + format + " feature"
                 );
             }
 
             Weights row{};
 
-            if (positive < EXPERT_COUNT) {
+            if (positive < expected_experts) {
                 row[positive] = 1;
             }
 
-            if (negative < EXPERT_COUNT) {
+            if (negative < expected_experts) {
                 row[negative] = -1;
             }
 
@@ -1919,13 +2038,13 @@ public:
 
         if (input.peek() != std::char_traits<char>::eof()) {
             throw std::runtime_error(
-                "Unexpected trailing RB1W1 data"
+                "Unexpected trailing " + format + " data"
             );
         }
 
         if (input.bad()) {
             throw std::runtime_error(
-                "RB1W1 read failed"
+                format + " read failed"
             );
         }
 
@@ -2065,7 +2184,12 @@ public:
             bytes.size()
         );
 
-        if (data.starts_with("RB1W1")) {
+        if (
+            data.starts_with("RB1W1") ||
+            data.starts_with("RB1W2")
+        ) {
+            const bool wide = data.starts_with("RB1W2");
+
             std::istringstream input(
                 std::string(
                     reinterpret_cast<const char*>(bytes.data()),
@@ -2075,7 +2199,7 @@ public:
 
             input.seekg(5);
 
-            return load_packed(input);
+            return load_packed(input, wide);
         }
 
         if (data.starts_with("RBN3CORE")) {
@@ -2618,10 +2742,15 @@ public:
             bytes.size()
         );
 
-        if (data.starts_with("RB1W1")) {
+        if (
+            data.starts_with("RB1W1") ||
+            data.starts_with("RB1W2")
+        ) {
+            const bool wide = data.starts_with("RB1W2");
+
             RbnDocument document;
-            document.profile = "RB1W1";
-            document.version = 1;
+            document.profile = wide ? "RB1W2" : "RB1W1";
+            document.version = wide ? 2 : 1;
             document.sections = "router_weights";
             document.router = Router::load_bytes(bytes);
             document.valid = true;
@@ -4865,7 +4994,7 @@ int main(int argc, char** argv) {
 
             std::cout
                 << "PACKED=" << argv[3] << '\n'
-                << "PROFILE=RB1W1\n";
+                << "PROFILE=RB1W2\n";
 
             return 0;
         }

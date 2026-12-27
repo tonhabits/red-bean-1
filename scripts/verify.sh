@@ -26,7 +26,7 @@ if grep -q $'\r' "$M/base.rbn"; then
     exit 1
 fi
 
-echo "== profil RB1W1 (1-bit)"
+echo "== profil RB1W2 (4-bit per sisi)"
 $RB1 pack "$M/base.rbn" "$M/base.rbn1" | tee "$OUT/pack.log"
 $RB1 unpack "$M/base.rbn1" "$M/base.unpacked.rbn" | tee -a "$OUT/pack.log"
 cmp "$M/base.rbn" "$M/base.unpacked.rbn"
@@ -34,9 +34,9 @@ $RB1 eval "$M/base.rbn1" data/validation.txt | tee "$OUT/eval_packed.log"
 $RB1 ask "$M/base.rbn1" jumlahkan "2 3 9" | tee -a "$OUT/pack.log"
 grep -q 'EXPERT=SUM RESULT=14 ' "$OUT/pack.log"
 $RB1 inspect "$M/base.rbn1" | tee -a "$OUT/pack.log"
-grep -q '^PROFILE=RB1W1$' "$OUT/pack.log"
+grep -q '^PROFILE=RB1W2$' "$OUT/pack.log"
 if [[ $(stat -c %s "$M/base.rbn1") -ge $(stat -c %s "$M/base.rbn") ]]; then
-    echo "GAGAL: RB1W1 tidak lebih kecil dari teks"
+    echo "GAGAL: RB1W2 tidak lebih kecil dari teks"
     exit 1
 fi
 
