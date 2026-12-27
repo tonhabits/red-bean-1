@@ -204,7 +204,9 @@ Terakhir diperbarui: **2026-12-26** (C04 RB3 retrieval index v0; RB1 T18 benchma
   ledger §24 — 6 kategori parafrase 1.320/1.320, kata tak dikenal 11/11 UNKNOWN.
 - Benchmark v0.7 frasa bebas: `scripts/benchmark_v07.sh`, `reports/BENCHMARK_V07.md`,
   ledger §27 — 5 kategori 1.320/1.320; kata instruksi baru tetap ditolak (kosakata tertutup).
-- Berikutnya: data nyata / generalisasi semantik (di luar parafrase sintetis).
+- Benchmark data nyata v1: `scripts/benchmark_realdata.sh`, `reports/BENCHMARK_REALDATA_V1.md`,
+  ledger §28 — 7/7 agregat atas jumlah baris berkas repo cocok dengan perhitungan awk terpisah.
+- Berikutnya: generalisasi semantik (kosakata instruksi baru) dan benchmark tugas nyata lebih luas.
 
 ## 7. Berikutnya (2026-12-26)
 
