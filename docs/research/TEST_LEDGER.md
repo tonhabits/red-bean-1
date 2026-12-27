@@ -883,6 +883,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `reports/C05_TRIGRAM_BACKOFF_NEGATIVE.md`.
 - Keputusan: kosakata tertutup dipertahankan (opsi 3); generalisasi semantik dicatat sebagai batasan.
 
+## 30. Pemeriksaan kesiapan RB1 v1 — pembaruan (2026-12-28)
+
+- `reports/RB1_READINESS_V1.md` diperbarui: templat HTTP/SSE selesai, benchmark v0.6/v0.7 dan data
+  nyata v1 tercatat, C05 ditolak berbasis bukti.
+- Run ulang `tesoci`: `verify.sh` → `LULUS T07 T08 T11 T12 T13 T14 T15 T17 T19 T20 T21`,
+  `VERIFIKASI LULUS`; v0.5/v0.6/v0.7 masing-masing 1.320/1.320; data nyata 7/7.
+- Kesenjangan tersisa: kosakata tertutup, tanpa benchmark AA/Epoch-style, MEAN/MEDIAN truncation.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
