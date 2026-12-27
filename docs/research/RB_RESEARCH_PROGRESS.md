@@ -222,3 +222,10 @@ Alasan: indeks RB3 baru berjalan lewat CLI dan dataset 60 blok; agar menjadi bag
 retrieval perlu bisa dipanggil in-process dan diukur pada skala lebih besar.
 Risiko: sedang — perlu generator dataset besar; arah planner belum diputuskan.
 Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan expert >6 RB1.
+
+## 8. Keputusan C07 (2026-12-28)
+
+- Issue #40 (auto-approve opsi 1): fitur RB1 dibekukan. Loop hanya menjaga CI/verifikasi berkala
+  dan menunggu owner menyatakan RB1 clear atau memberi arahan tahap baru.
+- Kesenjangan yang diterima sebagai batasan RB1: kosakata instruksi tertutup, tanpa benchmark
+  AA/Epoch-style, MEAN/MEDIAN truncation integer, belum ada angka desimal.
