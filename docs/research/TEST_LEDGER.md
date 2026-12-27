@@ -847,6 +847,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   pada chat & completions dan `"sentence":"UNKNOWN"` untuk prompt negasi.
 - Batasan: SSE streaming belum memuat field `sentence`.
 
+## 26. T21 lanjutan — field `sentence` di SSE streaming (2026-12-28)
+
+- `src/main.cpp`: chunk SSE terakhir `/v1/chat/completions` (`stream: true`) menyertakan field
+  `"sentence"`; `tests/accept/T21.sh` menambah pemeriksaan SSE.
+- Verifikasi Instabox `tesoci`: `bash scripts/verify.sh` → 1/1 ctest, `LULUS ... T21`,
+  `VERIFIKASI LULUS`.
+- Kesenjangan templat di HTTP kini tertutup (non-stream + stream).
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
