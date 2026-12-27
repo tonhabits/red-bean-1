@@ -806,6 +806,18 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Batasan: templat tetap (bukan generasi bebas), kosakata terbatas 11 expert, belum diekspos di
   `rb1 serve`.
 
+## 22. Benchmark v0.5 — 11 expert, RB1W2, templat C03 (2026-12-28)
+
+- Berkas baru: `scripts/benchmark_v05.sh`, `reports/BENCHMARK_V05.md`.
+- Dataset sintetis deterministik: latih 2.088 baris (11 expert x 200, hasil unik per baris
+  terhadap 11 expert), validasi internal 616 baris, hold-out 1.320 baris (seed 90210).
+- Hasil nyata (Instabox `tesoci`): `TRAINING_CONVERGED 2 epochs`; hold-out 1.320/1.320 benar,
+  `UNKNOWN=0`, `ACCURACY=1`; paritas pada model `RB1W2` 1.320/1.320; templat C03 11/11;
+  instruksi tak dikenal → `UNKNOWN` 5/5; ukuran teks 350 B → biner 100 B.
+- Catatan: dataset sintetis kecil dengan angka dibatasi untuk PRODUCT/LCM; bukan bukti bahasa
+  umum atau AA/Epoch-style. Instruksi `jumlah kuadrat` diganti `energi` agar tidak berbagi fitur
+  kata dengan `jumlahkan` (temuan: fitur kata bersama membuat training 11 kelas gagal konvergen).
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

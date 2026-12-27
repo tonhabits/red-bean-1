@@ -198,7 +198,10 @@ Terakhir diperbarui: **2026-12-26** (C04 RB3 retrieval index v0; RB1 T18 benchma
 - Bukti: `tests/accept/T19.sh`, `reports/EXPERTS_V2_RB1W2_V1.md`, ledger §20; `VERIFIKASI LULUS`.
 - C03 (generator templat terstruktur, `rb1 ask ... --sentence`): `tests/accept/T20.sh`,
   `reports/TEMPLATE_GENERATOR_V1.md`, ledger §21.
-- Berikutnya: benchmark v0.5 11 expert (dataset lebih besar/parafrase).
+- Benchmark v0.5 11 expert: `scripts/benchmark_v05.sh`, `reports/BENCHMARK_V05.md`,
+  ledger §22 — hold-out sintetis 1.320/1.320, templat 11/11, RB1W2 1.320/1.320 (teks 350 B → 100 B).
+- Berikutnya: dataset nyata/parafrase lebih luas untuk uji generalisasi bahasa (bukan hanya 11
+  instruksi kanonik).
 
 ## 7. Berikutnya (2026-12-26)
 
