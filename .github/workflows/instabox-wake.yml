@@ -46,8 +46,8 @@ jobs:
             echo "Cooldown until $cooldown; leaving wake to instabox-cycle."
             exit 0
           fi
-          echo "Waking machine."
-          instabox wake "$MACHINE"
+          echo "Resuming machine."
+          instabox resume "$MACHINE"
           for i in $(seq 1 30); do
             info=$(instabox get "$MACHINE" --json)
             state=$(jq -r '.state // empty' <<<"$info")
