@@ -935,6 +935,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   terpisah; SUM/MIN/MAX/COUNT/RANGE memakai model 6 expert, MEAN/MEDIAN model 5 expert baru.
 - Batasan: tetap agregat aritmetika dari 7 expert, bukan penalaran/bahasa umum.
 
+## 36. Pembaruan kesiapan RB1 — 70 tugas & batas 10^12 (2026-12-28)
+
+- `reports/RB1_READINESS_V1.md` mencatat benchmark 70/70 agregat World Bank per negara dan
+  kenaikan batas nilai 10^12 (T22). Kesenjangan yang tersisa tidak berubah: kosakata tertutup,
+  belum ada AA/Epoch-style, MEAN/MEDIAN truncation.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
