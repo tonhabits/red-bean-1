@@ -1,4 +1,5 @@
 name: auto-merge
+# Auto-merge untuk semua PR di semua repo (dipasang 2026-12-27)
 
 on:
   pull_request:
