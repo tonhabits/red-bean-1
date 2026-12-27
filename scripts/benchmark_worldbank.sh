@@ -11,7 +11,7 @@ DATA="data/worldbank_population_2023.txt"
 rm -rf "$WORK"
 mkdir -p "$WORK/models" "$(dirname "$OUT")"
 
-VALS=$(awk '!/^#/ && NF >= 2 { printf "%d ", int($NF / 1000000) }' "$DATA")
+VALS=$(awk '!/^#/ && NF >= 2 { printf "%.0f ", $NF }' "$DATA")
 
 EXPECT=$(awk -v vals="$VALS" 'BEGIN {
     n = split(vals, a, " ")
@@ -82,8 +82,8 @@ echo "## Catatan"
 echo
 echo "- Data eksternal nyata (10 negara), tetapi tugasnya 7 agregat aritmetika; bukan benchmark"
 echo "  penalaran atau bahasa umum, dan bukan AA/Epoch-style."
-echo "- Nilai populasi diskalakan ke juta jiwa (pembagian integer 10^6) karena parser RB1 membatasi"
-echo "  nilai absolut <= 1.000.000; nilai mentah dari API ditolak (lihat catatan ledger)."
+echo "- Nilai mentah dari API dipakai langsung (tanpa penskalaan) setelah batas nilai RB1 dinaikkan"
+echo "  ke 10^12 (T22)."
 } >"$OUT"
 cat "$OUT"
 if [[ "$PASS" != "$TOTAL" ]]; then exit 1; fi

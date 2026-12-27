@@ -52,7 +52,7 @@ constexpr std::size_t MAX_EXAMPLES = 10000;
 constexpr std::size_t MAX_LINE = 1024 * 1024;
 constexpr std::size_t MAX_DATA_BYTES = 32 * 1024 * 1024;
 
-constexpr Integer MAX_ABS_VALUE = 1000000;
+constexpr Integer MAX_ABS_VALUE = 1000000000000;
 constexpr Integer MAX_WEIGHT = 1000000;
 
 constexpr std::size_t EXPERT_COUNT = 11;
@@ -883,7 +883,26 @@ Integer execute(
             Integer result = 0;
 
             for (Integer value : values) {
-                result += value * value;
+                if (value != 0) {
+                    const Integer magnitude =
+                        value < 0 ? -value : value;
+
+                    if (magnitude > INT64_MAX / magnitude) {
+                        throw std::runtime_error(
+                            "Square sum overflow"
+                        );
+                    }
+
+                    const Integer square = value * value;
+
+                    if (result > INT64_MAX - square) {
+                        throw std::runtime_error(
+                            "Square sum overflow"
+                        );
+                    }
+
+                    result += square;
+                }
             }
 
             return result;
@@ -3441,7 +3460,7 @@ void selftest() {
     bool rejected = false;
 
     try {
-        (void)parse_numbers("1000001");
+        (void)parse_numbers("1000000000001");
     } catch (const std::exception&) {
         rejected = true;
     }
