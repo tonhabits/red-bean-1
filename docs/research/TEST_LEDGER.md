@@ -772,6 +772,27 @@ dipanggil in-process dan diukur pada skala yang lebih besar.
 Risiko: sedang — dataset & generator besar perlu waktu; belum ada keputusan area planner.
 Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan expert >6 RB1.
 
+## 20. T19 — C01/C02: format `RB1W2` + 5 expert baru (2026-12-28)
+
+Keputusan owner (auto-approve issue #13/#14): `RB1W2` (indeks 4 bit per sisi) dan
+PRODUCT, MEAN, MEDIAN, GCD, LCM (total 11 expert).
+
+- `src/main.cpp`: `EXPERT_COUNT=11`; `execute()` untuk PRODUCT (cek overflow), MEAN, MEDIAN,
+  GCD, LCM (cek overflow); `save_packed` menulis `RB1W2` (4 bit/sisi, sentinel 15);
+  `load_packed` menerima `RB1W1` (6 expert, 3 bit) dan `RB1W2`; `RbnReader`/`load_bytes`
+  melaporkan `PROFILE=RB1W2 VERSION=2`.
+- Berkas baru: `data/experts_v2_train.txt`, `data/experts_v2_validation.txt`,
+  `tests/accept/T19.sh`, `reports/EXPERTS_V2_RB1W2_V1.md`; `tests/accept/T11.sh` dan
+  `scripts/verify.sh` memperbarui harapan profil artefak baru ke `RB1W2` (kasus rusak `RB1W1`
+  buatan tangan tetap diuji apa adanya).
+- Verifikasi Instabox `tesoci` (g++ 14.2.0, CMake 3.31.6): `bash scripts/verify.sh` →
+  `LULUS T07 T08 T11 T12 T13 T14 T15 T17`, `T19 OK`, `VERIFIKASI LULUS`; `ctest` 1/1.
+  Eval hold-out 11 expert: `TOTAL=5 CORRECT=5 UNKNOWN=0 ACCURACY=1`, `TRAINING_CONVERGED 2 epochs`.
+  `ask`: PRODUCT 60, MEAN 8, MEDIAN 4, GCD 4, LCM 24. Pack/unpack byte-identik; pack ulang
+  identik; `RB1W1` lama tetap `VERSION=1` dan `ask` mengembalikan `EXPERT=SUM RESULT=9`.
+  Ukuran: teks 248 B → `RB1W2` 75 B; upgrade 383 B → 113 B.
+- Batasan: dataset sintetis kecil (10/5 contoh); MEAN/MEDIAN integer truncation; bukan bahasa umum.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

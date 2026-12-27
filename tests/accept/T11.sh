@@ -63,7 +63,7 @@ expect_grep "valid teks" '^VALID=1$' "$out"
 
 expect_ok "pack untuk T11" "$RB1" pack "$MODEL" "$TMP/upgraded.rbn1" >/dev/null
 out=$(expect_ok "rbn RB1W1" "$RB1" rbn "$TMP/upgraded.rbn1")
-expect_grep "profil RB1W1" '^PROFILE=RB1W1$' "$out"
+expect_grep "profil RB1W2" '^PROFILE=RB1W2$' "$out"
 expect_grep "fitur RB1W1" '^FEATURES=12$' "$out"
 expect_grep "bobot RB1W1" '^NONZERO_WEIGHTS=24$' "$out"
 expect_grep "valid RB1W1" '^VALID=1$' "$out"
@@ -78,7 +78,7 @@ expect_grep "tip RBN3CORE" '^TIP_HASH=a5c461b6[0-9a-f]{56}$' "$out"
 expect_grep "valid RBN3CORE" '^VALID=1$' "$out"
 
 out=$(expect_ok "inspect RB1W1" "$RB1" inspect "$TMP/upgraded.rbn1")
-expect_grep "inspect profil" '^PROFILE=RB1W1$' "$out"
+expect_grep "inspect profil" '^PROFILE=RB1W2$' "$out"
 
 # --- 2. Round-trip RB1W1 -------------------------------------------------
 expect_ok "unpack" "$RB1" unpack "$TMP/upgraded.rbn1" "$TMP/unpacked.rbn" >/dev/null
@@ -162,19 +162,19 @@ expect_error "baris teks berlebih" 'Input line too large' "$RB1" rbn "$TMP/overs
 
 # --- 5. Input rusak: RB1W1 ------------------------------------------------
 head -c 10 "$TMP/upgraded.rbn1" >"$TMP/trunc.rbn1"
-expect_error "RB1W1 terpotong" 'Truncated RB1W1' "$RB1" rbn "$TMP/trunc.rbn1"
+expect_error "RB1W2 terpotong" 'Truncated RB1W2' "$RB1" rbn "$TMP/trunc.rbn1"
 
 cp "$TMP/upgraded.rbn1" "$TMP/bad_experts.rbn1"
 printf '\005' | dd of="$TMP/bad_experts.rbn1" bs=1 seek=7 conv=notrunc status=none
-expect_error "RB1W1 expert count" 'Unsupported RB1W1 expert count' "$RB1" rbn "$TMP/bad_experts.rbn1"
+expect_error "RB1W2 expert count" 'Unsupported RB1W2 expert count' "$RB1" rbn "$TMP/bad_experts.rbn1"
 
 cp "$TMP/upgraded.rbn1" "$TMP/trailing.rbn1"
 printf '\000' >>"$TMP/trailing.rbn1"
-expect_error "RB1W1 data sisa" 'Unexpected trailing RB1W1 data' "$RB1" rbn "$TMP/trailing.rbn1"
+expect_error "RB1W2 data sisa" 'Unexpected trailing RB1W2 data' "$RB1" rbn "$TMP/trailing.rbn1"
 
 cp "$TMP/upgraded.rbn1" "$TMP/bad_token.rbn1"
 printf 'A' | dd of="$TMP/bad_token.rbn1" bs=1 seek=9 conv=notrunc status=none
-expect_error "RB1W1 token tidak valid" 'Invalid RB1W1 feature' "$RB1" rbn "$TMP/bad_token.rbn1"
+expect_error "RB1W2 token tidak valid" 'Invalid RB1W2 feature' "$RB1" rbn "$TMP/bad_token.rbn1"
 
 printf 'RB1W1\002\000\006\003add\020\003add\020' >"$TMP/dup_feature.rbn1"
 expect_error "RB1W1 fitur duplikat" 'Duplicate RB1W1 feature' "$RB1" rbn "$TMP/dup_feature.rbn1"
