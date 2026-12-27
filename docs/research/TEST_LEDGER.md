@@ -909,7 +909,7 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   dan angka di atas 10^12 tetap ditolak.
 - Berkas baru: `tests/accept/T22.sh`; `scripts/benchmark_worldbank.sh` diperbarui memakai nilai
   mentah (tanpa penskalaan).
-- Hasil `tesoci`: T22 OK; worldbank 7/7 dengan nilai mentah (SUM 4.250.630.970, MAX 1.438.069.596,
+- Hasil `tesoci`: T22 OK; worldbank 7/7 dengan nilai mentah (SUM 4.250.630.965, MAX 1.438.069.596,
   MEAN 425.063.096, MEDIAN 219.511.837); `verify.sh` → `VERIFIKASI LULUS` (1/1 ctest).
 
 ## 19. Insiden & catatan
