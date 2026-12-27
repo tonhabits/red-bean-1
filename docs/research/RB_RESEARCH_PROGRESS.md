@@ -200,8 +200,9 @@ Terakhir diperbarui: **2026-12-26** (C04 RB3 retrieval index v0; RB1 T18 benchma
   `reports/TEMPLATE_GENERATOR_V1.md`, ledger §21.
 - Benchmark v0.5 11 expert: `scripts/benchmark_v05.sh`, `reports/BENCHMARK_V05.md`,
   ledger §22 — hold-out sintetis 1.320/1.320, templat 11/11, RB1W2 1.320/1.320 (teks 350 B → 100 B).
-- Berikutnya: dataset nyata/parafrase lebih luas untuk uji generalisasi bahasa (bukan hanya 11
-  instruksi kanonik).
+- Benchmark v0.6 generalisasi parafrase: `scripts/benchmark_v06.sh`, `reports/BENCHMARK_V06.md`,
+  ledger §24 — 6 kategori parafrase 1.320/1.320, kata tak dikenal 11/11 UNKNOWN.
+- Berikutnya: generalisasi ke kalimat bebas/data nyata (di luar parafrase sintetis).
 
 ## 7. Berikutnya (2026-12-26)
 
