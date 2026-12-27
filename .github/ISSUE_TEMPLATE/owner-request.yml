@@ -1,0 +1,30 @@
+name: "Capy request"
+description: "Jawab request loop Red Bean (Capy AI): pilih opsi atau isi sendiri."
+title: "[request] "
+labels: ["owner-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 🫘 Capy request
+        Pilih salah satu opsi di bawah, atau pilih **Isi sendiri** lalu tulis jawabanmu.
+  - type: dropdown
+    id: pilihan
+    attributes:
+      label: Pilihan
+      description: Pilih satu
+      options:
+        - Opsi 1 (rekomendasi)
+        - Opsi 2
+        - Opsi 3
+        - Isi sendiri
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: isi
+    attributes:
+      label: Isi sendiri / tambahan (opsional)
+      description: Tulis jawaban atau instruksi custom di sini.
+    validations:
+      required: false
