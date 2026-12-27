@@ -818,6 +818,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   umum atau AA/Epoch-style. Instruksi `jumlah kuadrat` diganti `energi` agar tidak berbagi fitur
   kata dengan `jumlahkan` (temuan: fitur kata bersama membuat training 11 kelas gagal konvergen).
 
+## 23. Pemeriksaan kesiapan RB1 v1 (2026-12-28)
+
+- Berkas: `reports/RB1_READINESS_V1.md`; basis `origin/main` `521868c`.
+- Run ulang di Instabox `tesoci`: `verify.sh` → 1/1 ctest, `LULUS T07 T08 T11 T12 T13 T14 T15 T17
+  T19 T20`, `VERIFIKASI LULUS`; `benchmark_v05.sh` → hold-out 1.320/1.320, `UNKNOWN=0`, RB1W2
+  1.320/1.320, templat 11/11, teks 350 B → 100 B.
+- Kesenjangan dicatat: belum ada benchmark AA/Epoch-style/data nyata; MEAN/MEDIAN truncation;
+  templat hanya CLI; fitur kata bersama menghambat training 11 kelas. Bukan klaim clear tahap.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

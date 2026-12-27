@@ -1,0 +1,43 @@
+# Pemeriksaan Kesiapan RB1 (v1) — 2026-12-28
+
+Tujuan: merangkum bukti yang dapat diulang di `origin/main` sebelum owner memutuskan status tahap
+RB1. Dokumen ini **bukan klaim clear**; keputusan clear tetap milik owner.
+
+## Basis yang diuji
+
+- `origin/main` = `521868c` (merge PR #22). Pekerjaan RB1 terakhir yang ter-merge: PR #20 (C01/C02
+  `RB1W2` + 11 expert), PR #21 (C03 templat), PR #23 (benchmark v0.5).
+- Mesin: Instabox `tesoci` (g++ 14.2.0, CMake 3.31.6).
+
+## Bukti yang lolos ulang (run ini)
+
+- `bash scripts/verify.sh` → `100% tests passed, 0 tests failed out of 1`; `LULUS T07 T08 T11 T12
+  T13 T14 T15 T17 T19 T20`; `VERIFIKASI LULUS`.
+- `bash scripts/benchmark_v05.sh` → latih konvergen 2 epoch; hold-out 1.320/1.320 benar,
+  `UNKNOWN=0`; paritas model `RB1W2` 1.320/1.320; templat 11/11; instruksi tak dikenal → `UNKNOWN`
+  5/5; ukuran teks 350 B → biner 100 B.
+- Artefak deterministik: `train` dua kali byte-identik (verify), `pack`/`unpack` byte-identik
+  (T19), `pack` ulang byte-identik (T19).
+- Kompatibilitas format: `RbnReader` membaca `RB1W1` (6 expert) dan `RB1W2` (11 expert, 4 bit/sisi).
+
+## Cakupan yang sudah ada
+
+- 11 expert deterministik: SUM, MIN, MAX, COUNT, RANGE, SQUARE_SUM, PRODUCT, MEAN, MEDIAN, GCD, LCM.
+- CLI: `train`, `eval`, `ask` (termasuk `--sentence`), `pack`, `unpack`, `rbn`, `inspect`, `upgrade`,
+  `image`, `stream`, `serve` (OpenAI-compatible + SSE + legacy completions), `bench`, `lut`.
+- Tes penerimaan T07–T20 dan laporan benchmark v0.2–v0.5 + benchmark serve.
+
+## Kesenjangan yang belum ditutup
+
+- Semua angka akurasi berasal dari dataset sintetis kecil (11 instruksi kanonik + varian sintetis);
+  belum ada benchmark AA/Epoch-style atau data nyata pihak ketiga.
+- `MEAN`/`MEDIAN` memakai pembagian integer (pemotongan ke nol).
+- Templat C03 hanya di CLI, belum di `rb1 serve`.
+- Fitur kata bersama antar instruksi (mis. `jumlah kuadrat` vs `jumlahkan`) membuat training 11
+  kelas gagal konvergen; saat ini dihindari lewat alias (`energi`).
+- Klaim ukuran 33 MB dan "bahasa umum" tetap **tidak** didukung bukti.
+
+## Rekomendasi
+
+Lanjutkan RB1 dengan satu paket uji generalisasi bahasa berbasis parafrase/dataset nyata sebelum
+menyatakan tahap clear; RB2 belum disentuh.
