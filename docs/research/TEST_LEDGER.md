@@ -941,6 +941,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   kenaikan batas nilai 10^12 (T22). Kesenjangan yang tersisa tidak berubah: kosakata tertutup,
   belum ada AA/Epoch-style, MEAN/MEDIAN truncation.
 
+## 37. C07 — pembekuan fitur RB1 (2026-12-28)
+
+- Issue #40 (auto-approve opsi 1): tidak ada fitur baru; loop hanya menjaga verifikasi berkala dan
+  menunggu arahan owner. Kesenjangan diterima sebagai batasan RB1 (kosakata tertutup, tanpa
+  AA/Epoch-style, MEAN/MEDIAN truncation, tanpa desimal).
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
