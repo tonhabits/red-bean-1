@@ -793,6 +793,19 @@ PRODUCT, MEAN, MEDIAN, GCD, LCM (total 11 expert).
   Ukuran: teks 248 B → `RB1W2` 75 B; upgrade 383 B → 113 B.
 - Batasan: dataset sintetis kecil (10/5 contoh); MEAN/MEDIAN integer truncation; bukan bahasa umum.
 
+## 21. T20 — C03: generator templat terstruktur (2026-12-28)
+
+Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 parameter tambahan.
+
+- `src/main.cpp`: `format_sentence()` untuk 11 expert; CLI `ask <model> <instruksi> <nilai>
+  --sentence` mencetak `SENTENCE=...`; instruksi tak dikenal tetap `UNKNOWN`.
+- Berkas baru: `tests/accept/T20.sh`, `reports/TEMPLATE_GENERATOR_V1.md`.
+- Verifikasi Instabox `tesoci`: `bash scripts/verify.sh` → `LULUS T07 T08 T11 T12 T13 T14 T15
+  T17 T19 T20`, `T20 OK`, `VERIFIKASI LULUS`; `ctest` 1/1; determinisme dua pemanggilan identik
+  dan `UNKNOWN` untuk instruksi tak dikenal ikut diuji.
+- Batasan: templat tetap (bukan generasi bebas), kosakata terbatas 11 expert, belum diekspos di
+  `rb1 serve`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
