@@ -919,6 +919,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   yang diuji), `docs/research/RB2_PLAN_V1.md` (pertanyaan owner, kandidat paket, prasyarat).
 - Tidak ada kode yang diubah; `verify.sh` terakhir `VERIFIKASI LULUS`.
 
+## 34. Pembaruan CLAIM_STATUS (2026-12-28)
+
+- `docs/research/CLAIM_STATUS.md` diperbarui mengikuti kondisi terkini: 11 expert + `RB1W2`,
+  templat C03 (kalimat tetap, bukan generasi bebas), kosakata tertutup (C05), dan angka benchmark
+  v0.5–v0.7 + data repo + World Bank 10 negara. Klaim "kepintaran mutlak", "ultracode", dan
+  benchmark AA/Epoch tetap BELUM/PARSIAL.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
