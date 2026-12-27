@@ -30,14 +30,14 @@ jobs:
               const body = (i.body || '').slice(0, 1600);
               await github.rest.issues.createComment({
                 owner, repo, issue_number: i.number,
-                body: '📬 **Notifikasi owner — keputusan diperlukan**\n\n**#' + i.number + ' ' + i.title + '**\n\n' + body + '\n\n---\nBalas langsung dari Gmail atau komentar di issue ini. Jika tidak ada balasan dalam **5 menit**, loop akan otomatis memilih opsi **rekomendasi**.'
+                body: '@tonhabits 📬 **Notifikasi owner — keputusan diperlukan**\n\n**#' + i.number + ' ' + i.title + '**\n\n' + body + '\n\n---\nBalas langsung dari Gmail atau komentar di issue ini. Jika tidak ada balasan dalam **5 menit**, loop akan otomatis memilih opsi **rekomendasi**.'
               });
             }
             if (context.eventName === 'pull_request' && context.payload.action === 'closed' && context.payload.pull_request.merged) {
               const p = context.payload.pull_request;
               await github.rest.issues.createComment({
                 owner, repo, issue_number: p.number,
-                body: '✅ **PR #' + p.number + ' merged** — ' + p.title + '\n' + p.html_url
+                body: '@tonhabits ✅ **PR #' + p.number + ' merged** — ' + p.title + '\n' + p.html_url
               });
             }
             if (context.eventName === 'workflow_dispatch') {
@@ -46,6 +46,6 @@ jobs:
               const body = (i.data.body || '').slice(0, 1600);
               await github.rest.issues.createComment({
                 owner, repo, issue_number: n,
-                body: '📬 **Notifikasi owner — keputusan diperlukan**\n\n**#' + n + ' ' + i.data.title + '**\n\n' + body + '\n\n---\nBalas langsung dari Gmail atau komentar di issue ini. Jika tidak ada balasan dalam **5 menit**, loop akan otomatis memilih opsi **rekomendasi**.'
+                body: '@tonhabits 📬 **Notifikasi owner — keputusan diperlukan**\n\n**#' + n + ' ' + i.data.title + '**\n\n' + body + '\n\n---\nBalas langsung dari Gmail atau komentar di issue ini. Jika tidak ada balasan dalam **5 menit**, loop akan otomatis memilih opsi **rekomendasi**.'
               });
             }
