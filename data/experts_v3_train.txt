@@ -1,0 +1,47 @@
+# RED BEAN 1 — dataset latih 15 expert (v0.3)
+# 6 expert dasar + 5 expert v2 + 4 expert baru (MODE, DIFF, PERCENT, RANK)
+
+jumlahkan | 2 3 4 | 9
+jumlahkan | 10 20 30 | 60
+
+terkecil | 8 9 4 | 4
+terkecil | 5 20 10 | 5
+
+terbesar | 2 9 4 | 9
+terbesar | 10 20 8 | 20
+
+banyaknya | 5 8 9 12 | 4
+banyaknya | 1 5 7 | 3
+
+rentang | 4 8 12 | 8
+rentang | 3 9 11 | 8
+
+energi | 2 3 | 13
+energi | 3 4 | 25
+
+product | 2 3 4 | 24
+product | 5 6 | 30
+
+mean | 2 4 10 | 5
+mean | 3 9 | 6
+
+median | 1 2 100 | 2
+median | 4 8 10 20 | 9
+
+gcd | 4 6 10 | 2
+gcd | 12 18 30 | 6
+
+lcm | 4 6 | 12
+lcm | 3 5 | 15
+
+modus | 1 2 2 2 3 4 5 6 7 | 2
+modus | 3 4 4 4 5 6 7 8 9 | 4
+
+selisih | 4 9 | -5
+selisih | 12 5 20 | 7
+
+persen | 1 4 | 25
+persen | 3 8 | 38
+
+peringkat | 30 10 20 40 | 2
+peringkat | 50 10 20 30 40 | 4

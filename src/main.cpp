@@ -55,7 +55,7 @@ constexpr std::size_t MAX_DATA_BYTES = 32 * 1024 * 1024;
 constexpr Integer MAX_ABS_VALUE = 1000000000000;
 constexpr Integer MAX_WEIGHT = 1000000;
 
-constexpr std::size_t EXPERT_COUNT = 11;
+constexpr std::size_t EXPERT_COUNT = 15;
 
 constexpr std::array<std::string_view, EXPERT_COUNT>
 EXPERT_NAMES = {
@@ -69,7 +69,11 @@ EXPERT_NAMES = {
     "MEAN",
     "MEDIAN",
     "GCD",
-    "LCM"
+    "LCM",
+    "MODE",
+    "DIFF",
+    "PERCENT",
+    "RANK"
 };
 
 using Weights = std::array<Integer, EXPERT_COUNT>;
@@ -85,7 +89,11 @@ enum class Expert : std::size_t {
     Mean = 7,
     Median = 8,
     Gcd = 9,
-    Lcm = 10
+    Lcm = 10,
+    Mode = 11,
+    Diff = 12,
+    Percent = 13,
+    Rank = 14
 };
 
 std::string trim(const std::string& input) {
@@ -1005,6 +1013,87 @@ Integer execute(
             }
 
             return result;
+        }
+
+        case Expert::Mode: {
+            std::map<Integer, std::size_t> counts;
+
+            for (Integer value : values) {
+                ++counts[value];
+            }
+
+            std::size_t best_count = 0;
+            Integer best_value = 0;
+            std::size_t winners = 0;
+
+            for (const auto& [value, count] : counts) {
+                if (count > best_count) {
+                    best_count = count;
+                    best_value = value;
+                    winners = 1;
+                } else if (count == best_count) {
+                    ++winners;
+                }
+            }
+
+            return winners == 1 ? best_value : 0;
+        }
+
+        case Expert::Diff: {
+            if (values.size() < 2) {
+                throw std::runtime_error(
+                    "DIFF requires at least two values"
+                );
+            }
+
+            return values[0] - values[1];
+        }
+
+        case Expert::Percent: {
+            if (values.size() < 2) {
+                throw std::runtime_error(
+                    "PERCENT requires at least two values"
+                );
+            }
+
+            if (values[1] == 0) {
+                throw std::runtime_error(
+                    "Division by zero"
+                );
+            }
+
+            const Integer numerator = values[0] * 100;
+            const Integer denominator = values[1];
+            Integer quotient = numerator / denominator;
+            const Integer remainder = numerator % denominator;
+
+            if (remainder != 0) {
+                const Integer abs_remainder =
+                    remainder < 0 ? -remainder : remainder;
+                const Integer abs_denominator =
+                    denominator < 0 ? -denominator : denominator;
+
+                if (abs_remainder * 2 >= abs_denominator) {
+                    const bool negative =
+                        (numerator < 0) != (denominator < 0);
+
+                    quotient += negative ? -1 : 1;
+                }
+            }
+
+            return quotient;
+        }
+
+        case Expert::Rank: {
+            Integer rank = 0;
+
+            for (Integer value : values) {
+                if (value < values[0]) {
+                    ++rank;
+                }
+            }
+
+            return rank;
         }
     }
 
@@ -1945,19 +2034,25 @@ public:
         bool wide = true
     ) {
         const std::string format = wide ? "RB1W2" : "RB1W1";
-        const std::size_t expected_experts =
-            wide ? EXPERT_COUNT : 6;
         const std::size_t mask = wide ? 15 : 7;
         const std::size_t sentinel = mask;
 
         const std::uint16_t count = read_u16_le(input);
         const unsigned char experts = read_u8(input);
 
-        if (experts != expected_experts) {
+        if (wide) {
+            if (experts < 6 || experts > EXPERT_COUNT) {
+                throw std::runtime_error(
+                    "Unsupported " + format + " expert count"
+                );
+            }
+        } else if (experts != 6) {
             throw std::runtime_error(
                 "Unsupported " + format + " expert count"
             );
         }
+
+        const std::size_t expected_experts = experts;
 
         if (count == 0 || count > MAX_FEATURES) {
             throw std::runtime_error(
@@ -3437,6 +3532,51 @@ void selftest() {
         "Negative range"
     );
 
+    require(
+        execute(Expert::Mode, values) == 0,
+        "MODE without unique mode"
+    );
+
+    require(
+        execute(Expert::Mode, Values({2, 2, 3})) == 2,
+        "MODE unique"
+    );
+
+    require(
+        execute(Expert::Diff, Values({9, 4})) == 5,
+        "DIFF"
+    );
+
+    require(
+        execute(Expert::Diff, Values({4, 9})) == -5,
+        "DIFF negative"
+    );
+
+    require(
+        execute(Expert::Percent, Values({1, 4})) == 25,
+        "PERCENT exact"
+    );
+
+    require(
+        execute(Expert::Percent, Values({2, 3})) == 67,
+        "PERCENT rounding"
+    );
+
+    require(
+        execute(Expert::Percent, Values({-1, 4})) == -25,
+        "PERCENT negative"
+    );
+
+    require(
+        execute(Expert::Rank, Values({30, 10, 20, 40})) == 2,
+        "RANK"
+    );
+
+    require(
+        execute(Expert::Rank, Values({10, 10, 20})) == 0,
+        "RANK duplicates"
+    );
+
     std::istringstream image(
         "P1\n"
         "3 3\n"
@@ -4315,6 +4455,25 @@ std::string format_sentence(
         case Expert::Lcm:
             return "KPK data " + data +
                 " adalah " + std::to_string(result);
+
+        case Expert::Mode:
+            return "modus data " + data +
+                " adalah " + std::to_string(result);
+
+        case Expert::Diff:
+            return "selisih " + std::to_string(values[0]) +
+                " - " + std::to_string(values[1]) +
+                " adalah " + std::to_string(result);
+
+        case Expert::Percent:
+            return "persentase " + std::to_string(values[0]) +
+                " dari " + std::to_string(values[1]) +
+                " adalah " + std::to_string(result) + "%";
+
+        case Expert::Rank:
+            return "peringkat " + std::to_string(values[0]) +
+                " pada data " + data +
+                " adalah " + std::to_string(result);
     }
 
     throw std::runtime_error("Unknown expert");
@@ -4890,9 +5049,9 @@ int main(int argc, char** argv) {
         if (command == "version" && argc == 2) {
             std::cout
                 << "Red Bean 1 v0.1.0\n"
-                << "Profiles: RB1_ROUTER_LAB_V1, RB1W1, RBN3CORE\n"
+                << "Profiles: RB1_ROUTER_LAB_V1, RB1W1, RB1W2, RBN3CORE\n"
                 << "Runtime: C++20 CPU\n"
-                << "Experts: 6\n";
+                << "Experts: " << EXPERT_COUNT << "\n";
 
             return 0;
         }

@@ -8,16 +8,23 @@ Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#34. Semua angk
 - **Teks** `RB1_ROUTER_LAB_V1`: baris pertama profil, lalu `fitur EXPERT bobot`, diakhiri `END_RB1`.
 - **Biner** `RB1W2`: `magic 5B` + `count u16 LE` + `experts u8` + per fitur `len u8`, token, `code u8`
   (4 bit indeks positif | 4 bit indeks negatif, sentinel 15). `RB1W1` (3 bit/sisi, 6 expert) tetap
-  didukung saat dibaca (`VERSION=1`); `RB1W2` dilaporkan `VERSION=2`.
+  didukung saat dibaca (`VERSION=1`); `RB1W2` dilaporkan `VERSION=2`. Penulis `pack` memakai
+  15 expert; pembaca menerima `RB1W2` dengan 6–15 expert sehingga model 11 expert tetap terbaca.
 - **Vault RB3** `RBN3CORE`: hanya bisa diinspeksi/diverifikasi (`inspect`, `rbn`), bukan dieksekusi.
 
-## 2. Expert (11)
+## 2. Expert (15)
 
-`SUM`, `MIN`, `MAX`, `COUNT`, `RANGE`, `SQUARE_SUM`, `PRODUCT`, `MEAN`, `MEDIAN`, `GCD`, `LCM`.
+`SUM`, `MIN`, `MAX`, `COUNT`, `RANGE`, `SQUARE_SUM`, `PRODUCT`, `MEAN`, `MEDIAN`, `GCD`, `LCM`,
+`MODE`, `DIFF`, `PERCENT`, `RANK`.
 
 - Nilai integer, `|v| <= 10^12`, jumlah nilai per perintah `<= 65536`.
 - `PRODUCT`/`LCM`/`SQUARE_SUM` melempar error overflow; `MEAN`/`MEDIAN` memotong ke bawah
   (truncation ke nol).
+- `MODE`: nilai paling sering; 0 bila tidak ada modus tunggal.
+- `DIFF`: nilai pertama − nilai kedua (butuh ≥ 2 nilai).
+- `PERCENT`: nilai pertama × 100 / nilai kedua, dibulatkan ke integer terdekat (setengah menjauhi
+  nol); pembagi 0 ditolak.
+- `RANK`: peringkat 0-based nilai pertama secara menaik (banyaknya nilai yang lebih kecil).
 
 ## 3. Perintah CLI
 
@@ -54,6 +61,7 @@ Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#34. Semua angk
 
 - Determinisme: `train` dua kali identik, `pack`/`unpack` round-trip identik (T11, T19).
 - Negasi (`jangan`, `bukan`, `tidak`, `not`) dan instruksi campuran ditolak `UNKNOWN` (T07, T15).
+- 15 expert + `RB1W2` 15 expert + kompatibilitas model 11 expert diuji T23.
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).

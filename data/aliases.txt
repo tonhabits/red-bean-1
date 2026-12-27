@@ -9,3 +9,5 @@ banyak = banyaknya
 range = rentang
 pixel = piksel
 energy = energi
+persentase = persen
+prosentase = persen

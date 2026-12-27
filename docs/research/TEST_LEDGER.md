@@ -947,6 +947,17 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   menunggu arahan owner. Kesenjangan diterima sebagai batasan RB1 (kosakata tertutup, tanpa
   AA/Epoch-style, MEAN/MEDIAN truncation, tanpa desimal).
 
+## 38. T23 — expert v3: MODE, DIFF, PERCENT, RANK + RB1W2 15 expert (2026-12-28)
+
+- Empat expert deterministik baru: `MODE` (modus; 0 bila seri), `DIFF` (nilai pertama − kedua),
+  `PERCENT` (persentase nilai pertama terhadap kedua, pembulatan integer), `RANK` (peringkat
+  0-based menaik nilai pertama). Total 15 expert = batas indeks 4-bit `RB1W2`.
+- `RB1W2` pembaca menerima 6–15 expert; model 11 expert lama tetap terbaca. `RB1W1` legacy tetap.
+- Berkas baru: `data/experts_v3_train.txt`, `data/experts_v3_validation.txt`,
+  `tests/accept/T23.sh`, `reports/EXPERTS_V3_RB1W2_V1.md`; alias `persentase`/`prosentase`.
+- Hasil (Instabox `tesoci`): T23 OK; validasi 19/19; teks 471 B → `RB1W2` 135 B; `verify.sh`
+  → `VERIFIKASI LULUS`; benchmark v0.5/v0.6/v0.7 tetap 1.320/1.320 per kategori.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

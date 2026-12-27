@@ -5,12 +5,12 @@ diberi status `TERBUKTI`; sisanya `PARSIAL`, `VISI`, atau `BELUM`.
 
 | Klaim | Status | Bukti / catatan |
 |---|---|---|
-| RB1 bukan LLM; tidak ada bobot bahasa/pengetahuan di dalam model | **TERBUKTI** | 11 expert deterministik + router perceptron; model 248/383 B (6 expert) dan 350 B (11 expert, `RB1W2` 100 B); tidak ada generasi token bebas — templat C03 hanya kalimat tetap (`reports/TEMPLATE_GENERATOR_V1.md`) |
+| RB1 bukan LLM; tidak ada bobot bahasa/pengetahuan di dalam model | **TERBUKTI** | 15 expert deterministik + router perceptron; model 248/383 B (6 expert), 350 B (11 expert, `RB1W2` 100 B), 471 B (15 expert, `RB1W2` 135 B); tidak ada generasi token bebas — templat C03 hanya kalimat tetap (`reports/TEMPLATE_GENERATOR_V1.md`) |
 | Ultralight size | **TERBUKTI (terukur)** | Model 248 B (base) / 383 B (upgraded); `RB1W2` 75 B / 113 B (4 bit/sisi, 1 byte/fitur); `RB1W1` legacy tetap terbaca; biner 111.104 B (Windows, v0.1.0) / 115.040 B (Linux, T10) / 163.104 B (Linux, T11) / 181.728 B (Linux, T12) / 210.136 B (Linux, T13) / 211.088 B (Linux, T14) / 225.360 B (Linux, T15) / 230.000 B (Linux, T17 2026-12-26) |
 | "Ultracode" | **VISI / istilah** | Belum ada definisi terukur; kode saat ini C++20 stdlib ~2.400 baris; tidak ada benchmark "ultracode" |
 | Fastest computing | **PARSIAL** | Stream ~39.087 req/s (12.000 request/307 ms, Windows x64); popcount vs loop 2,07× (8,81 vs 18,28 ns/query) di Windows MSVC, tetapi 0,45× (14,88 vs 6,72 ns/query) di Linux g++ 14.2.0 (T12); belum ada benchmark head-to-head dengan sistem lain |
 | Pemisahan mesin logika dan database | **TERBUKTI di fondasi RB3** | `core/logic_engine` + `core/grounded_reasoner` vs `vault/merkle_vault` + `vault/knowledge_codec`; RB1 tidak punya DB pengetahuan; format `.rbn` RB1 vs RB3 belum interoperabel |
-| Kepintaran mutlak | **BELUM TERBUKTI** | 11 expert aritmetika; kosakata instruksi tertutup (kata baru ditolak `UNKNOWN`, C05); templat kalimat C03 tetap; tanpa pengetahuan umum atau penalaran terbuka |
+| Kepintaran mutlak | **BELUM TERBUKTI** | 15 expert aritmetika/agregat (termasuk MODE, DIFF, PERCENT, RANK); kosakata instruksi tertutup (kata baru ditolak `UNKNOWN`, C05); templat kalimat C03 tetap; tanpa pengetahuan umum atau penalaran terbuka |
 | 0% halusinasi | **TERBUKTI terbatas (scoped)** | Pada tugas deterministik bersertifikat: 12.000/12.000 benar, 0 false acceptance (4.400 tantangan), 0 false rejection (1.200 parafrase); bukan klaim umum untuk input di luar domain |
 | Recovery persistensi setingkat GPT-Ada | **BELUM** | Belum ada persistent mode, agent loop panjang, atau uji 10.000+ langkah; target RB4 (lihat `GPT_ADA_COVERING_AND_RB_ROADMAP.md` §3) |
 | Pekerja kelas tinggi otonom untuk infrastruktur/organisasi besar | **VISI** | RB1 masih prototipe riset (README: "Prototipe riset"); belum ada tool calling, MCP, sandbox, atau operasi otonom |
