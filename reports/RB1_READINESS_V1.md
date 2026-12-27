@@ -41,3 +41,15 @@ RB1. Dokumen ini **bukan klaim clear**; keputusan clear tetap milik owner.
 
 Lanjutkan RB1 dengan satu paket uji generalisasi bahasa berbasis parafrase/dataset nyata sebelum
 menyatakan tahap clear; RB2 belum disentuh.
+
+## Pembaruan 2026-12-28 (setelah PR #21–#31)
+
+- Ditutup: templat C03 kini tersedia di CLI, HTTP non-stream, dan SSE (T20/T21); benchmark v0.6
+  (parafrase) dan v0.7 (frasa bebas) masing-masing 6/5 kategori 1.320/1.320; benchmark data nyata
+  v1 7/7 agregat cocok; C05 backoff trigram diuji dan ditolak berbasis bukti (GAGAL T15).
+- Verifikasi ulang di Instabox `tesoci`: `verify.sh` → `LULUS T07 T08 T11 T12 T13 T14 T15 T17 T19
+  T20 T21`, `VERIFIKASI LULUS` (1/1 ctest); v0.5 1.320/1.320; v0.6 1.320/1.320 per kategori;
+  v0.7 1.320/1.320 per kategori; data nyata 7/7.
+- Kesenjangan tersisa: kosakata instruksi tertutup (kata baru ditolak `UNKNOWN`), belum ada
+  benchmark AA/Epoch-style/data pihak ketiga, MEAN/MEDIAN truncation integer.
+- Rekomendasi tetap: keputusan clear tahap RB1 oleh owner; pekerjaan lanjutan butuh arahan baru.
