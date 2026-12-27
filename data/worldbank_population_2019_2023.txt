@@ -1,0 +1,53 @@
+# Populasi penduduk 2019-2023 (total) — sumber: World Bank API, indikator SP.POP.TOTL.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.POP.TOTL?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Format: negara | tahun | nilai
+Brazil | 2019 | 207455459
+Brazil | 2020 | 208660842
+Brazil | 2021 | 209550294
+Brazil | 2022 | 210306415
+Brazil | 2023 | 211140729
+China | 2019 | 1407745000
+China | 2020 | 1411100000
+China | 2021 | 1412360000
+China | 2022 | 1412175000
+China | 2023 | 1410710000
+Germany | 2019 | 83092962
+Germany | 2020 | 83160871
+Germany | 2021 | 83196078
+Germany | 2022 | 83177813
+Germany | 2023 | 83287273
+France | 2019 | 67382061
+France | 2020 | 67601110
+France | 2021 | 67910136
+France | 2022 | 68263853
+France | 2023 | 68552653
+United Kingdom | 2019 | 66628000
+United Kingdom | 2020 | 66740000
+United Kingdom | 2021 | 66978000
+United Kingdom | 2022 | 67636000
+United Kingdom | 2023 | 68526000
+Indonesia | 2019 | 272489381
+Indonesia | 2020 | 274814866
+Indonesia | 2021 | 276758053
+Indonesia | 2022 | 278830529
+Indonesia | 2023 | 281190067
+India | 2019 | 1389030312
+India | 2020 | 1402617695
+India | 2021 | 1414203896
+India | 2022 | 1425423212
+India | 2023 | 1438069596
+Japan | 2019 | 126633000
+Japan | 2020 | 126261000
+Japan | 2021 | 125681593
+Japan | 2022 | 125124989
+Japan | 2023 | 124516650
+Nigeria | 2019 | 209485641
+Nigeria | 2020 | 213996181
+Nigeria | 2021 | 218529286
+Nigeria | 2022 | 223150896
+Nigeria | 2023 | 227882945
+United States | 2019 | 330226227
+United States | 2020 | 331578104
+United States | 2021 | 332100166
+United States | 2022 | 333996304
+United States | 2023 | 336755052
