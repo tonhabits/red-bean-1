@@ -4301,6 +4301,27 @@ std::string format_sentence(
     throw std::runtime_error("Unknown expert");
 }
 
+std::string format_sentence_field(
+    const Router& router,
+    const std::string& instruction,
+    const Values& values
+) {
+    const auto decision = router.predict(instruction);
+
+    if (!decision.known) {
+        return "UNKNOWN";
+    }
+
+    const Expert expert =
+        static_cast<Expert>(decision.expert);
+
+    return format_sentence(
+        expert,
+        values,
+        execute(expert, values)
+    );
+}
+
 std::string format_answer(
     const Router& router,
     const std::string& instruction,
@@ -4365,6 +4386,12 @@ std::string handle_completion(
         values
     );
 
+    const std::string sentence = format_sentence_field(
+        router,
+        instruction,
+        values
+    );
+
     std::ostringstream json;
 
     json
@@ -4376,6 +4403,9 @@ std::string handle_completion(
         << json_escape(answer)
         << "\",\"index\":0,\"logprobs\":null,"
         << "\"finish_reason\":\"stop\"}],"
+        << "\"sentence\":\""
+        << json_escape(sentence)
+        << "\","
         << "\"usage\":{\"prompt_tokens\":0,"
         << "\"completion_tokens\":0,"
         << "\"total_tokens\":0}}";
@@ -4450,6 +4480,11 @@ std::string handle_chat_completion(
         << "\"message\":{\"role\":\"assistant\","
         << "\"content\":\"" << json_escape(answer) << "\"},"
         << "\"finish_reason\":\"stop\"}],"
+        << "\"sentence\":\""
+        << json_escape(
+            format_sentence_field(router, instruction, values)
+        )
+        << "\","
         << "\"usage\":{\"prompt_tokens\":0,"
         << "\"completion_tokens\":0,"
         << "\"total_tokens\":0}}";

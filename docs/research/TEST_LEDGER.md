@@ -837,6 +837,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Batasan: parafrase masih sintetis (prefiks/imbuhan/case), bukan bahasa bebas atau data nyata;
   generalisasi ke kalimat bebas belum diuji.
 
+## 25. T21 — C03 di `rb1 serve`: field `sentence` (2026-12-28)
+
+- `src/main.cpp`: `format_sentence_field()` dipakai di respons `/v1/chat/completions` dan
+  `/v1/completions`; nilai `UNKNOWN` untuk instruksi tak dikenal.
+- Berkas baru: `tests/accept/T21.sh`; `reports/TEMPLATE_GENERATOR_V1.md` diperbarui.
+- Verifikasi Instabox `tesoci`: `bash scripts/verify.sh` → 1/1 ctest, `LULUS T07 T08 T11 T12 T13
+  T14 T15 T17 T19 T20 T21`, `VERIFIKASI LULUS`. T21 memeriksa `"sentence":"jumlah 2+3+9 adalah 14"`
+  pada chat & completions dan `"sentence":"UNKNOWN"` untuk prompt negasi.
+- Batasan: SSE streaming belum memuat field `sentence`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
