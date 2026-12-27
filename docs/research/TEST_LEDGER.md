@@ -745,7 +745,9 @@ Risiko: sedang — RB3 adalah repo terpisah (`tonhabits/red-bean-3`) dengan buil
 sesi/clone terpisah dan pembandingan baseline.
 Butuh keputusan: ya — pilih RB3 retrieval vs menambah expert RB1 (> 6, butuh format `RB1W1` baru).
 
-## 18. C04 — RB3 retrieval index v0 (2026-12-26, repo `red-bean-3`)
+## 18. C04 — RB3 retrieval index v0 + planner + Datalog (2026-12-26/27, repo `red-bean-3`)
+
+Lanjutan C04 (semua ter-merge di `red-bean-3`): PR #4 in-process & multi-token AND (20k fakta: 65.163 ns/query vs linear 812.326 ns, ~12,5×); PR #5 planner backward chaining + optimasi alokasi (ctest 9/9, evaluasi 15/15); PR #6 evaluasi planner end-to-end (20 blok, 15/15, avg 2,33 langkah); PR #7 planner via RetrievalIndex; PR #8 skala planner 30–100 orang (4.950/4.950 sukses, 33,67 langkah); PR #9 exact-atom fast-path (5,75× pada 100 orang); PR #10 CLI `query` (inference + plan + provenance); PR #11 evaluasi query data nyata 30 negara (30/30); PR #12 `reinforce` tulis balik fakta turunan (20→35 blok, 5→0 langkah); PR #13 variabel Datalog `?x` + unifikasi (ctest 10/10, rantai 10 node 45/45 path); PR #14 query goal bervariabel (`path:n0:?y` → 9 match). Bukti lengkap ada di `red-bean-3/reports/` (PLANNER_*, DATALOG_V1.md, QUERY_VARS_V1.md, REINFORCE_V1.md, EXACT_ATOM_INDEX_V1.md, QUERY_REALDATA_V1.md).
 
 Dikerjakan di repo `tonhabits/red-bean-3` (PR #3, branch `loop/c04-retrieval-index`), karena arah
 owner memilih C04 (RB3 retrieval/indeks). Berkas: `src/core/retrieval_index.hpp/.cpp`,
