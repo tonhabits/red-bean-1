@@ -36,7 +36,8 @@ determinisme dua pemanggilan identik, dan `UNKNOWN` untuk instruksi tak dikenal.
 
 - Templat tetap, bukan generasi bebas; kosakatanya terbatas pada 11 expert di atas.
 - Pemotongan integer untuk MEAN/MEDIAN ikut tercermin di kalimat.
-- Belum diekspos di `rb1 serve` (hanya CLI `ask --sentence`).
+- Diekspos di `rb1 serve` sebagai field JSON `"sentence"` pada `/v1/chat/completions` dan
+  `/v1/completions` (T21, 2026-12-28); SSE streaming belum menyertakan field tersebut.
 
 ## Berikutnya
 
