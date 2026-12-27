@@ -1,0 +1,13 @@
+# Populasi penduduk 2023 (total) — sumber: World Bank API, indikator SP.POP.TOTL.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.POP.TOTL?date=2023&format=json
+# Respons API: lastupdated 2026-12-16. Angka apa adanya dari API.
+Brazil 211140729
+China 1410710000
+Germany 83287273
+France 68552653
+United Kingdom 68526000
+Indonesia 281190067
+India 1438069596
+Japan 124516650
+Nigeria 227882945
+United States 336755052
