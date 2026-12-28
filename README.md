@@ -28,6 +28,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🧪 **[Benchmark Sinonim Opt-in v1](reports/BENCHMARK_SYNONYMS_V1.md)** — 15/15 sinonim dipetakan, 15/15 ditolak default, 12/12 imbuhan, 7/7 negatif ditolak, 15/15 kanonik tetap benar
 - 🔍 **[Perintah Explain v1](reports/EXPLAIN_V1.md)** — `rb1 explain` menampilkan token, normalisasi, fitur, skor 15 expert, dan keputusan router
 - 🧾 **[Keluaran JSON Explain v1](reports/EXPLAIN_JSON_V1.md)** — `rb1 explain --json` mengeluarkan objek JSON yang sama dengan `POST /v1/explain`
+- 🧾 **[Keluaran JSON Ask v1](reports/ASK_JSON_V1.md)** — `rb1 ask --json` mengeluarkan satu objek JSON yang sama dengan baris `rb1 batch`
 - 📦 **[Mode Batch JSONL v1](reports/BATCH_V1.md)** — `rb1 batch` membaca `instruksi | nilai` dari stdin dan menulis JSONL (`answer`, `sentence`, `expert`, `result`, `margin`, `known`)
 - 🌐 **[Endpoint HTTP Explain v1](reports/EXPLAIN_HTTP_V1.md)** — `POST /v1/explain` mengembalikan token, fitur, skor 15 expert, dan keputusan router
 - 🖼️ **[Opsi Opt-in Image v1](reports/IMAGE_OPT_IN_V1.md)** — `rb1 image` menerima `--fuzzy` dan `--synonyms` untuk instruksi pada gambar PBM
@@ -68,6 +69,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark sinonim v1 | 15/15 sinonim dipetakan; 15/15 ditolak default; 12/12 imbuhan; 7/7 negatif ditolak; 15/15 kanonik tetap benar |
 | Explain | `rb1 explain` menampilkan TOKEN/NORMALIZED/FEATURE, FEATURES, SCORES 15 expert, EXPERT/MARGIN/KNOWN (T28) |
 | Explain JSON | `rb1 explain ... --json` mengeluarkan satu objek JSON: `tokens`, `features`, `scores`, `expert`, `margin`, `known`; identik dengan body HTTP `/v1/explain` (T34) |
+| Ask JSON | `rb1 ask ... --json` mengeluarkan satu objek JSON: `answer`, `sentence`, `expert`, `result`, `margin`, `known`; identik dengan baris `rb1 batch` (T35) |
 | Batch JSONL | `rb1 batch` membaca `instruksi \| nilai` dari stdin dan menulis JSONL; mendukung `--decimals`, `--fuzzy`, `--synonyms` (T29) |
 | HTTP explain | `POST /v1/explain` mengembalikan `tokens`, `features`, `scores` 15 expert, `expert`, `margin`, `known`; mendukung `fuzzy`/`synonyms` per request (T30) |
 | Image opt-in | `rb1 image ... [--fuzzy] [--synonyms]` untuk instruksi pada gambar PBM; default tetap tertutup (T31) |

@@ -454,3 +454,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `rb1 explain` (T28), benchmark fuzzy & sinonim, default tetap kosakata tertutup (T15 lulus),
   biner 306.472 B.
 - Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
+
+## 38. Keluaran JSON pada ask (2026-12-28)
+
+- `rb1 ask ... --json` mengeluarkan satu objek JSON yang sama dengan baris `rb1 batch`
+  (`answer`, `sentence`, `expert`, `result`, `margin`, `known`).
+- Bukti: `tests/accept/T35.sh`, `reports/ASK_JSON_V1.md`, ledger §67; `VERIFIKASI LULUS`.
+- Batasan: `sentence` selalu disertakan di JSON; `--sentence` hanya memengaruhi keluaran teks.

@@ -1232,6 +1232,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T34); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.11.0` diterbitkan.
 
+## 67. T35 — keluaran JSON pada ask (2026-12-28)
+
+- `rb1 ask <model> <instruksi> <nilai> [--sentence] [--decimals N] [--fuzzy] [--synonyms] [--json]`.
+- JSON: `answer`, `sentence`, `expert`, `result`, `margin`, `known`; satu implementasi bersama
+  `answer_json` dengan `rb1 batch`.
+- Bukti: known (`jumlahkan` → SUM 14), `--synonyms` (`tambah` → SUM), default tertutup UNKNOWN,
+  `--fuzzy` (`jumlahan` → SUM), `--decimals 2` (`mean` → 1.50), paritas dengan `batch`, opsi asing ditolak.
+- Berkas baru: `tests/accept/T35.sh`, `reports/ASK_JSON_V1.md`.
+- Hasil (Instabox `tesoci`): T35 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
