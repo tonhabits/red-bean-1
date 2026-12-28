@@ -367,6 +367,14 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Bukti: `tests/accept/T29.sh`, `reports/BATCH_V1.md`, ledger §56; `VERIFIKASI LULUS`.
 - Batasan: input tetap format baris, bukan JSON; tidak ada endpoint HTTP baru.
 
+## 28. Rilis v0.7.0 — Batch JSONL + Explain (2026-12-28)
+
+- `releases/v0.7.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,
+  `data/synonyms.txt`, model card, laporan, checksum; GitHub Release `v0.7.0` diterbitkan.
+- Mencakup `rb1 batch` JSONL (T29), `rb1 explain` (T28), benchmark fuzzy v1 & sinonim v1,
+  default tetap kosakata tertutup (T15 lulus), biner 297.880 B.
+- Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
+
 ## 26. Rilis v0.6.0 — Explain + Benchmarks (2026-12-28)
 
 - `releases/v0.6.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,
