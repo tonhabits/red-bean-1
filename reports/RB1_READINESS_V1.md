@@ -167,3 +167,19 @@ menyatakan tahap clear; RB2 belum disentuh.
   didukung bukti.
 - Bukan klaim clear tahap; keputusan tetap di owner.
 
+## Pembaruan 2026-12-28 (v0.19.0, T55–T60)
+
+- Basis: `origin/main` = `6071d55` (rilis v0.19.0). Mesin: Instabox `tesoci`, g++ 14.2.0.
+- `bash scripts/verify.sh` → `LULUS T07–T60`, `VERIFIKASI LULUS`, ctest 1/1; `scripts/report.sh`
+  mencatat biner **339.320 B** dengan 0 peringatan kompilasi.
+- Keluaran JSON baru untuk antarmuka CLI: `lut` (T55), `bench` (T56), `fuzz` (T57), `parse` (T58),
+  `core` (T59), `pack`/`unpack` (T60). Semua mode teks lama dan penolakan opsi asing tidak berubah.
+- Tidak ada perubahan pada router, bobot, akurasi, atau protokol HTTP; bobot tetap byte-identik
+  v0.2.0–v0.18.0 (471 B teks / 135 B `RB1W2`) dan seluruh benchmark v0.5–v0.7, data repo 7/7,
+  World Bank 70/70 dan 110/110 tetap berlaku.
+- Kesenjangan yang masih terbuka (tidak berubah): kosakata instruksi tertutup secara default,
+  generalisasi semantik belum ada (C05 diuji dan ditolak), MEAN/MEDIAN memakai pembagian integer,
+  belum ada benchmark AA/Epoch-style atau data pihak ketiga non-agregat, klaim 33 MB tetap tidak
+  didukung bukti.
+- Bukan klaim clear tahap; keputusan tetap di owner.
+
