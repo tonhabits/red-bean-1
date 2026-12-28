@@ -5139,6 +5139,28 @@ bool http_keep_alive_requested = false;
 std::string http_request_id;
 std::string http_keep_alive_header;
 
+bool http_request_id_valid(const std::string& value) {
+    if (value.empty() || value.size() > 64) {
+        return false;
+    }
+
+    for (const char c : value) {
+        const bool allowed =
+            (c >= 'a' && c <= 'z') ||
+            (c >= 'A' && c <= 'Z') ||
+            (c >= '0' && c <= '9') ||
+            c == '-' ||
+            c == '_' ||
+            c == '.';
+
+        if (!allowed) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 std::string http_response(
     int status,
     const char* reason,
@@ -6076,7 +6098,10 @@ std::string handle_http_request(
     bool default_synonyms = false,
     bool reused_connection = false
 ) {
+    static unsigned long request_counter = 0;
+
     http_keep_alive_requested = false;
+    http_request_id = "rb1-" + std::to_string(++request_counter);
 
     std::string buffer;
     std::array<char, 4096> chunk{};
@@ -6127,6 +6152,7 @@ std::string handle_http_request(
     std::size_t content_length = 0;
     std::string authorization;
     std::string connection_header;
+    std::string request_id_header;
 
     {
         std::istringstream headers(
@@ -6179,6 +6205,8 @@ std::string handle_http_request(
                 content_length = static_cast<std::size_t>(parsed);
             } else if (name == "authorization") {
                 authorization = trim(line.substr(colon + 1));
+            } else if (name == "x-request-id") {
+                request_id_header = trim(line.substr(colon + 1));
             } else if (name == "connection") {
                 connection_header = trim(line.substr(colon + 1));
 
@@ -6223,6 +6251,10 @@ std::string handle_http_request(
         connection_header.empty()
             ? version == "HTTP/1.1"
             : connection_header.find("keep-alive") != std::string::npos;
+
+    if (http_request_id_valid(request_id_header)) {
+        http_request_id = request_id_header;
+    }
 
     const std::string body = buffer.substr(body_start, content_length);
     const auto query = target.find('?');
@@ -6439,6 +6471,10 @@ int serve_http(
             &idle_timeout,
             sizeof(idle_timeout)
         );
+
+        http_keep_alive_header =
+            "timeout=" + std::to_string(idle_timeout_seconds) +
+            ", max=" + std::to_string(max_requests_per_connection);
 
         bool reused_connection = false;
         bool connection_open = true;

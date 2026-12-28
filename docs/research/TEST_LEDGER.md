@@ -1406,6 +1406,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.16.0: 315.640 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T44`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
 
+## 88. T45 — Header observability `serve` (2026-12-28)
+
+- `X-Request-Id` diteruskan dari client bila valid (<=64 karakter, `A-Z a-z 0-9 - _ .`), selain itu `rb1-<counter>`.
+- `Keep-Alive: timeout=<idle>, max=<max>` dikirim saat koneksi dipakai ulang, mengikuti flag aktif.
+- Berkas baru: `tests/accept/T45.sh`, `reports/SERVE_OBSERVABILITY_V1.md`.
+- Bukti (Instabox `tesoci`): `T45 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
