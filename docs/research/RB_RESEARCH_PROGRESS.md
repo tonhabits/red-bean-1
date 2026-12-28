@@ -505,3 +505,9 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 
 - T39 `GET /v1/experts` dan T40 `inspect`/`rbn --json`; artefak di `releases/v0.15.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T40), `sha256sum -c SHA256SUMS` OK, biner 311.384 B.
+
+## 11. Rilis v0.16.0 (2026-12-28)
+
+- T41 `version --json`, T42 keep-alive HTTP/1.1, T43 benchmark keep-alive (2,60x), T44 batas `--idle-timeout`/`--max-requests`; artefak di `releases/v0.16.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T44), `sha256sum -c SHA256SUMS` OK, biner 315.640 B.
+

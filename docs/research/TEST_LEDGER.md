@@ -1397,6 +1397,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T44.sh`, `reports/SERVE_LIMITS_V1.md`.
 - Bukti (Instabox `tesoci`): `T44 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 87. Rilis v0.16.0 "Keep-Alive Serve" (2026-12-28)
+
+- Versi: `CMakeLists.txt` 0.16.0, `docs/research/RB1_OPENAPI.yaml` 0.16.0, `scripts/report.sh` header 0.16.0.
+- Fitur dalam rilis: `version --json` (T41), keep-alive HTTP/1.1 (T42), benchmark keep-alive 2,60x (T43), batas `--idle-timeout`/`--max-requests` (T44).
+- Aset `releases/v0.16.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.15.0), `data/aliases.txt`, `data/synonyms.txt`,
+  `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.16.0: 315.640 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T44`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
