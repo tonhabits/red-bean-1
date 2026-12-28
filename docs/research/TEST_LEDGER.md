@@ -1648,6 +1648,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.21.0: 348.736 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T64`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
 
+## 119. Audit dokumen kesiapan v0.21.0 (2026-12-28)
+
+- `reports/RB1_READINESS_V1.md` mendapat bagian v0.21.0/T61–T65: verify LULUS T07–T64, biner 348.736 B,
+  daftar endpoint HTTP baru, `train`/`upgrade --json`, dan angka benchmark T54/T65.
+- `docs/research/CLAIM_STATUS.md`: baris ukuran biner ditambah 344.400 B (v0.20.0) dan 348.736 B (v0.21.0).
+- Tidak ada perubahan kode; angka diambil dari laporan rilis dan `scripts/report.sh` run ini.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

@@ -183,3 +183,23 @@ menyatakan tahap clear; RB2 belum disentuh.
   didukung bukti.
 - Bukan klaim clear tahap; keputusan tetap di owner.
 
+## Pembaruan 2026-12-28 (v0.21.0, T61–T65)
+
+- Basis: `origin/main` = `08627f3` (rilis v0.21.0). Mesin: Instabox `tesoci`, g++ 14.2.0.
+- `bash scripts/verify.sh` → `LULUS T07–T64`, `VERIFIKASI LULUS`, ctest 1/1; `scripts/report.sh`
+  mencatat biner **348.736 B** dengan 0 peringatan kompilasi.
+- Antarmuka HTTP bertambah: `GET /v1/lut` (T61), `POST /v1/stats/reset` (T62), `POST /v1/ask`
+  (T64) — semuanya memakai builder JSON bersama dengan CLI; `RB1_OPENAPI.yaml` kini memuat 11 path.
+- CLI: `rb1 train`/`rb1 upgrade` menerima `--json` (T63), sehingga semua perintah diagnostik
+  punya pasangan JSON (T55–T60, T63).
+- Benchmark terukur (loopback satu mesin): `POST /v1/ask` 60.994,87 req/s, 0,0164 ms/request
+  (T65, 2.000 request best of 3); angka lama `GET /v1/version` 59.105,56 req/s dan `/v1/stats`
+  60.415,02 req/s (T54) tetap berlaku.
+- Rekonfirmasi data nyata pada v0.19.0 (T111) tetap berlaku: data repo 7/7, World Bank tasks v2
+  110/110, PDB per kapita 110/110 dan 2-desimal 110/110; bobot tidak berubah (471 B / 135 B).
+- Kesenjangan yang masih terbuka (tidak berubah): kosakata instruksi tertutup secara default,
+  generalisasi semantik belum ada (C05 diuji dan ditolak), MEAN/MEDIAN memakai pembagian integer,
+  belum ada benchmark AA/Epoch-style atau data pihak ketiga non-agregat, klaim 33 MB tetap tidak
+  didukung bukti.
+- Bukan klaim clear tahap; keputusan tetap di owner.
+
