@@ -437,3 +437,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `rb1 image --fuzzy/--synonyms` (T31), `rb1 batch` (T29), `rb1 explain` (T28), benchmark fuzzy
   & sinonim, default tetap kosakata tertutup (T15 lulus), biner 306.304 B.
 - Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
+
+## 36. Keluaran JSON pada explain (2026-12-28)
+
+- `rb1 explain ... --json` mengeluarkan objek JSON yang sama dengan `POST /v1/explain`
+  (`tokens`, `features`, `scores`, `expert`, `margin`, `known`).
+- Bukti: `tests/accept/T34.sh`, `reports/EXPLAIN_JSON_V1.md`, ledger §65; `VERIFIKASI LULUS`.
+- Batasan: tidak mengubah keputusan router; `scores` selalu 15 expert.

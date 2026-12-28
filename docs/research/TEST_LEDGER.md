@@ -1211,6 +1211,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T33); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.10.0` diterbitkan.
 
+## 65. T34 — keluaran JSON pada explain (2026-12-28)
+
+- `rb1 explain <model> <instruksi> [--fuzzy] [--synonyms] [--json]`; tanpa `--json` keluaran teks lama.
+- JSON: `tokens`, `features`, `scores`, `expert`, `margin`, `known`; satu implementasi bersama dengan
+  `POST /v1/explain`.
+- Bukti: `--synonyms` (`tambah` → SUM), `--fuzzy` (`jumlahan` → SUM), default tertutup UNKNOWN,
+  negasi UNKNOWN, opsi asing ditolak, paritas byte-per-byte CLI JSON vs HTTP.
+- Berkas baru: `tests/accept/T34.sh`, `reports/EXPLAIN_JSON_V1.md`.
+- Hasil (Instabox `tesoci`): T34 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

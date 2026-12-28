@@ -5035,6 +5035,67 @@ std::string json_escape(const std::string& value) {
     return out;
 }
 
+std::string explanation_json(
+    const Router::Explanation& explanation
+) {
+    std::ostringstream json;
+    json << "{\"tokens\":[";
+
+    for (std::size_t i = 0; i < explanation.tokens.size(); ++i) {
+        if (i > 0) {
+            json << ',';
+        }
+
+        const auto& token = explanation.tokens[i];
+
+        json
+            << "{\"token\":\"" << json_escape(token.raw)
+            << "\",\"normalized\":\"" << json_escape(token.normalized)
+            << "\",\"feature\":\"" << json_escape(token.feature)
+            << "\"}";
+    }
+
+    json << "],\"features\":[";
+
+    bool first = true;
+
+    for (const auto& feature : explanation.features) {
+        if (!first) {
+            json << ',';
+        }
+
+        json << '"' << json_escape(feature) << '"';
+        first = false;
+    }
+
+    json << "],\"scores\":{";
+
+    for (std::size_t i = 0; i < EXPERT_COUNT; ++i) {
+        if (i > 0) {
+            json << ',';
+        }
+
+        json
+            << '"' << EXPERT_NAMES[i] << "\":"
+            << explanation.scores[i];
+    }
+
+    json << "},\"expert\":\"";
+
+    if (explanation.decision.known) {
+        json << EXPERT_NAMES[explanation.decision.expert];
+    }
+
+    json
+        << "\",\"margin\":"
+        << (explanation.decision.known ? explanation.decision.margin : 0)
+        << ",\"known\":"
+        << (explanation.decision.known ? "true" : "false")
+        << '}';
+
+    return json.str();
+}
+
 constexpr std::size_t MAX_HTTP_BODY = 1024 * 1024;
 
 std::string http_response(
@@ -5622,62 +5683,7 @@ std::string handle_explain(
     const auto explanation =
         router.explain(instruction, fuzzy, synonyms);
 
-    std::ostringstream json;
-    json << "{\"tokens\":[";
-
-    for (std::size_t i = 0; i < explanation.tokens.size(); ++i) {
-        if (i > 0) {
-            json << ',';
-        }
-
-        const auto& token = explanation.tokens[i];
-
-        json
-            << "{\"token\":\"" << json_escape(token.raw)
-            << "\",\"normalized\":\"" << json_escape(token.normalized)
-            << "\",\"feature\":\"" << json_escape(token.feature)
-            << "\"}";
-    }
-
-    json << "],\"features\":[";
-
-    bool first = true;
-
-    for (const auto& feature : explanation.features) {
-        if (!first) {
-            json << ',';
-        }
-
-        json << '"' << json_escape(feature) << '"';
-        first = false;
-    }
-
-    json << "],\"scores\":{";
-
-    for (std::size_t i = 0; i < EXPERT_COUNT; ++i) {
-        if (i > 0) {
-            json << ',';
-        }
-
-        json
-            << '"' << EXPERT_NAMES[i] << "\":"
-            << explanation.scores[i];
-    }
-
-    json << "},\"expert\":\"";
-
-    if (explanation.decision.known) {
-        json << EXPERT_NAMES[explanation.decision.expert];
-    }
-
-    json
-        << "\",\"margin\":"
-        << (explanation.decision.known ? explanation.decision.margin : 0)
-        << ",\"known\":"
-        << (explanation.decision.known ? "true" : "false")
-        << '}';
-
-    return http_response(200, "OK", json.str());
+    return http_response(200, "OK", explanation_json(explanation));
 }
 
 std::string handle_completion(
@@ -6297,7 +6303,7 @@ void usage() {
         << "<instruction> <numbers> [--sentence] [--decimals N] [--fuzzy] [--synonyms]\n"
 
         << "  rb1 explain <model.rbn> "
-        << "<instruction> [--fuzzy] [--synonyms]\n"
+        << "<instruction> [--fuzzy] [--synonyms] [--json]\n"
 
         << "  rb1 image <model.rbn> "
         << "<instruction> <image.pbm> [--fuzzy] [--synonyms]\n"
@@ -6499,6 +6505,7 @@ int main(int argc, char** argv) {
             const std::string instruction = argv[3];
             bool fuzzy = false;
             bool synonyms = false;
+            bool json = false;
 
             for (int i = 4; i < argc; ++i) {
                 const std::string_view flag = argv[i];
@@ -6507,6 +6514,8 @@ int main(int argc, char** argv) {
                     fuzzy = true;
                 } else if (flag == "--synonyms") {
                     synonyms = true;
+                } else if (flag == "--json") {
+                    json = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown explain option: " +
@@ -6517,6 +6526,11 @@ int main(int argc, char** argv) {
 
             const auto explanation =
                 router.explain(instruction, fuzzy, synonyms);
+
+            if (json) {
+                std::cout << explanation_json(explanation) << '\n';
+                return 0;
+            }
 
             for (const auto& token : explanation.tokens) {
                 std::cout
