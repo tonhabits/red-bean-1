@@ -336,3 +336,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   tertutup (T15 lulus).
 - Bukti: `tests/accept/T27.sh`, `reports/SYNONYMS_V1.md`, ledger §51; `VERIFIKASI LULUS`.
 - Batasan: bukan generalisasi semantik statistik; sinonim harus ditambahkan eksplisit.
+
+## 23. Rilis v0.5.0 — Fuzzy + Synonyms Opt-in (2026-12-28)
+
+- `releases/v0.5.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,
+  `data/synonyms.txt`, model card, laporan, checksum; GitHub Release `v0.5.0` diterbitkan.
+- Mencakup sinonim terkurasi opt-in `--synonyms` (T27), benchmark fuzzy v1, default tetap
+  kosakata tertutup (T15 lulus), biner 289.304 B.
+- Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
