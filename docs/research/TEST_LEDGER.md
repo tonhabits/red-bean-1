@@ -1559,6 +1559,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T60.sh`, `reports/PACK_JSON_V1.md`.
 - Bukti (Instabox `tesoci`): `T60 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 108. Rilis v0.19.0 "JSON CLI Outputs" (2026-12-28)
+
+- Versi: `CMakeLists.txt` 0.19.0, `docs/research/RB1_OPENAPI.yaml` 0.19.0, `scripts/report.sh` header 0.19.0.
+- Fitur: keluaran JSON `lut` (T55), `bench` (T56), `fuzz` (T57), `parse` (T58), `core` (T59), `pack`/`unpack` (T60).
+- Aset `releases/v0.19.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.18.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.19.0: 339.320 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T60`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
