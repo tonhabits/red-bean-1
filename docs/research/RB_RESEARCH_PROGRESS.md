@@ -251,3 +251,12 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - `scripts/benchmark_worldbank_tasks_v2.sh` / `reports/BENCHMARK_WORLDBANK_TASKS_V2.md`:
   10 negara × 11 tugas = **110/110** cocok, termasuk DIFF, PERCENT, MODE, dan RANK.
 - Berikutnya: rilis v0.2.0 (model 15 expert + RB1W2 + server + laporan).
+
+## 12. Rilis v0.2.0 — Fifteen Experts (2026-12-28)
+
+- `releases/v0.2.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), model card, laporan,
+  checksum; GitHub Release `v0.2.0` diterbitkan.
+- Mencakup expert v3, format desimal, server HTTP/SSE, templat C03, batas 10^12, dan benchmark
+  World Bank 110/110.
+- Berikutnya: generalisasi semantik/kosakata terbuka (butuh representasi berbeda) atau tahap RB2
+  sesuai arahan owner.

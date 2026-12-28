@@ -1,4 +1,4 @@
-# Red Bean 1: The Seed (v0.1.0)
+# Red Bean 1: Fifteen Experts (v0.2.0)
 
 Prototipe riset C++20: router perceptron kecil yang belajar memetakan instruksi ke
 lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
@@ -22,7 +22,8 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🧩 **[Expert v3 — MODE/DIFF/PERCENT/RANK + RB1W2 15 expert](reports/EXPERTS_V3_RB1W2_V1.md)** — expert non-agregat, batas 4-bit, kompatibilitas model 11 expert
 - 🔢 **[Format Keluaran Desimal v1](reports/DECIMALS_V1.md)** — `--decimals N` (0–6) untuk MEAN/MEDIAN dan semua expert di CLI/HTTP/SSE
 - 🌍 **[Benchmark Tugas World Bank v2](reports/BENCHMARK_WORLDBANK_TASKS_V2.md)** — 110/110 tugas (10 negara × 11 tugas, termasuk DIFF/PERCENT/MODE/RANK)
-- 📦 **[Rilis v0.1.0](releases/v0.1.0/README.md)** — bobot `.rbn`, model card, laporan
+- 📦 **[Rilis v0.2.0](releases/v0.2.0/README.md)** — model 15 expert `.rbn`/`.rbn1`, model card, laporan
+- 📦 **[Rilis v0.1.0](releases/v0.1.0/README.md)** — arsip The Seed (6 expert)
 
 | Benchmark RB1 (smoke) | Hasil |
 |---|---|
@@ -70,6 +71,7 @@ di setiap push dan pull request.
 
 ## Rilis
 
+- [v0.2.0](releases/v0.2.0/README.md) — Fifteen Experts (research artifact): `rb1-v0.2.0-experts15.rbn`, `rb1-v0.2.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.1.0](releases/v0.1.0/README.md) — The Seed (research artifact): `rb1-v0.1.0-base.rbn`, `rb1-v0.1.0-upgraded.rbn`, model card, laporan. Bukan aplikasi desktop.
 
 ## Riset
