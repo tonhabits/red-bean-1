@@ -20,7 +20,7 @@ model card + laporan**. Tidak ada installer desktop; biner dibangun dari source.
 | `SHA256SUMS` | — | Checksum SHA-256 berkas rilis |
 | `README.md` | — | Berkas ini |
 
-Bobot model **identik byte-per-byte** dengan v0.2.0–v0.12.0 (pelatihan deterministik);
+Bobot model **identik byte-per-byte** dengan v0.2.0–v0.13.0 (pelatihan deterministik);
 peningkatan v0.14.0 ada pada engine/antarmuka dan bukti benchmark.
 
 ## Yang baru di v0.14.0
