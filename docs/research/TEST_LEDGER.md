@@ -1339,6 +1339,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Run ulang `tesoci`: `verify.sh` `LULUS T07–T40`, `VERIFIKASI LULUS`; v0.5 1.320/1.320; v0.6
   1.320/1.320; data repo 7/7; World Bank per negara 70/70.
 
+## 79. Rilis v0.15.0 — Experts + Inspect JSON (2026-12-28)
+
+- Versi 0.15.0 di CMakeLists, `src/main.cpp`, `scripts/report.sh`, OpenAPI; artefak
+  `releases/v0.15.0/` (model 471 B / 135 B identik byte dengan v0.14.0, data, model card,
+  laporan, README, SHA256SUMS).
+- Isi: T39 (`GET /v1/experts`), T40 (`inspect`/`rbn --json`).
+- Bukti (Instabox `tesoci`): `verify.sh` → `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
+  `rb1 version` 0.15.0; biner 311.384 B.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

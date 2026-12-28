@@ -1,5 +1,5 @@
 // Red Bean 1 — The Seed
-// Version 0.14.0
+// Version 0.15.0
 // Copyright (c) 2026 Muhammad_Afgan.
 //
 // Experimental sparse expert routing system.
@@ -42,7 +42,7 @@
 #endif
 
 #ifndef RB1_VERSION
-#define RB1_VERSION "0.14.0"
+#define RB1_VERSION "0.15.0"
 #endif
 
 namespace rb1 {
