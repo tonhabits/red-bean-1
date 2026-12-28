@@ -112,3 +112,17 @@ menyatakan tahap clear; RB2 belum disentuh.
   (T32 OK, `reports/EVAL_OPT_IN_V1.md`).
 - Kesenjangan yang masih terbuka: sinonim/kosakata terbuka secara semantik (default tetap tertutup),
   belum ada benchmark AA/Epoch-style.
+
+## Pembaruan 2026-12-28 (menuju v0.14.0)
+
+- Kapasitas: **15 expert** (SUM..RANK), input desimal fixed-point (`--decimals`), opt-in `--fuzzy`
+  (Levenshtein ≥ 0,75) dan `--synonyms` (`data/synonyms.txt`); default tetap kosakata tertutup.
+- Antarmuka: `--json` pada ask/explain/image/eval/inspect/rbn/stream/batch; `stream --sentence`;
+  HTTP `/health`, `/v1/models`, `/v1/chat/completions`, `/v1/completions`, `/v1/explain`,
+  `/v1/version`, `/v1/experts`; OpenAPI 0.14.0.
+- Verifikasi ulang di Instabox `tesoci`: `verify.sh` → `LULUS T07–T40`, `VERIFIKASI LULUS`,
+  ctest 1/1; benchmark v0.5 hold-out 1.320/1.320, templat 11/11; v0.6 parafrase 1.320/1.320 per
+  kategori, kata tak dikenal 11/11 `UNKNOWN`; data repo 7/7; World Bank per negara 70/70.
+- Kesenjangan yang masih terbuka: kosakata instruksi tertutup (generalisasi semantik belum ada),
+  belum ada benchmark AA/Epoch-style atau dataset pihak ketiga non-agregat.
+- Bukan klaim clear tahap; keputusan tetap di owner.

@@ -1332,6 +1332,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T40.sh`, `reports/INSPECT_JSON_V1.md`.
 - Bukti (Instabox `tesoci`): `T40 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 78. Pembaruan kesiapan RB1 untuk v0.14.0 (2026-12-28)
+
+- `reports/RB1_READINESS_V1.md` diperbarui: 15 expert, desimal, fuzzy/synonyms opt-in, seluruh
+  permukaan JSON, HTTP `/v1/version` + `/v1/experts`, OpenAPI 0.14.0.
+- Run ulang `tesoci`: `verify.sh` `LULUS T07–T40`, `VERIFIKASI LULUS`; v0.5 1.320/1.320; v0.6
+  1.320/1.320; data repo 7/7; World Bank per negara 70/70.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
