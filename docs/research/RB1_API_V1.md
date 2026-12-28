@@ -1,6 +1,6 @@
 # Kontrak API RB1 v1 (2026-12-28)
 
-Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#55 (rilis v0.5.0). Semua angka
+Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#58 (rilis v0.6.0). Semua angka
 batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 [`RB1_OPENAPI.yaml`](RB1_OPENAPI.yaml).
 
@@ -40,6 +40,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 | `ask` | `... --decimals N` | hasil diformat dengan N digit desimal (0–6); bisa digabung dengan `--sentence` |
 | `ask` | `... --fuzzy` | koreksi typo token instruksi (opt-in; default tetap kosakata tertutup) |
 | `ask` | `... --synonyms` | petakan sinonim terkurasi `data/synonyms.txt` (opt-in; bisa digabung `--fuzzy`) |
+| `explain` | `<model> <instruksi> [--fuzzy] [--synonyms]` | `TOKEN`, `NORMALIZED`, `FEATURE`, `FEATURES`, `SCORES`, `EXPERT`/`MARGIN`/`KNOWN` |
 | `stream` | `<model> [--decimals N] [--fuzzy] [--synonyms]` (stdin baris `instruksi \| nilai`) | satu baris jawaban per input, `ERROR=` bila gagal |
 | `image` | `<model> <instruksi> <pbm>` | agregat atas nilai piksel PBM |
 | `pack` / `unpack` | `<model.rbn> <keluaran>` | `RB1W2` (pack) atau teks (unpack); tidak menimpa berkas yang ada |
@@ -77,6 +78,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
   luar kosakata (T15).
 - Sinonim terkurasi opt-in (`--synonyms` / field `synonyms`) diuji T27; default tetap menolak
   sinonim di luar kosakata (T15).
+- Perintah diagnostik `explain` diuji T28; tidak mengubah keputusan router.
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).

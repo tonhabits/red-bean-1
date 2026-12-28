@@ -1100,6 +1100,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `--synonyms`; 15/15 ditolak default; 12/12 sinonim berimbuhan dipetakan; 7/7
   negatif/konflik/kata asing ditolak (0 false accept); 15/15 instruksi kanonik tetap benar.
 
+## 54. T28 — perintah explain (2026-12-28)
+
+- Perintah `rb1 explain <model.rbn> <instruksi> [--fuzzy] [--synonyms]` menampilkan
+  `TOKEN`/`NORMALIZED`/`FEATURE`, `FEATURES`, `SCORES` 15 expert, dan `EXPERT`/`MARGIN`/`KNOWN`.
+- Default tetap kosakata tertutup; `--synonyms` dan `--fuzzy` menampilkan fitur hasil pemetaan;
+  negasi/konflik tetap `KNOWN=0`; opsi tidak dikenal ditolak.
+- Berkas baru: `tests/accept/T28.sh`, `reports/EXPLAIN_V1.md`.
+- Hasil (Instabox `tesoci`): T28 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
