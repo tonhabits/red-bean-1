@@ -516,3 +516,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - T46 log request, T48 `--quiet`, T49 `--log-file`, T50 biaya logging (<1%), T51 `--log-format text|json`; artefak di `releases/v0.17.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T51), `sha256sum -c SHA256SUMS` OK, biner 324.960 B.
 
+## 13. Rilis v0.18.0 (2026-12-28)
+
+- T52 rotasi berkas log, T53 endpoint `GET /v1/stats`, T54 benchmark stats (1,02x vs `/v1/version`); artefak di `releases/v0.18.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T54), `sha256sum -c SHA256SUMS` OK, biner 330.712 B.
+
