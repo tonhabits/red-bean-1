@@ -2124,6 +2124,28 @@ public:
         return predict_mode(instruction, false);
     }
 
+    RoutingDecision predict_fuzzy(
+        const std::string& instruction
+    ) const {
+        const auto raw_tokens = features(instruction);
+
+        for (const auto& token : raw_tokens) {
+            if (
+                token == "jangan" ||
+                token == "bukan" ||
+                token == "tidak" ||
+                token == "not"
+            ) {
+                return RoutingDecision{};
+            }
+        }
+
+        return predict_tokens(
+            fuzzy_token_features(instruction),
+            true
+        );
+    }
+
     bool uses_popcount() const {
         return packed_.valid;
     }
@@ -2158,8 +2180,16 @@ private:
             }
         }
 
-        const auto tokens = token_features(instruction);
+        return predict_tokens(
+            token_features(instruction),
+            prefer_popcount
+        );
+    }
 
+    RoutingDecision predict_tokens(
+        const std::set<std::string>& tokens,
+        bool prefer_popcount
+    ) const {
         std::optional<std::size_t> chosen;
 
         for (const auto& token : tokens) {
@@ -3037,6 +3067,125 @@ private:
 
         for (const auto& token : features(instruction)) {
             result.insert(normalize_token(token));
+        }
+
+        return result;
+    }
+
+    static std::size_t edit_distance(
+        const std::string& a,
+        const std::string& b
+    ) {
+        std::vector<std::size_t> previous(b.size() + 1);
+        std::vector<std::size_t> current(b.size() + 1);
+
+        for (std::size_t j = 0; j <= b.size(); ++j) {
+            previous[j] = j;
+        }
+
+        for (std::size_t i = 1; i <= a.size(); ++i) {
+            current[0] = i;
+
+            for (std::size_t j = 1; j <= b.size(); ++j) {
+                const std::size_t cost =
+                    a[i - 1] == b[j - 1] ? 0 : 1;
+
+                current[j] = std::min({
+                    previous[j] + 1,
+                    current[j - 1] + 1,
+                    previous[j - 1] + cost
+                });
+            }
+
+            previous.swap(current);
+        }
+
+        return previous[b.size()];
+    }
+
+    std::string fuzzy_match(
+        const std::string& token
+    ) const {
+        if (token.size() < 3) {
+            return {};
+        }
+
+        std::size_t best_score = 0;
+        std::string best_token;
+        std::size_t ties = 0;
+
+        const auto consider = [&](
+            const std::string& candidate,
+            const std::string& target
+        ) {
+            const std::size_t max_len =
+                std::max(token.size(), candidate.size());
+
+            if (max_len == 0) {
+                return;
+            }
+
+            const std::size_t distance =
+                edit_distance(token, candidate);
+
+            if (distance >= max_len) {
+                return;
+            }
+
+            const std::size_t score =
+                ((max_len - distance) * 10000) / max_len;
+
+            if (score > best_score) {
+                best_score = score;
+                best_token = target;
+                ties = 1;
+            } else if (score == best_score) {
+                if (target != best_token) {
+                    ++ties;
+                }
+            }
+        };
+
+        for (const auto& [candidate, row] : weights_) {
+            (void)row;
+            consider(candidate, candidate);
+        }
+
+        const auto& aliases = alias_table();
+
+        for (const auto& [alias, target] : aliases) {
+            if (weights_.contains(target)) {
+                consider(alias, target);
+            }
+        }
+
+        if (best_score >= 7500 && ties == 1) {
+            return best_token;
+        }
+
+        return {};
+    }
+
+    std::set<std::string> fuzzy_token_features(
+        const std::string& instruction
+    ) const {
+        std::set<std::string> result;
+
+        for (const auto& token : features(instruction)) {
+            const std::string normalized =
+                normalize_token(token);
+
+            if (weights_.contains(normalized)) {
+                result.insert(normalized);
+                continue;
+            }
+
+            const std::string matched =
+                fuzzy_match(normalized);
+
+            if (!matched.empty()) {
+                result.insert(matched);
+            }
         }
 
         return result;
@@ -4030,9 +4179,12 @@ void infer_input(
     const Router& router,
     const std::string& instruction,
     const ParsedInput& input,
-    int decimals = 0
+    int decimals = 0,
+    bool fuzzy = false
 ) {
-    const auto decision = router.predict(instruction);
+    const auto decision = fuzzy
+        ? router.predict_fuzzy(instruction)
+        : router.predict(instruction);
 
     if (!decision.known) {
         std::cout << "UNKNOWN\n";
@@ -4056,11 +4208,12 @@ void infer(
     const Router& router,
     const std::string& instruction,
     const Values& values,
-    int decimals = 0
+    int decimals = 0,
+    bool fuzzy = false
 ) {
     ParsedInput input;
     input.values = values;
-    infer_input(router, instruction, input, decimals);
+    infer_input(router, instruction, input, decimals, fuzzy);
 }
 
 void require(bool condition, const std::string& message) {
@@ -4864,6 +5017,39 @@ bool json_integer_field(
     return true;
 }
 
+bool json_bool_field(
+    const std::string& body,
+    const std::string& key,
+    bool& value
+) {
+    const std::string needle = "\"" + key + "\"";
+    const std::size_t at = body.find(needle);
+
+    if (at == std::string::npos) {
+        return false;
+    }
+
+    std::size_t pos = json_skip_ws(body, at + needle.size());
+
+    if (pos >= body.size() || body[pos] != ':') {
+        return false;
+    }
+
+    pos = json_skip_ws(body, pos + 1);
+
+    if (body.compare(pos, 4, "true") == 0) {
+        value = true;
+        return true;
+    }
+
+    if (body.compare(pos, 5, "false") == 0) {
+        value = false;
+        return true;
+    }
+
+    return false;
+}
+
 bool extract_last_user_content(
     const std::string& body,
     std::string& content
@@ -5131,9 +5317,12 @@ std::string format_sentence_field(
     const Router& router,
     const std::string& instruction,
     const ParsedInput& input,
-    int decimals = 0
+    int decimals = 0,
+    bool fuzzy = false
 ) {
-    const auto decision = router.predict(instruction);
+    const auto decision = fuzzy
+        ? router.predict_fuzzy(instruction)
+        : router.predict(instruction);
 
     if (!decision.known) {
         return "UNKNOWN";
@@ -5154,9 +5343,12 @@ std::string format_answer(
     const Router& router,
     const std::string& instruction,
     const ParsedInput& input,
-    int decimals = 0
+    int decimals = 0,
+    bool fuzzy = false
 ) {
-    const auto decision = router.predict(instruction);
+    const auto decision = fuzzy
+        ? router.predict_fuzzy(instruction)
+        : router.predict(instruction);
 
     if (!decision.known) {
         return "UNKNOWN";
@@ -5180,7 +5372,8 @@ std::string format_answer(
 std::string handle_completion(
     const Router& router,
     const std::string& body,
-    int default_decimals = 0
+    int default_decimals = 0,
+    bool default_fuzzy = false
 ) {
     std::string prompt;
     std::size_t end_pos = 0;
@@ -5211,6 +5404,13 @@ std::string handle_completion(
         decimals = static_cast<int>(parsed_decimals);
     }
 
+    bool fuzzy = default_fuzzy;
+    bool parsed_fuzzy = false;
+
+    if (json_bool_field(body, "fuzzy", parsed_fuzzy)) {
+        fuzzy = parsed_fuzzy;
+    }
+
     std::string instruction;
     ParsedInput input;
 
@@ -5230,14 +5430,16 @@ std::string handle_completion(
         router,
         instruction,
         input,
-        decimals
+        decimals,
+        fuzzy
     );
 
     const std::string sentence = format_sentence_field(
         router,
         instruction,
         input,
-        decimals
+        decimals,
+        fuzzy
     );
 
     std::ostringstream json;
@@ -5264,7 +5466,8 @@ std::string handle_completion(
 std::string handle_chat_completion(
     const Router& router,
     const std::string& body,
-    int default_decimals = 0
+    int default_decimals = 0,
+    bool default_fuzzy = false
 ) {
     std::string content;
 
@@ -5294,6 +5497,13 @@ std::string handle_chat_completion(
         decimals = static_cast<int>(parsed_decimals);
     }
 
+    bool fuzzy = default_fuzzy;
+    bool parsed_fuzzy = false;
+
+    if (json_bool_field(body, "fuzzy", parsed_fuzzy)) {
+        fuzzy = parsed_fuzzy;
+    }
+
     std::string instruction;
     ParsedInput input;
 
@@ -5313,7 +5523,8 @@ std::string handle_chat_completion(
         router,
         instruction,
         input,
-        decimals
+        decimals,
+        fuzzy
     );
 
     if (json_stream_requested(body)) {
@@ -5338,7 +5549,8 @@ std::string handle_chat_completion(
                     router,
                     instruction,
                     input,
-                    decimals
+                    decimals,
+                    fuzzy
                 )
             )
             << "\"}\n\n"
@@ -5364,7 +5576,8 @@ std::string handle_chat_completion(
                 router,
                 instruction,
                 input,
-                decimals
+                decimals,
+                fuzzy
             )
         )
         << "\","
@@ -5380,7 +5593,8 @@ std::string handle_http_request(
     const Router& router,
     int fd,
     const std::string& api_key,
-    int default_decimals = 0
+    int default_decimals = 0,
+    bool default_fuzzy = false
 ) {
     std::string buffer;
     std::array<char, 4096> chunk{};
@@ -5541,11 +5755,21 @@ std::string handle_http_request(
     }
 
     if (method == "POST" && path == "/v1/chat/completions") {
-        return handle_chat_completion(router, body, default_decimals);
+        return handle_chat_completion(
+            router,
+            body,
+            default_decimals,
+            default_fuzzy
+        );
     }
 
     if (method == "POST" && path == "/v1/completions") {
-        return handle_completion(router, body, default_decimals);
+        return handle_completion(
+            router,
+            body,
+            default_decimals,
+            default_fuzzy
+        );
     }
 
     return http_error(404, "Not Found", "Not found");
@@ -5561,7 +5785,8 @@ int serve_http(
     const Router& router,
     int port,
     const std::string& api_key,
-    int default_decimals = 0
+    int default_decimals = 0,
+    bool default_fuzzy = false
 ) {
     const int listener = ::socket(AF_INET, SOCK_STREAM, 0);
 
@@ -5661,7 +5886,8 @@ int serve_http(
                 router,
                 fd,
                 api_key,
-                default_decimals
+                default_decimals,
+                default_fuzzy
             );
         } catch (const std::exception& error) {
             response = http_error(400, "Bad Request", error.what());
@@ -5722,12 +5948,12 @@ void usage() {
         << "<candidate.rbn>\n"
 
         << "  rb1 ask <model.rbn> "
-        << "<instruction> <numbers> [--sentence] [--decimals N]\n"
+        << "<instruction> <numbers> [--sentence] [--decimals N] [--fuzzy]\n"
 
         << "  rb1 image <model.rbn> "
         << "<instruction> <image.pbm>\n"
 
-        << "  rb1 stream <model.rbn> [--decimals N]\n"
+        << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy]\n"
 
         << "  rb1 eval <model.rbn> <dataset.txt>\n"
 
@@ -5743,7 +5969,7 @@ void usage() {
 
         << "  rb1 lut <model.rbn>\n"
 
-        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N]\n"
+        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
@@ -5852,6 +6078,7 @@ int main(int argc, char** argv) {
             const auto router = Router::load(argv[2]);
             const std::string instruction = argv[3];
             bool sentence = false;
+            bool fuzzy = false;
             int decimals = 0;
 
             for (int i = 5; i < argc; ++i) {
@@ -5859,6 +6086,8 @@ int main(int argc, char** argv) {
 
                 if (flag == "--sentence") {
                     sentence = true;
+                } else if (flag == "--fuzzy") {
+                    fuzzy = true;
                 } else if (flag == "--decimals") {
                     if (i + 1 >= argc) {
                         throw std::runtime_error(
@@ -5877,7 +6106,9 @@ int main(int argc, char** argv) {
 
             const ParsedInput input =
                 parse_input_numbers(argv[4], decimals);
-            const auto decision = router.predict(instruction);
+            const auto decision = fuzzy
+                ? router.predict_fuzzy(instruction)
+                : router.predict(instruction);
 
             if (!decision.known) {
                 std::cout << "UNKNOWN\n";
@@ -5925,12 +6156,15 @@ int main(int argc, char** argv) {
         if (command == "stream" && argc >= 3) {
             const auto router = Router::load(argv[2]);
             int decimals = 0;
+            bool fuzzy = false;
 
             for (int i = 3; i < argc; ++i) {
                 const std::string_view flag = argv[i];
 
                 if (flag == "--decimals" && i + 1 < argc) {
                     decimals = parse_decimals_value(argv[++i]);
+                } else if (flag == "--fuzzy") {
+                    fuzzy = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown stream option: " +
@@ -5953,7 +6187,8 @@ int main(int argc, char** argv) {
                         router,
                         prompt.instruction,
                         input,
-                        decimals
+                        decimals,
+                        fuzzy
                     );
                 } catch (const std::exception& error) {
                     std::cout
@@ -6114,6 +6349,7 @@ int main(int argc, char** argv) {
             const auto router = Router::load(argv[2]);
             int port = 8080;
             int default_decimals = 0;
+            bool default_fuzzy = false;
             std::string api_key;
 
             for (int i = 3; i < argc; ++i) {
@@ -6147,6 +6383,8 @@ int main(int argc, char** argv) {
                 ) {
                     default_decimals =
                         parse_decimals_value(argv[++i]);
+                } else if (flag == "--fuzzy") {
+                    default_fuzzy = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown serve option: " + flag
@@ -6158,7 +6396,8 @@ int main(int argc, char** argv) {
                 router,
                 port,
                 api_key,
-                default_decimals
+                default_decimals,
+                default_fuzzy
             );
 #endif
         }

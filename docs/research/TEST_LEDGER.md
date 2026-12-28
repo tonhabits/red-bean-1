@@ -1045,6 +1045,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T25); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.3.0` diterbitkan.
 
+## 48. T26 — pencocokan fuzzy opt-in (2026-12-28)
+
+- Opsi `--fuzzy` pada `ask`/`stream`/`serve` dan field JSON `"fuzzy": true|false`; default tetap
+  kosakata tertutup sehingga T15 tetap lulus.
+- Token tak dikenal dicocokkan ke token bobot/alias dengan kemiripan
+  `1 - jarak_Levenshtein / panjang_maks` (skala 0–10000); dipetakan hanya bila skor `>= 7500`
+  dan tunggal. Negasi, konflik, dan kata asing tetap `UNKNOWN`; sinonim (`tambah`) tetap `UNKNOWN`.
+- Berkas baru: `tests/accept/T26.sh`, `reports/FUZZY_V1.md`.
+- Hasil (Instabox `tesoci`): T26 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

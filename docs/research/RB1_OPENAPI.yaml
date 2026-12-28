@@ -176,6 +176,10 @@ components:
           minimum: 0
           maximum: 6
           description: Opsional; menimpa default `--decimals` server. Nilai 1-6 juga mengaktifkan parsing masukan desimal fixed-point (mis. `1.5 2.5`).
+        fuzzy:
+          type: boolean
+          default: false
+          description: Opsional; menimpa default `--fuzzy` server untuk koreksi typo kata instruksi.
     CompletionRequest:
       type: object
       required: [prompt]
@@ -190,6 +194,9 @@ components:
           type: integer
           minimum: 0
           maximum: 6
+        fuzzy:
+          type: boolean
+          default: false
     ChatCompletionResponse:
       type: object
       properties:
