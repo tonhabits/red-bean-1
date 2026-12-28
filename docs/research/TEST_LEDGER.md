@@ -1575,6 +1575,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - `docs/research/CLAIM_STATUS.md`: baris ukuran biner ditambah 339.320 B (v0.19.0).
 - Tidak ada perubahan kode; angka diambil dari `bash scripts/report.sh` run ini.
 
+## 110. T61 — Endpoint `GET /v1/lut` pada `serve` (2026-12-28)
+
+- `GET /v1/lut` mengembalikan objek yang sama dengan `rb1 lut --json` lewat helper `lut_summary_json`;
+  mengikuti aturan `--api-key`.
+- Berkas baru: `tests/accept/T61.sh`, `reports/LUT_HTTP_V1.md`.
+- Bukti (Instabox `tesoci`): `T61 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
