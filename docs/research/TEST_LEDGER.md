@@ -1093,6 +1093,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T27); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.5.0` diterbitkan.
 
+## 53. Benchmark sinonim v1 (2026-12-28)
+
+- Skrip: `scripts/benchmark_synonyms.sh`; laporan: `reports/BENCHMARK_SYNONYMS_V1.md`.
+- Hasil (Instabox `tesoci`, model 15 expert deterministik): 15/15 sinonim dipetakan dengan
+  `--synonyms`; 15/15 ditolak default; 12/12 sinonim berimbuhan dipetakan; 7/7
+  negatif/konflik/kata asing ditolak (0 false accept); 15/15 instruksi kanonik tetap benar.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

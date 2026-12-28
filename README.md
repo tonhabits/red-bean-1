@@ -25,6 +25,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🔤 **[Pencocokan Fuzzy Opt-in v1](reports/FUZZY_V1.md)** — `--fuzzy` / field JSON `fuzzy` untuk koreksi typo kata instruksi tanpa mengubah default tertutup
 - 🧪 **[Benchmark Fuzzy Opt-in v1](reports/BENCHMARK_FUZZY_V1.md)** — 15/15 typo dikoreksi, 15/15 ditolak default, 10/10 negatif ditolak, 15/15 kanonik tetap benar
 - 📖 **[Sinonim Terkurasi Opt-in v1](reports/SYNONYMS_V1.md)** — `--synonyms` / field JSON `synonyms` untuk sinonim eksplisit tanpa mengubah default tertutup
+- 🧪 **[Benchmark Sinonim Opt-in v1](reports/BENCHMARK_SYNONYMS_V1.md)** — 15/15 sinonim dipetakan, 15/15 ditolak default, 12/12 imbuhan, 7/7 negatif ditolak, 15/15 kanonik tetap benar
 - 🌍 **[Benchmark Tugas World Bank v2](reports/BENCHMARK_WORLDBANK_TASKS_V2.md)** — 110/110 tugas (10 negara × 11 tugas, termasuk DIFF/PERCENT/MODE/RANK)
 - ⏱️ **[Benchmark Serve v2](reports/SERVE_BENCH_V2.md)** — latensi/throughput `rb1 serve` dengan model 15 expert v0.2.0
 - 💵 **[Benchmark PDB per Kapita World Bank](reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md)** — 110/110 tugas (10 negara × 11 tugas, indikator `NY.GDP.PCAP.CD`)
@@ -50,6 +51,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Fuzzy opt-in | `--fuzzy` / `"fuzzy": true` mengoreksi typo (Levenshtein ≥ 0,75, tunggal); default tetap tertutup (T26) |
 | Benchmark fuzzy v1 | 15/15 typo dikoreksi; 15/15 ditolak default; 10/10 negatif/konflik/sinonim/asing ditolak; 15/15 kanonik tetap benar |
 | Sinonim opt-in | `--synonyms` / `"synonyms": true` memetakan 15 sinonim terkurasi + imbuhan; default tetap tertutup (T27) |
+| Benchmark sinonim v1 | 15/15 sinonim dipetakan; 15/15 ditolak default; 12/12 imbuhan; 7/7 negatif ditolak; 15/15 kanonik tetap benar |
 | Benchmark World Bank v2 | 110/110 tugas (10 negara × 11 tugas: 7 agregat + DIFF/PERCENT/MODE/RANK) |
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
