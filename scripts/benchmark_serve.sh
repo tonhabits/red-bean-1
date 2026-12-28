@@ -20,7 +20,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-"$RB1" serve "$MODEL" --port 0 >"$WORK/server.log" 2>&1 &
+# Batas request per koneksi dibuat tinggi agar mode keep-alive tidak diputus di tengah run (T44).
+"$RB1" serve "$MODEL" --port 0 --max-requests 1000000 >"$WORK/server.log" 2>&1 &
 SERVER_PID=$!
 
 PORT=""

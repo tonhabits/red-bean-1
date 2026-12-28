@@ -1419,6 +1419,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T46.sh`, `reports/SERVE_REQUEST_LOG_V1.md`.
 - Bukti (Instabox `tesoci`): `T46 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 90. T47 — Benchmark observability serve (2026-12-28)
+
+- `scripts/benchmark_keepalive.sh` kini menjalankan server dengan `--max-requests 1000000` (batas default 100 memutus run keep-alive);
+  `scripts/benchmark_serve.sh` juga memakai batas tinggi agar tidak diputus T44.
+- Hasil (biner T46 320.728 B, `GET /v1/version`, 2.000 request, best of 3): keep-alive 60.673,11 req/s
+  (0,0165 ms/request) vs koneksi baru 21.742,22 req/s (0,0460 ms/request) — 2,79x.
+- Baseline T43 (sebelum observability): 104.926,92 vs 40.362,36 req/s (2,60x). Biaya log stderr + header
+  sekitar 42% throughput keep-alive; rasio keep-alive naik.
+- Laporan: `reports/OBSERVABILITY_BENCH_V1.md`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
