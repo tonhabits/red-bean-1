@@ -2436,8 +2436,10 @@ public:
         return true;
     }
 
-    void train(
-        const std::vector<Example>& examples
+    std::size_t train(
+        const std::vector<Example>& examples,
+        bool announce = true,
+        std::map<std::string, std::string>* discovered_out = nullptr
     ) {
         std::map<
             std::string,
@@ -2458,12 +2460,19 @@ public:
 
             targets[instruction] = target;
 
-            std::cout
-                << "DISCOVERED "
-                << instruction
-                << " -> "
-                << EXPERT_NAMES[target]
-                << '\n';
+            if (discovered_out != nullptr) {
+                (*discovered_out)[instruction] =
+                    std::string(EXPERT_NAMES[target]);
+            }
+
+            if (announce) {
+                std::cout
+                    << "DISCOVERED "
+                    << instruction
+                    << " -> "
+                    << EXPERT_NAMES[target]
+                    << '\n';
+            }
         }
 
         constexpr std::size_t MAX_EPOCHS = 128;
@@ -2502,13 +2511,15 @@ public:
                     }
                 }
 
-                std::cout
-                    << "TRAINING_CONVERGED "
-                    << epoch + 1
-                    << " epochs\n";
+                if (announce) {
+                    std::cout
+                        << "TRAINING_CONVERGED "
+                        << epoch + 1
+                        << " epochs\n";
+                }
 
                 rebuild_packed();
-                return;
+                return epoch + 1;
             }
         }
 
@@ -4450,7 +4461,7 @@ void print_evaluation(const Evaluation& evaluation) {
     }
 }
 
-void print_evaluation_json(
+std::string evaluation_json(
     const Evaluation& evaluation,
     bool fuzzy,
     bool synonyms
@@ -4469,7 +4480,8 @@ void print_evaluation_json(
                 static_cast<double>(evaluation.total)
             : 0.0;
 
-    std::cout
+    std::ostringstream json;
+    json
         << "{\"total\":" << evaluation.total
         << ",\"correct\":" << evaluation.correct
         << ",\"incorrect\":" << evaluation.incorrect
@@ -4478,7 +4490,16 @@ void print_evaluation_json(
         << ",\"coverage\":" << coverage
         << ",\"fuzzy\":" << (fuzzy ? "true" : "false")
         << ",\"synonyms\":" << (synonyms ? "true" : "false")
-        << "}\n";
+        << '}';
+    return json.str();
+}
+
+void print_evaluation_json(
+    const Evaluation& evaluation,
+    bool fuzzy,
+    bool synonyms
+) {
+    std::cout << evaluation_json(evaluation, fuzzy, synonyms) << '\n';
 }
 
 void validate_holdout(
@@ -6846,11 +6867,11 @@ void usage() {
         << "  rb1 selftest\n"
 
         << "  rb1 train <train.txt> "
-        << "<validation.txt> <candidate.rbn>\n"
+        << "<validation.txt> <candidate.rbn> [--json]\n"
 
         << "  rb1 upgrade <base.rbn> "
         << "<train.txt> <validation.txt> "
-        << "<candidate.rbn>\n"
+        << "<candidate.rbn> [--json]\n"
 
         << "  rb1 ask <model.rbn> "
         << "<instruction> <numbers> [--sentence] [--decimals N] [--fuzzy] [--synonyms] [--json]\n"
@@ -6939,13 +6960,28 @@ int main(int argc, char** argv) {
         }
 
         if (
-            (command == "train" && argc == 5) ||
-            (command == "upgrade" && argc == 6)
+            (command == "train" &&
+                (argc == 5 || argc == 6)) ||
+            (command == "upgrade" &&
+                (argc == 6 || argc == 7))
         ) {
             const bool upgrading =
                 command == "upgrade";
 
             const int offset = upgrading ? 1 : 0;
+            const int plain_argc = upgrading ? 6 : 5;
+            bool train_json = false;
+
+            if (argc == plain_argc + 1) {
+                if (std::string_view(argv[argc - 1]) == "--json") {
+                    train_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown " + command + " option: " +
+                        std::string(argv[argc - 1])
+                    );
+                }
+            }
 
             const auto training =
                 load_examples(argv[2 + offset]);
@@ -6959,22 +6995,34 @@ int main(int argc, char** argv) {
                 ? Router::load(argv[2])
                 : Router{};
 
-            if (upgrading) {
-                std::cout << "BASELINE_EVALUATION\n";
+            Evaluation baseline;
 
-                print_evaluation(
-                    evaluate(candidate, validation)
-                );
+            if (upgrading) {
+                baseline = evaluate(candidate, validation);
+
+                if (!train_json) {
+                    std::cout << "BASELINE_EVALUATION\n";
+
+                    print_evaluation(baseline);
+                }
             }
 
-            candidate.train(training);
+            std::map<std::string, std::string> discovered;
+            const std::size_t epochs =
+                candidate.train(
+                    training,
+                    !train_json,
+                    train_json ? &discovered : nullptr
+                );
 
             const auto evaluation =
                 evaluate(candidate, validation);
 
-            std::cout << "CANDIDATE_EVALUATION\n";
+            if (!train_json) {
+                std::cout << "CANDIDATE_EVALUATION\n";
 
-            print_evaluation(evaluation);
+                print_evaluation(evaluation);
+            }
 
             if (evaluation.correct != evaluation.total) {
                 std::cerr
@@ -6996,12 +7044,58 @@ int main(int argc, char** argv) {
                 );
             }
 
-            std::cout
-                << "CANDIDATE_SAVED=" << output << '\n'
-                << "FEATURES="
-                << candidate.feature_count() << '\n'
-                << "NONZERO_WEIGHTS="
-                << candidate.nonzero_weights() << '\n';
+            if (train_json) {
+                std::cout
+                    << "{\"upgrading\":"
+                    << (upgrading ? "true" : "false")
+                    << ",\"epochs\":" << epochs
+                    << ",\"discovered\":{";
+
+                bool first = true;
+
+                for (const auto& [instruction, expert] : discovered) {
+                    if (!first) {
+                        std::cout << ',';
+                    }
+
+                    first = false;
+                    std::cout
+                        << '"' << json_escape(instruction) << "\":\""
+                        << json_escape(expert) << '"';
+                }
+
+                std::cout
+                    << "},\"evaluation\":"
+                    << evaluation_json(
+                        evaluation,
+                        false,
+                        false
+                    );
+
+                if (upgrading) {
+                    std::cout
+                        << ",\"baseline\":"
+                        << evaluation_json(
+                            baseline,
+                            false,
+                            false
+                        );
+                }
+
+                std::cout
+                    << ",\"output\":\"" << json_escape(output) << '"'
+                    << ",\"features\":" << candidate.feature_count()
+                    << ",\"nonzero_weights\":"
+                    << candidate.nonzero_weights()
+                    << '}' << '\n';
+            } else {
+                std::cout
+                    << "CANDIDATE_SAVED=" << output << '\n'
+                    << "FEATURES="
+                    << candidate.feature_count() << '\n'
+                    << "NONZERO_WEIGHTS="
+                    << candidate.nonzero_weights() << '\n';
+            }
 
             return 0;
         }

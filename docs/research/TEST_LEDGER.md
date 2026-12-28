@@ -1596,6 +1596,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T62.sh`, `reports/STATS_RESET_V1.md`.
 - Bukti (Instabox `tesoci`): `T62 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 113. T63 — Keluaran JSON `rb1 train` / `rb1 upgrade` (2026-12-28)
+
+- `train --json` → `upgrading`, `epochs`, `discovered`, `evaluation`, `output`, `features`, `nonzero_weights`;
+  `upgrade --json` menambah `baseline`. Opsi lain ditolak.
+- `Router::train` kini mengembalikan jumlah epoch dan mengisi `discovered_out`; `evaluation_json`
+  dipakai bersama `print_evaluation_json`.
+- Berkas baru: `tests/accept/T63.sh`, `reports/TRAIN_JSON_V1.md`.
+- Bukti (Instabox `tesoci`): `T63 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
