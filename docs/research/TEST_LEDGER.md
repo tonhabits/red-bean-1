@@ -1429,6 +1429,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   sekitar 42% throughput keep-alive; rasio keep-alive naik.
 - Laporan: `reports/OBSERVABILITY_BENCH_V1.md`.
 
+## 91. T48 — Opsi `--quiet` pada `serve` (2026-12-28)
+
+- `serve --quiet` mematikan baris log `REQUEST ...`; default tetap aktif.
+- Berkas baru: `tests/accept/T48.sh`, `reports/SERVE_QUIET_V1.md`.
+- Bukti (Instabox `tesoci`): `T48 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

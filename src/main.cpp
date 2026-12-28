@@ -6381,7 +6381,8 @@ int serve_http(
     bool default_fuzzy = false,
     bool default_synonyms = false,
     int idle_timeout_seconds = SERVE_DEFAULT_IDLE_TIMEOUT_SECONDS,
-    int max_requests_per_connection = SERVE_DEFAULT_MAX_REQUESTS
+    int max_requests_per_connection = SERVE_DEFAULT_MAX_REQUESTS,
+    bool quiet = false
 ) {
     const int listener = ::socket(AF_INET, SOCK_STREAM, 0);
 
@@ -6544,6 +6545,12 @@ int serve_http(
                     std::chrono::steady_clock::now() - request_started
                 ).count() / 1000.0;
 
+            if (quiet) {
+                connection_open = http_keep_alive_requested;
+                reused_connection = true;
+                continue;
+            }
+
             std::ostringstream line;
             line
                 << "REQUEST id="
@@ -6626,7 +6633,7 @@ void usage() {
 
         << "  rb1 lut <model.rbn>\n"
 
-        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N]\n"
+        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
@@ -7313,6 +7320,7 @@ int main(int argc, char** argv) {
                 SERVE_DEFAULT_IDLE_TIMEOUT_SECONDS;
             int max_requests_per_connection =
                 SERVE_DEFAULT_MAX_REQUESTS;
+            bool quiet = false;
 
             for (int i = 3; i < argc; ++i) {
                 const std::string flag = argv[i];
@@ -7362,6 +7370,8 @@ int main(int argc, char** argv) {
 
                     idle_timeout_seconds =
                         static_cast<int>(parsed);
+                } else if (flag == "--quiet") {
+                    quiet = true;
                 } else if (
                     flag == "--max-requests" && i + 1 < argc
                 ) {
@@ -7390,7 +7400,8 @@ int main(int argc, char** argv) {
                 default_fuzzy,
                 default_synonyms,
                 idle_timeout_seconds,
-                max_requests_per_connection
+                max_requests_per_connection,
+                quiet
             );
 #endif
         }
