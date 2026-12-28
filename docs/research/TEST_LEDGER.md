@@ -1348,6 +1348,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti (Instabox `tesoci`): `verify.sh` → `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
   `rb1 version` 0.15.0; biner 311.384 B.
 
+## 80. OPE-2 — serialisasi verify.sh dengan flock (2026-12-28)
+
+- Temuan: verify manual dan autoloop Instabox sama-sama `rm -rf build` sehingga run 03:05 gagal
+  (`opening dependency file ... main.cpp.o.d`).
+- Perbaikan: `scripts/verify.sh` mengambil lock `flock` pada `/tmp/rb1-verify.lock` (keluar dengan
+  aman bila `flock` tidak tersedia).
+- Bukti (Instabox `tesoci`): verify dengan lock → `VERIFIKASI LULUS`; 1/1 ctest.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
