@@ -6356,7 +6356,7 @@ void usage() {
         << "<instruction> [--fuzzy] [--synonyms] [--json]\n"
 
         << "  rb1 image <model.rbn> "
-        << "<instruction> <image.pbm> [--fuzzy] [--synonyms]\n"
+        << "<instruction> <image.pbm> [--fuzzy] [--synonyms] [--json]\n"
 
         << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy] [--synonyms]\n"
 
@@ -6654,6 +6654,7 @@ int main(int argc, char** argv) {
             const auto router = Router::load(argv[2]);
             bool fuzzy = false;
             bool synonyms = false;
+            bool json = false;
 
             for (int i = 5; i < argc; ++i) {
                 const std::string_view flag = argv[i];
@@ -6662,6 +6663,8 @@ int main(int argc, char** argv) {
                     fuzzy = true;
                 } else if (flag == "--synonyms") {
                     synonyms = true;
+                } else if (flag == "--json") {
+                    json = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown image option: " +
@@ -6670,14 +6673,29 @@ int main(int argc, char** argv) {
                 }
             }
 
-            infer(
-                router,
-                argv[3],
-                load_pbm(argv[4]),
-                0,
-                fuzzy,
-                synonyms
-            );
+            if (json) {
+                ParsedInput input;
+                input.values = load_pbm(argv[4]);
+                std::cout
+                    << answer_json(
+                        router,
+                        argv[3],
+                        input,
+                        0,
+                        fuzzy,
+                        synonyms
+                    )
+                    << '\n';
+            } else {
+                infer(
+                    router,
+                    argv[3],
+                    load_pbm(argv[4]),
+                    0,
+                    fuzzy,
+                    synonyms
+                );
+            }
 
             return 0;
         }
