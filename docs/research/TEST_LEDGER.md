@@ -1492,6 +1492,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T53.sh`, `reports/SERVE_STATS_V1.md`.
 - Bukti (Instabox `tesoci`): `T53 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 99. T54 — Benchmark endpoint `GET /v1/stats` (2026-12-28)
+
+- `scripts/benchmark_stats.sh`: `/v1/stats` vs `/v1/version` pada biner dan run yang sama,
+  satu koneksi keep-alive, 2.000 request, best of 3.
+- Hasil: `/v1/version` 59.105,56 req/s (0,0169 ms/request); `/v1/stats` 60.415,02 req/s
+  (0,0166 ms/request); rasio 1,02x — tidak ada biaya terukur yang berarti.
+- Laporan: `reports/SERVE_STATS_BENCH_V1.md`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

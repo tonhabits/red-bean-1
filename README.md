@@ -91,6 +91,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Opsi `--log-file` | `serve --log-file PATH` menulis baris `REQUEST …` ke berkas (append); `--quiet` tetap mematikan log; path tak terbuka ditolak (T49) |
 | Biaya logging | `--quiet` 67.372,48 req/s vs `--log-file` 66.767,98 (-0,9%) vs stderr default 67.004,73 (-0,5%), 2.000 request best of 3 (T50) |
 | Format log | `serve --log-format text|json` — `json` menulis `{"id","method","path","status","duration_ms"}` per baris; nilai lain ditolak (T51) |
+| Benchmark stats | `/v1/stats` 60.415,02 req/s vs `/v1/version` 59.105,56 req/s (1,02x), 2.000 request best of 3 pada biner yang sama (T54) |
 | Endpoint stats | `GET /v1/stats` mengembalikan `uptime_seconds`, `requests_total`, `requests_by_status`, `bytes_sent_total`, `keep_alive_connections` (T53) |
 | Rotasi log | `serve --log-max-bytes N` (default 0 = mati) memutar berkas log ke `PATH.1..PATH.N`; `--log-keep N` (default 3) mengatur jumlah arsip (T52) |
 | Benchmark observability | keep-alive 60.673,11 req/s vs koneksi baru 21.742,22 req/s (2,79x) dengan log request aktif, 2.000 request best of 3; baseline pra-observability 104.926,92 vs 40.362,36 (T47) |
