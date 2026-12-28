@@ -328,3 +328,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `--fuzzy`, 15/15 ditolak default, 10/10 negatif/konflik/sinonim/asing ditolak (0 false accept),
   15/15 instruksi kanonik tetap benar tanpa `--fuzzy`.
 - Batasan: satu varian typo per expert; smoke benchmark, bukan klaim generalisasi typo.
+
+## 22. Sinonim terkurasi opt-in (2026-12-28)
+
+- `--synonyms` / field JSON `synonyms` memetakan sinonim eksplisit dari `data/synonyms.txt` ke
+  instruksi kanonik (15 sinonim inti + imbuhan), bisa digabung `--fuzzy`; default tetap kosakata
+  tertutup (T15 lulus).
+- Bukti: `tests/accept/T27.sh`, `reports/SYNONYMS_V1.md`, ledger §51; `VERIFIKASI LULUS`.
+- Batasan: bukan generalisasi semantik statistik; sinonim harus ditambahkan eksplisit.

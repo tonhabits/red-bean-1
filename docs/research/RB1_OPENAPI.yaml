@@ -3,7 +3,7 @@ info:
   title: Red Bean 1 (RB1) HTTP API
   version: 0.4.0
   description: |
-    Server HTTP OpenAI-compatible minimal dari `rb1 serve <model.rbn> [--port N] [--api-key K] [--decimals N]`.
+    Server HTTP OpenAI-compatible minimal dari `rb1 serve <model.rbn> [--port N] [--api-key K] [--decimals N] [--fuzzy] [--synonyms]`.
     Server bind ke 127.0.0.1 secara default, single-threaded, batas body 1 MiB.
     Prompt berbentuk `"<instruksi> | <angka...>"`; hasil berupa `EXPERT=... RESULT=... ROUTER_MARGIN=...`
     atau `UNKNOWN`, ditambah field `sentence` berisi kalimat templat C03.
@@ -180,6 +180,10 @@ components:
           type: boolean
           default: false
           description: Opsional; menimpa default `--fuzzy` server untuk koreksi typo kata instruksi.
+        synonyms:
+          type: boolean
+          default: false
+          description: Opsional; menimpa default `--synonyms` server untuk sinonim terkurasi.
     CompletionRequest:
       type: object
       required: [prompt]
@@ -195,6 +199,9 @@ components:
           minimum: 0
           maximum: 6
         fuzzy:
+          type: boolean
+          default: false
+        synonyms:
           type: boolean
           default: false
     ChatCompletionResponse:

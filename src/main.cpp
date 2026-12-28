@@ -557,48 +557,58 @@ std::set<std::string> features(
     return result;
 }
 
+std::map<std::string, std::string> load_token_table(
+    const char* path
+) {
+    std::map<std::string, std::string> table;
+    std::ifstream input(path);
+
+    if (!input) {
+        return table;
+    }
+
+    std::string line;
+
+    while (std::getline(input, line)) {
+        const auto hash = line.find('#');
+
+        if (hash != std::string::npos) {
+            line = line.substr(0, hash);
+        }
+
+        const auto equals = line.find('=');
+
+        if (equals == std::string::npos) {
+            continue;
+        }
+
+        std::string key = trim(line.substr(0, equals));
+        std::string value = trim(line.substr(equals + 1));
+
+        const auto lower = [](unsigned char c) {
+            return static_cast<char>(std::tolower(c));
+        };
+
+        std::transform(key.begin(), key.end(), key.begin(), lower);
+        std::transform(value.begin(), value.end(), value.begin(), lower);
+
+        if (!key.empty() && !value.empty()) {
+            table[key] = value;
+        }
+    }
+
+    return table;
+}
+
 const std::map<std::string, std::string>& alias_table() {
-    static const std::map<std::string, std::string> table = []() {
-        std::map<std::string, std::string> aliases;
-        std::ifstream input("data/aliases.txt");
+    static const std::map<std::string, std::string> table =
+        load_token_table("data/aliases.txt");
+    return table;
+}
 
-        if (!input) {
-            return aliases;
-        }
-
-        std::string line;
-
-        while (std::getline(input, line)) {
-            const auto hash = line.find('#');
-
-            if (hash != std::string::npos) {
-                line = line.substr(0, hash);
-            }
-
-            const auto equals = line.find('=');
-
-            if (equals == std::string::npos) {
-                continue;
-            }
-
-            std::string key = trim(line.substr(0, equals));
-            std::string value = trim(line.substr(equals + 1));
-
-            const auto lower = [](unsigned char c) {
-                return static_cast<char>(std::tolower(c));
-            };
-
-            std::transform(key.begin(), key.end(), key.begin(), lower);
-            std::transform(value.begin(), value.end(), value.begin(), lower);
-
-            if (!key.empty() && !value.empty()) {
-                aliases[key] = value;
-            }
-        }
-
-        return aliases;
-    }();
-
+const std::map<std::string, std::string>& synonym_table() {
+    static const std::map<std::string, std::string> table =
+        load_token_table("data/synonyms.txt");
     return table;
 }
 
@@ -2124,9 +2134,15 @@ public:
         return predict_mode(instruction, false);
     }
 
-    RoutingDecision predict_fuzzy(
-        const std::string& instruction
+    RoutingDecision predict_opt_in(
+        const std::string& instruction,
+        bool fuzzy,
+        bool synonyms
     ) const {
+        if (!fuzzy && !synonyms) {
+            return predict(instruction);
+        }
+
         const auto raw_tokens = features(instruction);
 
         for (const auto& token : raw_tokens) {
@@ -2141,9 +2157,15 @@ public:
         }
 
         return predict_tokens(
-            fuzzy_token_features(instruction),
+            opt_in_token_features(instruction, fuzzy, synonyms),
             true
         );
+    }
+
+    RoutingDecision predict_fuzzy(
+        const std::string& instruction
+    ) const {
+        return predict_opt_in(instruction, true, false);
     }
 
     bool uses_popcount() const {
@@ -3166,8 +3188,86 @@ private:
         return {};
     }
 
-    std::set<std::string> fuzzy_token_features(
-        const std::string& instruction
+    std::string synonym_match(
+        const std::string& token
+    ) const {
+        const auto& synonyms = synonym_table();
+        const auto direct = synonyms.find(token);
+
+        if (
+            direct != synonyms.end() &&
+            weights_.contains(direct->second)
+        ) {
+            return direct->second;
+        }
+
+        static constexpr std::array<std::string_view, 7>
+            PREFIXES = {
+                "me", "men", "meng", "mem", "di", "ber", "pe"
+            };
+
+        static constexpr std::array<std::string_view, 6>
+            SUFFIXES = {
+                "kanlah", "kan", "lah", "nya", "i", "an"
+            };
+
+        std::vector<std::string> bases{token};
+
+        for (std::string_view prefix : PREFIXES) {
+            if (
+                token.size() > prefix.size() + 2 &&
+                token.starts_with(prefix)
+            ) {
+                bases.push_back(token.substr(prefix.size()));
+            }
+        }
+
+        std::set<std::string> candidates;
+
+        for (const auto& base : bases) {
+            const auto base_synonym = synonyms.find(base);
+
+            if (
+                base_synonym != synonyms.end() &&
+                weights_.contains(base_synonym->second)
+            ) {
+                candidates.insert(base_synonym->second);
+            }
+
+            for (std::string_view suffix : SUFFIXES) {
+                if (
+                    base.size() <= suffix.size() + 2 ||
+                    !base.ends_with(suffix)
+                ) {
+                    continue;
+                }
+
+                const std::string stem = base.substr(
+                    0,
+                    base.size() - suffix.size()
+                );
+                const auto stem_synonym = synonyms.find(stem);
+
+                if (
+                    stem_synonym != synonyms.end() &&
+                    weights_.contains(stem_synonym->second)
+                ) {
+                    candidates.insert(stem_synonym->second);
+                }
+            }
+        }
+
+        if (candidates.size() == 1) {
+            return *candidates.begin();
+        }
+
+        return {};
+    }
+
+    std::set<std::string> opt_in_token_features(
+        const std::string& instruction,
+        bool fuzzy,
+        bool synonyms
     ) const {
         std::set<std::string> result;
 
@@ -3180,11 +3280,23 @@ private:
                 continue;
             }
 
-            const std::string matched =
-                fuzzy_match(normalized);
+            if (synonyms) {
+                const std::string matched =
+                    synonym_match(normalized);
 
-            if (!matched.empty()) {
-                result.insert(matched);
+                if (!matched.empty()) {
+                    result.insert(matched);
+                    continue;
+                }
+            }
+
+            if (fuzzy) {
+                const std::string matched =
+                    fuzzy_match(normalized);
+
+                if (!matched.empty()) {
+                    result.insert(matched);
+                }
             }
         }
 
@@ -4180,11 +4292,11 @@ void infer_input(
     const std::string& instruction,
     const ParsedInput& input,
     int decimals = 0,
-    bool fuzzy = false
+    bool fuzzy = false,
+    bool synonyms = false
 ) {
-    const auto decision = fuzzy
-        ? router.predict_fuzzy(instruction)
-        : router.predict(instruction);
+    const auto decision =
+        router.predict_opt_in(instruction, fuzzy, synonyms);
 
     if (!decision.known) {
         std::cout << "UNKNOWN\n";
@@ -4209,11 +4321,12 @@ void infer(
     const std::string& instruction,
     const Values& values,
     int decimals = 0,
-    bool fuzzy = false
+    bool fuzzy = false,
+    bool synonyms = false
 ) {
     ParsedInput input;
     input.values = values;
-    infer_input(router, instruction, input, decimals, fuzzy);
+    infer_input(router, instruction, input, decimals, fuzzy, synonyms);
 }
 
 void require(bool condition, const std::string& message) {
@@ -5318,11 +5431,11 @@ std::string format_sentence_field(
     const std::string& instruction,
     const ParsedInput& input,
     int decimals = 0,
-    bool fuzzy = false
+    bool fuzzy = false,
+    bool synonyms = false
 ) {
-    const auto decision = fuzzy
-        ? router.predict_fuzzy(instruction)
-        : router.predict(instruction);
+    const auto decision =
+        router.predict_opt_in(instruction, fuzzy, synonyms);
 
     if (!decision.known) {
         return "UNKNOWN";
@@ -5344,11 +5457,11 @@ std::string format_answer(
     const std::string& instruction,
     const ParsedInput& input,
     int decimals = 0,
-    bool fuzzy = false
+    bool fuzzy = false,
+    bool synonyms = false
 ) {
-    const auto decision = fuzzy
-        ? router.predict_fuzzy(instruction)
-        : router.predict(instruction);
+    const auto decision =
+        router.predict_opt_in(instruction, fuzzy, synonyms);
 
     if (!decision.known) {
         return "UNKNOWN";
@@ -5373,7 +5486,8 @@ std::string handle_completion(
     const Router& router,
     const std::string& body,
     int default_decimals = 0,
-    bool default_fuzzy = false
+    bool default_fuzzy = false,
+    bool default_synonyms = false
 ) {
     std::string prompt;
     std::size_t end_pos = 0;
@@ -5411,6 +5525,13 @@ std::string handle_completion(
         fuzzy = parsed_fuzzy;
     }
 
+    bool synonyms = default_synonyms;
+    bool parsed_synonyms = false;
+
+    if (json_bool_field(body, "synonyms", parsed_synonyms)) {
+        synonyms = parsed_synonyms;
+    }
+
     std::string instruction;
     ParsedInput input;
 
@@ -5431,7 +5552,8 @@ std::string handle_completion(
         instruction,
         input,
         decimals,
-        fuzzy
+        fuzzy,
+        synonyms
     );
 
     const std::string sentence = format_sentence_field(
@@ -5439,7 +5561,8 @@ std::string handle_completion(
         instruction,
         input,
         decimals,
-        fuzzy
+        fuzzy,
+        synonyms
     );
 
     std::ostringstream json;
@@ -5467,7 +5590,8 @@ std::string handle_chat_completion(
     const Router& router,
     const std::string& body,
     int default_decimals = 0,
-    bool default_fuzzy = false
+    bool default_fuzzy = false,
+    bool default_synonyms = false
 ) {
     std::string content;
 
@@ -5504,6 +5628,13 @@ std::string handle_chat_completion(
         fuzzy = parsed_fuzzy;
     }
 
+    bool synonyms = default_synonyms;
+    bool parsed_synonyms = false;
+
+    if (json_bool_field(body, "synonyms", parsed_synonyms)) {
+        synonyms = parsed_synonyms;
+    }
+
     std::string instruction;
     ParsedInput input;
 
@@ -5524,7 +5655,8 @@ std::string handle_chat_completion(
         instruction,
         input,
         decimals,
-        fuzzy
+        fuzzy,
+        synonyms
     );
 
     if (json_stream_requested(body)) {
@@ -5550,7 +5682,8 @@ std::string handle_chat_completion(
                     instruction,
                     input,
                     decimals,
-                    fuzzy
+                    fuzzy,
+                    synonyms
                 )
             )
             << "\"}\n\n"
@@ -5577,7 +5710,8 @@ std::string handle_chat_completion(
                 instruction,
                 input,
                 decimals,
-                fuzzy
+                fuzzy,
+                synonyms
             )
         )
         << "\","
@@ -5594,7 +5728,8 @@ std::string handle_http_request(
     int fd,
     const std::string& api_key,
     int default_decimals = 0,
-    bool default_fuzzy = false
+    bool default_fuzzy = false,
+    bool default_synonyms = false
 ) {
     std::string buffer;
     std::array<char, 4096> chunk{};
@@ -5759,7 +5894,8 @@ std::string handle_http_request(
             router,
             body,
             default_decimals,
-            default_fuzzy
+            default_fuzzy,
+            default_synonyms
         );
     }
 
@@ -5768,7 +5904,8 @@ std::string handle_http_request(
             router,
             body,
             default_decimals,
-            default_fuzzy
+            default_fuzzy,
+            default_synonyms
         );
     }
 
@@ -5786,7 +5923,8 @@ int serve_http(
     int port,
     const std::string& api_key,
     int default_decimals = 0,
-    bool default_fuzzy = false
+    bool default_fuzzy = false,
+    bool default_synonyms = false
 ) {
     const int listener = ::socket(AF_INET, SOCK_STREAM, 0);
 
@@ -5887,7 +6025,8 @@ int serve_http(
                 fd,
                 api_key,
                 default_decimals,
-                default_fuzzy
+                default_fuzzy,
+                default_synonyms
             );
         } catch (const std::exception& error) {
             response = http_error(400, "Bad Request", error.what());
@@ -5948,12 +6087,12 @@ void usage() {
         << "<candidate.rbn>\n"
 
         << "  rb1 ask <model.rbn> "
-        << "<instruction> <numbers> [--sentence] [--decimals N] [--fuzzy]\n"
+        << "<instruction> <numbers> [--sentence] [--decimals N] [--fuzzy] [--synonyms]\n"
 
         << "  rb1 image <model.rbn> "
         << "<instruction> <image.pbm>\n"
 
-        << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy]\n"
+        << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy] [--synonyms]\n"
 
         << "  rb1 eval <model.rbn> <dataset.txt>\n"
 
@@ -5969,7 +6108,7 @@ void usage() {
 
         << "  rb1 lut <model.rbn>\n"
 
-        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy]\n"
+        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
@@ -6079,6 +6218,7 @@ int main(int argc, char** argv) {
             const std::string instruction = argv[3];
             bool sentence = false;
             bool fuzzy = false;
+            bool synonyms = false;
             int decimals = 0;
 
             for (int i = 5; i < argc; ++i) {
@@ -6088,6 +6228,8 @@ int main(int argc, char** argv) {
                     sentence = true;
                 } else if (flag == "--fuzzy") {
                     fuzzy = true;
+                } else if (flag == "--synonyms") {
+                    synonyms = true;
                 } else if (flag == "--decimals") {
                     if (i + 1 >= argc) {
                         throw std::runtime_error(
@@ -6106,9 +6248,8 @@ int main(int argc, char** argv) {
 
             const ParsedInput input =
                 parse_input_numbers(argv[4], decimals);
-            const auto decision = fuzzy
-                ? router.predict_fuzzy(instruction)
-                : router.predict(instruction);
+            const auto decision =
+                router.predict_opt_in(instruction, fuzzy, synonyms);
 
             if (!decision.known) {
                 std::cout << "UNKNOWN\n";
@@ -6157,6 +6298,7 @@ int main(int argc, char** argv) {
             const auto router = Router::load(argv[2]);
             int decimals = 0;
             bool fuzzy = false;
+            bool synonyms = false;
 
             for (int i = 3; i < argc; ++i) {
                 const std::string_view flag = argv[i];
@@ -6165,6 +6307,8 @@ int main(int argc, char** argv) {
                     decimals = parse_decimals_value(argv[++i]);
                 } else if (flag == "--fuzzy") {
                     fuzzy = true;
+                } else if (flag == "--synonyms") {
+                    synonyms = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown stream option: " +
@@ -6188,7 +6332,8 @@ int main(int argc, char** argv) {
                         prompt.instruction,
                         input,
                         decimals,
-                        fuzzy
+                        fuzzy,
+                        synonyms
                     );
                 } catch (const std::exception& error) {
                     std::cout
@@ -6350,6 +6495,7 @@ int main(int argc, char** argv) {
             int port = 8080;
             int default_decimals = 0;
             bool default_fuzzy = false;
+            bool default_synonyms = false;
             std::string api_key;
 
             for (int i = 3; i < argc; ++i) {
@@ -6385,6 +6531,8 @@ int main(int argc, char** argv) {
                         parse_decimals_value(argv[++i]);
                 } else if (flag == "--fuzzy") {
                     default_fuzzy = true;
+                } else if (flag == "--synonyms") {
+                    default_synonyms = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown serve option: " + flag
@@ -6397,7 +6545,8 @@ int main(int argc, char** argv) {
                 port,
                 api_key,
                 default_decimals,
-                default_fuzzy
+                default_fuzzy,
+                default_synonyms
             );
 #endif
         }
