@@ -428,3 +428,12 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `unknown`, `accuracy`, `coverage`, `fuzzy`, `synonyms` untuk otomasi/CI.
 - Bukti: `tests/accept/T33.sh`, `reports/EVAL_JSON_V1.md`, ledger §63; `VERIFIKASI LULUS`.
 - Batasan: hanya perintah `eval`; dataset tetap baris dan nilai integer.
+
+## 35. Rilis v0.10.0 — Eval JSON (2026-12-28)
+
+- `releases/v0.10.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,
+  `data/synonyms.txt`, model card, laporan, checksum; GitHub Release `v0.10.0` diterbitkan.
+- Mencakup opsi `--json` pada `rb1 eval` (T33), eval opt-in (T32), `POST /v1/explain` (T30),
+  `rb1 image --fuzzy/--synonyms` (T31), `rb1 batch` (T29), `rb1 explain` (T28), benchmark fuzzy
+  & sinonim, default tetap kosakata tertutup (T15 lulus), biner 306.304 B.
+- Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.

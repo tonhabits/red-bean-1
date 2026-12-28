@@ -1,0 +1,70 @@
+# Red Bean Model Card — RB1 v0.10.0 "Eval JSON"
+
+## Model Identity
+
+- **Model:** Red Bean 1 (RB1) — v0.8.0 "HTTP Explain + Image Opt-in"
+- **Version:** 0.10.0
+- **Architecture:** Multiclass perceptron router (integer weights, unigram token features + Indonesian affix/alias normalization) + 15 deterministic experts (SUM, MIN, MAX, COUNT, RANGE, SQUARE_SUM, PRODUCT, MEAN, MEDIAN, GCD, LCM, MODE, DIFF, PERCENT, RANK)
+- **Release Date:** 2026-12-28 (research artifact; published as GitHub Release v0.10.0)
+- **Source Commit:** `0cfebbd` — `github.com/tonhabits/red-bean-1`
+- **RBN Profiles:** `RB1_ROUTER_LAB_V1` (plain text, LF line endings), `RB1W2` (binary 4-bit/side, 15 expert; reader accepts 6–15), `RB1W1` legacy (6 expert, 3 bit/sisi)
+- **License:** Apache-2.0 (see `LICENSE`)
+
+## Training
+
+- **Training Method:** Expert induction by enumeration over 15 candidates (must be unique) + multiclass perceptron updates until convergence (max 128 epochs)
+- **Training Examples:** 30 examples (15 instruction groups) in `data/experts_v3_train.txt`; 19 validation examples in `data/experts_v3_validation.txt`
+- **Data Sources:** hand-written instruction/answer pairs; external benchmark data from World Bank API `SP.POP.TOTL` and `NY.GDP.PCAP.CD` 2019–2023
+- **Training Hardware:** CPU only — Linux x86_64 (g++ 14.2.0, CMake 3.31.6) and GitHub Actions
+- **Random Seed:** none (fully deterministic, no randomness)
+- **Model Weights:** identical byte-for-byte to v0.2.0–v0.9.0 (471 B text / 135 B `RB1W2`)
+
+## Capabilities
+
+- **Supported Inputs:** integer sequences (up to 65,536 values, each ±10^12); decimal fixed-point inputs with `--decimals N` (1–6, `|v| <= 10^12 / 10^N`); ASCII PBM P1 images (row black-pixel counts); text instructions (≤512 chars); optional decimal output formatting (`--decimals 0..6`); optional typo correction (`--fuzzy` / JSON `fuzzy`); optional curated synonyms (`--synonyms` / JSON `synonyms`)
+- **Supported Outputs:** expert label + integer or decimal result + router margin, or `UNKNOWN`; optional template sentence (C03); HTTP JSON / SSE; diagnostic `explain` trace (CLI + HTTP); batch JSONL
+- **Supported Operations:** SUM, MIN, MAX, COUNT, RANGE, SQUARE_SUM, PRODUCT, MEAN, MEDIAN, GCD, LCM, MODE, DIFF, PERCENT, RANK
+- **Interfaces:** CLI (`train`, `upgrade`, `eval` (with optional `--fuzzy`/`--synonyms`/`--json`), `ask`, `explain`, `stream`, `batch`, `image`, `pack`/`unpack`, `inspect`/`rbn`, `parse`, `bench`, `lut`, `fuzz`, `core`, `serve`); HTTP OpenAI-compatible `/health`, `/v1/models`, `/v1/chat/completions`, `/v1/completions`, `/v1/explain`, SSE, optional `--api-key`; OpenAPI 3.0 spec in `docs/research/RB1_OPENAPI.yaml`
+- **Supported Languages:** Indonesian canonical instructions + aliases/affixes; closed vocabulary by default (unknown words → `UNKNOWN`); opt-in fuzzy typo matching (`--fuzzy`, Levenshtein ≥ 0.75, unique); opt-in curated synonyms (`--synonyms`, `data/synonyms.txt`)
+
+## Evaluation
+
+- **Known Task Accuracy:** 19/19 (100%) on `data/experts_v3_validation.txt` (text and `RB1W2`); base hold-out 12/12; upgrade validation 11/11; retention 12/12
+- **Synthetic Benchmarks:** v0.5/v0.6/v0.7 — 1,320/1,320 per category (11-expert suites)
+- **Real Data:** repo aggregates 7/7; World Bank population 10 countries 7/7 and 110/110 tasks v2; World Bank GDP per capita 110/110 tasks v3 (integer) and 110/110 tasks v4 (2-decimal input with `--decimals 2`)
+- **Unknown Rejection:** negation, conflicting mixed instructions, unknown tokens → `UNKNOWN` (T07/T08/T15/T23); default mode remains closed vocabulary
+- **Fuzzy Opt-in:** 15 typos mapped to correct experts, negation/conflict/foreign words rejected, synonyms remain `UNKNOWN` (T26); benchmark 15/15 typo corrected, 15/15 rejected by default, 10/10 negatives rejected, 15/15 canonical correct
+- **Synonyms Opt-in:** 15 curated synonyms mapped to correct experts, affixes, negation/conflict/unknown rejected, combined with fuzzy (T27); benchmark 15/15 synonyms mapped, 15/15 rejected by default, 12/12 affixed, 7/7 negatives rejected, 15/15 canonical correct
+- **Explain:** deterministic token/normalization/feature/score/decision trace (T28 CLI, T30 HTTP)
+- **Batch JSONL:** line-oriented JSONL output with answer/sentence/expert/result/margin/known, decimals/fuzzy/synonyms support (T29)
+- **Image Opt-in:** `--fuzzy`/`--synonyms` on `rb1 image` instructions (T31)
+- **Eval Opt-in:** `rb1 eval <model> <dataset> [--fuzzy] [--synonyms]` (T32); default remains closed vocabulary; canonical dataset 19/19 with opt-in
+- **Eval JSON:** `rb1 eval ... --json` emits one JSON object with `total`, `correct`, `incorrect`, `unknown`, `accuracy`, `coverage`, `fuzzy`, `synonyms` (T33)
+- **Generalization:** not demonstrated for open vocabulary; closed vocabulary by design (C05 negative result); fuzzy handles typos only and synonyms are explicit curated entries, not statistical semantic generalization
+
+## Efficiency
+
+- **Model Size:** 471 bytes text (15 features / 30 nonzero weights); 135 bytes `RB1W2` (15 experts)
+- **Binary Size:** 306,304 bytes (Linux x86_64, Release, g++ 14.2.0, 2026-12-28)
+- **Peak VRAM:** 0 (CPU only)
+- **Serve Benchmark v2:** health 149.66 req/s (p50 0.26 ms), models 136.28 req/s, chat 159.15 req/s (p50 0.31 ms); 300 req/endpoint, curl new connection, single-threaded server
+
+## Privacy
+
+- **Network Requirement:** none for core (offline)
+- **Persistent Data:** only the `.rbn` / `.rbn1` model file
+- **Training Retention:** none (no telemetry)
+- **User Controls:** local files; optional API key for `serve`
+
+## Limitations
+
+- **Known Failure Cases:** unknown vocabulary → `UNKNOWN` (default); fuzzy mode may accept typos that resemble known words by design; synonyms only cover explicit entries in `data/synonyms.txt`; `MODE` returns 0 when there is no unique mode; `PERCENT` uses the first two values and integer rounding; `RANK` is 0-based; decimal input requires `--decimals 1..6` and is bounded by `10^12 / 10^N`; PRODUCT/SQUARE_SUM on large decimal inputs may overflow at scale `10^(2N)`; `eval` datasets remain integer; default `MEAN`/`MEDIAN` truncate toward zero; no checksum/signature in `.rbn`; batch input remains line format, not JSON; `image` has no `--decimals`
+- **Unsupported Tasks:** natural-language understanding, free generation, composition of operations, general reasoning, multimodal beyond PBM row counts, automatic semantic generalization beyond curated synonyms
+- **Resource Limits:** MAX_VALUES 65,536; MAX_INSTRUCTION 512; MAX_FEATURES 16,384; MAX_EXAMPLES 10,000; MAX_DATA_BYTES 32 MiB; values ±10^12 (scaled values in decimal mode also ≤10^12); weights ±1,000,000; decimals 0..6; PBM ≤ 4096×4096 and ≤ 4,000,000 pixels
+
+## Reproducibility
+
+- **Build Commands:** `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --parallel 2`
+- **Test Commands:** `ctest --test-dir build -C Release --output-on-failure`; `bash scripts/verify.sh`
+- **Dataset Version:** `data/` @ commit `0cfebbd`
+- **Benchmark Version:** `verify.sh` T07–T31; benchmark v0.5–v0.7; World Bank tasks v2/v3/v4; serve bench v2; fuzzy benchmark v1; synonyms benchmark v1
