@@ -4153,6 +4153,39 @@ private:
     }
 };
 
+std::string json_escape(const std::string& value);
+
+void print_manifest_json(const RbnDocument& document) {
+    std::ostringstream out;
+
+    out
+        << "{\"profile\":\"" << json_escape(document.profile)
+        << "\",\"version\":" << document.version
+        << ",\"sections\":\"" << json_escape(document.sections)
+        << '\"';
+
+    if (document.router) {
+        out
+            << ",\"features\":" << document.router->feature_count()
+            << ",\"nonzero_weights\":"
+            << document.router->nonzero_weights();
+    } else {
+        out
+            << ",\"blocks\":" << document.blocks
+            << ",\"modalities\":\""
+            << json_escape(document.modalities)
+            << "\",\"tip_hash\":\""
+            << json_escape(document.tip_hash) << '\"';
+    }
+
+    out
+        << ",\"valid\":"
+        << (document.valid ? "true" : "false")
+        << '}';
+
+    std::cout << out.str() << '\n';
+}
+
 void print_manifest(const RbnDocument& document) {
     std::cout
         << "PROFILE=" << document.profile << '\n'
@@ -6432,7 +6465,7 @@ void usage() {
 
         << "  rb1 eval <model.rbn> <dataset.txt> [--fuzzy] [--synonyms] [--json]\n"
 
-        << "  rb1 inspect <model.rbn>\n"
+        << "  rb1 inspect <model.rbn> [--json]\n"
 
         << "  rb1 rbn <file.rbn>\n"
 
@@ -6953,12 +6986,31 @@ int main(int argc, char** argv) {
 
         if (
             (command == "inspect" || command == "rbn") &&
-            argc == 3
+            argc >= 3
         ) {
+            bool json = false;
+
+            for (int i = 3; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--json") {
+                    json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown inspect option: " +
+                        std::string(flag)
+                    );
+                }
+            }
+
             const auto document =
                 RbnReader::read_file(argv[2]);
 
-            print_manifest(document);
+            if (json) {
+                print_manifest_json(document);
+            } else {
+                print_manifest(document);
+            }
 
             return 0;
         }
