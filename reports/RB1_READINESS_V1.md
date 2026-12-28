@@ -79,6 +79,8 @@ menyatakan tahap clear; RB2 belum disentuh.
   benchmark PDB per kapita integer & 2 desimal (110/110), serve bench v2, OpenAPI 3.0.
 - Rilis v0.4.0 diterbitkan: pencocokan fuzzy opt-in `--fuzzy` (T26), default tetap kosakata
   tertutup, biner 280.520 B.
+- Rilis v0.5.0 diterbitkan: sinonim terkurasi opt-in `--synonyms` (T27), benchmark fuzzy v1,
+  default tetap kosakata tertutup, biner 289.304 B.
 - Pencocokan fuzzy opt-in (`--fuzzy`) menangani typo kata instruksi tanpa mengubah default
   kosakata tertutup (T26 OK, `reports/FUZZY_V1.md`).
 - Sinonim terkurasi opt-in (`--synonyms`) memetakan sinonim eksplisit tanpa mengubah default
