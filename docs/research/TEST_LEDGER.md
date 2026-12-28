@@ -1442,6 +1442,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T49.sh`, `reports/SERVE_LOG_FILE_V1.md`.
 - Bukti (Instabox `tesoci`): `T49 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 93. Audit dokumen kesiapan & klaim (2026-12-28)
+
+- `reports/RB1_READINESS_V1.md` mendapat bagian v0.16.0/T41–T49: verify LULUS T07–T49, biner 321.008 B,
+  antarmuka `serve` (keep-alive, batas, header, log, `--quiet`, `--log-file`), `version --json`,
+  dan angka benchmark T43/T47 dengan cakupan pengukurannya.
+- `docs/research/CLAIM_STATUS.md`: baris ukuran biner ditambah 315.640 B (v0.16.0) dan 321.008 B (main e8df3ca).
+- Tidak ada kode yang berubah; angka diambil dari `bash scripts/verify.sh` + `bash scripts/report.sh` run ini.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

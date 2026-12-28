@@ -126,3 +126,23 @@ menyatakan tahap clear; RB2 belum disentuh.
 - Kesenjangan yang masih terbuka: kosakata instruksi tertutup (generalisasi semantik belum ada),
   belum ada benchmark AA/Epoch-style atau dataset pihak ketiga non-agregat.
 - Bukan klaim clear tahap; keputusan tetap di owner.
+
+## Pembaruan 2026-12-28 (setelah v0.16.0, T41–T49)
+
+- Basis: `origin/main` = `e8df3ca` (rilis v0.16.0 + T41–T49). Mesin: Instabox `tesoci`, g++ 14.2.0.
+- `bash scripts/verify.sh` → `LULUS T07–T49`, `VERIFIKASI LULUS`, ctest 1/1; `scripts/report.sh`
+  mencatat biner **321.008 B** dengan 0 peringatan kompilasi.
+- Antarmuka `serve` bertambah: keep-alive HTTP/1.1 (T42), batas `--idle-timeout` (default 30 dtk)
+  dan `--max-requests` (default 100) (T44), header `X-Request-Id` + `Keep-Alive: timeout=…, max=…`
+  (T45), log request stderr (T46), `--quiet` (T48), `--log-file PATH` (T49).
+- `rb1 version --json` (T41) sejajar dengan `GET /v1/version`.
+- Benchmark terukur: keep-alive 104.926,92 vs koneksi baru 40.362,36 req/s (2,60x) sebelum
+  observability (T43); 60.673,11 vs 21.742,22 req/s (2,79x) dengan log aktif (T47). Keduanya
+  loopback satu mesin, 2.000 request `GET /v1/version`, best of 3.
+- Akurasi tidak berubah di rilis ini: bobot byte-identik v0.2.0–v0.15.0 (471 B teks / 135 B `RB1W2`),
+  dataset dan hasil benchmark v0.5–v0.7, data repo 7/7, World Bank 70/70 dan 110/110 tetap berlaku.
+- Kesenjangan yang masih terbuka (tidak berubah): kosakata instruksi tertutup secara default,
+  generalisasi semantik belum ada (C05 diuji dan ditolak), MEAN/MEDIAN memakai pembagian integer,
+  belum ada benchmark AA/Epoch-style atau data pihak ketiga non-agregat, klaim 33 MB tetap tidak
+  didukung bukti.
+- Bukan klaim clear tahap; keputusan tetap di owner.
