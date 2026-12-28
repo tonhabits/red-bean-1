@@ -16,10 +16,12 @@ Bukan aplikasi desktop.
 | [v0.9.0](v0.9.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.9.0-experts15.rbn` (471 B), `rb1-v0.9.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Eval Opt-in" — opsi `--fuzzy`/`--synonyms` pada `rb1 eval` (T32), default tetap kosakata tertutup |
 | [v0.10.0](v0.10.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.10.0-experts15.rbn` (471 B), `rb1-v0.10.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Eval JSON" — opsi `--json` pada `rb1 eval` (T33), default tetap kosakata tertutup |
 | [v0.11.0](v0.11.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.11.0-experts15.rbn` (471 B), `rb1-v0.11.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Explain JSON" — opsi `--json` pada `rb1 explain` (T34), paritas dengan `POST /v1/explain`, default tetap kosakata tertutup |
+| [v0.12.0](v0.12.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.12.0-experts15.rbn` (471 B), `rb1-v0.12.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Ask JSON" — opsi `--json` pada `rb1 ask` (T35), paritas dengan `rb1 batch`, default tetap kosakata tertutup |
 
-Setiap rilis juga diterbitkan sebagai GitHub Release dengan tag yang sama (`v0.1.0`, `v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`, `v0.6.0`, `v0.7.0`, `v0.8.0`, `v0.9.0`, `v0.10.0`, `v0.11.0`).
+Setiap rilis juga diterbitkan sebagai GitHub Release dengan tag yang sama (`v0.1.0`, `v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`, `v0.6.0`, `v0.7.0`, `v0.8.0`, `v0.9.0`, `v0.10.0`, `v0.11.0`, `v0.12.0`).
 
-Rilis v0.11.0 menambahkan opsi `--json` pada `rb1 explain` (T34), di samping eval JSON (T33),
-eval opt-in (T32), `POST /v1/explain` (T30), `rb1 image --fuzzy/--synonyms` (T31), `rb1 batch`
-(T29), `rb1 explain` (T28), benchmark fuzzy v1, dan benchmark sinonim v1. Mode default tetap
-kosakata tertutup (T15 lulus). Bobot model 15 expert identik byte-per-byte dengan v0.2.0–v0.10.0.
+Rilis v0.12.0 menambahkan opsi `--json` pada `rb1 ask` (T35), di samping explain JSON (T34),
+eval JSON (T33), eval opt-in (T32), `POST /v1/explain` (T30), `rb1 image --fuzzy/--synonyms`
+(T31), `rb1 batch` (T29), `rb1 explain` (T28), benchmark fuzzy v1, dan benchmark sinonim v1.
+Mode default tetap kosakata tertutup (T15 lulus). Bobot model 15 expert identik byte-per-byte
+dengan v0.2.0–v0.11.0.
