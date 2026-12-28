@@ -21,7 +21,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-"$RB1" serve "$MODEL" --port 0 >"$WORK/server.log" 2>&1 &
+# Batas request per koneksi harus >= jumlah request agar satu koneksi tidak diputus (T44).
+"$RB1" serve "$MODEL" --port 0 --max-requests 1000000 >"$WORK/server.log" 2>&1 &
 SERVER_PID=$!
 
 PORT=""
