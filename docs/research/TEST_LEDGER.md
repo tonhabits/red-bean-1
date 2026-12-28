@@ -1326,6 +1326,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T39.sh`; `docs/research/RB1_OPENAPI.yaml` diperbarui.
 - Verifikasi (Instabox `tesoci`): `T39 OK`; `verify.sh` → `VERIFIKASI LULUS` (termasuk T39); ctest 1/1.
 
+## 77. T40 — manifest JSON pada inspect/rbn (2026-12-28)
+
+- `print_manifest_json()`: `inspect`/`rbn` menerima `--json` (model router dan vault RBN3CORE).
+- Berkas baru: `tests/accept/T40.sh`, `reports/INSPECT_JSON_V1.md`.
+- Bukti (Instabox `tesoci`): `T40 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
