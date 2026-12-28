@@ -103,6 +103,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Bench JSON | `rb1 bench <model.rbn> [iterations] [--json]` mengeluarkan `uses_popcount`, `queries`, `iterations`, `instr_*_ns`, `instr_speedup`, `core_*_ns`, `core_speedup`, `scores_identical`, `predictions_identical` (T56) |
 | LUT JSON | `rb1 lut <model.rbn> --json` mengeluarkan `features`, `states`, `known`, `unknown`, `per_expert`, `table_bytes`, `lut6_table`, `equivalent`; opsi lain ditolak (T55) |
 | Endpoint stats reset | `POST /v1/stats/reset` mengosongkan counter `/v1/stats` dan mengulang `uptime_seconds`; mengembalikan `{"reset":true}` (T62) |
+| Endpoint ask | `POST /v1/ask` dengan `{"prompt":"instruksi | angka"}` mengembalikan objek yang sama dengan `rb1 ask --json`; `fuzzy`/`synonyms`/`decimals` bisa ditimpa per request (T64) |
 | Endpoint LUT | `GET /v1/lut` mengembalikan objek yang sama dengan `rb1 lut --json`; mengikuti aturan `--api-key` (T61) |
 | Endpoint stats | `GET /v1/stats` mengembalikan `uptime_seconds`, `requests_total`, `requests_by_status`, `bytes_sent_total`, `keep_alive_connections` (T53) |
 | Rotasi log | `serve --log-max-bytes N` (default 0 = mati) memutar berkas log ke `PATH.1..PATH.N`; `--log-keep N` (default 3) mengatur jumlah arsip (T52) |

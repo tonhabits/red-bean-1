@@ -5918,6 +5918,82 @@ std::string answer_json(
     return out.str();
 }
 
+std::string handle_ask(
+    const Router& router,
+    const std::string& body,
+    int default_decimals = 0,
+    bool default_fuzzy = false,
+    bool default_synonyms = false
+) {
+    std::string prompt;
+    std::size_t end_pos = 0;
+
+    if (!json_string_field(body, 0, "prompt", prompt, end_pos)) {
+        return http_error(
+            400,
+            "Bad Request",
+            "Invalid request: missing prompt"
+        );
+    }
+
+    bool fuzzy = default_fuzzy;
+    bool parsed_fuzzy = false;
+
+    if (json_bool_field(body, "fuzzy", parsed_fuzzy)) {
+        fuzzy = parsed_fuzzy;
+    }
+
+    bool synonyms = default_synonyms;
+    bool parsed_synonyms = false;
+
+    if (json_bool_field(body, "synonyms", parsed_synonyms)) {
+        synonyms = parsed_synonyms;
+    }
+
+    int decimals = default_decimals;
+    Integer parsed_decimals = 0;
+
+    if (json_integer_field(body, "decimals", parsed_decimals)) {
+        if (parsed_decimals < 0 || parsed_decimals > MAX_DECIMALS) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid decimals (0..6)"
+            );
+        }
+
+        decimals = static_cast<int>(parsed_decimals);
+    }
+
+    std::string instruction;
+    ParsedInput input;
+
+    try {
+        if (!split_chat_prompt(prompt, instruction, input, decimals)) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid prompt: expected '<instruction> | <numbers>'"
+            );
+        }
+    } catch (const std::exception& error) {
+        return http_error(400, "Bad Request", error.what());
+    }
+
+    return http_response(
+        200,
+        "OK",
+        answer_json(
+            router,
+            instruction,
+            input,
+            decimals,
+            fuzzy,
+            synonyms
+        )
+    );
+}
+
 std::string handle_explain(
     const Router& router,
     const std::string& body,
@@ -6508,6 +6584,16 @@ std::string handle_http_request(
 
     if (method == "POST" && path == "/v1/completions") {
         return handle_completion(
+            router,
+            body,
+            default_decimals,
+            default_fuzzy,
+            default_synonyms
+        );
+    }
+
+    if (method == "POST" && path == "/v1/ask") {
+        return handle_ask(
             router,
             body,
             default_decimals,
