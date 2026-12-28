@@ -351,3 +351,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   dipetakan dengan `--synonyms`, 15/15 ditolak default, 12/12 imbuhan, 7/7 negatif/konflik/asing
   ditolak (0 false accept), 15/15 kanonik tetap benar tanpa `--synonyms`.
 - Batasan: tabel eksplisit, bukan generalisasi semantik statistik.
+
+## 25. Perintah explain (2026-12-28)
+
+- `rb1 explain <model> <instruksi> [--fuzzy] [--synonyms]` menampilkan token, normalisasi, fitur,
+  skor 15 expert, dan keputusan router; default tetap kosakata tertutup.
+- Bukti: `tests/accept/T28.sh`, `reports/EXPLAIN_V1.md`, ledger §54; `VERIFIKASI LULUS`.
+- Batasan: diagnostik CLI saja, bukan endpoint HTTP; tidak mengubah keputusan router.

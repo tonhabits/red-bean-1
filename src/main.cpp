@@ -2168,6 +2168,60 @@ public:
         return predict_opt_in(instruction, true, false);
     }
 
+    struct TokenExplanation {
+        std::string raw;
+        std::string normalized;
+        std::string feature;
+    };
+
+    struct Explanation {
+        std::vector<TokenExplanation> tokens;
+        std::set<std::string> features;
+        Weights scores{};
+        RoutingDecision decision;
+    };
+
+    std::vector<TokenExplanation> explain_tokens(
+        const std::string& instruction,
+        bool fuzzy,
+        bool synonyms
+    ) const {
+        std::vector<TokenExplanation> result;
+
+        for (const auto& token : features(instruction)) {
+            TokenExplanation item;
+            item.raw = token;
+            item.normalized = normalize_token(token);
+
+            if (weights_.contains(item.normalized)) {
+                item.feature = item.normalized;
+            } else if (synonyms) {
+                item.feature = synonym_match(item.normalized);
+            }
+
+            if (item.feature.empty() && fuzzy) {
+                item.feature = fuzzy_match(item.normalized);
+            }
+
+            result.push_back(item);
+        }
+
+        return result;
+    }
+
+    Explanation explain(
+        const std::string& instruction,
+        bool fuzzy,
+        bool synonyms
+    ) const {
+        Explanation result;
+        result.tokens = explain_tokens(instruction, fuzzy, synonyms);
+        result.features = opt_in_token_features(instruction, fuzzy, synonyms);
+        result.scores = scores_from_tokens(result.features);
+        result.decision = predict_opt_in(instruction, fuzzy, synonyms);
+        return result;
+    }
+
     bool uses_popcount() const {
         return packed_.valid;
     }
@@ -6089,6 +6143,9 @@ void usage() {
         << "  rb1 ask <model.rbn> "
         << "<instruction> <numbers> [--sentence] [--decimals N] [--fuzzy] [--synonyms]\n"
 
+        << "  rb1 explain <model.rbn> "
+        << "<instruction> [--fuzzy] [--synonyms]\n"
+
         << "  rb1 image <model.rbn> "
         << "<instruction> <image.pbm>\n"
 
@@ -6278,6 +6335,80 @@ int main(int argc, char** argv) {
             }
 
             std::cout << '\n';
+
+            return 0;
+        }
+
+        if (command == "explain" && argc >= 4) {
+            const auto router = Router::load(argv[2]);
+            const std::string instruction = argv[3];
+            bool fuzzy = false;
+            bool synonyms = false;
+
+            for (int i = 4; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--fuzzy") {
+                    fuzzy = true;
+                } else if (flag == "--synonyms") {
+                    synonyms = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown explain option: " +
+                        std::string(flag)
+                    );
+                }
+            }
+
+            const auto explanation =
+                router.explain(instruction, fuzzy, synonyms);
+
+            for (const auto& token : explanation.tokens) {
+                std::cout
+                    << "TOKEN=" << token.raw
+                    << " NORMALIZED=" << token.normalized
+                    << " FEATURE="
+                    << (token.feature.empty() ? "-" : token.feature)
+                    << '\n';
+            }
+
+            std::cout << "FEATURES=";
+            bool first = true;
+
+            for (const auto& feature : explanation.features) {
+                if (!first) {
+                    std::cout << ',';
+                }
+
+                std::cout << feature;
+                first = false;
+            }
+
+            std::cout << '\n' << "SCORES=";
+
+            for (std::size_t i = 0; i < EXPERT_COUNT; ++i) {
+                if (i > 0) {
+                    std::cout << ' ';
+                }
+
+                std::cout
+                    << EXPERT_NAMES[i]
+                    << ':'
+                    << explanation.scores[i];
+            }
+
+            std::cout << '\n';
+
+            if (explanation.decision.known) {
+                std::cout
+                    << "EXPERT="
+                    << EXPERT_NAMES[explanation.decision.expert]
+                    << " MARGIN="
+                    << explanation.decision.margin
+                    << " KNOWN=1\n";
+            } else {
+                std::cout << "EXPERT=NONE MARGIN=0 KNOWN=0\n";
+            }
 
             return 0;
         }

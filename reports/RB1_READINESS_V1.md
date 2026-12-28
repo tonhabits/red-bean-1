@@ -85,5 +85,7 @@ menyatakan tahap clear; RB2 belum disentuh.
   kosakata tertutup (T26 OK, `reports/FUZZY_V1.md`).
 - Sinonim terkurasi opt-in (`--synonyms`) memetakan sinonim eksplisit tanpa mengubah default
   kosakata tertutup (T27 OK, `reports/SYNONYMS_V1.md`).
+- Perintah diagnostik `rb1 explain` menampilkan token/fitur/skor/keputusan tanpa mengubah router
+  (T28 OK, `reports/EXPLAIN_V1.md`).
 - Kesenjangan yang masih terbuka: sinonim/kosakata terbuka secara semantik (default tetap tertutup),
   belum ada benchmark AA/Epoch-style.
