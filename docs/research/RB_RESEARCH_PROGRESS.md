@@ -344,3 +344,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Mencakup sinonim terkurasi opt-in `--synonyms` (T27), benchmark fuzzy v1, default tetap
   kosakata tertutup (T15 lulus), biner 289.304 B.
 - Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
+
+## 24. Benchmark sinonim v1 (2026-12-28)
+
+- `scripts/benchmark_synonyms.sh` / `reports/BENCHMARK_SYNONYMS_V1.md`: 15/15 sinonim
+  dipetakan dengan `--synonyms`, 15/15 ditolak default, 12/12 imbuhan, 7/7 negatif/konflik/asing
+  ditolak (0 false accept), 15/15 kanonik tetap benar tanpa `--synonyms`.
+- Batasan: tabel eksplisit, bukan generalisasi semantik statistik.

@@ -67,6 +67,9 @@ Contoh pemetaan:
   benar, imbuhan, negasi/konflik/kata asing, kombinasi fuzzy, kalimat/desimal/stream, HTTP
   default/override.
 - `bash scripts/verify.sh` → `VERIFIKASI LULUS` termasuk `T27 OK`, `T26 OK`, dan T15 tetap lulus.
+- Benchmark: `bash scripts/benchmark_synonyms.sh` → `reports/BENCHMARK_SYNONYMS_V1.md`
+  (15/15 sinonim dipetakan, 15/15 ditolak default, 12/12 imbuhan, 7/7 negatif ditolak,
+  15/15 kanonik tetap benar).
 
 ## Batasan
 
