@@ -36,8 +36,10 @@ cat /data/home/.capy/autoloop/status.json
 ## Bukti
 
 - `bash -n scripts/instabox-autoloop.sh scripts/install-instabox-autoloop.sh` → OK.
-- Timer terpasang dan aktif di `instabox-tesoci`; run uji menghasilkan `VERIFY_OK` dan
-  benchmark fuzzy/sinonim `rc=0` (lihat `status.json`).
+- Timer terpasang dan aktif di `instabox-tesoci` (`rb1-autoloop.timer`, jadwal `:05/:20/:35/:50`).
+- Run uji `systemctl --user start rb1-autoloop.service` (2026-12-28T00:57:23Z, commit `5657c2c`):
+  `VERIFY_OK`, `BENCH fuzzy_rc=0 synonyms_rc=0`, `status.json` → `verify_rc=0`,
+  `benchmark_fuzzy_rc=0`, `benchmark_synonyms_rc=0`.
 - Tidak memakai Capy automation official; tidak menyimpan kredensial di repo.
 
 ## Batasan
