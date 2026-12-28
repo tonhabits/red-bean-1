@@ -6194,6 +6194,23 @@ std::string handle_http_request(
         return http_response(200, "OK", json.str());
     }
 
+    if (method == "GET" && path == "/v1/experts") {
+        std::ostringstream json;
+        json << "{\"experts\":[";
+
+        for (std::size_t i = 0; i < EXPERT_COUNT; ++i) {
+            if (i != 0) {
+                json << ',';
+            }
+
+            json << '\"' << EXPERT_NAMES[i] << '\"';
+        }
+
+        json << "],\"count\":" << EXPERT_COUNT << '}';
+
+        return http_response(200, "OK", json.str());
+    }
+
     if (method == "POST" && path == "/v1/chat/completions") {
         return handle_chat_completion(
             router,
