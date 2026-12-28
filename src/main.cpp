@@ -4328,6 +4328,37 @@ void print_evaluation(const Evaluation& evaluation) {
     }
 }
 
+void print_evaluation_json(
+    const Evaluation& evaluation,
+    bool fuzzy,
+    bool synonyms
+) {
+    const double accuracy =
+        evaluation.total != 0
+            ? static_cast<double>(evaluation.correct) /
+                static_cast<double>(evaluation.total)
+            : 0.0;
+
+    const double coverage =
+        evaluation.total != 0
+            ? static_cast<double>(
+                evaluation.total - evaluation.unknown
+            ) /
+                static_cast<double>(evaluation.total)
+            : 0.0;
+
+    std::cout
+        << "{\"total\":" << evaluation.total
+        << ",\"correct\":" << evaluation.correct
+        << ",\"incorrect\":" << evaluation.incorrect
+        << ",\"unknown\":" << evaluation.unknown
+        << ",\"accuracy\":" << accuracy
+        << ",\"coverage\":" << coverage
+        << ",\"fuzzy\":" << (fuzzy ? "true" : "false")
+        << ",\"synonyms\":" << (synonyms ? "true" : "false")
+        << "}\n";
+}
+
 void validate_holdout(
     const std::vector<Example>& training,
     const std::vector<Example>& validation
@@ -6275,7 +6306,7 @@ void usage() {
 
         << "  rb1 batch <model.rbn> [--decimals N] [--fuzzy] [--synonyms]\n"
 
-        << "  rb1 eval <model.rbn> <dataset.txt> [--fuzzy] [--synonyms]\n"
+        << "  rb1 eval <model.rbn> <dataset.txt> [--fuzzy] [--synonyms] [--json]\n"
 
         << "  rb1 inspect <model.rbn>\n"
 
@@ -6725,6 +6756,7 @@ int main(int argc, char** argv) {
             const auto dataset = load_examples(argv[3]);
             bool fuzzy = false;
             bool synonyms = false;
+            bool json = false;
 
             for (int i = 4; i < argc; ++i) {
                 const std::string_view flag = argv[i];
@@ -6733,6 +6765,8 @@ int main(int argc, char** argv) {
                     fuzzy = true;
                 } else if (flag == "--synonyms") {
                     synonyms = true;
+                } else if (flag == "--json") {
+                    json = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown eval option: " +
@@ -6744,7 +6778,11 @@ int main(int argc, char** argv) {
             const auto result =
                 evaluate(router, dataset, fuzzy, synonyms);
 
-            print_evaluation(result);
+            if (json) {
+                print_evaluation_json(result, fuzzy, synonyms);
+            } else {
+                print_evaluation(result);
+            }
 
             return result.correct == result.total
                 ? 0

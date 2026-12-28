@@ -1191,6 +1191,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T32); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.9.0` diterbitkan.
 
+## 63. T33 — keluaran JSON pada eval (2026-12-28)
+
+- `rb1 eval <model> <dataset> [--fuzzy] [--synonyms] [--json]`; tanpa `--json` keluaran teks lama.
+- JSON satu baris: `total`, `correct`, `incorrect`, `unknown`, `accuracy`, `coverage`, `fuzzy`, `synonyms`.
+- Dataset uji 4 baris: default `total=4 correct=0 unknown=4`; `--fuzzy` `correct=2 unknown=2`;
+  `--synonyms` `correct=2 unknown=2`; kombinasi `correct=4 unknown=0`; kanonik `19/19`.
+- Berkas baru: `tests/accept/T33.sh`, `reports/EVAL_JSON_V1.md`.
+- Hasil (Instabox `tesoci`): T33 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
