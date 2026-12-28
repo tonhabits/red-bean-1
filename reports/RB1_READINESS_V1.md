@@ -94,5 +94,7 @@ menyatakan tahap clear; RB2 belum disentuh.
 - Mode batch JSONL `rb1 batch` menambah antarmuka pipa untuk otomasi (T29 OK, `reports/BATCH_V1.md`).
 - Endpoint HTTP `POST /v1/explain` mengekspos jejak keputusan router via API (T30 OK,
   `reports/EXPLAIN_HTTP_V1.md`).
+- Opsi `--fuzzy`/`--synonyms` pada `rb1 image` memperluas opt-in ke instruksi gambar PBM
+  (T31 OK, `reports/IMAGE_OPT_IN_V1.md`).
 - Kesenjangan yang masih terbuka: sinonim/kosakata terbuka secara semantik (default tetap tertutup),
   belum ada benchmark AA/Epoch-style.

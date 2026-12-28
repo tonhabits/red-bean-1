@@ -1,6 +1,6 @@
 # Kontrak API RB1 v1 (2026-12-28)
 
-Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#62 (rilis v0.8.0). Semua angka
+Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#63 (rilis v0.8.0). Semua angka
 batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 [`RB1_OPENAPI.yaml`](RB1_OPENAPI.yaml).
 
@@ -43,7 +43,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 | `explain` | `<model> <instruksi> [--fuzzy] [--synonyms]` | `TOKEN`, `NORMALIZED`, `FEATURE`, `FEATURES`, `SCORES`, `EXPERT`/`MARGIN`/`KNOWN` |
 | `stream` | `<model> [--decimals N] [--fuzzy] [--synonyms]` (stdin baris `instruksi \| nilai`) | satu baris jawaban per input, `ERROR=` bila gagal |
 | `batch` | `<model> [--decimals N] [--fuzzy] [--synonyms]` (stdin baris `instruksi \| nilai`) | satu objek JSON per baris: `answer`, `sentence`, `expert`, `result`, `margin`, `known`; `{"error":"..."}` bila gagal |
-| `image` | `<model> <instruksi> <pbm>` | agregat atas nilai piksel PBM |
+| `image` | `<model> <instruksi> <pbm> [--fuzzy] [--synonyms]` | agregat atas nilai piksel PBM; opt-in fuzzy/sinonim untuk instruksi |
 | `pack` / `unpack` | `<model.rbn> <keluaran>` | `RB1W2` (pack) atau teks (unpack); tidak menimpa berkas yang ada |
 | `inspect` / `rbn` | `<berkas>` | `PROFILE`, `VERSION`, `SECTIONS`, `FEATURES`, `NONZERO_WEIGHTS`, `VALID` |
 | `parse` | `<dataset>` | token per baris untuk inspeksi |
@@ -84,6 +84,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Perintah diagnostik `explain` diuji T28; tidak mengubah keputusan router.
 - Mode batch JSONL `batch` diuji T29; mendukung `--decimals`, `--fuzzy`, `--synonyms`.
 - Endpoint `POST /v1/explain` diuji T30; default server dan override `fuzzy`/`synonyms` per request.
+- Opsi `--fuzzy`/`--synonyms` pada `image` diuji T31; default tetap menolak kata di luar kosakata.
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).

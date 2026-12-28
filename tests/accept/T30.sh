@@ -31,6 +31,7 @@ MODEL="$TMP/v3.rbn"
 
 start_server() {
     local log="$1"; shift
+    : >"$log"
     "$RB1" serve "$MODEL" --port 0 "$@" >"$log" 2>&1 &
     SERVER_PID=$!
     PORT=""

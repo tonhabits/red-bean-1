@@ -6263,7 +6263,7 @@ void usage() {
         << "<instruction> [--fuzzy] [--synonyms]\n"
 
         << "  rb1 image <model.rbn> "
-        << "<instruction> <image.pbm>\n"
+        << "<instruction> <image.pbm> [--fuzzy] [--synonyms]\n"
 
         << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy] [--synonyms]\n"
 
@@ -6531,13 +6531,33 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        if (command == "image" && argc == 5) {
+        if (command == "image" && argc >= 5) {
             const auto router = Router::load(argv[2]);
+            bool fuzzy = false;
+            bool synonyms = false;
+
+            for (int i = 5; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--fuzzy") {
+                    fuzzy = true;
+                } else if (flag == "--synonyms") {
+                    synonyms = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown image option: " +
+                        std::string(flag)
+                    );
+                }
+            }
 
             infer(
                 router,
                 argv[3],
-                load_pbm(argv[4])
+                load_pbm(argv[4]),
+                0,
+                fuzzy,
+                synonyms
             );
 
             return 0;
