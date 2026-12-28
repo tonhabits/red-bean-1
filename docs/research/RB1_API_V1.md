@@ -107,3 +107,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - `rb1 lut <model.rbn> --json` mengeluarkan `features`, `states`, `known`, `unknown`, `per_expert`, `table_bytes`, `lut6_table`, `equivalent` (boolean); tanpa `--json` format `LUT_*` baris tetap (T55).
 - `rb1 bench <model.rbn> [iterations] [--json]` mengeluarkan objek dengan `uses_popcount`, `queries`, `iterations`, `instr_loop_ns`, `instr_popcount_ns`, `instr_speedup`, `core_loop_ns`, `core_popcount_ns`, `core_speedup`, `scores_identical`, `predictions_identical` (T56).
 - `rb1 fuzz <file.rbn> --json` mengeluarkan `{"ok":true,"mutations":N,"accepted":N,"rejected":N}`; tanpa `--json` baris `FUZZ_OK` tetap (T57).
+- `rb1 parse <dataset.txt> --json` menulis satu objek JSON per record (`record`, `tokens`, `image`, `values`, `rows`, `expected`, `label`); tanpa `--json` format `RECORD=…` tetap (T58).
