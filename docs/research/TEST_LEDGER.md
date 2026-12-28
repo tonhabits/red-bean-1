@@ -1055,6 +1055,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T26.sh`, `reports/FUZZY_V1.md`.
 - Hasil (Instabox `tesoci`): T26 OK; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 49. Rilis v0.4.0 — Fuzzy Opt-in (2026-12-28)
+
+- Artefak: `releases/v0.4.0/rb1-v0.4.0-experts15.rbn` (471 B), `rb1-v0.4.0-experts15.rbn1`
+  (135 B), `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`, `README.md`.
+- Isi: pencocokan fuzzy opt-in `--fuzzy` / field JSON `fuzzy` (T26), default tetap kosakata
+  tertutup (T15 lulus), biner 280.520 B.
+- Bobot model identik byte-per-byte dengan v0.2.0/v0.3.0; versi CMake/biner dinaikkan ke 0.4.0.
+- Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T26); `sha256sum -c SHA256SUMS` OK;
+  GitHub Release `v0.4.0` diterbitkan.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

@@ -14,7 +14,7 @@ rm -f "$M/v3.rbn" "$M/v3.rbn1"
 "$RB1" eval "$M/v3.rbn" data/experts_v3_validation.txt >"$OUT/eval_v3.log"
 "$RB1" eval "$M/v3.rbn1" data/experts_v3_validation.txt >"$OUT/eval_v3_packed.log"
 {
-    echo "# Laporan Empiris RB1 v0.3.0"
+    echo "# Laporan Empiris RB1 v0.4.0"
     echo
     echo "- Waktu (UTC): $(date -u +%FT%TZ)"
     echo "- Commit: $(git rev-parse --short HEAD 2>/dev/null || echo 'tidak tersedia')"
@@ -63,6 +63,9 @@ rm -f "$M/v3.rbn" "$M/v3.rbn1"
     echo "| median 1 2 --decimals 1 --sentence | $($RB1 ask $M/v3.rbn median "1 2" --decimals 1 --sentence | tr '\n' ' ') |"
     echo "| mean 1.5 2.5 --decimals 2 --sentence | $($RB1 ask $M/v3.rbn mean "1.5 2.5" --decimals 2 --sentence | tr '\n' ' ') |"
     echo "| product 1.5 2.5 --decimals 2 | $($RB1 ask $M/v3.rbn product "1.5 2.5" --decimals 2 | tr '\n' ' ') |"
+    echo "| jumlahan 2 3 9 --fuzzy | $($RB1 ask $M/v3.rbn jumlahan "2 3 9" --fuzzy | tr '\n' ' ') |"
+    echo "| terbesarr 2 3 9 --fuzzy | $($RB1 ask $M/v3.rbn terbesarr "2 3 9" --fuzzy | tr '\n' ' ') |"
+    echo "| jumlahan 2 3 9 (tanpa --fuzzy) | $($RB1 ask $M/v3.rbn jumlahan "2 3 9" | tr '\n' ' ') |"
     echo
     echo "## Keterbatasan"
     echo
@@ -72,6 +75,7 @@ rm -f "$M/v3.rbn" "$M/v3.rbn1"
     echo "- 15 expert ditulis tangan; yang dipelajari hanya pemetaan kata ke expert."
     echo "- MODE mengembalikan 0 bila tidak ada modus tunggal; RANK 0-based; PERCENT memakai dua nilai pertama."
     echo "- Masukan desimal fixed-point didukung dengan --decimals 1..6; batas |v| <= 10^12/10^N; eval tetap integer."
+    echo "- Pencocokan fuzzy opt-in (--fuzzy) hanya mengoreksi typo (Levenshtein >= 0,75, tunggal); default tetap kosakata tertutup dan sinonim tetap UNKNOWN."
     echo "- Format .rbn tanpa checksum atau tanda tangan."
     echo "- Belum diukur: RAM puncak, latensi, energi, Windows, macOS, perangkat kelas bawah."
     echo
