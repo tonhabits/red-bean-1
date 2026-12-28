@@ -5138,6 +5138,9 @@ constexpr std::size_t MAX_HTTP_BODY = 1024 * 1024;
 bool http_keep_alive_requested = false;
 std::string http_request_id;
 std::string http_keep_alive_header;
+std::string http_request_method;
+std::string http_request_path;
+int http_response_status = 0;
 
 bool http_request_id_valid(const std::string& value) {
     if (value.empty() || value.size() > 64) {
@@ -5166,6 +5169,8 @@ std::string http_response(
     const char* reason,
     const std::string& body
 ) {
+    http_response_status = status;
+
     std::ostringstream out;
 
     out
@@ -6102,6 +6107,9 @@ std::string handle_http_request(
 
     http_keep_alive_requested = false;
     http_request_id = "rb1-" + std::to_string(++request_counter);
+    http_request_method.clear();
+    http_request_path.clear();
+    http_response_status = 0;
 
     std::string buffer;
     std::array<char, 4096> chunk{};
@@ -6261,6 +6269,9 @@ std::string handle_http_request(
     const std::string path = query == std::string::npos
         ? target
         : target.substr(0, query);
+
+    http_request_method = method;
+    http_request_path = path;
 
     if (
         !api_key.empty() &&
@@ -6486,6 +6497,7 @@ int serve_http(
             }
 
             ++served_requests;
+            const auto request_started = std::chrono::steady_clock::now();
             std::string response;
 
             try {
@@ -6526,6 +6538,25 @@ int serve_http(
             if (sent < response.size()) {
                 break;
             }
+
+            const auto elapsed_ms =
+                std::chrono::duration_cast<std::chrono::microseconds>(
+                    std::chrono::steady_clock::now() - request_started
+                ).count() / 1000.0;
+
+            std::ostringstream line;
+            line
+                << "REQUEST id="
+                << (http_request_id.empty() ? "-" : http_request_id)
+                << " method="
+                << (http_request_method.empty() ? "-" : http_request_method)
+                << " path="
+                << (http_request_path.empty() ? "-" : http_request_path)
+                << " status=" << http_response_status
+                << " duration_ms="
+                << std::fixed << std::setprecision(3) << elapsed_ms;
+
+            std::cerr << line.str() << std::endl;
 
             connection_open = http_keep_alive_requested;
             reused_connection = true;
