@@ -297,3 +297,12 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `reports/BENCHMARK_WORLDBANK_GDP_DECIMAL_V1.md`: 10 negara × 11 tugas = **110/110** cocok
   dengan `--decimals 2`.
 - Berikutnya: rilis v0.3.0 (masukan desimal, benchmark PDB 2 desimal, serve bench v2, OpenAPI).
+
+## 18. Rilis v0.3.0 — Decimal Input & Real Data (2026-12-28)
+
+- `releases/v0.3.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), model card, laporan,
+  checksum; GitHub Release `v0.3.0` diterbitkan.
+- Mencakup masukan desimal fixed-point, benchmark PDB per kapita integer & 2 desimal (110/110),
+  serve bench v2, OpenAPI 3.0, dashboard default REDB-3.
+- Berikutnya: generalisasi semantik/kosakata terbuka (butuh representasi berbeda) atau tahap RB2
+  sesuai arahan owner.

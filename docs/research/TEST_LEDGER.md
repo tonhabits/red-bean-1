@@ -1035,6 +1035,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Hasil (Instabox `tesoci`): **110/110** cocok (mis. MEAN Brazil 8747.10, DIFF 1347.76,
   PERCENT 115.00, RANK 3.00).
 
+## 47. Rilis v0.3.0 — Decimal Input & Real Data (2026-12-28)
+
+- Artefak: `releases/v0.3.0/rb1-v0.3.0-experts15.rbn` (471 B), `rb1-v0.3.0-experts15.rbn1`
+  (135 B), `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`, `README.md`.
+- Isi: parsing masukan desimal fixed-point (T25), benchmark PDB per kapita integer 110/110 dan
+  2 desimal 110/110, benchmark serve v2, OpenAPI 3.0, dashboard default REDB-3.
+- Bobot model identik byte-per-byte dengan v0.2.0; versi CMake/biner dinaikkan ke 0.3.0.
+- Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T25); `sha256sum -c SHA256SUMS` OK;
+  GitHub Release `v0.3.0` diterbitkan.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
