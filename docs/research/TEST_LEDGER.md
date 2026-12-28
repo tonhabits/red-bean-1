@@ -1253,6 +1253,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T35); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.12.0` diterbitkan.
 
+## 69. T36 — keluaran JSON pada image (2026-12-28)
+
+- `rb1 image <model> <instruksi> <image.pbm> [--fuzzy] [--synonyms] [--json]`.
+- JSON: `answer`, `sentence`, `expert`, `result`, `margin`, `known`; satu implementasi bersama
+  `answer_json` dengan `ask`/`batch`.
+- Bukti: known (`jumlahkan` → SUM 13), default tertutup UNKNOWN, `--synonyms` (`tambah` → SUM),
+  `--fuzzy` (`jumlahan` → SUM), paritas dengan `ask` untuk nilai baris PBM, opsi asing ditolak.
+- Berkas baru: `tests/accept/T36.sh`, `reports/IMAGE_JSON_V1.md`.
+- Hasil (Instabox `tesoci`): T36 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

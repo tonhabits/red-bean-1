@@ -1,6 +1,6 @@
 # Kontrak API RB1 v1 (2026-12-28)
 
-Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#74 (rilis v0.11.0 + ask JSON). Semua angka
+Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#76 (rilis v0.12.0 + image JSON). Semua angka
 batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 [`RB1_OPENAPI.yaml`](RB1_OPENAPI.yaml).
 
@@ -43,7 +43,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 | `explain` | `<model> <instruksi> [--fuzzy] [--synonyms] [--json]` | `TOKEN`, `NORMALIZED`, `FEATURE`, `FEATURES`, `SCORES`, `EXPERT`/`MARGIN`/`KNOWN`; `--json` mengeluarkan objek JSON yang sama dengan `POST /v1/explain` |
 | `stream` | `<model> [--decimals N] [--fuzzy] [--synonyms]` (stdin baris `instruksi \| nilai`) | satu baris jawaban per input, `ERROR=` bila gagal |
 | `batch` | `<model> [--decimals N] [--fuzzy] [--synonyms]` (stdin baris `instruksi \| nilai`) | satu objek JSON per baris: `answer`, `sentence`, `expert`, `result`, `margin`, `known`; `{"error":"..."}` bila gagal |
-| `image` | `<model> <instruksi> <pbm> [--fuzzy] [--synonyms]` | agregat atas nilai piksel PBM; opt-in fuzzy/sinonim untuk instruksi |
+| `image` | `<model> <instruksi> <pbm> [--fuzzy] [--synonyms] [--json]` | agregat atas nilai piksel PBM; opt-in fuzzy/sinonim untuk instruksi; `--json` mengeluarkan objek JSON yang sama dengan `ask --json` |
 | `pack` / `unpack` | `<model.rbn> <keluaran>` | `RB1W2` (pack) atau teks (unpack); tidak menimpa berkas yang ada |
 | `inspect` / `rbn` | `<berkas>` | `PROFILE`, `VERSION`, `SECTIONS`, `FEATURES`, `NONZERO_WEIGHTS`, `VALID` |
 | `parse` | `<dataset>` | token per baris untuk inspeksi |
@@ -89,6 +89,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Opsi `--json` pada `eval` diuji T33; keluaran tetap satu baris JSON valid dan exit code lama.
 - Opsi `--json` pada `explain` diuji T34; paritas byte-per-byte dengan body HTTP `/v1/explain`.
 - Opsi `--json` pada `ask` diuji T35; paritas dengan baris `batch` untuk input yang sama.
+- Opsi `--json` pada `image` diuji T36; paritas dengan `ask --json` untuk nilai baris PBM.
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).
