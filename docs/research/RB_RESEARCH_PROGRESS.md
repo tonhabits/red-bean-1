@@ -478,3 +478,13 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (`answer`, `sentence`, `expert`, `result`, `margin`, `known`).
 - Bukti: `tests/accept/T36.sh`, `reports/IMAGE_JSON_V1.md`, ledger §69; `VERIFIKASI LULUS`.
 - Batasan: input tetap PBM P1; tidak ada `--decimals` pada `image`.
+
+## 41. Rilis v0.13.0 — Image JSON (2026-12-28)
+
+- `releases/v0.13.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,
+  `data/synonyms.txt`, model card, laporan, checksum; GitHub Release `v0.13.0` diterbitkan.
+- Mencakup opsi `--json` pada `rb1 image` (T36), ask JSON (T35), explain JSON (T34), eval JSON
+  (T33), eval opt-in (T32), `POST /v1/explain` (T30), `rb1 image --fuzzy/--synonyms` (T31),
+  `rb1 batch` (T29), `rb1 explain` (T28), benchmark fuzzy & sinonim, default tetap kosakata
+  tertutup (T15 lulus), biner 306.752 B.
+- Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
