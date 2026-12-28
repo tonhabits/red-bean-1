@@ -1614,6 +1614,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.20.0: 344.400 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T63`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
 
+## 115. Kontrak OpenAPI untuk /v1/stats, /v1/stats/reset, /v1/lut (2026-12-28)
+
+- `docs/research/RB1_OPENAPI.yaml` ditambah tiga path yang sebelumnya hanya terdokumentasi di
+  `RB1_API_V1.md`/README: `GET /v1/stats`, `POST /v1/stats/reset`, `GET /v1/lut`, lengkap dengan
+  skema respons dan `401` memakai `$ref: '#/components/responses/Unauthorized'`.
+- Contoh versi di `/v1/version` diperbarui 0.14.0 → 0.20.0.
+- YAML diparse ulang dengan `yaml.safe_load` → 10 path, `info.version` 0.20.0.
+- Tidak ada perubahan kode; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
