@@ -31,6 +31,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🌐 **[Endpoint HTTP Explain v1](reports/EXPLAIN_HTTP_V1.md)** — `POST /v1/explain` mengembalikan token, fitur, skor 15 expert, dan keputusan router
 - 🖼️ **[Opsi Opt-in Image v1](reports/IMAGE_OPT_IN_V1.md)** — `rb1 image` menerima `--fuzzy` dan `--synonyms` untuk instruksi pada gambar PBM
 - 🤖 **[Autoloop Instabox v1](reports/INSTABOX_AUTOLOOP_V1.md)** — loop perawatan otonom self-hosted di Instabox: verify + benchmark + status tiap 15 menit
+- 📊 **[Opsi Opt-in Eval v1](reports/EVAL_OPT_IN_V1.md)** — `rb1 eval` menerima `--fuzzy` dan `--synonyms` untuk mengevaluasi dataset dengan mode opt-in
 - 🌍 **[Benchmark Tugas World Bank v2](reports/BENCHMARK_WORLDBANK_TASKS_V2.md)** — 110/110 tugas (10 negara × 11 tugas, termasuk DIFF/PERCENT/MODE/RANK)
 - ⏱️ **[Benchmark Serve v2](reports/SERVE_BENCH_V2.md)** — latensi/throughput `rb1 serve` dengan model 15 expert v0.2.0
 - 💵 **[Benchmark PDB per Kapita World Bank](reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md)** — 110/110 tugas (10 negara × 11 tugas, indikator `NY.GDP.PCAP.CD`)
@@ -64,6 +65,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Batch JSONL | `rb1 batch` membaca `instruksi \| nilai` dari stdin dan menulis JSONL; mendukung `--decimals`, `--fuzzy`, `--synonyms` (T29) |
 | HTTP explain | `POST /v1/explain` mengembalikan `tokens`, `features`, `scores` 15 expert, `expert`, `margin`, `known`; mendukung `fuzzy`/`synonyms` per request (T30) |
 | Image opt-in | `rb1 image ... [--fuzzy] [--synonyms]` untuk instruksi pada gambar PBM; default tetap tertutup (T31) |
+| Eval opt-in | `rb1 eval ... [--fuzzy] [--synonyms]` untuk mengevaluasi dataset dengan mode opt-in; default tetap tertutup (T32) |
 | Benchmark World Bank v2 | 110/110 tugas (10 negara × 11 tugas: 7 agregat + DIFF/PERCENT/MODE/RANK) |
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |

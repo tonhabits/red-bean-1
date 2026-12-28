@@ -405,3 +405,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Mencakup `rb1 explain` (T28), benchmark fuzzy v1 & sinonim v1, default tetap kosakata tertutup
   (T15 lulus), biner 293.784 B.
 - Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
+
+## 32. Opsi opt-in pada eval (2026-12-28)
+
+- `rb1 eval <model> <dataset> [--fuzzy] [--synonyms]` mengevaluasi dataset dengan mode opt-in;
+  default tetap kosakata tertutup.
+- Bukti: `tests/accept/T32.sh`, `reports/EVAL_OPT_IN_V1.md`, ledger §61; `VERIFIKASI LULUS`.
+- Batasan: dataset tetap format baris dan nilai integer.
