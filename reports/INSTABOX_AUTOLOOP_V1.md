@@ -19,8 +19,9 @@ tetap terverifikasi dan mesin tetap aktif. Berjalan sebagai systemd user timer d
 
 ## Status dan log
 
-- `/data/home/.capy/autoloop/status.json` — commit, `verify_rc`, `benchmark_fuzzy_rc`,
-  `benchmark_synonyms_rc`, `updated_at`.
+- `/data/home/.capy/autoloop/status.json` — commit, `verify_rc`, `verify_duration_s`,
+  `benchmark_fuzzy_rc`, `benchmark_synonyms_rc`, `runs_total`, `consecutive_ok`,
+  `last_success_at`, `last_failure_at`, `updated_at`.
 - `/data/home/.capy/autoloop/autoloop.log` — ringkasan tiap run.
 - `/data/home/.capy/autoloop/verify.log`, `bench_fuzzy.log`, `bench_synonyms.log`.
 
