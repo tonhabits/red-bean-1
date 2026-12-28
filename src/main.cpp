@@ -16,6 +16,7 @@
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <limits>
 #include <map>
@@ -54,6 +55,7 @@ constexpr std::size_t MAX_DATA_BYTES = 32 * 1024 * 1024;
 
 constexpr Integer MAX_ABS_VALUE = 1000000000000;
 constexpr Integer MAX_WEIGHT = 1000000;
+constexpr int MAX_DECIMALS = 6;
 
 constexpr std::size_t EXPERT_COUNT = 15;
 
@@ -1098,6 +1100,186 @@ Integer execute(
     }
 
     throw std::runtime_error("Unknown expert");
+}
+
+Integer pow10_integer(int decimals) {
+    Integer result = 1;
+
+    for (int i = 0; i < decimals; ++i) {
+        result *= 10;
+    }
+
+    return result;
+}
+
+Integer round_div_integer(
+    Integer numerator,
+    Integer denominator
+) {
+    if (denominator == 0) {
+        throw std::runtime_error("Division by zero");
+    }
+
+    Integer quotient = numerator / denominator;
+    const Integer remainder = numerator % denominator;
+
+    if (remainder != 0) {
+        const Integer abs_remainder =
+            remainder < 0 ? -remainder : remainder;
+        const Integer abs_denominator =
+            denominator < 0 ? -denominator : denominator;
+
+        if (abs_remainder * 2 >= abs_denominator) {
+            const bool negative =
+                (numerator < 0) != (denominator < 0);
+
+            quotient += negative ? -1 : 1;
+        }
+    }
+
+    return quotient;
+}
+
+Integer execute_scaled(
+    Expert expert,
+    const Values& values,
+    int decimals
+) {
+    if (decimals < 0 || decimals > MAX_DECIMALS) {
+        throw std::runtime_error(
+            "Invalid decimals (0..6)"
+        );
+    }
+
+    if (decimals == 0) {
+        return execute(expert, values);
+    }
+
+    validate_values(values);
+
+    const Integer scale = pow10_integer(decimals);
+
+    if (expert == Expert::Mean) {
+        Integer sum = 0;
+
+        for (Integer value : values) {
+            sum += value;
+        }
+
+        const Integer count =
+            static_cast<Integer>(values.size());
+        const Integer quotient = sum / count;
+        const Integer remainder = sum % count;
+
+        if (
+            quotient > INT64_MAX / scale ||
+            quotient < INT64_MIN / scale
+        ) {
+            throw std::runtime_error(
+                "Decimal formatting overflow"
+            );
+        }
+
+        return quotient * scale +
+            round_div_integer(remainder * scale, count);
+    }
+
+    if (expert == Expert::Median) {
+        std::vector<Integer> sorted = values;
+
+        std::sort(sorted.begin(), sorted.end());
+
+        const std::size_t middle = sorted.size() / 2;
+
+        if (sorted.size() % 2 == 1) {
+            const Integer value = sorted[middle];
+
+            if (
+                value > INT64_MAX / scale ||
+                value < INT64_MIN / scale
+            ) {
+                throw std::runtime_error(
+                    "Decimal formatting overflow"
+                );
+            }
+
+            return value * scale;
+        }
+
+        const Integer sum =
+            sorted[middle - 1] + sorted[middle];
+        const Integer quotient = sum / 2;
+        const Integer remainder = sum % 2;
+
+        if (
+            quotient > INT64_MAX / scale ||
+            quotient < INT64_MIN / scale
+        ) {
+            throw std::runtime_error(
+                "Decimal formatting overflow"
+            );
+        }
+
+        return quotient * scale +
+            round_div_integer(remainder * scale, 2);
+    }
+
+    const Integer result = execute(expert, values);
+
+    if (
+        result > INT64_MAX / scale ||
+        result < INT64_MIN / scale
+    ) {
+        throw std::runtime_error(
+            "Decimal formatting overflow"
+        );
+    }
+
+    return result * scale;
+}
+
+std::string format_scaled_result(
+    Integer scaled,
+    int decimals
+) {
+    if (decimals == 0) {
+        return std::to_string(scaled);
+    }
+
+    const bool negative = scaled < 0;
+    const std::uint64_t magnitude = negative
+        ? static_cast<std::uint64_t>(-(scaled + 1)) + 1
+        : static_cast<std::uint64_t>(scaled);
+    const std::uint64_t scale =
+        static_cast<std::uint64_t>(pow10_integer(decimals));
+    const std::uint64_t whole = magnitude / scale;
+    const std::uint64_t fraction = magnitude % scale;
+
+    std::ostringstream out;
+
+    if (negative) {
+        out << '-';
+    }
+
+    out
+        << whole
+        << '.'
+        << std::setw(decimals)
+        << std::setfill('0')
+        << fraction;
+
+    return out.str();
+}
+
+std::string format_result(
+    Expert expert,
+    const Values& values,
+    int decimals
+) {
+    return format_scaled_result(
+        execute_scaled(expert, values, decimals),
+        decimals
+    );
 }
 
 std::size_t expert_id(const std::string& name) {
@@ -3455,7 +3637,8 @@ void validate_holdout(
 void infer(
     const Router& router,
     const std::string& instruction,
-    const Values& values
+    const Values& values,
+    int decimals = 0
 ) {
     const auto decision = router.predict(instruction);
 
@@ -3464,16 +3647,14 @@ void infer(
         return;
     }
 
-    const Integer result = execute(
-        static_cast<Expert>(decision.expert),
-        values
-    );
+    const Expert expert =
+        static_cast<Expert>(decision.expert);
 
     std::cout
         << "EXPERT="
         << EXPERT_NAMES[decision.expert]
         << " RESULT="
-        << result
+        << format_result(expert, values, decimals)
         << " ROUTER_MARGIN="
         << decision.margin
         << '\n';
@@ -3575,6 +3756,41 @@ void selftest() {
     require(
         execute(Expert::Rank, Values({10, 10, 20})) == 0,
         "RANK duplicates"
+    );
+
+    require(
+        execute_scaled(Expert::Mean, Values({1, 2}), 2) == 150,
+        "Scaled MEAN"
+    );
+
+    require(
+        execute_scaled(Expert::Mean, Values({-1, -2}), 2) == -150,
+        "Scaled MEAN negative"
+    );
+
+    require(
+        execute_scaled(Expert::Median, Values({1, 2}), 1) == 15,
+        "Scaled MEDIAN"
+    );
+
+    require(
+        execute_scaled(Expert::Sum, Values({2, 3}), 2) == 500,
+        "Scaled SUM"
+    );
+
+    require(
+        format_scaled_result(150, 2) == "1.50",
+        "Format scaled"
+    );
+
+    require(
+        format_scaled_result(-150, 2) == "-1.50",
+        "Format scaled negative"
+    );
+
+    require(
+        format_scaled_result(5, 2) == "0.05",
+        "Format scaled fraction"
     );
 
     std::istringstream image(
@@ -4214,6 +4430,37 @@ bool json_string_field(
     return true;
 }
 
+bool json_integer_field(
+    const std::string& body,
+    const std::string& key,
+    Integer& value
+) {
+    const std::string needle = "\"" + key + "\"";
+    const std::size_t at = body.find(needle);
+
+    if (at == std::string::npos) {
+        return false;
+    }
+
+    std::size_t pos = json_skip_ws(body, at + needle.size());
+
+    if (pos >= body.size() || body[pos] != ':') {
+        return false;
+    }
+
+    pos = json_skip_ws(body, pos + 1);
+
+    const char* begin = body.data() + pos;
+    const char* end = body.data() + body.size();
+    const auto result = std::from_chars(begin, end, value);
+
+    if (result.ec != std::errc{} || result.ptr == begin) {
+        return false;
+    }
+
+    return true;
+}
+
 bool extract_last_user_content(
     const std::string& body,
     std::string& content
@@ -4375,7 +4622,7 @@ std::string http_sse_response(const std::string& body) {
 std::string format_sentence(
     Expert expert,
     const Values& values,
-    Integer result
+    const std::string& result_text
 ) {
     std::ostringstream list;
 
@@ -4402,28 +4649,28 @@ std::string format_sentence(
             }
 
             return "jumlah " + sum.str() +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
         }
 
         case Expert::Min:
             return "nilai terkecil dari " + data +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
 
         case Expert::Max:
             return "nilai terbesar dari " + data +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
 
         case Expert::Count:
             return "banyaknya data " + data +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
 
         case Expert::Range:
             return "rentang data " + data +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
 
         case Expert::SquareSum:
             return "jumlah kuadrat data " + data +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
 
         case Expert::Product: {
             std::ostringstream product;
@@ -4437,43 +4684,43 @@ std::string format_sentence(
             }
 
             return "hasil kali " + product.str() +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
         }
 
         case Expert::Mean:
             return "rata-rata data " + data +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
 
         case Expert::Median:
             return "median data " + data +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
 
         case Expert::Gcd:
             return "FPB data " + data +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
 
         case Expert::Lcm:
             return "KPK data " + data +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
 
         case Expert::Mode:
             return "modus data " + data +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
 
         case Expert::Diff:
             return "selisih " + std::to_string(values[0]) +
                 " - " + std::to_string(values[1]) +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
 
         case Expert::Percent:
             return "persentase " + std::to_string(values[0]) +
                 " dari " + std::to_string(values[1]) +
-                " adalah " + std::to_string(result) + "%";
+                " adalah " + result_text + "%";
 
         case Expert::Rank:
             return "peringkat " + std::to_string(values[0]) +
                 " pada data " + data +
-                " adalah " + std::to_string(result);
+                " adalah " + result_text;
     }
 
     throw std::runtime_error("Unknown expert");
@@ -4482,7 +4729,8 @@ std::string format_sentence(
 std::string format_sentence_field(
     const Router& router,
     const std::string& instruction,
-    const Values& values
+    const Values& values,
+    int decimals = 0
 ) {
     const auto decision = router.predict(instruction);
 
@@ -4496,14 +4744,15 @@ std::string format_sentence_field(
     return format_sentence(
         expert,
         values,
-        execute(expert, values)
+        format_result(expert, values, decimals)
     );
 }
 
 std::string format_answer(
     const Router& router,
     const std::string& instruction,
-    const Values& values
+    const Values& values,
+    int decimals = 0
 ) {
     const auto decision = router.predict(instruction);
 
@@ -4511,17 +4760,15 @@ std::string format_answer(
         return "UNKNOWN";
     }
 
-    const Integer result = execute(
-        static_cast<Expert>(decision.expert),
-        values
-    );
+    const Expert expert =
+        static_cast<Expert>(decision.expert);
 
     std::ostringstream out;
     out
         << "EXPERT="
         << EXPERT_NAMES[decision.expert]
         << " RESULT="
-        << result
+        << format_result(expert, values, decimals)
         << " ROUTER_MARGIN="
         << decision.margin;
 
@@ -4530,7 +4777,8 @@ std::string format_answer(
 
 std::string handle_completion(
     const Router& router,
-    const std::string& body
+    const std::string& body,
+    int default_decimals = 0
 ) {
     std::string prompt;
     std::size_t end_pos = 0;
@@ -4558,16 +4806,36 @@ std::string handle_completion(
         return http_error(400, "Bad Request", error.what());
     }
 
+    int decimals = default_decimals;
+    Integer parsed_decimals = 0;
+
+    if (json_integer_field(body, "decimals", parsed_decimals)) {
+        if (
+            parsed_decimals < 0 ||
+            parsed_decimals > MAX_DECIMALS
+        ) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid decimals (0..6)"
+            );
+        }
+
+        decimals = static_cast<int>(parsed_decimals);
+    }
+
     const std::string answer = format_answer(
         router,
         instruction,
-        values
+        values,
+        decimals
     );
 
     const std::string sentence = format_sentence_field(
         router,
         instruction,
-        values
+        values,
+        decimals
     );
 
     std::ostringstream json;
@@ -4593,7 +4861,8 @@ std::string handle_completion(
 
 std::string handle_chat_completion(
     const Router& router,
-    const std::string& body
+    const std::string& body,
+    int default_decimals = 0
 ) {
     std::string content;
 
@@ -4620,10 +4889,29 @@ std::string handle_chat_completion(
         return http_error(400, "Bad Request", error.what());
     }
 
+    int decimals = default_decimals;
+    Integer parsed_decimals = 0;
+
+    if (json_integer_field(body, "decimals", parsed_decimals)) {
+        if (
+            parsed_decimals < 0 ||
+            parsed_decimals > MAX_DECIMALS
+        ) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid decimals (0..6)"
+            );
+        }
+
+        decimals = static_cast<int>(parsed_decimals);
+    }
+
     const std::string answer = format_answer(
         router,
         instruction,
-        values
+        values,
+        decimals
     );
 
     if (json_stream_requested(body)) {
@@ -4644,7 +4932,12 @@ std::string handle_chat_completion(
             << "\"finish_reason\":\"stop\"}],"
             << "\"sentence\":\""
             << json_escape(
-                format_sentence_field(router, instruction, values)
+                format_sentence_field(
+                    router,
+                    instruction,
+                    values,
+                    decimals
+                )
             )
             << "\"}\n\n"
             << "data: [DONE]\n\n";
@@ -4665,7 +4958,12 @@ std::string handle_chat_completion(
         << "\"finish_reason\":\"stop\"}],"
         << "\"sentence\":\""
         << json_escape(
-            format_sentence_field(router, instruction, values)
+            format_sentence_field(
+                router,
+                instruction,
+                values,
+                decimals
+            )
         )
         << "\","
         << "\"usage\":{\"prompt_tokens\":0,"
@@ -4679,7 +4977,8 @@ std::string handle_chat_completion(
 std::string handle_http_request(
     const Router& router,
     int fd,
-    const std::string& api_key
+    const std::string& api_key,
+    int default_decimals = 0
 ) {
     std::string buffer;
     std::array<char, 4096> chunk{};
@@ -4840,11 +5139,11 @@ std::string handle_http_request(
     }
 
     if (method == "POST" && path == "/v1/chat/completions") {
-        return handle_chat_completion(router, body);
+        return handle_chat_completion(router, body, default_decimals);
     }
 
     if (method == "POST" && path == "/v1/completions") {
-        return handle_completion(router, body);
+        return handle_completion(router, body, default_decimals);
     }
 
     return http_error(404, "Not Found", "Not found");
@@ -4859,7 +5158,8 @@ void handle_shutdown_signal(int) {
 int serve_http(
     const Router& router,
     int port,
-    const std::string& api_key
+    const std::string& api_key,
+    int default_decimals = 0
 ) {
     const int listener = ::socket(AF_INET, SOCK_STREAM, 0);
 
@@ -4955,7 +5255,12 @@ int serve_http(
         std::string response;
 
         try {
-            response = handle_http_request(router, fd, api_key);
+            response = handle_http_request(
+                router,
+                fd,
+                api_key,
+                default_decimals
+            );
         } catch (const std::exception& error) {
             response = http_error(400, "Bad Request", error.what());
         }
@@ -4985,6 +5290,18 @@ int serve_http(
 }
 #endif
 
+int parse_decimals_value(const std::string& text) {
+    const Integer parsed = parse_integer(text);
+
+    if (parsed < 0 || parsed > MAX_DECIMALS) {
+        throw std::runtime_error(
+            "Invalid decimals (0..6)"
+        );
+    }
+
+    return static_cast<int>(parsed);
+}
+
 void usage() {
     std::cout
         << "Red Bean 1 v0.1.0 — THE SEED\n\n"
@@ -5003,12 +5320,12 @@ void usage() {
         << "<candidate.rbn>\n"
 
         << "  rb1 ask <model.rbn> "
-        << "<instruction> <numbers>\n"
+        << "<instruction> <numbers> [--sentence] [--decimals N]\n"
 
         << "  rb1 image <model.rbn> "
         << "<instruction> <image.pbm>\n"
 
-        << "  rb1 stream <model.rbn>\n"
+        << "  rb1 stream <model.rbn> [--decimals N]\n"
 
         << "  rb1 eval <model.rbn> <dataset.txt>\n"
 
@@ -5024,13 +5341,13 @@ void usage() {
 
         << "  rb1 lut <model.rbn>\n"
 
-        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY]\n"
+        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
         << "  rb1 unpack <in.rbn1> <out.rbn>\n"
 
-        << "  rb1 core <EXPERT> <numbers>\n";
+        << "  rb1 core <EXPERT> <numbers> [--decimals N]\n";
 }
 
 } // namespace rb1
@@ -5129,26 +5446,35 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        if (command == "ask" && argc == 5) {
+        if (command == "ask" && argc >= 5) {
             const auto router = Router::load(argv[2]);
-
-            infer(
-                router,
-                argv[3],
-                parse_numbers(argv[4])
-            );
-
-            return 0;
-        }
-
-        if (
-            command == "ask" &&
-            argc == 6 &&
-            std::string_view(argv[5]) == "--sentence"
-        ) {
-            const auto router = Router::load(argv[2]);
+            const std::string instruction = argv[3];
             const Values values = parse_numbers(argv[4]);
-            const auto decision = router.predict(argv[3]);
+            bool sentence = false;
+            int decimals = 0;
+
+            for (int i = 5; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--sentence") {
+                    sentence = true;
+                } else if (flag == "--decimals") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing decimals value"
+                        );
+                    }
+
+                    decimals = parse_decimals_value(argv[++i]);
+                } else {
+                    throw std::runtime_error(
+                        "Unknown ask option: " +
+                        std::string(flag)
+                    );
+                }
+            }
+
+            const auto decision = router.predict(instruction);
 
             if (!decision.known) {
                 std::cout << "UNKNOWN\n";
@@ -5157,15 +5483,21 @@ int main(int argc, char** argv) {
 
             const Expert expert =
                 static_cast<Expert>(decision.expert);
-            const Integer result = execute(expert, values);
+            const std::string result =
+                format_result(expert, values, decimals);
 
             std::cout
                 << "EXPERT=" << EXPERT_NAMES[decision.expert]
                 << " RESULT=" << result
-                << " ROUTER_MARGIN=" << decision.margin
-                << "\nSENTENCE="
-                << format_sentence(expert, values, result)
-                << '\n';
+                << " ROUTER_MARGIN=" << decision.margin;
+
+            if (sentence) {
+                std::cout
+                    << "\nSENTENCE="
+                    << format_sentence(expert, values, result);
+            }
+
+            std::cout << '\n';
 
             return 0;
         }
@@ -5182,8 +5514,22 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        if (command == "stream" && argc == 3) {
+        if (command == "stream" && argc >= 3) {
             const auto router = Router::load(argv[2]);
+            int decimals = 0;
+
+            for (int i = 3; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--decimals" && i + 1 < argc) {
+                    decimals = parse_decimals_value(argv[++i]);
+                } else {
+                    throw std::runtime_error(
+                        "Unknown stream option: " +
+                        std::string(flag)
+                    );
+                }
+            }
 
             std::string line;
 
@@ -5195,7 +5541,8 @@ int main(int argc, char** argv) {
                     infer(
                         router,
                         prompt.instruction,
-                        prompt.values
+                        prompt.values,
+                        decimals
                     );
                 } catch (const std::exception& error) {
                     std::cout
@@ -5355,6 +5702,7 @@ int main(int argc, char** argv) {
 #else
             const auto router = Router::load(argv[2]);
             int port = 8080;
+            int default_decimals = 0;
             std::string api_key;
 
             for (int i = 3; i < argc; ++i) {
@@ -5382,6 +5730,12 @@ int main(int argc, char** argv) {
                             "Empty API key"
                         );
                     }
+                } else if (
+                    flag == "--decimals" &&
+                    i + 1 < argc
+                ) {
+                    default_decimals =
+                        parse_decimals_value(argv[++i]);
                 } else {
                     throw std::runtime_error(
                         "Unknown serve option: " + flag
@@ -5389,19 +5743,38 @@ int main(int argc, char** argv) {
                 }
             }
 
-            return serve_http(router, port, api_key);
+            return serve_http(
+                router,
+                port,
+                api_key,
+                default_decimals
+            );
 #endif
         }
 
-        if (command == "core" && argc == 4) {
+        if (command == "core" && argc >= 4) {
             const auto expert = expert_id(argv[2]);
-
             const auto values = parse_numbers(argv[3]);
+            int decimals = 0;
+
+            for (int i = 4; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--decimals" && i + 1 < argc) {
+                    decimals = parse_decimals_value(argv[++i]);
+                } else {
+                    throw std::runtime_error(
+                        "Unknown core option: " +
+                        std::string(flag)
+                    );
+                }
+            }
 
             std::cout
-                << execute(
+                << format_result(
                     static_cast<Expert>(expert),
-                    values
+                    values,
+                    decimals
                 )
                 << '\n';
 

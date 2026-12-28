@@ -62,5 +62,7 @@ menyatakan tahap clear; RB2 belum disentuh.
 - Expert v3: `MODE`, `DIFF`, `PERCENT`, `RANK` ditambahkan (total 15 expert, batas 4-bit
   `RB1W2`); pembaca `RB1W2` menerima 6–15 expert sehingga model 11 expert tetap terbaca.
   Bukti: T23 OK, validasi 19/19, teks 471 B → `RB1W2` 135 B, `VERIFIKASI LULUS`.
+- Format keluaran desimal `--decimals N` (0–6) ditambahkan untuk CLI/HTTP/SSE; default integer
+  tidak berubah. Bukti: T24 OK, `reports/DECIMALS_V1.md`.
 - Kesenjangan yang masih terbuka: kosakata instruksi tertutup, belum ada benchmark AA/Epoch-style,
-  MEAN/MEDIAN truncation integer (belum ada angka desimal).
+  parsing masukan desimal (nilai masih integer).
