@@ -81,5 +81,7 @@ menyatakan tahap clear; RB2 belum disentuh.
   tertutup, biner 280.520 B.
 - Pencocokan fuzzy opt-in (`--fuzzy`) menangani typo kata instruksi tanpa mengubah default
   kosakata tertutup (T26 OK, `reports/FUZZY_V1.md`).
+- Sinonim terkurasi opt-in (`--synonyms`) memetakan sinonim eksplisit tanpa mengubah default
+  kosakata tertutup (T27 OK, `reports/SYNONYMS_V1.md`).
 - Kesenjangan yang masih terbuka: sinonim/kosakata terbuka secara semantik (default tetap tertutup),
   belum ada benchmark AA/Epoch-style.

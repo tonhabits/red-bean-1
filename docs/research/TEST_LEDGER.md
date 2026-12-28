@@ -1072,6 +1072,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `--fuzzy`; 15/15 typo ditolak default; 10/10 negatif/konflik/sinonim/kata asing ditolak
   dengan `--fuzzy` (0 false accept); 15/15 instruksi kanonik tetap benar tanpa `--fuzzy`.
 
+## 51. T27 — sinonim terkurasi opt-in (2026-12-28)
+
+- Opsi `--synonyms` pada `ask`/`stream`/`serve` dan field JSON `"synonyms": true|false`; default
+  tetap kosakata tertutup sehingga T15 tetap lulus.
+- Tabel `data/synonyms.txt` (format `sinonim = kanonik`) memetakan 15 sinonim inti + imbuhan
+  (mis. `tambah`, `max`, `kurang`, `frekuensi`, `rank`); bisa digabung `--fuzzy`.
+- Negasi, konflik, dan kata tak dikenal/tak dipetakan tetap `UNKNOWN`.
+- Berkas baru: `tests/accept/T27.sh`, `data/synonyms.txt`, `reports/SYNONYMS_V1.md`.
+- Hasil (Instabox `tesoci`): T27 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

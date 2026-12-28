@@ -66,6 +66,8 @@ rm -f "$M/v3.rbn" "$M/v3.rbn1"
     echo "| jumlahan 2 3 9 --fuzzy | $($RB1 ask $M/v3.rbn jumlahan "2 3 9" --fuzzy | tr '\n' ' ') |"
     echo "| terbesarr 2 3 9 --fuzzy | $($RB1 ask $M/v3.rbn terbesarr "2 3 9" --fuzzy | tr '\n' ' ') |"
     echo "| jumlahan 2 3 9 (tanpa --fuzzy) | $($RB1 ask $M/v3.rbn jumlahan "2 3 9" | tr '\n' ' ') |"
+    echo "| tambah 2 3 9 --synonyms | $($RB1 ask $M/v3.rbn tambah "2 3 9" --synonyms | tr '\n' ' ') |"
+    echo "| tambah 2 3 9 (tanpa --synonyms) | $($RB1 ask $M/v3.rbn tambah "2 3 9" | tr '\n' ' ') |"
     echo
     echo "## Keterbatasan"
     echo
@@ -76,6 +78,7 @@ rm -f "$M/v3.rbn" "$M/v3.rbn1"
     echo "- MODE mengembalikan 0 bila tidak ada modus tunggal; RANK 0-based; PERCENT memakai dua nilai pertama."
     echo "- Masukan desimal fixed-point didukung dengan --decimals 1..6; batas |v| <= 10^12/10^N; eval tetap integer."
     echo "- Pencocokan fuzzy opt-in (--fuzzy) hanya mengoreksi typo (Levenshtein >= 0,75, tunggal); default tetap kosakata tertutup dan sinonim tetap UNKNOWN."
+    echo "- Sinonim terkurasi opt-in (--synonyms) memakai data/synonyms.txt; default tetap kosakata tertutup dan bukan generalisasi semantik statistik."
     echo "- Format .rbn tanpa checksum atau tanda tangan."
     echo "- Belum diukur: RAM puncak, latensi, energi, Windows, macOS, perangkat kelas bawah."
     echo
