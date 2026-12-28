@@ -358,3 +358,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   skor 15 expert, dan keputusan router; default tetap kosakata tertutup.
 - Bukti: `tests/accept/T28.sh`, `reports/EXPLAIN_V1.md`, ledger §54; `VERIFIKASI LULUS`.
 - Batasan: diagnostik CLI saja, bukan endpoint HTTP; tidak mengubah keputusan router.
+
+## 26. Rilis v0.6.0 — Explain + Benchmarks (2026-12-28)
+
+- `releases/v0.6.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,
+  `data/synonyms.txt`, model card, laporan, checksum; GitHub Release `v0.6.0` diterbitkan.
+- Mencakup `rb1 explain` (T28), benchmark fuzzy v1 & sinonim v1, default tetap kosakata tertutup
+  (T15 lulus), biner 293.784 B.
+- Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.

@@ -10,11 +10,10 @@ Bukan aplikasi desktop.
 | [v0.3.0](v0.3.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.3.0-experts15.rbn` (471 B), `rb1-v0.3.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Decimal Input & Real Data" — masukan desimal fixed-point, benchmark PDB 2 desimal, serve bench v2, OpenAPI |
 | [v0.4.0](v0.4.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.4.0-experts15.rbn` (471 B), `rb1-v0.4.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Fuzzy Opt-in" — koreksi typo opt-in `--fuzzy` (T26), default tetap kosakata tertutup |
 | [v0.5.0](v0.5.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.5.0-experts15.rbn` (471 B), `rb1-v0.5.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Fuzzy + Synonyms Opt-in" — `--fuzzy` (T26) + `--synonyms` (T27), benchmark fuzzy v1, default tetap kosakata tertutup |
+| [v0.6.0](v0.6.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.6.0-experts15.rbn` (471 B), `rb1-v0.6.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Explain + Benchmarks" — `rb1 explain` (T28), benchmark fuzzy v1 & sinonim v1, default tetap kosakata tertutup |
 
-Setiap rilis juga diterbitkan sebagai GitHub Release dengan tag yang sama (`v0.1.0`, `v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`).
+Setiap rilis juga diterbitkan sebagai GitHub Release dengan tag yang sama (`v0.1.0`, `v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`, `v0.6.0`).
 
-Rilis v0.5.0 menambahkan sinonim terkurasi opt-in (`--synonyms` / field JSON `synonyms`, tabel
-`data/synonyms.txt`) yang bisa digabung dengan `--fuzzy`, plus benchmark fuzzy v1 (15/15 typo
-dikoreksi, 15/15 ditolak default, 10/10 negatif ditolak, 15/15 kanonik tetap benar). Mode default
-tetap kosakata tertutup (T15 lulus). Bobot model 15 expert identik byte-per-byte dengan
-v0.2.0/v0.3.0/v0.4.0.
+Rilis v0.6.0 menambahkan perintah diagnostik `rb1 explain` (token, normalisasi, fitur, skor 15
+expert, keputusan; T28) serta bukti benchmark fuzzy v1 dan sinonim v1. Mode default tetap kosakata
+tertutup (T15 lulus). Bobot model 15 expert identik byte-per-byte dengan v0.2.0–v0.5.0.
