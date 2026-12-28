@@ -1151,6 +1151,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   dan schema `ExplainRequest`/`ExplainToken`/`ExplainResponse`.
 - Hasil (Instabox `tesoci`): T30 OK; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 59. T31 — opsi opt-in pada image (2026-12-28)
+
+- `rb1 image <model> <instruksi> <pbm> [--fuzzy] [--synonyms]`; default tetap kosakata tertutup.
+- `--fuzzy` mengoreksi typo, `--synonyms` memetakan sinonim + imbuhan, keduanya bisa digabung;
+  negasi tetap `UNKNOWN`; opsi tidak dikenal ditolak.
+- Berkas baru: `tests/accept/T31.sh`, `reports/IMAGE_OPT_IN_V1.md`.
+- Hasil (Instabox `tesoci`): T31 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

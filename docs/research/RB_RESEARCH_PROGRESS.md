@@ -374,6 +374,13 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Bukti: `tests/accept/T30.sh`, `reports/EXPLAIN_HTTP_V1.md`, ledger §58; `VERIFIKASI LULUS`.
 - Batasan: diagnostik; prompt tetap harus memuat `instruksi | nilai`.
 
+## 30. Opsi opt-in pada image (2026-12-28)
+
+- `rb1 image <model> <instruksi> <pbm> [--fuzzy] [--synonyms]` memperluas opt-in ke instruksi
+  gambar PBM; default tetap kosakata tertutup.
+- Bukti: `tests/accept/T31.sh`, `reports/IMAGE_OPT_IN_V1.md`, ledger §59; `VERIFIKASI LULUS`.
+- Batasan: hanya instruksi teks; tidak ada `--decimals` pada `image`.
+
 ## 28. Rilis v0.7.0 — Batch JSONL + Explain (2026-12-28)
 
 - `releases/v0.7.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,
