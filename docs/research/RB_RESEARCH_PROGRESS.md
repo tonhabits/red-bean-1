@@ -260,3 +260,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   World Bank 110/110.
 - Berikutnya: generalisasi semantik/kosakata terbuka (butuh representasi berbeda) atau tahap RB2
   sesuai arahan owner.
+
+## 13. Benchmark serve v2 (2026-12-28)
+
+- `scripts/benchmark_serve.sh` / `reports/SERVE_BENCH_V2.md`: model 15 expert v0.2.0,
+  300 req/endpoint — health 149,66 req/s, models 136,28 req/s, chat 159,15 req/s (p50 0,26–0,31 ms).
+- Berikutnya: pembaruan dashboard/OpenAPI, benchmark indikator World Bank lain, dan parsing masukan
+  desimal.

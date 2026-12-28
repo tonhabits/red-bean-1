@@ -68,5 +68,7 @@ menyatakan tahap clear; RB2 belum disentuh.
   — `scripts/benchmark_worldbank_tasks_v2.sh`, `reports/BENCHMARK_WORLDBANK_TASKS_V2.md`.
 - Rilis v0.2.0 diterbitkan: model 15 expert teks (471 B) + `RB1W2` (135 B), model card,
   laporan, checksum, GitHub Release `v0.2.0`.
+- Benchmark serve v2 dengan model 15 expert v0.2.0: health 149,66 req/s, models 136,28 req/s,
+  chat 159,15 req/s (p50 0,26–0,31 ms; 300 req/endpoint) — `reports/SERVE_BENCH_V2.md`.
 - Kesenjangan yang masih terbuka: kosakata instruksi tertutup, belum ada benchmark AA/Epoch-style,
   parsing masukan desimal (nilai masih integer).
