@@ -1545,6 +1545,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T58.sh`, `reports/PARSE_JSON_V1.md`.
 - Bukti (Instabox `tesoci`): `T58 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 106. T59 — Keluaran JSON `rb1 core` (2026-12-28)
+
+- `rb1 core <EXPERT> <numbers> [--decimals N] [--json]` mengeluarkan `expert`, `result` (string), `decimals`;
+  opsi lain dan `--decimals` di luar 0..6 tetap ditolak.
+- Berkas baru: `tests/accept/T59.sh`, `reports/CORE_JSON_V1.md`.
+- Bukti (Instabox `tesoci`): `T59 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
