@@ -967,6 +967,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T24.sh`, `reports/DECIMALS_V1.md`.
 - Hasil (Instabox `tesoci`): T24 OK; `verify.sh` → `VERIFIKASI LULUS`; `selftest` lulus.
 
+## 40. Benchmark tugas data nyata v2 — 110 tugas per negara (2026-12-28)
+
+- Berkas baru: `scripts/benchmark_worldbank_tasks_v2.sh`,
+  `reports/BENCHMARK_WORLDBANK_TASKS_V2.md`; memakai model v3 (15 expert).
+- Cakupan: 10 negara × 11 tugas = 110 tugas — 7 agregat lama + `DIFF` (populasi 2023 − 2019),
+  `PERCENT` (populasi 2023 terhadap 2019), `MODE` (0 karena 5 tahun berbeda), `RANK`
+  (peringkat 0-based populasi 2023 antar 10 negara).
+- Hasil (Instabox `tesoci`): **110/110** cocok terhadap ekspektasi awk terpisah.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
