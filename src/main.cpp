@@ -6383,7 +6383,8 @@ int serve_http(
     int idle_timeout_seconds = SERVE_DEFAULT_IDLE_TIMEOUT_SECONDS,
     int max_requests_per_connection = SERVE_DEFAULT_MAX_REQUESTS,
     bool quiet = false,
-    const std::string& log_path = std::string()
+    const std::string& log_path = std::string(),
+    bool log_json = false
 ) {
     std::ofstream log_file;
 
@@ -6565,16 +6566,37 @@ int serve_http(
             }
 
             std::ostringstream line;
-            line
-                << "REQUEST id="
-                << (http_request_id.empty() ? "-" : http_request_id)
-                << " method="
-                << (http_request_method.empty() ? "-" : http_request_method)
-                << " path="
-                << (http_request_path.empty() ? "-" : http_request_path)
-                << " status=" << http_response_status
-                << " duration_ms="
-                << std::fixed << std::setprecision(3) << elapsed_ms;
+
+            if (log_json) {
+                line
+                    << "{\"id\":\""
+                    << json_escape(
+                        http_request_id.empty() ? "-" : http_request_id
+                    )
+                    << "\",\"method\":\""
+                    << json_escape(
+                        http_request_method.empty() ? "-" : http_request_method
+                    )
+                    << "\",\"path\":\""
+                    << json_escape(
+                        http_request_path.empty() ? "-" : http_request_path
+                    )
+                    << "\",\"status\":" << http_response_status
+                    << ",\"duration_ms\":"
+                    << std::fixed << std::setprecision(3) << elapsed_ms
+                    << '}';
+            } else {
+                line
+                    << "REQUEST id="
+                    << (http_request_id.empty() ? "-" : http_request_id)
+                    << " method="
+                    << (http_request_method.empty() ? "-" : http_request_method)
+                    << " path="
+                    << (http_request_path.empty() ? "-" : http_request_path)
+                    << " status=" << http_response_status
+                    << " duration_ms="
+                    << std::fixed << std::setprecision(3) << elapsed_ms;
+            }
 
             if (log_file.is_open()) {
                 log_file << line.str() << std::endl;
@@ -6650,7 +6672,7 @@ void usage() {
 
         << "  rb1 lut <model.rbn>\n"
 
-        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH]\n"
+        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH] [--log-format text|json]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
@@ -7338,6 +7360,7 @@ int main(int argc, char** argv) {
             int max_requests_per_connection =
                 SERVE_DEFAULT_MAX_REQUESTS;
             bool quiet = false;
+            bool log_json = false;
             std::string log_path;
 
             for (int i = 3; i < argc; ++i) {
@@ -7390,6 +7413,19 @@ int main(int argc, char** argv) {
                         static_cast<int>(parsed);
                 } else if (flag == "--quiet") {
                     quiet = true;
+                } else if (flag == "--log-format" && i + 1 < argc) {
+                    const std::string value = argv[++i];
+
+                    if (value == "text") {
+                        log_json = false;
+                    } else if (value == "json") {
+                        log_json = true;
+                    } else {
+                        throw std::runtime_error(
+                            "Unknown log format: " + value +
+                            " (text|json)"
+                        );
+                    }
                 } else if (flag == "--log-file" && i + 1 < argc) {
                     log_path = argv[++i];
 
@@ -7428,7 +7464,8 @@ int main(int argc, char** argv) {
                 idle_timeout_seconds,
                 max_requests_per_connection,
                 quiet,
-                log_path
+                log_path,
+                log_json
             );
 #endif
         }
