@@ -1500,6 +1500,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   (0,0166 ms/request); rasio 1,02x — tidak ada biaya terukur yang berarti.
 - Laporan: `reports/SERVE_STATS_BENCH_V1.md`.
 
+## 100. Rilis v0.18.0 "Log Rotation + Stats" (2026-12-28)
+
+- Versi: `CMakeLists.txt` 0.18.0, `docs/research/RB1_OPENAPI.yaml` 0.18.0, `scripts/report.sh` header 0.18.0.
+- Fitur dalam rilis: rotasi berkas log `--log-max-bytes`/`--log-keep` (T52), endpoint `GET /v1/stats` (T53),
+  benchmark stats 1,02x (T54).
+- Aset `releases/v0.18.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.17.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.18.0: 330.712 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T54`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

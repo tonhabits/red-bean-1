@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.17.0)
+# Red Bean 1: Fifteen Experts (v0.18.0)
 
 Prototipe riset C++20: router perceptron kecil yang belajar memetakan instruksi ke
 lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
@@ -42,6 +42,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - ⏱️ **[Benchmark Serve v2](reports/SERVE_BENCH_V2.md)** — latensi/throughput `rb1 serve` dengan model 15 expert v0.2.0
 - 💵 **[Benchmark PDB per Kapita World Bank](reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md)** — 110/110 tugas (10 negara × 11 tugas, indikator `NY.GDP.PCAP.CD`)
 - 💵 **[Benchmark PDB per Kapita 2 Desimal](reports/BENCHMARK_WORLDBANK_GDP_DECIMAL_V1.md)** — 110/110 tugas dengan masukan desimal fixed-point `--decimals 2`
+- 📦 **[Rilis v0.18.0](releases/v0.18.0/README.md)** — rotasi log `--log-max-bytes`/`--log-keep`, endpoint `GET /v1/stats`, benchmark stats 1,02x
 - 📦 **[Rilis v0.17.0](releases/v0.17.0/README.md)** — log request terstruktur + `--log-format json`, `--quiet`, `--log-file`, biaya logging <1%, keep-alive + batas koneksi, header `X-Request-Id`
 - 📦 **[Rilis v0.16.0](releases/v0.16.0/README.md)** — keep-alive HTTP/1.1 + `--idle-timeout`/`--max-requests`, benchmark keep-alive 2,60x, `version --json`, `/v1/experts`, `inspect --json`
 - 📦 **[Rilis v0.15.0](releases/v0.15.0/README.md)** — `/v1/experts`, `inspect --json`, stream JSON/sentence, HTTP `/v1/version`, image/ask/explain/eval JSON, opt-in fuzzy/synonyms, desimal
@@ -103,7 +104,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 324.960 B (Linux, v0.17.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 330.712 B (Linux, v0.18.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
@@ -146,6 +147,7 @@ Bukan Capy automation; berjalan sebagai systemd user timer di Instabox.
 
 - [v0.13.0](releases/v0.13.0/README.md) — Image JSON (research artifact): `rb1-v0.13.0-experts15.rbn`, `rb1-v0.13.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.14.0](releases/v0.14.0/README.md) — Stream JSON + HTTP Version (research artifact): `rb1-v0.14.0-experts15.rbn`, `rb1-v0.14.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
+- [v0.18.0](releases/v0.18.0/README.md) — Log Rotation + Stats (research artifact): `rb1-v0.18.0-experts15.rbn`, `rb1-v0.18.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.17.0](releases/v0.17.0/README.md) — Observability Serve (research artifact): `rb1-v0.17.0-experts15.rbn`, `rb1-v0.17.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.16.0](releases/v0.16.0/README.md) — Keep-Alive Serve (research artifact): `rb1-v0.16.0-experts15.rbn`, `rb1-v0.16.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.15.0](releases/v0.15.0/README.md) — Experts + Inspect JSON (research artifact): `rb1-v0.15.0-experts15.rbn`, `rb1-v0.15.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
