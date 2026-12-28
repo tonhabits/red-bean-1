@@ -1552,6 +1552,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T59.sh`, `reports/CORE_JSON_V1.md`.
 - Bukti (Instabox `tesoci`): `T59 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 107. T60 — Keluaran JSON `rb1 pack` / `rb1 unpack` (2026-12-28)
+
+- `pack --json` → `packed`, `profile`, `bytes`; `unpack --json` → `unpacked`, `profile`, `bytes`;
+  `bytes` diukur dari berkas keluaran nyata; opsi lain ditolak.
+- Berkas baru: `tests/accept/T60.sh`, `reports/PACK_JSON_V1.md`.
+- Bukti (Instabox `tesoci`): `T60 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

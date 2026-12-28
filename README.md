@@ -93,6 +93,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Biaya logging | `--quiet` 67.372,48 req/s vs `--log-file` 66.767,98 (-0,9%) vs stderr default 67.004,73 (-0,5%), 2.000 request best of 3 (T50) |
 | Format log | `serve --log-format text|json` — `json` menulis `{"id","method","path","status","duration_ms"}` per baris; nilai lain ditolak (T51) |
 | Benchmark stats | `/v1/stats` 60.415,02 req/s vs `/v1/version` 59.105,56 req/s (1,02x), 2.000 request best of 3 pada biner yang sama (T54) |
+| Pack JSON | `rb1 pack <in.rbn> <out.rbn1> --json` dan `rb1 unpack <in.rbn1> <out.rbn> --json` mengeluarkan `packed`/`unpacked`, `profile`, `bytes`; opsi lain ditolak (T60) |
 | Core JSON | `rb1 core <EXPERT> <numbers> --json` mengeluarkan `expert`, `result` (string), `decimals`; opsi lain ditolak (T59) |
 | Parse JSON | `rb1 parse <dataset.txt> --json` menulis JSONL per record: `record`, `tokens`, `image`, `values`, `rows`, `expected`, `label`; opsi lain ditolak (T58) |
 | Fuzz JSON | `rb1 fuzz <file.rbn> --json` mengeluarkan `ok`, `mutations`, `accepted`, `rejected`; opsi lain ditolak (T57) |

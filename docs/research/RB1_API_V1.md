@@ -109,3 +109,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - `rb1 fuzz <file.rbn> --json` mengeluarkan `{"ok":true,"mutations":N,"accepted":N,"rejected":N}`; tanpa `--json` baris `FUZZ_OK` tetap (T57).
 - `rb1 parse <dataset.txt> --json` menulis satu objek JSON per record (`record`, `tokens`, `image`, `values`, `rows`, `expected`, `label`); tanpa `--json` format `RECORD=…` tetap (T58).
 - `rb1 core <EXPERT> <numbers> [--decimals N] [--json]` mengeluarkan `expert`, `result` (string), `decimals` (T59).
+- `rb1 pack <in.rbn> <out.rbn1> --json` → `packed`, `profile`, `bytes`; `rb1 unpack <in.rbn1> <out.rbn> --json` → `unpacked`, `profile`, `bytes` (T60).
