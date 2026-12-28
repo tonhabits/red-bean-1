@@ -381,6 +381,15 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Bukti: `tests/accept/T31.sh`, `reports/IMAGE_OPT_IN_V1.md`, ledger §59; `VERIFIKASI LULUS`.
 - Batasan: hanya instruksi teks; tidak ada `--decimals` pada `image`.
 
+## 31. Rilis v0.8.0 — HTTP Explain + Image Opt-in (2026-12-28)
+
+- `releases/v0.8.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,
+  `data/synonyms.txt`, model card, laporan, checksum; GitHub Release `v0.8.0` diterbitkan.
+- Mencakup endpoint `POST /v1/explain` (T30), opsi `--fuzzy`/`--synonyms` pada `rb1 image` (T31),
+  `rb1 batch` (T29), `rb1 explain` (T28), benchmark fuzzy & sinonim, default tetap kosakata
+  tertutup (T15 lulus), biner 302.416 B.
+- Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
+
 ## 28. Rilis v0.7.0 — Batch JSONL + Explain (2026-12-28)
 
 - `releases/v0.7.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,
