@@ -21,6 +21,8 @@ fail_msg() {
     fail=1
 }
 
+SERVER_PORT=""
+
 start_server() {
     local log="$1"
     shift
@@ -40,7 +42,7 @@ start_server() {
         fail_msg "server gagal start ($log)"
         return 1
     fi
-    printf '%s\n' "$port"
+    SERVER_PORT="$port"
 }
 
 request() {
@@ -74,7 +76,8 @@ expect_body() {
 }
 
 # --- 1. Server tanpa API key: SSE streaming ---------------------------------
-PORT=$(start_server "$TMP/server1.log") || { cat "$TMP/server1.log"; exit 1; }
+start_server "$TMP/server1.log" || { cat "$TMP/server1.log"; exit 1; }
+PORT="$SERVER_PORT"
 BASE="http://127.0.0.1:$PORT"
 
 code=$(request POST "$BASE/v1/chat/completions" \
@@ -101,7 +104,8 @@ expect_body "non-stream content" '"content":"EXPERT=MIN RESULT=1 ROUTER_MARGIN=1
 expect_body "non-stream object" '"object":"chat.completion"'
 
 # --- 2. Server dengan --api-key ---------------------------------------------
-PORT2=$(start_server "$TMP/server2.log" --api-key testkey123) || { cat "$TMP/server2.log"; exit 1; }
+start_server "$TMP/server2.log" --api-key testkey123 || { cat "$TMP/server2.log"; exit 1; }
+PORT2="$SERVER_PORT"
 BASE2="http://127.0.0.1:$PORT2"
 
 # /health tetap terbuka tanpa key.
