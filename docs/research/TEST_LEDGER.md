@@ -1291,6 +1291,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T38.sh`, `reports/STREAM_OPTIONS_V1.md`.
 - Bukti (Instabox `tesoci`): `T38 OK`; `verify.sh` → `VERIFIKASI LULUS` (termasuk T38); ctest 1/1.
 
+## 73. Rilis v0.14.0 — Stream JSON + HTTP Version (2026-12-28)
+
+- Versi 0.14.0 di `CMakeLists.txt`, `src/main.cpp` (`RB1_VERSION`), `scripts/report.sh`,
+  `docs/research/RB1_OPENAPI.yaml`; artefak di `releases/v0.14.0/` (model 471 B / 135 B identik
+  byte dengan v0.13.0, `data/aliases.txt`, `data/synonyms.txt`, `RB1_MODEL_CARD.md`,
+  `RB1_REPORT.md`, `README.md`, `SHA256SUMS`).
+- Isi: T37 (`GET /v1/version`) dan T38 (`stream --sentence/--json`).
+- Bukti (Instabox `tesoci`): `verify.sh` → `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
+  `rb1 version` = 0.14.0; biner 307.040 B.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

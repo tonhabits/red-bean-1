@@ -18,11 +18,15 @@ Bukan aplikasi desktop.
 | [v0.11.0](v0.11.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.11.0-experts15.rbn` (471 B), `rb1-v0.11.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Explain JSON" — opsi `--json` pada `rb1 explain` (T34), paritas dengan `POST /v1/explain`, default tetap kosakata tertutup |
 | [v0.12.0](v0.12.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.12.0-experts15.rbn` (471 B), `rb1-v0.12.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Ask JSON" — opsi `--json` pada `rb1 ask` (T35), paritas dengan `rb1 batch`, default tetap kosakata tertutup |
 | [v0.13.0](v0.13.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.13.0-experts15.rbn` (471 B), `rb1-v0.13.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Image JSON" — opsi `--json` pada `rb1 image` (T36), paritas dengan `rb1 ask`, default tetap kosakata tertutup |
+| [v0.14.0](v0.14.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.14.0-experts15.rbn` (471 B), `rb1-v0.14.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Stream JSON + HTTP Version" — `stream --sentence/--json` (T38), `GET /v1/version` (T37) |
 
-Setiap rilis juga diterbitkan sebagai GitHub Release dengan tag yang sama (`v0.1.0`, `v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`, `v0.6.0`, `v0.7.0`, `v0.8.0`, `v0.9.0`, `v0.10.0`, `v0.11.0`, `v0.12.0`, `v0.13.0`).
+Setiap rilis juga diterbitkan sebagai GitHub Release dengan tag yang sama (`v0.1.0`, `v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`, `v0.6.0`, `v0.7.0`, `v0.8.0`, `v0.9.0`, `v0.10.0`, `v0.11.0`, `v0.12.0`, `v0.13.0`, `v0.14.0`).
 
 Rilis v0.13.0 menambahkan opsi `--json` pada `rb1 image` (T36), di samping ask JSON (T35),
 explain JSON (T34), eval JSON (T33), eval opt-in (T32), `POST /v1/explain` (T30),
 `rb1 image --fuzzy/--synonyms` (T31), `rb1 batch` (T29), `rb1 explain` (T28), benchmark fuzzy v1,
 dan benchmark sinonim v1. Mode default tetap kosakata tertutup (T15 lulus). Bobot model
 15 expert identik byte-per-byte dengan v0.2.0–v0.12.0.
+
+Rilis v0.14.0 menambahkan opsi `--sentence` dan `--json` pada `rb1 stream` (T38) serta endpoint
+HTTP `GET /v1/version` (T37).

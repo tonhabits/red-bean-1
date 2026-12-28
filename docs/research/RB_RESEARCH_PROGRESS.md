@@ -495,3 +495,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `--api-key`.
 - Versi memakai definisi compile `RB1_VERSION` (CMake `PROJECT_VERSION`) sebagai sumber tunggal.
 - Bukti: `tests/accept/T37.sh`, `reports/VERSION_HTTP_V1.md`, ledger §71; `VERIFIKASI LULUS`.
+
+## 9. Rilis v0.14.0 (2026-12-28)
+
+- T37 `GET /v1/version` dan T38 `stream --sentence/--json`; artefak di `releases/v0.14.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T38), `sha256sum -c SHA256SUMS` OK.
