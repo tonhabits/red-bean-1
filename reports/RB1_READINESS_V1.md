@@ -146,3 +146,24 @@ menyatakan tahap clear; RB2 belum disentuh.
   belum ada benchmark AA/Epoch-style atau data pihak ketiga non-agregat, klaim 33 MB tetap tidak
   didukung bukti.
 - Bukan klaim clear tahap; keputusan tetap di owner.
+
+## Pembaruan 2026-12-28 (v0.18.0, T41–T54)
+
+- Basis: `origin/main` = `a5885aa` (rilis v0.18.0 + T41–T54). Mesin: Instabox `tesoci`, g++ 14.2.0.
+- `bash scripts/verify.sh` → `LULUS T07–T53`, `VERIFIKASI LULUS`, ctest 1/1; `scripts/report.sh`
+  mencatat biner **330.712 B** dengan 0 peringatan kompilasi.
+- Antarmuka `serve`: keep-alive HTTP/1.1 (T42), `--idle-timeout`/`--max-requests` (T44),
+  `X-Request-Id` + `Keep-Alive: timeout=…, max=…` (T45), log request stderr (T46), `--quiet` (T48),
+  `--log-file PATH` (T49), `--log-format text|json` (T51), rotasi `--log-max-bytes`/`--log-keep`
+  (T52), endpoint `GET /v1/stats` (T53).
+- Benchmark terukur (loopback satu mesin, `GET /v1/version`, 2.000 request, best of 3):
+  keep-alive 104.926,92 vs 40.362,36 req/s (2,60x, T43); dengan log aktif 60.673,11 vs 21.742,22
+  req/s (2,79x, T47); biaya logging <1% (T50); `GET /v1/stats` 60.415,02 vs 59.105,56 req/s (1,02x, T54).
+- Akurasi tidak berubah: bobot byte-identik v0.2.0–v0.17.0 (471 B teks / 135 B `RB1W2`);
+  benchmark v0.5–v0.7, data repo 7/7, World Bank 70/70 dan 110/110 tetap berlaku.
+- Kesenjangan yang masih terbuka (tidak berubah): kosakata instruksi tertutup secara default,
+  generalisasi semantik belum ada (C05 diuji dan ditolak), MEAN/MEDIAN memakai pembagian integer,
+  belum ada benchmark AA/Epoch-style atau data pihak ketiga non-agregat, klaim 33 MB tetap tidak
+  didukung bukti.
+- Bukan klaim clear tahap; keputusan tetap di owner.
+
