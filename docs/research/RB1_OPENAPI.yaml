@@ -110,6 +110,28 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+  /v1/explain:
+    post:
+      summary: Transparansi keputusan router (token, fitur, skor, keputusan)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExplainRequest'
+      responses:
+        '200':
+          description: Jejak keputusan router
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExplainResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
 components:
   securitySchemes:
     bearerAuth:
@@ -280,6 +302,74 @@ components:
           example: "jumlah 2+3+9 adalah 14"
         usage:
           $ref: '#/components/schemas/Usage'
+    ExplainRequest:
+      type: object
+      required: [prompt]
+      properties:
+        prompt:
+          type: string
+          example: "tambah | 2 3 9"
+        fuzzy:
+          type: boolean
+          default: false
+          description: Opsional; menimpa default `--fuzzy` server.
+        synonyms:
+          type: boolean
+          default: false
+          description: Opsional; menimpa default `--synonyms` server.
+    ExplainToken:
+      type: object
+      properties:
+        token:
+          type: string
+          example: tambah
+        normalized:
+          type: string
+          example: tambah
+        feature:
+          type: string
+          example: jumlahkan
+    ExplainResponse:
+      type: object
+      properties:
+        tokens:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExplainToken'
+        features:
+          type: array
+          items:
+            type: string
+          example: [jumlahkan]
+        scores:
+          type: object
+          additionalProperties:
+            type: integer
+          example:
+            SUM: 1
+            MIN: -1
+            MAX: 0
+            COUNT: 0
+            RANGE: 0
+            SQUARE_SUM: 0
+            PRODUCT: 0
+            MEAN: 0
+            MEDIAN: 0
+            GCD: 0
+            LCM: 0
+            MODE: 0
+            DIFF: 0
+            PERCENT: 0
+            RANK: 0
+        expert:
+          type: string
+          example: SUM
+        margin:
+          type: integer
+          example: 1
+        known:
+          type: boolean
+          example: true
     Usage:
       type: object
       properties:

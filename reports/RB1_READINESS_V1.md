@@ -92,5 +92,7 @@ menyatakan tahap clear; RB2 belum disentuh.
 - Perintah diagnostik `rb1 explain` menampilkan token/fitur/skor/keputusan tanpa mengubah router
   (T28 OK, `reports/EXPLAIN_V1.md`).
 - Mode batch JSONL `rb1 batch` menambah antarmuka pipa untuk otomasi (T29 OK, `reports/BATCH_V1.md`).
+- Endpoint HTTP `POST /v1/explain` mengekspos jejak keputusan router via API (T30 OK,
+  `reports/EXPLAIN_HTTP_V1.md`).
 - Kesenjangan yang masih terbuka: sinonim/kosakata terbuka secara semantik (default tetap tertutup),
   belum ada benchmark AA/Epoch-style.
