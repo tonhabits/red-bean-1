@@ -1320,6 +1320,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   Binary Size 307.040 B, T07–T38), SHA256SUMS dibuat ulang (`sha256sum -c` OK).
 - Aset GitHub Release v0.14.0 dilengkapi agar setara rilis sebelumnya.
 
+## 76. T39 — endpoint HTTP `GET /v1/experts` (2026-12-28)
+
+- `GET /v1/experts` → `{"experts":[...],"count":15}` dengan urutan tetap; menghormati `--api-key`.
+- Berkas baru: `tests/accept/T39.sh`; `docs/research/RB1_OPENAPI.yaml` diperbarui.
+- Verifikasi (Instabox `tesoci`): `T39 OK`; `verify.sh` → `VERIFIKASI LULUS` (termasuk T39); ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
