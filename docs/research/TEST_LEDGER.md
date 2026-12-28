@@ -1283,6 +1283,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T37.sh`, `reports/VERSION_HTTP_V1.md`; OpenAPI diperbarui.
 - Hasil (Instabox `tesoci`): T37 OK; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 72. T38 — opsi `--sentence` dan `--json` pada `rb1 stream` (2026-12-28)
+
+- `src/main.cpp`: helper `infer_input_sentence()`; `stream` menerima `--sentence` (menempel di baris
+  jawaban) dan `--json` (format sama dengan `ask --json`, error menjadi `{"error":...}`).
+  `usage` diperbarui.
+- Berkas baru: `tests/accept/T38.sh`, `reports/STREAM_OPTIONS_V1.md`.
+- Bukti (Instabox `tesoci`): `T38 OK`; `verify.sh` → `VERIFIKASI LULUS` (termasuk T38); ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
