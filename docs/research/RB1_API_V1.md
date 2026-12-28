@@ -92,6 +92,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Opsi `--json` pada `ask` diuji T35; paritas dengan baris `batch` untuk input yang sama.
 - Opsi `--json` pada `image` diuji T36; paritas dengan `ask --json` untuk nilai baris PBM.
 - Endpoint `GET /v1/version` diuji T37; versi dari definisi compile `RB1_VERSION` (CMake `PROJECT_VERSION`).
+- `serve` mendukung keep-alive HTTP/1.1: bila request memakai `Connection: keep-alive` (atau HTTP/1.1 tanpa header `Connection`), socket dipakai ulang untuk request berikutnya; respons SSE selalu `Connection: close` (T42).
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).

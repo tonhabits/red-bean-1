@@ -80,6 +80,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | HTTP explain | `POST /v1/explain` mengembalikan `tokens`, `features`, `scores` 15 expert, `expert`, `margin`, `known`; mendukung `fuzzy`/`synonyms` per request (T30) |
 | HTTP version | `GET /v1/version` mengembalikan `version`, `profiles`, `experts`, `runtime`; mengikuti aturan `--api-key` (T37) |
 | Version JSON | `rb1 version --json` mengeluarkan objek yang sama dengan `GET /v1/version`; opsi tak dikenal ditolak (T41) |
+| HTTP keep-alive | `rb1 serve` mempertahankan koneksi HTTP/1.1 bila `Connection: keep-alive`; HTTP/1.0 dan SSE tetap `close` (T42) |
 | Image opt-in | `rb1 image ... [--fuzzy] [--synonyms]` untuk instruksi pada gambar PBM; default tetap tertutup (T31) |
 | Image JSON | `rb1 image ... --json` mengeluarkan satu objek JSON: `answer`, `sentence`, `expert`, `result`, `margin`, `known`; identik dengan `rb1 ask --json` untuk nilai baris PBM (T36) |
 | Eval opt-in | `rb1 eval ... [--fuzzy] [--synonyms]` untuk mengevaluasi dataset dengan mode opt-in; default tetap tertutup (T32) |

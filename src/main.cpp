@@ -5135,6 +5135,8 @@ std::string explanation_json(
 
 constexpr std::size_t MAX_HTTP_BODY = 1024 * 1024;
 
+bool http_keep_alive_requested = false;
+
 std::string http_response(
     int status,
     const char* reason,
@@ -5146,7 +5148,9 @@ std::string http_response(
         << "HTTP/1.1 " << status << ' ' << reason << "\r\n"
         << "Content-Type: application/json\r\n"
         << "Content-Length: " << body.size() << "\r\n"
-        << "Connection: close\r\n"
+        << "Connection: "
+        << (http_keep_alive_requested ? "keep-alive" : "close")
+        << "\r\n"
         << "\r\n"
         << body;
 
@@ -5488,6 +5492,8 @@ bool json_stream_requested(const std::string& body) {
 }
 
 std::string http_sse_response(const std::string& body) {
+    http_keep_alive_requested = false;
+
     std::ostringstream out;
 
     out
@@ -6055,8 +6061,11 @@ std::string handle_http_request(
     const std::string& api_key,
     int default_decimals = 0,
     bool default_fuzzy = false,
-    bool default_synonyms = false
+    bool default_synonyms = false,
+    bool reused_connection = false
 ) {
+    http_keep_alive_requested = false;
+
     std::string buffer;
     std::array<char, 4096> chunk{};
     std::size_t header_end = std::string::npos;
@@ -6070,6 +6079,10 @@ std::string handle_http_request(
         );
 
         if (count <= 0) {
+            if (reused_connection && count == 0) {
+                return std::string();
+            }
+
             return http_error(400, "Bad Request", "Empty request");
         }
 
@@ -6091,13 +6104,17 @@ std::string handle_http_request(
     std::istringstream request_line(buffer.substr(0, line_end));
     std::string method;
     std::string target;
+    std::string version;
 
     if (!(request_line >> method >> target)) {
         return http_error(400, "Bad Request", "Malformed request line");
     }
 
+    request_line >> version;
+
     std::size_t content_length = 0;
     std::string authorization;
+    std::string connection_header;
 
     {
         std::istringstream headers(
@@ -6150,6 +6167,17 @@ std::string handle_http_request(
                 content_length = static_cast<std::size_t>(parsed);
             } else if (name == "authorization") {
                 authorization = trim(line.substr(colon + 1));
+            } else if (name == "connection") {
+                connection_header = trim(line.substr(colon + 1));
+
+                std::transform(
+                    connection_header.begin(),
+                    connection_header.end(),
+                    connection_header.begin(),
+                    [](unsigned char c) {
+                        return static_cast<char>(std::tolower(c));
+                    }
+                );
             }
         }
     }
@@ -6178,6 +6206,11 @@ std::string handle_http_request(
             );
         }
     }
+
+    http_keep_alive_requested =
+        connection_header.empty()
+            ? version == "HTTP/1.1"
+            : connection_header.find("keep-alive") != std::string::npos;
 
     const std::string body = buffer.substr(body_start, content_length);
     const auto query = target.find('?');
@@ -6381,36 +6414,53 @@ int serve_http(
         ::setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
         ::setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
 
-        std::string response;
+        bool reused_connection = false;
+        bool connection_open = true;
 
-        try {
-            response = handle_http_request(
-                router,
-                fd,
-                api_key,
-                default_decimals,
-                default_fuzzy,
-                default_synonyms
-            );
-        } catch (const std::exception& error) {
-            response = http_error(400, "Bad Request", error.what());
-        }
+        while (connection_open) {
+            std::string response;
 
-        std::size_t sent = 0;
+            try {
+                response = handle_http_request(
+                    router,
+                    fd,
+                    api_key,
+                    default_decimals,
+                    default_fuzzy,
+                    default_synonyms,
+                    reused_connection
+                );
+            } catch (const std::exception& error) {
+                response = http_error(400, "Bad Request", error.what());
+            }
 
-        while (sent < response.size()) {
-            const ssize_t count = ::send(
-                fd,
-                response.data() + sent,
-                response.size() - sent,
-                0
-            );
-
-            if (count <= 0) {
+            if (response.empty()) {
                 break;
             }
 
-            sent += static_cast<std::size_t>(count);
+            std::size_t sent = 0;
+
+            while (sent < response.size()) {
+                const ssize_t count = ::send(
+                    fd,
+                    response.data() + sent,
+                    response.size() - sent,
+                    0
+                );
+
+                if (count <= 0) {
+                    break;
+                }
+
+                sent += static_cast<std::size_t>(count);
+            }
+
+            if (sent < response.size()) {
+                break;
+            }
+
+            connection_open = http_keep_alive_requested;
+            reused_connection = true;
         }
 
         ::close(fd);
