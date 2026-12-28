@@ -3574,6 +3574,38 @@ void print_lut(const LutSummary& summary) {
         << (summary.equivalent ? 1 : 0) << '\n';
 }
 
+void print_lut_json(const LutSummary& summary) {
+    std::cout
+        << "{\"features\":" << summary.features
+        << ",\"states\":" << summary.states
+        << ",\"known\":" << summary.known
+        << ",\"unknown\":" << summary.unknown
+        << ",\"per_expert\":{";
+
+    for (
+        std::size_t e = 0;
+        e < EXPERT_COUNT;
+        ++e
+    ) {
+        if (e > 0) {
+            std::cout << ',';
+        }
+
+        std::cout
+            << '\"'
+            << EXPERT_NAMES[e]
+            << "\":"
+            << summary.per_expert[e];
+    }
+
+    std::cout
+        << "},\"table_bytes\":" << summary.table_bytes
+        << ",\"lut6_table\":" << summary.lut6_table
+        << ",\"equivalent\":"
+        << (summary.equivalent ? "true" : "false")
+        << '}' << '\n';
+}
+
 void run_bench(
     const Router& router,
     long long iterations
@@ -6780,7 +6812,7 @@ void usage() {
 
         << "  rb1 bench <model.rbn> [iterations]\n"
 
-        << "  rb1 lut <model.rbn>\n"
+        << "  rb1 lut <model.rbn> [--json]\n"
 
         << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH] [--log-format text|json] [--log-max-bytes N] [--log-keep N]\n"
 
@@ -7404,10 +7436,29 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        if (command == "lut" && argc == 3) {
-            const auto router = Router::load(argv[2]);
+        if (command == "lut" && (argc == 3 || argc == 4)) {
+            bool lut_json = false;
 
-            print_lut(synthesize_lut(router));
+            if (argc == 4) {
+                if (std::string_view(argv[3]) == "--json") {
+                    lut_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown lut option: " +
+                        std::string(argv[3])
+                    );
+                }
+            }
+
+            const auto router = Router::load(argv[2]);
+            const auto summary = synthesize_lut(router);
+
+            if (lut_json) {
+                print_lut_json(summary);
+            } else {
+                print_lut(summary);
+            }
+
             return 0;
         }
 

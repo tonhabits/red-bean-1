@@ -104,3 +104,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - `serve --log-format text|json`: `json` menulis satu objek per baris (`id`, `method`, `path`, `status`, `duration_ms`); default `text` sama seperti T46; nilai lain ditolak sebelum bind (T51).
 - `serve --log-max-bytes N` (0..1073741824, default 0) memutar berkas `--log-file` menjadi `PATH.1..PATH.N` saat mencapai batas; `--log-keep N` (1..100, default 3) mengatur jumlah arsip (T52).
 - `GET /v1/stats` mengembalikan `uptime_seconds`, `requests_total`, `requests_by_status`, `bytes_sent_total`, `keep_alive_connections`; snapshot dihitung dari request yang sudah selesai sebelum respons `/v1/stats` itu sendiri (T53).
+- `rb1 lut <model.rbn> --json` mengeluarkan `features`, `states`, `known`, `unknown`, `per_expert`, `table_bytes`, `lut6_table`, `equivalent` (boolean); tanpa `--json` format `LUT_*` baris tetap (T55).
