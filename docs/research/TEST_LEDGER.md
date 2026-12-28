@@ -1065,6 +1065,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T26); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.4.0` diterbitkan.
 
+## 50. Benchmark fuzzy v1 (2026-12-28)
+
+- Skrip: `scripts/benchmark_fuzzy.sh`; laporan: `reports/BENCHMARK_FUZZY_V1.md`.
+- Hasil (Instabox `tesoci`, model 15 expert deterministik): 15/15 typo dikoreksi dengan
+  `--fuzzy`; 15/15 typo ditolak default; 10/10 negatif/konflik/sinonim/kata asing ditolak
+  dengan `--fuzzy` (0 false accept); 15/15 instruksi kanonik tetap benar tanpa `--fuzzy`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

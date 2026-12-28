@@ -43,6 +43,8 @@ jaminan kosakata tertutup pada mode default (T15 tetap lulus).
 - Tes penerimaan: `tests/accept/T26.sh` — default tetap UNKNOWN, 15 typo dipetakan ke expert
   yang benar, kalimat/desimal/stream, negasi/konflik/kata asing, HTTP default/override.
 - `bash scripts/verify.sh` → `VERIFIKASI LULUS` termasuk `T26 OK` dan T15 tetap lulus.
+- Benchmark: `bash scripts/benchmark_fuzzy.sh` → `reports/BENCHMARK_FUZZY_V1.md` (15/15 typo
+  dikoreksi, 15/15 ditolak default, 10/10 negatif ditolak, 15/15 kanonik tetap benar).
 
 ## Batasan
 
