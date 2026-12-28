@@ -6851,7 +6851,7 @@ void usage() {
 
         << "  rb1 rbn <file.rbn>\n"
 
-        << "  rb1 parse <dataset.txt>\n"
+        << "  rb1 parse <dataset.txt> [--json]\n"
 
         << "  rb1 fuzz <file.rbn> [--json]\n"
 
@@ -7419,7 +7419,20 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        if (command == "parse" && argc == 3) {
+        if (command == "parse" && (argc == 3 || argc == 4)) {
+            bool parse_json = false;
+
+            if (argc == 4) {
+                if (std::string_view(argv[3]) == "--json") {
+                    parse_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown parse option: " +
+                        std::string(argv[3])
+                    );
+                }
+            }
+
             const auto records =
                 load_challenge_records(argv[2]);
 
@@ -7429,6 +7442,38 @@ int main(int argc, char** argv) {
                 ++i
             ) {
                 const auto& record = records[i];
+                const std::string_view label =
+                    record.expert_label
+                        ? EXPERT_NAMES[*record.expert_label]
+                        : std::string_view("NONE");
+
+                if (parse_json) {
+                    std::cout
+                        << "{\"record\":" << (i + 1)
+                        << ",\"tokens\":[";
+
+                    bool first_token = true;
+
+                    for (const auto& token : record.tokens) {
+                        if (!first_token) {
+                            std::cout << ',';
+                        }
+
+                        first_token = false;
+                        std::cout
+                            << '"' << json_escape(token) << '"';
+                    }
+
+                    std::cout
+                        << "],\"image\":"
+                        << (record.image ? "true" : "false")
+                        << ",\"values\":" << record.values.size()
+                        << ",\"rows\":" << record.image_rows.size()
+                        << ",\"expected\":" << record.expected
+                        << ",\"label\":\"" << label << '"'
+                        << '}' << '\n';
+                    continue;
+                }
 
                 std::string tokens;
 
@@ -7447,10 +7492,7 @@ int main(int argc, char** argv) {
                     << " VALUES=" << record.values.size()
                     << " ROWS=" << record.image_rows.size()
                     << " EXPECTED=" << record.expected
-                    << " LABEL="
-                    << (record.expert_label
-                            ? EXPERT_NAMES[*record.expert_label]
-                            : std::string_view("NONE"))
+                    << " LABEL=" << label
                     << '\n';
             }
 
