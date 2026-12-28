@@ -1371,6 +1371,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T41.sh`, `reports/VERSION_JSON_V1.md`.
 - Bukti (Instabox `tesoci`): `T41 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 83. OPE-4 — dokumentasi `version --json` (2026-12-28)
+
+- Temuan verifier REDB-14: `docs/research/RB1_API_V1.md` dan README belum menyebut `version --json`.
+- Perbaikan: baris CLI API kini `version [--json]`; README mendapat baris tabel "Version JSON" dan tautan `reports/VERSION_JSON_V1.md`.
+- Verifikasi: `bash scripts/verify.sh` → `VERIFIKASI LULUS` (kode tidak berubah, hanya dokumentasi).
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
