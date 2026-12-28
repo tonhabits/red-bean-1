@@ -500,3 +500,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 
 - T37 `GET /v1/version` dan T38 `stream --sentence/--json`; artefak di `releases/v0.14.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T38), `sha256sum -c SHA256SUMS` OK.
+
+## 10. Rilis v0.15.0 (2026-12-28)
+
+- T39 `GET /v1/experts` dan T40 `inspect`/`rbn --json`; artefak di `releases/v0.15.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T40), `sha256sum -c SHA256SUMS` OK, biner 311.384 B.
