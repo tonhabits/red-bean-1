@@ -42,7 +42,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 💵 **[Benchmark PDB per Kapita World Bank](reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md)** — 110/110 tugas (10 negara × 11 tugas, indikator `NY.GDP.PCAP.CD`)
 - 💵 **[Benchmark PDB per Kapita 2 Desimal](reports/BENCHMARK_WORLDBANK_GDP_DECIMAL_V1.md)** — 110/110 tugas dengan masukan desimal fixed-point `--decimals 2`
 - 📦 **[Rilis v0.15.0](releases/v0.15.0/README.md)** — `/v1/experts`, `inspect --json`, stream JSON/sentence, HTTP `/v1/version`, image/ask/explain/eval JSON, opt-in fuzzy/synonyms, desimal
-- [Rilis v0.14.0](releases/v0.14.0/README.md)** — model 15 expert `.rbn`/`.rbn1`, stream JSON/sentence, HTTP `/v1/version`, image JSON, ask JSON, explain JSON, eval JSON, eval opt-in, HTTP explain, image opt-in, batch JSONL, model card, laporan
+- 📦 **[Rilis v0.14.0](releases/v0.14.0/README.md)** — model 15 expert `.rbn`/`.rbn1`, stream JSON/sentence, HTTP `/v1/version`, image JSON, ask JSON, explain JSON, eval JSON, eval opt-in, HTTP explain, image opt-in, batch JSONL, model card, laporan
 - 📦 **[Rilis v0.12.0](releases/v0.12.0/README.md)** — arsip Ask JSON
 - 📦 **[Rilis v0.11.0](releases/v0.11.0/README.md)** — arsip Explain JSON
 - 📦 **[Rilis v0.10.0](releases/v0.10.0/README.md)** — arsip Eval JSON
