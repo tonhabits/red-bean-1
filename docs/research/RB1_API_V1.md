@@ -1,6 +1,6 @@
 # Kontrak API RB1 v1 (2026-12-28)
 
-Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#60 (rilis v0.7.0). Semua angka
+Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#62 (rilis v0.8.0). Semua angka
 batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 [`RB1_OPENAPI.yaml`](RB1_OPENAPI.yaml).
 
@@ -59,6 +59,8 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - `GET /health` → `{"status":"ok"}`.
 - `POST /v1/chat/completions` dan `POST /v1/completions`: body JSON, prompt berbentuk
   `"<instruksi> | <angka...>"`; `stream: true` memakai SSE.
+- `POST /v1/explain`: body `{"prompt":"<instruksi> | <angka...>","fuzzy":bool,"synonyms":bool}`;
+  mengembalikan `tokens`, `features`, `scores` 15 expert, `expert`, `margin`, `known`.
 - Respons memuat `content`/`text` (`EXPERT=... RESULT=...`) **dan** field `sentence` berisi kalimat
   templat C03 (atau `UNKNOWN`); chunk SSE terakhir juga memuat `sentence`.
 - Field JSON opsional `"decimals": N` (0–6) menimpa default `--decimals` server; nilai tidak valid
@@ -81,6 +83,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
   sinonim di luar kosakata (T15).
 - Perintah diagnostik `explain` diuji T28; tidak mengubah keputusan router.
 - Mode batch JSONL `batch` diuji T29; mendukung `--decimals`, `--fuzzy`, `--synonyms`.
+- Endpoint `POST /v1/explain` diuji T30; default server dan override `fuzzy`/`synonyms` per request.
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).

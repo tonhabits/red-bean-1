@@ -5536,6 +5536,113 @@ std::string format_answer(
     return out.str();
 }
 
+std::string handle_explain(
+    const Router& router,
+    const std::string& body,
+    bool default_fuzzy = false,
+    bool default_synonyms = false
+) {
+    std::string prompt;
+    std::size_t end_pos = 0;
+
+    if (!json_string_field(body, 0, "prompt", prompt, end_pos)) {
+        return http_error(
+            400,
+            "Bad Request",
+            "Invalid request: missing prompt"
+        );
+    }
+
+    bool fuzzy = default_fuzzy;
+    bool parsed_fuzzy = false;
+
+    if (json_bool_field(body, "fuzzy", parsed_fuzzy)) {
+        fuzzy = parsed_fuzzy;
+    }
+
+    bool synonyms = default_synonyms;
+    bool parsed_synonyms = false;
+
+    if (json_bool_field(body, "synonyms", parsed_synonyms)) {
+        synonyms = parsed_synonyms;
+    }
+
+    std::string instruction;
+    ParsedInput input;
+
+    try {
+        if (!split_chat_prompt(prompt, instruction, input, 0)) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid prompt: expected '<instruction> | <numbers>'"
+            );
+        }
+    } catch (const std::exception& error) {
+        return http_error(400, "Bad Request", error.what());
+    }
+
+    const auto explanation =
+        router.explain(instruction, fuzzy, synonyms);
+
+    std::ostringstream json;
+    json << "{\"tokens\":[";
+
+    for (std::size_t i = 0; i < explanation.tokens.size(); ++i) {
+        if (i > 0) {
+            json << ',';
+        }
+
+        const auto& token = explanation.tokens[i];
+
+        json
+            << "{\"token\":\"" << json_escape(token.raw)
+            << "\",\"normalized\":\"" << json_escape(token.normalized)
+            << "\",\"feature\":\"" << json_escape(token.feature)
+            << "\"}";
+    }
+
+    json << "],\"features\":[";
+
+    bool first = true;
+
+    for (const auto& feature : explanation.features) {
+        if (!first) {
+            json << ',';
+        }
+
+        json << '"' << json_escape(feature) << '"';
+        first = false;
+    }
+
+    json << "],\"scores\":{";
+
+    for (std::size_t i = 0; i < EXPERT_COUNT; ++i) {
+        if (i > 0) {
+            json << ',';
+        }
+
+        json
+            << '"' << EXPERT_NAMES[i] << "\":"
+            << explanation.scores[i];
+    }
+
+    json << "},\"expert\":\"";
+
+    if (explanation.decision.known) {
+        json << EXPERT_NAMES[explanation.decision.expert];
+    }
+
+    json
+        << "\",\"margin\":"
+        << (explanation.decision.known ? explanation.decision.margin : 0)
+        << ",\"known\":"
+        << (explanation.decision.known ? "true" : "false")
+        << '}';
+
+    return http_response(200, "OK", json.str());
+}
+
 std::string handle_completion(
     const Router& router,
     const std::string& body,
@@ -5958,6 +6065,15 @@ std::string handle_http_request(
             router,
             body,
             default_decimals,
+            default_fuzzy,
+            default_synonyms
+        );
+    }
+
+    if (method == "POST" && path == "/v1/explain") {
+        return handle_explain(
+            router,
+            body,
             default_fuzzy,
             default_synonyms
         );

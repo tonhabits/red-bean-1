@@ -1140,6 +1140,17 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T29); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.7.0` diterbitkan.
 
+## 58. T30 — endpoint HTTP explain (2026-12-28)
+
+- Endpoint `POST /v1/explain` pada `rb1 serve`: body `prompt` (format `instruksi | nilai`) plus
+  `fuzzy`/`synonyms` opsional; respons `tokens`, `features`, `scores` 15 expert, `expert`,
+  `margin`, `known`.
+- Default server `--synonyms`/`--fuzzy` dihormati; override per request bekerja; prompt tidak
+  valid/hilang → `400`; negasi/konflik → `known:false`.
+- Berkas baru: `tests/accept/T30.sh`, `reports/EXPLAIN_HTTP_V1.md`; OpenAPI path `/v1/explain`
+  dan schema `ExplainRequest`/`ExplainToken`/`ExplainResponse`.
+- Hasil (Instabox `tesoci`): T30 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

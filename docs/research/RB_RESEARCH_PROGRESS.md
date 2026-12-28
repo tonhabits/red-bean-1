@@ -367,6 +367,13 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Bukti: `tests/accept/T29.sh`, `reports/BATCH_V1.md`, ledger §56; `VERIFIKASI LULUS`.
 - Batasan: input tetap format baris, bukan JSON; tidak ada endpoint HTTP baru.
 
+## 29. Endpoint HTTP explain (2026-12-28)
+
+- `POST /v1/explain` mengembalikan `tokens`, `features`, `scores` 15 expert, `expert`, `margin`,
+  `known`; mendukung `fuzzy`/`synonyms` per request dan default server.
+- Bukti: `tests/accept/T30.sh`, `reports/EXPLAIN_HTTP_V1.md`, ledger §58; `VERIFIKASI LULUS`.
+- Batasan: diagnostik; prompt tetap harus memuat `instruksi | nilai`.
+
 ## 28. Rilis v0.7.0 — Batch JSONL + Explain (2026-12-28)
 
 - `releases/v0.7.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,
