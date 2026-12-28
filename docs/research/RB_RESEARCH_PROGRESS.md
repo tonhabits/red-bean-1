@@ -511,3 +511,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - T41 `version --json`, T42 keep-alive HTTP/1.1, T43 benchmark keep-alive (2,60x), T44 batas `--idle-timeout`/`--max-requests`; artefak di `releases/v0.16.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T44), `sha256sum -c SHA256SUMS` OK, biner 315.640 B.
 
+## 12. Rilis v0.17.0 (2026-12-28)
+
+- T46 log request, T48 `--quiet`, T49 `--log-file`, T50 biaya logging (<1%), T51 `--log-format text|json`; artefak di `releases/v0.17.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T51), `sha256sum -c SHA256SUMS` OK, biner 324.960 B.
+
