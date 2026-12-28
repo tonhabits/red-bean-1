@@ -6439,7 +6439,7 @@ void usage() {
 
         << "Commands:\n"
 
-        << "  rb1 version\n"
+        << "  rb1 version [--json]\n"
 
         << "  rb1 selftest\n"
 
@@ -6499,7 +6499,29 @@ int main(int argc, char** argv) {
 
         const std::string command = argv[1];
 
-        if (command == "version" && argc == 2) {
+        if (command == "version" && argc >= 2 && argc <= 3) {
+            bool json = false;
+
+            if (argc == 3) {
+                if (std::string_view(argv[2]) == "--json") {
+                    json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown version option: " +
+                        std::string(argv[2])
+                    );
+                }
+            }
+
+            if (json) {
+                std::cout
+                    << "{\"version\":\"" << RB1_VERSION
+                    << "\",\"profiles\":[\"RB1_ROUTER_LAB_V1\",\"RB1W1\","
+                    << "\"RB1W2\",\"RBN3CORE\"],\"runtime\":\"C++20 CPU\","
+                    << "\"experts\":" << EXPERT_COUNT << "}\n";
+                return 0;
+            }
+
             std::cout
                 << "Red Bean 1 v" << RB1_VERSION << "\n"
                 << "Profiles: RB1_ROUTER_LAB_V1, RB1W1, RB1W2, RBN3CORE\n"
