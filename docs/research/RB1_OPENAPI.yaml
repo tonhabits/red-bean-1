@@ -96,7 +96,7 @@ paths:
                 properties:
                   version:
                     type: string
-                    example: 0.14.0
+                    example: 0.20.0
                   profiles:
                     type: array
                     items:
@@ -108,6 +108,90 @@ paths:
                   runtime:
                     type: string
                     example: C++20 CPU
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/stats:
+    get:
+      summary: Statistik server (snapshot sebelum respons ini selesai dikirim)
+      responses:
+        '200':
+          description: Counter per-proses
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uptime_seconds:
+                    type: integer
+                    example: 12
+                  requests_total:
+                    type: integer
+                    example: 42
+                  requests_by_status:
+                    type: object
+                    additionalProperties:
+                      type: integer
+                    example: {"200": 41, "404": 1}
+                  bytes_sent_total:
+                    type: integer
+                    example: 5321
+                  keep_alive_connections:
+                    type: integer
+                    example: 1
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/stats/reset:
+    post:
+      summary: Kosongkan counter /v1/stats dan ulangi uptime_seconds
+      responses:
+        '200':
+          description: Counter direset (request ini terhitung sesudah respons)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reset:
+                    type: boolean
+                    example: true
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/lut:
+    get:
+      summary: Ringkasan LUT router (sama dengan rb1 lut --json)
+      responses:
+        '200':
+          description: Ringkasan LUT
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  features:
+                    type: integer
+                    example: 15
+                  states:
+                    type: integer
+                    example: 32768
+                  known:
+                    type: integer
+                    example: 15
+                  unknown:
+                    type: integer
+                    example: 32753
+                  per_expert:
+                    type: object
+                    additionalProperties:
+                      type: integer
+                  table_bytes:
+                    type: integer
+                    example: 12288
+                  lut6_table:
+                    type: integer
+                    example: 1536
+                  equivalent:
+                    type: boolean
+                    example: true
         '401':
           $ref: '#/components/responses/Unauthorized'
   /v1/chat/completions:
