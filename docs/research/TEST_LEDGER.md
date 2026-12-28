@@ -1365,6 +1365,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti (Instabox `tesoci`): `verify.sh` → `VERIFIKASI LULUS`; `pgrep -f "rb1 serve --port 0"`
   tidak menemukan proses bocor.
 
+## 82. T41 — `rb1 version --json` (2026-12-28)
+
+- `version` menerima `--json` (field sama dengan `GET /v1/version`).
+- Berkas baru: `tests/accept/T41.sh`, `reports/VERSION_JSON_V1.md`.
+- Bukti (Instabox `tesoci`): `T41 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
