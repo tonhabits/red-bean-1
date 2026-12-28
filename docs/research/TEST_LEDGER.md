@@ -1450,6 +1450,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - `docs/research/CLAIM_STATUS.md`: baris ukuran biner ditambah 315.640 B (v0.16.0) dan 321.008 B (main e8df3ca).
 - Tidak ada kode yang berubah; angka diambil dari `bash scripts/verify.sh` + `bash scripts/report.sh` run ini.
 
+## 94. T50 — Benchmark biaya logging `serve` (2026-12-28)
+
+- `scripts/benchmark_logging.sh`: tiga mode log pada biner yang sama, `GET /v1/version`, satu koneksi keep-alive,
+  2.000 request, best of 3.
+- Hasil: `--quiet` 67.372,48 req/s (0,0148 ms/request); `--log-file` 66.767,98 req/s (-0,9%);
+  default stderr 67.004,73 req/s (-0,5%). 6.000 baris log ditulis di kedua mode logging, 0 di `--quiet`.
+- Kesimpulan: biaya logging berada dalam derau antar-run (<1%), jadi log request default aman dibiarkan aktif.
+- Laporan: `reports/LOG_COST_BENCH_V1.md`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
