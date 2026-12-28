@@ -5638,6 +5638,41 @@ std::string format_answer(
     return out.str();
 }
 
+void infer_input_sentence(
+    const Router& router,
+    const std::string& instruction,
+    const ParsedInput& input,
+    int decimals = 0,
+    bool fuzzy = false,
+    bool synonyms = false
+) {
+    const auto decision =
+        router.predict_opt_in(instruction, fuzzy, synonyms);
+
+    if (!decision.known) {
+        std::cout << "UNKNOWN\n";
+        return;
+    }
+
+    const Expert expert =
+        static_cast<Expert>(decision.expert);
+    const std::string result =
+        format_input_result(expert, input, decimals);
+
+    std::cout
+        << "EXPERT=" << EXPERT_NAMES[decision.expert]
+        << " RESULT=" << result
+        << " ROUTER_MARGIN=" << decision.margin
+        << " SENTENCE="
+        << format_sentence(
+            expert,
+            input.values,
+            result,
+            input.has_decimal ? decimals : 0
+        )
+        << '\n';
+}
+
 std::string answer_json(
     const Router& router,
     const std::string& instruction,
@@ -6374,7 +6409,7 @@ void usage() {
         << "  rb1 image <model.rbn> "
         << "<instruction> <image.pbm> [--fuzzy] [--synonyms] [--json]\n"
 
-        << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy] [--synonyms]\n"
+        << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy] [--synonyms] [--sentence] [--json]\n"
 
         << "  rb1 batch <model.rbn> [--decimals N] [--fuzzy] [--synonyms]\n"
 
@@ -6721,6 +6756,8 @@ int main(int argc, char** argv) {
             int decimals = 0;
             bool fuzzy = false;
             bool synonyms = false;
+            bool sentence = false;
+            bool json = false;
 
             for (int i = 3; i < argc; ++i) {
                 const std::string_view flag = argv[i];
@@ -6731,6 +6768,10 @@ int main(int argc, char** argv) {
                     fuzzy = true;
                 } else if (flag == "--synonyms") {
                     synonyms = true;
+                } else if (flag == "--sentence") {
+                    sentence = true;
+                } else if (flag == "--json") {
+                    json = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown stream option: " +
@@ -6749,19 +6790,48 @@ int main(int argc, char** argv) {
                     input.values = prompt.values;
                     input.has_decimal = prompt.has_decimal;
 
-                    infer_input(
-                        router,
-                        prompt.instruction,
-                        input,
-                        decimals,
-                        fuzzy,
-                        synonyms
-                    );
+                    if (json) {
+                        std::cout
+                            << answer_json(
+                                router,
+                                prompt.instruction,
+                                input,
+                                decimals,
+                                fuzzy,
+                                synonyms
+                            )
+                            << '\n';
+                    } else if (sentence) {
+                        infer_input_sentence(
+                            router,
+                            prompt.instruction,
+                            input,
+                            decimals,
+                            fuzzy,
+                            synonyms
+                        );
+                    } else {
+                        infer_input(
+                            router,
+                            prompt.instruction,
+                            input,
+                            decimals,
+                            fuzzy,
+                            synonyms
+                        );
+                    }
                 } catch (const std::exception& error) {
-                    std::cout
-                        << "ERROR="
-                        << error.what()
-                        << '\n';
+                    if (json) {
+                        std::cout
+                            << "{\"error\":\""
+                            << json_escape(error.what())
+                            << "\"}\n";
+                    } else {
+                        std::cout
+                            << "ERROR="
+                            << error.what()
+                            << '\n';
+                    }
                 }
 
                 std::cout.flush();
