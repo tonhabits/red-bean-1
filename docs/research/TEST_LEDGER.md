@@ -1301,6 +1301,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti (Instabox `tesoci`): `verify.sh` → `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
   `rb1 version` = 0.14.0; biner 307.040 B.
 
+## 74. Benchmark throughput `rb1 stream` v1 (2026-12-28)
+
+- Berkas baru: `scripts/benchmark_stream.sh`, `reports/STREAM_BENCH_V1.md`.
+- Input: 70.000 baris nyata (5 agregat x 10 negara World Bank 2019-2023, diulang 1400x);
+  model rilis v0.14.0; 3 run per mode, diambil waktu tercepat.
+- Hasil (Instabox `tesoci`): plain 524.144,57 baris/dtk (133,6 ms), `--sentence` 357.115,24
+  baris/dtk (196,0 ms), `--json` 255.141,25 baris/dtk (274,4 ms).
+- Catatan: satu proses single-run tercepat, indikasi biaya opsi; bukan benchmark lintas sistem.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
