@@ -6382,8 +6382,21 @@ int serve_http(
     bool default_synonyms = false,
     int idle_timeout_seconds = SERVE_DEFAULT_IDLE_TIMEOUT_SECONDS,
     int max_requests_per_connection = SERVE_DEFAULT_MAX_REQUESTS,
-    bool quiet = false
+    bool quiet = false,
+    const std::string& log_path = std::string()
 ) {
+    std::ofstream log_file;
+
+    if (!log_path.empty()) {
+        log_file.open(log_path, std::ios::app);
+
+        if (!log_file) {
+            throw std::runtime_error(
+                "Cannot open log file: " + log_path
+            );
+        }
+    }
+
     const int listener = ::socket(AF_INET, SOCK_STREAM, 0);
 
     if (listener < 0) {
@@ -6563,7 +6576,11 @@ int serve_http(
                 << " duration_ms="
                 << std::fixed << std::setprecision(3) << elapsed_ms;
 
-            std::cerr << line.str() << std::endl;
+            if (log_file.is_open()) {
+                log_file << line.str() << std::endl;
+            } else {
+                std::cerr << line.str() << std::endl;
+            }
 
             connection_open = http_keep_alive_requested;
             reused_connection = true;
@@ -6633,7 +6650,7 @@ void usage() {
 
         << "  rb1 lut <model.rbn>\n"
 
-        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet]\n"
+        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
@@ -7321,6 +7338,7 @@ int main(int argc, char** argv) {
             int max_requests_per_connection =
                 SERVE_DEFAULT_MAX_REQUESTS;
             bool quiet = false;
+            std::string log_path;
 
             for (int i = 3; i < argc; ++i) {
                 const std::string flag = argv[i];
@@ -7372,6 +7390,14 @@ int main(int argc, char** argv) {
                         static_cast<int>(parsed);
                 } else if (flag == "--quiet") {
                     quiet = true;
+                } else if (flag == "--log-file" && i + 1 < argc) {
+                    log_path = argv[++i];
+
+                    if (log_path.empty()) {
+                        throw std::runtime_error(
+                            "Empty log file path"
+                        );
+                    }
                 } else if (
                     flag == "--max-requests" && i + 1 < argc
                 ) {
@@ -7401,7 +7427,8 @@ int main(int argc, char** argv) {
                 default_synonyms,
                 idle_timeout_seconds,
                 max_requests_per_connection,
-                quiet
+                quiet,
+                log_path
             );
 #endif
         }

@@ -87,6 +87,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Header observability | `X-Request-Id` diteruskan dari client bila valid (≤64 karakter) atau dibuat `rb1-<n>`; `Keep-Alive: timeout=…, max=…` dikirim saat koneksi dipakai ulang (T45) |
 | Log request | `serve` menulis `REQUEST id=… method=… path=… status=… duration_ms=…` ke stderr untuk setiap request yang selesai (T46) |
 | Opsi `--quiet` | `serve --quiet` mematikan baris log `REQUEST …`; header `X-Request-Id`/`Keep-Alive` dan stdout `LISTENING` tidak berubah (T48) |
+| Opsi `--log-file` | `serve --log-file PATH` menulis baris `REQUEST …` ke berkas (append); `--quiet` tetap mematikan log; path tak terbuka ditolak (T49) |
 | Benchmark observability | keep-alive 60.673,11 req/s vs koneksi baru 21.742,22 req/s (2,79x) dengan log request aktif, 2.000 request best of 3; baseline pra-observability 104.926,92 vs 40.362,36 (T47) |
 | Image opt-in | `rb1 image ... [--fuzzy] [--synonyms]` untuk instruksi pada gambar PBM; default tetap tertutup (T31) |
 | Image JSON | `rb1 image ... --json` mengeluarkan satu objek JSON: `answer`, `sentence`, `expert`, `result`, `margin`, `known`; identik dengan `rb1 ask --json` untuk nilai baris PBM (T36) |
