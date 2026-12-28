@@ -64,5 +64,7 @@ menyatakan tahap clear; RB2 belum disentuh.
   Bukti: T23 OK, validasi 19/19, teks 471 B → `RB1W2` 135 B, `VERIFIKASI LULUS`.
 - Format keluaran desimal `--decimals N` (0–6) ditambahkan untuk CLI/HTTP/SSE; default integer
   tidak berubah. Bukti: T24 OK, `reports/DECIMALS_V1.md`.
+- Benchmark World Bank v2: 110/110 tugas (10 negara × 11 tugas, termasuk DIFF/PERCENT/MODE/RANK)
+  — `scripts/benchmark_worldbank_tasks_v2.sh`, `reports/BENCHMARK_WORLDBANK_TASKS_V2.md`.
 - Kesenjangan yang masih terbuka: kosakata instruksi tertutup, belum ada benchmark AA/Epoch-style,
   parsing masukan desimal (nilai masih integer).

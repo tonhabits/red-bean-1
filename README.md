@@ -21,6 +21,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - ⚡ **[Popcount & LUT6 v1](reports/POPCOUNT_LUT6_V1.md)** — skor popcount native + sintesis LUT6 (`rb1 bench`, `rb1 lut`)
 - 🧩 **[Expert v3 — MODE/DIFF/PERCENT/RANK + RB1W2 15 expert](reports/EXPERTS_V3_RB1W2_V1.md)** — expert non-agregat, batas 4-bit, kompatibilitas model 11 expert
 - 🔢 **[Format Keluaran Desimal v1](reports/DECIMALS_V1.md)** — `--decimals N` (0–6) untuk MEAN/MEDIAN dan semua expert di CLI/HTTP/SSE
+- 🌍 **[Benchmark Tugas World Bank v2](reports/BENCHMARK_WORLDBANK_TASKS_V2.md)** — 110/110 tugas (10 negara × 11 tugas, termasuk DIFF/PERCENT/MODE/RANK)
 - 📦 **[Rilis v0.1.0](releases/v0.1.0/README.md)** — bobot `.rbn`, model card, laporan
 
 | Benchmark RB1 (smoke) | Hasil |
@@ -34,6 +35,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Baseline dictionary (12 entri) | setara 100% pada semua set di atas |
 | Expert v3 (15 expert) | validasi 19/19; `RB1W2` 15 expert round-trip byte-identik; teks 471 B → biner 135 B (T23) |
 | Keluaran desimal | `--decimals N` (0–6) di ask/stream/core/serve + field JSON `decimals`; default integer tidak berubah (T24) |
+| Benchmark World Bank v2 | 110/110 tugas (10 negara × 11 tugas: 7 agregat + DIFF/PERCENT/MODE/RANK) |
 | Ukuran biner / model | 230 KB (Linux, setelah T17) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 

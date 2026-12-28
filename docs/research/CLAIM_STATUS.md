@@ -14,7 +14,7 @@ diberi status `TERBUKTI`; sisanya `PARSIAL`, `VISI`, atau `BELUM`.
 | 0% halusinasi | **TERBUKTI terbatas (scoped)** | Pada tugas deterministik bersertifikat: 12.000/12.000 benar, 0 false acceptance (4.400 tantangan), 0 false rejection (1.200 parafrase); bukan klaim umum untuk input di luar domain |
 | Recovery persistensi setingkat GPT-Ada | **BELUM** | Belum ada persistent mode, agent loop panjang, atau uji 10.000+ langkah; target RB4 (lihat `GPT_ADA_COVERING_AND_RB_ROADMAP.md` §3) |
 | Pekerja kelas tinggi otonom untuk infrastruktur/organisasi besar | **VISI** | RB1 masih prototipe riset (README: "Prototipe riset"); belum ada tool calling, MCP, sandbox, atau operasi otonom |
-| Benchmark sangat tinggi dengan database variatif | **PARSIAL** | Tinggi pada suite sempit: v0.5–v0.7 (1.320/1.320 per kategori sintetis), data repo 7/7, World Bank 10 negara 7/7; belum sebanding dengan benchmark AA/Epoch; database belum variatif |
+| Benchmark sangat tinggi dengan database variatif | **PARSIAL** | Tinggi pada suite sempit: v0.5–v0.7 (1.320/1.320 per kategori sintetis), data repo 7/7, World Bank 10 negara 7/7 dan 110/110 tugas v2 (termasuk DIFF/PERCENT/MODE/RANK); belum sebanding dengan benchmark AA/Epoch; database belum variatif |
 | Bukan lagi kelas eksperimental/standar | **BELUM** | `README.md` menyebut "Prototipe riset"; comparement menempatkan RB1 di Level 1; rilis v0.1.0 berlabel "Research Artifact" |
 | Butuh filtering pengguna khusus | **KEPUTUSAN POSISI** | Bukan klaim teknis; dapat diputuskan kemudian (mis. mode akses/izin) |
 

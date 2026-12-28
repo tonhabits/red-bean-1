@@ -245,3 +245,9 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   default 0 tidak mengubah keluaran integer. MEAN/MEDIAN dibulatkan setengah menjauhi nol.
 - Bukti: `tests/accept/T24.sh`, `reports/DECIMALS_V1.md`, ledger §39; `VERIFIKASI LULUS`.
 - Batasan: masukan masih integer; parsing angka desimal belum didukung.
+
+## 11. Benchmark World Bank v2 — 110 tugas (2026-12-28)
+
+- `scripts/benchmark_worldbank_tasks_v2.sh` / `reports/BENCHMARK_WORLDBANK_TASKS_V2.md`:
+  10 negara × 11 tugas = **110/110** cocok, termasuk DIFF, PERCENT, MODE, dan RANK.
+- Berikutnya: rilis v0.2.0 (model 15 expert + RB1W2 + server + laporan).
