@@ -1377,6 +1377,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Perbaikan: baris CLI API kini `version [--json]`; README mendapat baris tabel "Version JSON" dan tautan `reports/VERSION_JSON_V1.md`.
 - Verifikasi: `bash scripts/verify.sh` → `VERIFIKASI LULUS` (kode tidak berubah, hanya dokumentasi).
 
+## 84. T42 — Keep-alive HTTP/1.1 `serve` (2026-12-28)
+
+- `serve` mempertahankan socket untuk request berikutnya bila `Connection: keep-alive` (HTTP/1.1);
+  HTTP/1.0 dan respons SSE tetap `close`.
+- Berkas baru: `tests/accept/T42.sh`, `reports/KEEPALIVE_V1.md`.
+- Bukti (Instabox `tesoci`): `T42 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
