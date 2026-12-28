@@ -112,3 +112,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - `rb1 pack <in.rbn> <out.rbn1> --json` → `packed`, `profile`, `bytes`; `rb1 unpack <in.rbn1> <out.rbn> --json` → `unpacked`, `profile`, `bytes` (T60).
 - `GET /v1/lut` mengembalikan `features`, `states`, `known`, `unknown`, `per_expert`, `table_bytes`, `lut6_table`, `equivalent` — sama dengan `rb1 lut --json` (T61).
 - `POST /v1/stats/reset` mengosongkan counter `GET /v1/stats` dan mengulang `uptime_seconds`, respons `{"reset":true}` (T62).
+- `rb1 train … [--json]` / `rb1 upgrade … [--json]` mengeluarkan `upgrading`, `epochs`, `discovered`, `evaluation`, `output`, `features`, `nonzero_weights` (ditambah `baseline` untuk upgrade) (T63).
