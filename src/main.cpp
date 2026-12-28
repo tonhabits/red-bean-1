@@ -4268,7 +4268,9 @@ struct Evaluation {
 
 Evaluation evaluate(
     const Router& router,
-    const std::vector<Example>& examples
+    const std::vector<Example>& examples,
+    bool fuzzy = false,
+    bool synonyms = false
 ) {
     Evaluation result;
 
@@ -4276,7 +4278,11 @@ Evaluation evaluate(
         ++result.total;
 
         const auto decision =
-            router.predict(example.instruction);
+            router.predict_opt_in(
+                example.instruction,
+                fuzzy,
+                synonyms
+            );
 
         if (!decision.known) {
             ++result.unknown;
@@ -6269,7 +6275,7 @@ void usage() {
 
         << "  rb1 batch <model.rbn> [--decimals N] [--fuzzy] [--synonyms]\n"
 
-        << "  rb1 eval <model.rbn> <dataset.txt>\n"
+        << "  rb1 eval <model.rbn> <dataset.txt> [--fuzzy] [--synonyms]\n"
 
         << "  rb1 inspect <model.rbn>\n"
 
@@ -6714,12 +6720,29 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        if (command == "eval" && argc == 4) {
+        if (command == "eval" && argc >= 4) {
             const auto router = Router::load(argv[2]);
             const auto dataset = load_examples(argv[3]);
+            bool fuzzy = false;
+            bool synonyms = false;
+
+            for (int i = 4; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--fuzzy") {
+                    fuzzy = true;
+                } else if (flag == "--synonyms") {
+                    synonyms = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown eval option: " +
+                        std::string(flag)
+                    );
+                }
+            }
 
             const auto result =
-                evaluate(router, dataset);
+                evaluate(router, dataset, fuzzy, synonyms);
 
             print_evaluation(result);
 

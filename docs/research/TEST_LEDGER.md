@@ -1171,6 +1171,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T31); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.8.0` diterbitkan.
 
+## 61. T32 — opsi opt-in pada eval (2026-12-28)
+
+- `rb1 eval <model> <dataset> [--fuzzy] [--synonyms]`; default tetap kosakata tertutup.
+- Dataset uji 4 baris: default `CORRECT=0 UNKNOWN=4`; `--fuzzy` `CORRECT=2 UNKNOWN=2`;
+  `--synonyms` `CORRECT=2 UNKNOWN=2`; kombinasi `CORRECT=4 UNKNOWN=0`; dataset kanonik
+  `experts_v3_validation.txt` dengan opt-in tetap `CORRECT=19 UNKNOWN=0`.
+- Berkas baru: `tests/accept/T32.sh`, `reports/EVAL_OPT_IN_V1.md`.
+- Hasil (Instabox `tesoci`): T32 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

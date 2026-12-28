@@ -98,5 +98,7 @@ menyatakan tahap clear; RB2 belum disentuh.
   `reports/EXPLAIN_HTTP_V1.md`).
 - Opsi `--fuzzy`/`--synonyms` pada `rb1 image` memperluas opt-in ke instruksi gambar PBM
   (T31 OK, `reports/IMAGE_OPT_IN_V1.md`).
+- Opsi `--fuzzy`/`--synonyms` pada `rb1 eval` memungkinkan evaluasi dataset opt-in
+  (T32 OK, `reports/EVAL_OPT_IN_V1.md`).
 - Kesenjangan yang masih terbuka: sinonim/kosakata terbuka secara semantik (default tetap tertutup),
   belum ada benchmark AA/Epoch-style.
