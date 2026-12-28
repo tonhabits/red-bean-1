@@ -96,3 +96,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).
+- `serve` menerima `--idle-timeout N` (1–3600 detik, default 30) dan `--max-requests N` (default 100) untuk membatasi koneksi keep-alive (T44).

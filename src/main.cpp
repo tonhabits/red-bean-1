@@ -6315,13 +6315,18 @@ void handle_shutdown_signal(int) {
     shutdown_requested = 1;
 }
 
+constexpr int SERVE_DEFAULT_IDLE_TIMEOUT_SECONDS = 30;
+constexpr int SERVE_DEFAULT_MAX_REQUESTS = 100;
+
 int serve_http(
     const Router& router,
     int port,
     const std::string& api_key,
     int default_decimals = 0,
     bool default_fuzzy = false,
-    bool default_synonyms = false
+    bool default_synonyms = false,
+    int idle_timeout_seconds = SERVE_DEFAULT_IDLE_TIMEOUT_SECONDS,
+    int max_requests_per_connection = SERVE_DEFAULT_MAX_REQUESTS
 ) {
     const int listener = ::socket(AF_INET, SOCK_STREAM, 0);
 
@@ -6414,10 +6419,25 @@ int serve_http(
         ::setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
         ::setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
 
+        timeval idle_timeout{idle_timeout_seconds, 0};
+        ::setsockopt(
+            fd,
+            SOL_SOCKET,
+            SO_RCVTIMEO,
+            &idle_timeout,
+            sizeof(idle_timeout)
+        );
+
         bool reused_connection = false;
         bool connection_open = true;
+        int served_requests = 0;
 
         while (connection_open) {
+            if (served_requests >= max_requests_per_connection) {
+                break;
+            }
+
+            ++served_requests;
             std::string response;
 
             try {
@@ -6527,7 +6547,7 @@ void usage() {
 
         << "  rb1 lut <model.rbn>\n"
 
-        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms]\n"
+        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
@@ -7210,6 +7230,10 @@ int main(int argc, char** argv) {
             bool default_fuzzy = false;
             bool default_synonyms = false;
             std::string api_key;
+            int idle_timeout_seconds =
+                SERVE_DEFAULT_IDLE_TIMEOUT_SECONDS;
+            int max_requests_per_connection =
+                SERVE_DEFAULT_MAX_REQUESTS;
 
             for (int i = 3; i < argc; ++i) {
                 const std::string flag = argv[i];
@@ -7246,6 +7270,32 @@ int main(int argc, char** argv) {
                     default_fuzzy = true;
                 } else if (flag == "--synonyms") {
                     default_synonyms = true;
+                } else if (
+                    flag == "--idle-timeout" && i + 1 < argc
+                ) {
+                    const Integer parsed = parse_integer(argv[++i]);
+
+                    if (parsed < 1 || parsed > 3600) {
+                        throw std::runtime_error(
+                            "Invalid idle timeout (1..3600)"
+                        );
+                    }
+
+                    idle_timeout_seconds =
+                        static_cast<int>(parsed);
+                } else if (
+                    flag == "--max-requests" && i + 1 < argc
+                ) {
+                    const Integer parsed = parse_integer(argv[++i]);
+
+                    if (parsed < 1 || parsed > 1000000) {
+                        throw std::runtime_error(
+                            "Invalid max requests (1..1000000)"
+                        );
+                    }
+
+                    max_requests_per_connection =
+                        static_cast<int>(parsed);
                 } else {
                     throw std::runtime_error(
                         "Unknown serve option: " + flag
@@ -7259,7 +7309,9 @@ int main(int argc, char** argv) {
                 api_key,
                 default_decimals,
                 default_fuzzy,
-                default_synonyms
+                default_synonyms,
+                idle_timeout_seconds,
+                max_requests_per_connection
             );
 #endif
         }
