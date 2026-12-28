@@ -1,4 +1,4 @@
-# Red Bean 1 v0.15.0 — Stream JSON + HTTP Version (Research Artifact)
+# Red Bean 1 v0.15.0 — Experts + Inspect JSON (Research Artifact)
 
 **Bukan LLM dan bukan aplikasi desktop.** RB1 adalah artefak riset C++20: router perceptron
 kecil (bobot integer, fitur unigram + normalisasi imbuhan/alias Indonesia) + **15 expert
@@ -103,6 +103,6 @@ Apache-2.0 — lihat [`LICENSE`](../../LICENSE).
 ## Sitasi
 
 ```text
-Red Bean 1 v0.15.0 — Stream JSON + HTTP Version (Research Artifact)
+Red Bean 1 v0.15.0 — Experts + Inspect JSON (Research Artifact)
 tonhabits/red-bean-1, release v0.15.0
 ```
