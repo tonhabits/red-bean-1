@@ -5136,6 +5136,8 @@ std::string explanation_json(
 constexpr std::size_t MAX_HTTP_BODY = 1024 * 1024;
 
 bool http_keep_alive_requested = false;
+std::string http_request_id;
+std::string http_keep_alive_header;
 
 std::string http_response(
     int status,
@@ -5150,7 +5152,17 @@ std::string http_response(
         << "Content-Length: " << body.size() << "\r\n"
         << "Connection: "
         << (http_keep_alive_requested ? "keep-alive" : "close")
-        << "\r\n"
+        << "\r\n";
+
+    if (http_keep_alive_requested && !http_keep_alive_header.empty()) {
+        out << "Keep-Alive: " << http_keep_alive_header << "\r\n";
+    }
+
+    if (!http_request_id.empty()) {
+        out << "X-Request-Id: " << http_request_id << "\r\n";
+    }
+
+    out
         << "\r\n"
         << body;
 
