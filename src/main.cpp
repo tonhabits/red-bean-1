@@ -159,6 +159,16 @@ Integer parse_integer(const std::string& text) {
     return value;
 }
 
+Integer pow10_integer(int decimals) {
+    Integer result = 1;
+
+    for (int i = 0; i < decimals; ++i) {
+        result *= 10;
+    }
+
+    return result;
+}
+
 unsigned char read_u8(std::istream& input) {
     char value = 0;
 
@@ -644,6 +654,240 @@ Values parse_numbers(const std::string& text) {
     return values;
 }
 
+struct ParsedInput {
+    Values values;
+    bool has_decimal = false;
+};
+
+bool is_number_token(const std::string& token) {
+    if (token.empty()) {
+        return false;
+    }
+
+    std::size_t pos = 0;
+
+    if (token[pos] == '+' || token[pos] == '-') {
+        ++pos;
+    }
+
+    if (pos >= token.size()) {
+        return false;
+    }
+
+    bool digits = false;
+    bool dot = false;
+
+    for (; pos < token.size(); ++pos) {
+        const char c = token[pos];
+
+        if (c >= '0' && c <= '9') {
+            digits = true;
+            continue;
+        }
+
+        if (c == '.' && !dot) {
+            dot = true;
+            continue;
+        }
+
+        return false;
+    }
+
+    return digits;
+}
+
+ParsedInput parse_decimal_numbers(
+    const std::string& text,
+    int decimals
+) {
+    if (decimals < 0 || decimals > MAX_DECIMALS) {
+        throw std::runtime_error(
+            "Invalid decimals (0..6)"
+        );
+    }
+
+    std::string normalized = text;
+
+    for (char& c : normalized) {
+        if (c == ',') {
+            c = ' ';
+        }
+    }
+
+    std::istringstream input(normalized);
+    ParsedInput result;
+    std::string token;
+    const Integer scale = pow10_integer(decimals);
+
+    while (input >> token) {
+        if (result.values.size() >= MAX_VALUES) {
+            throw std::runtime_error(
+                "Numeric sequence too large"
+            );
+        }
+
+        bool negative = false;
+        std::size_t pos = 0;
+
+        if (token[pos] == '+' || token[pos] == '-') {
+            negative = token[pos] == '-';
+            ++pos;
+        }
+
+        if (pos >= token.size()) {
+            throw std::runtime_error(
+                "Invalid number: " + token
+            );
+        }
+
+        const std::size_t dot = token.find('.', pos);
+        std::string int_part;
+        std::string frac_part;
+
+        if (dot == std::string::npos) {
+            int_part = token.substr(pos);
+        } else {
+            if (token.find('.', dot + 1) != std::string::npos) {
+                throw std::runtime_error(
+                    "Invalid number: " + token
+                );
+            }
+
+            int_part = token.substr(pos, dot - pos);
+            frac_part = token.substr(dot + 1);
+
+            if (frac_part.empty()) {
+                throw std::runtime_error(
+                    "Invalid number: " + token
+                );
+            }
+
+            result.has_decimal = true;
+
+            if (decimals == 0) {
+                throw std::runtime_error(
+                    "Decimal input requires --decimals N (1..6)"
+                );
+            }
+
+            if (
+                frac_part.size() >
+                static_cast<std::size_t>(decimals)
+            ) {
+                throw std::runtime_error(
+                    "Too many decimal digits (max " +
+                    std::to_string(decimals) + ")"
+                );
+            }
+        }
+
+        if (int_part.empty() && frac_part.empty()) {
+            throw std::runtime_error(
+                "Invalid number: " + token
+            );
+        }
+
+        for (char c : int_part) {
+            if (c < '0' || c > '9') {
+                throw std::runtime_error(
+                    "Invalid number: " + token
+                );
+            }
+        }
+
+        for (char c : frac_part) {
+            if (c < '0' || c > '9') {
+                throw std::runtime_error(
+                    "Invalid number: " + token
+                );
+            }
+        }
+
+        Integer whole = 0;
+
+        if (!int_part.empty()) {
+            const auto parsed = std::from_chars(
+                int_part.data(),
+                int_part.data() + int_part.size(),
+                whole
+            );
+
+            if (
+                parsed.ec != std::errc{} ||
+                parsed.ptr != int_part.data() + int_part.size()
+            ) {
+                throw std::runtime_error(
+                    "Invalid number: " + token
+                );
+            }
+        }
+
+        Integer frac = 0;
+
+        for (char c : frac_part) {
+            frac = frac * 10 + (c - '0');
+        }
+
+        for (
+            std::size_t i = frac_part.size();
+            i < static_cast<std::size_t>(decimals);
+            ++i
+        ) {
+            frac *= 10;
+        }
+
+        if (whole > INT64_MAX / scale) {
+            throw std::runtime_error(
+                "Input value outside supported range"
+            );
+        }
+
+        Integer scaled = whole * scale + frac;
+
+        if (negative) {
+            scaled = -scaled;
+        }
+
+        if (
+            scaled < -MAX_ABS_VALUE ||
+            scaled > MAX_ABS_VALUE
+        ) {
+            throw std::runtime_error(
+                "Input value outside supported range"
+            );
+        }
+
+        result.values.push_back(scaled);
+    }
+
+    if (result.values.empty()) {
+        throw std::runtime_error(
+            "Empty input sequence"
+        );
+    }
+
+    return result;
+}
+
+ParsedInput parse_input_numbers(
+    const std::string& text,
+    int decimals
+) {
+    if (decimals < 0 || decimals > MAX_DECIMALS) {
+        throw std::runtime_error(
+            "Invalid decimals (0..6)"
+        );
+    }
+
+    if (text.find('.') == std::string::npos) {
+        ParsedInput result;
+        result.values = parse_numbers(text);
+        return result;
+    }
+
+    return parse_decimal_numbers(text, decimals);
+}
+
 // PBM P1 parser.
 //
 // Visual representation:
@@ -813,7 +1057,11 @@ struct ParsedPayload {
     Values image_rows;
 };
 
-ParsedPayload parse_payload_typed(const std::string& value) {
+ParsedPayload parse_payload_typed(
+    const std::string& value,
+    int decimals = 0,
+    bool* has_decimal = nullptr
+) {
     const std::string text = trim(value);
     ParsedPayload result;
 
@@ -825,10 +1073,22 @@ ParsedPayload parse_payload_typed(const std::string& value) {
         result.values = parse_pbm(image);
         result.image_rows = result.values;
         result.image = true;
+
+        if (has_decimal != nullptr) {
+            *has_decimal = false;
+        }
+
         return result;
     }
 
-    result.values = parse_numbers(text);
+    const auto input = parse_input_numbers(text, decimals);
+
+    result.values = input.values;
+
+    if (has_decimal != nullptr) {
+        *has_decimal = input.has_decimal;
+    }
+
     return result;
 }
 
@@ -1102,16 +1362,6 @@ Integer execute(
     throw std::runtime_error("Unknown expert");
 }
 
-Integer pow10_integer(int decimals) {
-    Integer result = 1;
-
-    for (int i = 0; i < decimals; ++i) {
-        result *= 10;
-    }
-
-    return result;
-}
-
 Integer round_div_integer(
     Integer numerator,
     Integer denominator
@@ -1282,6 +1532,144 @@ std::string format_result(
     );
 }
 
+Integer execute_decimal_input(
+    Expert expert,
+    const Values& scaled_values,
+    int decimals
+) {
+    if (decimals < 1 || decimals > MAX_DECIMALS) {
+        throw std::runtime_error(
+            "Invalid decimals (0..6)"
+        );
+    }
+
+    validate_values(scaled_values);
+
+    const Integer scale = pow10_integer(decimals);
+
+    switch (expert) {
+        case Expert::Count:
+        case Expert::Percent:
+        case Expert::Rank: {
+            const Integer result =
+                execute(expert, scaled_values);
+
+            if (
+                result > INT64_MAX / scale ||
+                result < INT64_MIN / scale
+            ) {
+                throw std::runtime_error(
+                    "Decimal formatting overflow"
+                );
+            }
+
+            return result * scale;
+        }
+
+        case Expert::Product:
+        case Expert::SquareSum: {
+            const Integer result =
+                execute(expert, scaled_values);
+
+            return round_div_integer(result, scale);
+        }
+
+        case Expert::Mean: {
+            Integer sum = 0;
+
+            for (Integer value : scaled_values) {
+                sum += value;
+            }
+
+            return round_div_integer(
+                sum,
+                static_cast<Integer>(scaled_values.size())
+            );
+        }
+
+        case Expert::Median: {
+            std::vector<Integer> sorted = scaled_values;
+
+            std::sort(sorted.begin(), sorted.end());
+
+            const std::size_t middle = sorted.size() / 2;
+
+            if (sorted.size() % 2 == 1) {
+                return sorted[middle];
+            }
+
+            return round_div_integer(
+                sorted[middle - 1] + sorted[middle],
+                2
+            );
+        }
+
+        default:
+            return execute(expert, scaled_values);
+    }
+}
+
+Integer execute_input(
+    Expert expert,
+    const ParsedInput& input,
+    int decimals
+) {
+    if (!input.has_decimal) {
+        return execute_scaled(expert, input.values, decimals);
+    }
+
+    return execute_decimal_input(
+        expert,
+        input.values,
+        decimals
+    );
+}
+
+std::string format_input_result(
+    Expert expert,
+    const ParsedInput& input,
+    int decimals
+) {
+    return format_scaled_result(
+        execute_input(expert, input, decimals),
+        decimals
+    );
+}
+
+std::string format_scaled_trimmed(
+    Integer scaled,
+    int decimals
+) {
+    std::string text = format_scaled_result(scaled, decimals);
+
+    if (decimals > 0) {
+        const auto dot = text.find('.');
+
+        if (dot != std::string::npos) {
+            while (!text.empty() && text.back() == '0') {
+                text.pop_back();
+            }
+
+            if (!text.empty() && text.back() == '.') {
+                text.pop_back();
+            }
+        }
+    }
+
+    return text;
+}
+
+std::string display_value(
+    Integer value,
+    int value_decimals
+) {
+    if (value_decimals == 0) {
+        return std::to_string(value);
+    }
+
+    return format_scaled_trimmed(value, value_decimals);
+}
+
 std::size_t expert_id(const std::string& name) {
     for (
         std::size_t i = 0;
@@ -1312,6 +1700,7 @@ struct PromptRecord {
     std::string instruction;
     std::set<std::string> tokens;
     bool image = false;
+    bool has_decimal = false;
     Values values;
     Values image_rows;
 };
@@ -1469,7 +1858,8 @@ std::vector<ChallengeRecord> load_challenge_records(
 }
 
 PromptRecord parse_prompt_line(
-    const std::string& raw_line
+    const std::string& raw_line,
+    int decimals = 0
 ) {
     const auto separator = raw_line.find('|');
 
@@ -1488,7 +1878,9 @@ PromptRecord parse_prompt_line(
     record.tokens = features(record.instruction);
 
     const auto payload = parse_payload_typed(
-        raw_line.substr(separator + 1)
+        raw_line.substr(separator + 1),
+        decimals,
+        &record.has_decimal
     );
 
     record.image = payload.image;
@@ -3634,10 +4026,10 @@ void validate_holdout(
     }
 }
 
-void infer(
+void infer_input(
     const Router& router,
     const std::string& instruction,
-    const Values& values,
+    const ParsedInput& input,
     int decimals = 0
 ) {
     const auto decision = router.predict(instruction);
@@ -3654,10 +4046,21 @@ void infer(
         << "EXPERT="
         << EXPERT_NAMES[decision.expert]
         << " RESULT="
-        << format_result(expert, values, decimals)
+        << format_input_result(expert, input, decimals)
         << " ROUTER_MARGIN="
         << decision.margin
         << '\n';
+}
+
+void infer(
+    const Router& router,
+    const std::string& instruction,
+    const Values& values,
+    int decimals = 0
+) {
+    ParsedInput input;
+    input.values = values;
+    infer_input(router, instruction, input, decimals);
 }
 
 void require(bool condition, const std::string& message) {
@@ -4515,42 +4918,34 @@ bool extract_last_user_content(
 bool split_chat_prompt(
     const std::string& content,
     std::string& instruction,
-    Values& values
+    ParsedInput& input,
+    int decimals = 0
 ) {
     const auto bar = content.find('|');
 
     if (bar != std::string::npos) {
         instruction = trim(content.substr(0, bar));
-        values = parse_numbers(trim(content.substr(bar + 1)));
+        input = parse_input_numbers(
+            trim(content.substr(bar + 1)),
+            decimals
+        );
         return true;
     }
 
-    std::istringstream input(content);
+    std::istringstream stream(content);
     std::vector<std::string> tokens;
     std::string token;
 
-    while (input >> token) {
+    while (stream >> token) {
         tokens.push_back(token);
     }
 
     std::size_t first_number = tokens.size();
 
-    while (first_number > 0) {
-        Integer dummy = 0;
-        const std::string& candidate = tokens[first_number - 1];
-        const auto result = std::from_chars(
-            candidate.data(),
-            candidate.data() + candidate.size(),
-            dummy
-        );
-
-        if (
-            result.ec != std::errc{} ||
-            result.ptr != candidate.data() + candidate.size()
-        ) {
-            break;
-        }
-
+    while (
+        first_number > 0 &&
+        is_number_token(tokens[first_number - 1])
+    ) {
         --first_number;
     }
 
@@ -4581,7 +4976,7 @@ bool split_chat_prompt(
         payload += tokens[i];
     }
 
-    values = parse_numbers(payload);
+    input = parse_input_numbers(payload, decimals);
     return true;
 }
 
@@ -4622,7 +5017,8 @@ std::string http_sse_response(const std::string& body) {
 std::string format_sentence(
     Expert expert,
     const Values& values,
-    const std::string& result_text
+    const std::string& result_text,
+    int value_decimals = 0
 ) {
     std::ostringstream list;
 
@@ -4631,7 +5027,7 @@ std::string format_sentence(
             list << ", ";
         }
 
-        list << values[i];
+        list << display_value(values[i], value_decimals);
     }
 
     const std::string data = list.str();
@@ -4645,7 +5041,7 @@ std::string format_sentence(
                     sum << '+';
                 }
 
-                sum << values[i];
+                sum << display_value(values[i], value_decimals);
             }
 
             return "jumlah " + sum.str() +
@@ -4680,7 +5076,7 @@ std::string format_sentence(
                     product << 'x';
                 }
 
-                product << values[i];
+                product << display_value(values[i], value_decimals);
             }
 
             return "hasil kali " + product.str() +
@@ -4708,17 +5104,22 @@ std::string format_sentence(
                 " adalah " + result_text;
 
         case Expert::Diff:
-            return "selisih " + std::to_string(values[0]) +
-                " - " + std::to_string(values[1]) +
+            return "selisih " +
+                display_value(values[0], value_decimals) +
+                " - " +
+                display_value(values[1], value_decimals) +
                 " adalah " + result_text;
 
         case Expert::Percent:
-            return "persentase " + std::to_string(values[0]) +
-                " dari " + std::to_string(values[1]) +
+            return "persentase " +
+                display_value(values[0], value_decimals) +
+                " dari " +
+                display_value(values[1], value_decimals) +
                 " adalah " + result_text + "%";
 
         case Expert::Rank:
-            return "peringkat " + std::to_string(values[0]) +
+            return "peringkat " +
+                display_value(values[0], value_decimals) +
                 " pada data " + data +
                 " adalah " + result_text;
     }
@@ -4729,7 +5130,7 @@ std::string format_sentence(
 std::string format_sentence_field(
     const Router& router,
     const std::string& instruction,
-    const Values& values,
+    const ParsedInput& input,
     int decimals = 0
 ) {
     const auto decision = router.predict(instruction);
@@ -4743,15 +5144,16 @@ std::string format_sentence_field(
 
     return format_sentence(
         expert,
-        values,
-        format_result(expert, values, decimals)
+        input.values,
+        format_input_result(expert, input, decimals),
+        input.has_decimal ? decimals : 0
     );
 }
 
 std::string format_answer(
     const Router& router,
     const std::string& instruction,
-    const Values& values,
+    const ParsedInput& input,
     int decimals = 0
 ) {
     const auto decision = router.predict(instruction);
@@ -4768,7 +5170,7 @@ std::string format_answer(
         << "EXPERT="
         << EXPERT_NAMES[decision.expert]
         << " RESULT="
-        << format_result(expert, values, decimals)
+        << format_input_result(expert, input, decimals)
         << " ROUTER_MARGIN="
         << decision.margin;
 
@@ -4791,21 +5193,6 @@ std::string handle_completion(
         );
     }
 
-    std::string instruction;
-    Values values;
-
-    try {
-        if (!split_chat_prompt(prompt, instruction, values)) {
-            return http_error(
-                400,
-                "Bad Request",
-                "Invalid prompt: expected '<instruction> | <numbers>'"
-            );
-        }
-    } catch (const std::exception& error) {
-        return http_error(400, "Bad Request", error.what());
-    }
-
     int decimals = default_decimals;
     Integer parsed_decimals = 0;
 
@@ -4824,17 +5211,32 @@ std::string handle_completion(
         decimals = static_cast<int>(parsed_decimals);
     }
 
+    std::string instruction;
+    ParsedInput input;
+
+    try {
+        if (!split_chat_prompt(prompt, instruction, input, decimals)) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid prompt: expected '<instruction> | <numbers>'"
+            );
+        }
+    } catch (const std::exception& error) {
+        return http_error(400, "Bad Request", error.what());
+    }
+
     const std::string answer = format_answer(
         router,
         instruction,
-        values,
+        input,
         decimals
     );
 
     const std::string sentence = format_sentence_field(
         router,
         instruction,
-        values,
+        input,
         decimals
     );
 
@@ -4874,21 +5276,6 @@ std::string handle_chat_completion(
         );
     }
 
-    std::string instruction;
-    Values values;
-
-    try {
-        if (!split_chat_prompt(content, instruction, values)) {
-            return http_error(
-                400,
-                "Bad Request",
-                "Invalid prompt: expected '<instruction> | <numbers>'"
-            );
-        }
-    } catch (const std::exception& error) {
-        return http_error(400, "Bad Request", error.what());
-    }
-
     int decimals = default_decimals;
     Integer parsed_decimals = 0;
 
@@ -4907,10 +5294,25 @@ std::string handle_chat_completion(
         decimals = static_cast<int>(parsed_decimals);
     }
 
+    std::string instruction;
+    ParsedInput input;
+
+    try {
+        if (!split_chat_prompt(content, instruction, input, decimals)) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid prompt: expected '<instruction> | <numbers>'"
+            );
+        }
+    } catch (const std::exception& error) {
+        return http_error(400, "Bad Request", error.what());
+    }
+
     const std::string answer = format_answer(
         router,
         instruction,
-        values,
+        input,
         decimals
     );
 
@@ -4935,7 +5337,7 @@ std::string handle_chat_completion(
                 format_sentence_field(
                     router,
                     instruction,
-                    values,
+                    input,
                     decimals
                 )
             )
@@ -4961,7 +5363,7 @@ std::string handle_chat_completion(
             format_sentence_field(
                 router,
                 instruction,
-                values,
+                input,
                 decimals
             )
         )
@@ -5449,7 +5851,6 @@ int main(int argc, char** argv) {
         if (command == "ask" && argc >= 5) {
             const auto router = Router::load(argv[2]);
             const std::string instruction = argv[3];
-            const Values values = parse_numbers(argv[4]);
             bool sentence = false;
             int decimals = 0;
 
@@ -5474,6 +5875,8 @@ int main(int argc, char** argv) {
                 }
             }
 
+            const ParsedInput input =
+                parse_input_numbers(argv[4], decimals);
             const auto decision = router.predict(instruction);
 
             if (!decision.known) {
@@ -5484,7 +5887,7 @@ int main(int argc, char** argv) {
             const Expert expert =
                 static_cast<Expert>(decision.expert);
             const std::string result =
-                format_result(expert, values, decimals);
+                format_input_result(expert, input, decimals);
 
             std::cout
                 << "EXPERT=" << EXPERT_NAMES[decision.expert]
@@ -5494,7 +5897,12 @@ int main(int argc, char** argv) {
             if (sentence) {
                 std::cout
                     << "\nSENTENCE="
-                    << format_sentence(expert, values, result);
+                    << format_sentence(
+                        expert,
+                        input.values,
+                        result,
+                        input.has_decimal ? decimals : 0
+                    );
             }
 
             std::cout << '\n';
@@ -5536,12 +5944,15 @@ int main(int argc, char** argv) {
             while (read_bounded_line(std::cin, line)) {
                 try {
                     const auto prompt =
-                        parse_prompt_line(line);
+                        parse_prompt_line(line, decimals);
+                    ParsedInput input;
+                    input.values = prompt.values;
+                    input.has_decimal = prompt.has_decimal;
 
-                    infer(
+                    infer_input(
                         router,
                         prompt.instruction,
-                        prompt.values,
+                        input,
                         decimals
                     );
                 } catch (const std::exception& error) {
@@ -5754,7 +6165,6 @@ int main(int argc, char** argv) {
 
         if (command == "core" && argc >= 4) {
             const auto expert = expert_id(argv[2]);
-            const auto values = parse_numbers(argv[3]);
             int decimals = 0;
 
             for (int i = 4; i < argc; ++i) {
@@ -5770,10 +6180,13 @@ int main(int argc, char** argv) {
                 }
             }
 
+            const ParsedInput input =
+                parse_input_numbers(argv[3], decimals);
+
             std::cout
-                << format_result(
+                << format_input_result(
                     static_cast<Expert>(expert),
-                    values,
+                    input,
                     decimals
                 )
                 << '\n';

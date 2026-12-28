@@ -1013,6 +1013,18 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Cakupan: 10 negara × 11 tugas = 110 tugas (7 agregat + DIFF, PERCENT, MODE, RANK) memakai model v3.
 - Hasil (Instabox `tesoci`): **110/110** cocok terhadap ekspektasi awk terpisah.
 
+## 45. T25 — parsing masukan desimal fixed-point (2026-12-28)
+
+- Dengan `--decimals N` (1–6), masukan boleh memakai titik desimal (mis. `1.5 2.5`) di CLI
+  `ask`/`stream`/`core` dan HTTP/SSE (prompt dengan/tanpa bar, override field `decimals`).
+- Nilai diparse ke skala `10^N` dengan batas `|v| <= 10^12 / 10^N`; MEAN/MEDIAN dibulatkan
+  setengah menjauhi nol; PRODUCT/SQUARE_SUM dihitung pada skala `10^(2N)` lalu dibulatkan;
+  COUNT/PERCENT/RANK diskalakan; kalimat templat menampilkan nilai asli yang dirapikan.
+- Tanpa titik desimal, perilaku integer lama tidak berubah. Error domain: butuh `--decimals >= 1`,
+  digit berlebih, angka tidak valid, di luar batas.
+- Berkas baru: `tests/accept/T25.sh`, `reports/DECIMAL_INPUT_V1.md`.
+- Hasil (Instabox `tesoci`): T25 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

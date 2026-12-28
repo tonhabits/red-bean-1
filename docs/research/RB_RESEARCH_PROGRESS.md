@@ -281,3 +281,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Dataset eksternal kedua (setelah populasi); nilai dibulatkan ke dolar AS terdekat.
 - Berikutnya: parsing masukan desimal (fixed-point) agar nilai seperti PDB per kapita bisa dipakai
   tanpa pembulatan.
+
+## 16. Parsing masukan desimal fixed-point (2026-12-28)
+
+- `--decimals N` (1–6) kini menerima masukan desimal (`1.5 2.5`) di CLI/HTTP/SSE; tanpa titik
+  desimal perilaku lama tetap. Batas `|v| <= 10^12 / 10^N`.
+- Bukti: `tests/accept/T25.sh`, `reports/DECIMAL_INPUT_V1.md`, ledger §45; `VERIFIKASI LULUS`.
+- Berikutnya: rilis v0.3.0 atau v0.2.1 yang memuat masukan desimal + benchmark PDB per kapita
+  tanpa pembulatan.
