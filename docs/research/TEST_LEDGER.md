@@ -1459,6 +1459,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Kesimpulan: biaya logging berada dalam derau antar-run (<1%), jadi log request default aman dibiarkan aktif.
 - Laporan: `reports/LOG_COST_BENCH_V1.md`.
 
+## 95. T51 — Opsi `--log-format text|json` pada `serve` (2026-12-28)
+
+- `serve --log-format json` menulis satu objek per baris: `{"id","method","path","status","duration_ms"}`;
+  `text` (default) mempertahankan format T46; nilai lain ditolak sebelum bind.
+- Berlaku untuk stderr dan `--log-file`; `--quiet` tetap mematikan log.
+- Berkas baru: `tests/accept/T51.sh`, `reports/SERVE_LOG_FORMAT_V1.md`.
+- Bukti (Instabox `tesoci`): `T51 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
