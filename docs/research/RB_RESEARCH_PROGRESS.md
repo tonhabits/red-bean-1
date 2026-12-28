@@ -526,3 +526,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - T55–T60 keluaran JSON untuk `lut`, `bench`, `fuzz`, `parse`, `core`, `pack`/`unpack`; artefak di `releases/v0.19.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T60), `sha256sum -c SHA256SUMS` OK, biner 339.320 B.
 
+## 15. Rilis v0.20.0 (2026-12-28)
+
+- T61 `GET /v1/lut`, T62 `POST /v1/stats/reset`, T63 `train`/`upgrade --json`; artefak di `releases/v0.20.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T63), `sha256sum -c SHA256SUMS` OK, biner 344.400 B.
+

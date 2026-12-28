@@ -1605,6 +1605,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T63.sh`, `reports/TRAIN_JSON_V1.md`.
 - Bukti (Instabox `tesoci`): `T63 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 114. Rilis v0.20.0 "Serve LUT, Stats Reset, Train JSON" (2026-12-28)
+
+- Versi: `CMakeLists.txt` 0.20.0, `docs/research/RB1_OPENAPI.yaml` 0.20.0, `scripts/report.sh` header 0.20.0.
+- Fitur: `GET /v1/lut` (T61), `POST /v1/stats/reset` (T62), `rb1 train`/`upgrade --json` (T63).
+- Aset `releases/v0.20.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.19.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.20.0: 344.400 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T63`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
