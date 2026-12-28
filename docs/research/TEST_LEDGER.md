@@ -1623,6 +1623,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - YAML diparse ulang dengan `yaml.safe_load` → 10 path, `info.version` 0.20.0.
 - Tidak ada perubahan kode; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 116. T64 — Endpoint `POST /v1/ask` pada `serve` (2026-12-28)
+
+- `POST /v1/ask` dengan `{"prompt":"<instruksi> | <angka>", "fuzzy", "synonyms", "decimals"}` mengembalikan
+  objek yang sama dengan `rb1 ask --json` lewat `answer_json`.
+- Validasi: prompt hilang/tanpa angka → 400, `decimals` di luar 0..6 → 400, instruksi asing → `known=false`.
+- Berkas baru: `tests/accept/T64.sh`, `reports/ASK_HTTP_V1.md`.
+- Bukti (Instabox `tesoci`): `T64 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

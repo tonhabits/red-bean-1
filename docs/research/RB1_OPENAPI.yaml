@@ -242,6 +242,52 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+  /v1/ask:
+    post:
+      summary: Jawaban deterministik untuk satu prompt (sama dengan rb1 ask --json)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prompt]
+              properties:
+                prompt:
+                  type: string
+                  example: jumlahkan | 2 3 9
+                fuzzy:
+                  type: boolean
+                synonyms:
+                  type: boolean
+                decimals:
+                  type: integer
+                  minimum: 0
+                  maximum: 6
+      responses:
+        '200':
+          description: Jawaban atau UNKNOWN
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  answer:
+                    type: string
+                  sentence:
+                    type: string
+                  expert:
+                    type: string
+                  result:
+                    type: string
+                  margin:
+                    type: integer
+                  known:
+                    type: boolean
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /v1/explain:
     post:
       summary: Transparansi keputusan router (token, fitur, skor, keputusan)
