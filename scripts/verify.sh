@@ -3,6 +3,12 @@
 # Pemakaian: bash scripts/verify.sh [ID_TES]
 set -euo pipefail
 cd "$(dirname "$0")/.."
+
+# Serialisasi agar verify manual dan autoloop tidak menghapus build bersamaan.
+if command -v flock >/dev/null 2>&1; then
+    exec 9>/tmp/rb1-verify.lock
+    flock 9
+fi
 TASK="${1:-}"
 OUT=reports/local
 M=$OUT/models
