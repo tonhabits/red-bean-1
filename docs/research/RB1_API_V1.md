@@ -52,7 +52,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 | `fuzz` | `<model>` | uji korupsi terbatas (`<= 4096` byte) |
 | `core` | `<EXPERT> <nilai...> [--decimals N]` | eksekusi expert langsung tanpa router |
 | `serve` | `<model> [--port N] [--api-key K] [--decimals N] [--fuzzy] [--synonyms]` | server HTTP OpenAI-compatible |
-| `version` / `selftest` | — | informasi versi / tes internal (ctest) |
+| `version [--json]` / `selftest` | `--json` | informasi versi (teks atau JSON: `version`, `profiles`, `runtime`, `experts`) / tes internal (ctest) |
 
 ## 4. HTTP (`rb1 serve`)
 
