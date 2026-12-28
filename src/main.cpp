@@ -6865,7 +6865,7 @@ void usage() {
 
         << "  rb1 unpack <in.rbn1> <out.rbn>\n"
 
-        << "  rb1 core <EXPERT> <numbers> [--decimals N]\n";
+        << "  rb1 core <EXPERT> <numbers> [--decimals N] [--json]\n";
 }
 
 } // namespace rb1
@@ -7785,13 +7785,17 @@ int main(int argc, char** argv) {
 
         if (command == "core" && argc >= 4) {
             const auto expert = expert_id(argv[2]);
+            const auto expert_name = EXPERT_NAMES[expert];
             int decimals = 0;
+            bool core_json = false;
 
             for (int i = 4; i < argc; ++i) {
                 const std::string_view flag = argv[i];
 
                 if (flag == "--decimals" && i + 1 < argc) {
                     decimals = parse_decimals_value(argv[++i]);
+                } else if (flag == "--json") {
+                    core_json = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown core option: " +
@@ -7802,14 +7806,22 @@ int main(int argc, char** argv) {
 
             const ParsedInput input =
                 parse_input_numbers(argv[3], decimals);
+            const std::string result = format_input_result(
+                static_cast<Expert>(expert),
+                input,
+                decimals
+            );
 
-            std::cout
-                << format_input_result(
-                    static_cast<Expert>(expert),
-                    input,
-                    decimals
-                )
-                << '\n';
+            if (core_json) {
+                std::cout
+                    << "{\"expert\":\"" << expert_name << '"'
+                    << ",\"result\":\""
+                    << json_escape(result) << '"'
+                    << ",\"decimals\":" << decimals
+                    << '}' << '\n';
+            } else {
+                std::cout << result << '\n';
+            }
 
             return 0;
         }
