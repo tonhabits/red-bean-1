@@ -1467,6 +1467,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T51.sh`, `reports/SERVE_LOG_FORMAT_V1.md`.
 - Bukti (Instabox `tesoci`): `T51 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 96. Rilis v0.17.0 "Observability Serve" (2026-12-28)
+
+- Versi: `CMakeLists.txt` 0.17.0, `docs/research/RB1_OPENAPI.yaml` 0.17.0, `scripts/report.sh` header 0.17.0.
+- Fitur dalam rilis: log request (T46), `--quiet` (T48), `--log-file` (T49), biaya logging (T50), `--log-format text|json` (T51);
+  bersama fitur v0.16.0 yang tetap: keep-alive (T42), batas koneksi (T44), header observability (T45), `version --json` (T41).
+- Aset `releases/v0.17.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.16.0), `data/aliases.txt`, `data/synonyms.txt`,
+  `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.17.0: 324.960 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T51`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
