@@ -1485,6 +1485,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T52.sh`, `reports/SERVE_LOG_ROTATE_V1.md`.
 - Bukti (Instabox `tesoci`): `T52 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 98. T53 — Endpoint `GET /v1/stats` pada `serve` (2026-12-28)
+
+- Endpoint read-only: `uptime_seconds`, `requests_total`, `requests_by_status`, `bytes_sent_total`,
+  `keep_alive_connections`; snapshot sebelum request `/v1/stats` itu sendiri selesai dikirim.
+- Berkas baru: `tests/accept/T53.sh`, `reports/SERVE_STATS_V1.md`.
+- Bukti (Instabox `tesoci`): `T53 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
