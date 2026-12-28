@@ -12,9 +12,11 @@ Bukan aplikasi desktop.
 | [v0.5.0](v0.5.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.5.0-experts15.rbn` (471 B), `rb1-v0.5.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Fuzzy + Synonyms Opt-in" — `--fuzzy` (T26) + `--synonyms` (T27), benchmark fuzzy v1, default tetap kosakata tertutup |
 | [v0.6.0](v0.6.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.6.0-experts15.rbn` (471 B), `rb1-v0.6.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Explain + Benchmarks" — `rb1 explain` (T28), benchmark fuzzy v1 & sinonim v1, default tetap kosakata tertutup |
 | [v0.7.0](v0.7.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.7.0-experts15.rbn` (471 B), `rb1-v0.7.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Batch JSONL + Explain" — `rb1 batch` (T29), `rb1 explain` (T28), benchmark fuzzy & sinonim, default tetap kosakata tertutup |
+| [v0.8.0](v0.8.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.8.0-experts15.rbn` (471 B), `rb1-v0.8.0-experts15.rbn1` (135 B), model card, laporan | RB1 "HTTP Explain + Image Opt-in" — `POST /v1/explain` (T30), `rb1 image --fuzzy/--synonyms` (T31), `rb1 batch` (T29), default tetap kosakata tertutup |
 
-Setiap rilis juga diterbitkan sebagai GitHub Release dengan tag yang sama (`v0.1.0`, `v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`, `v0.6.0`, `v0.7.0`).
+Setiap rilis juga diterbitkan sebagai GitHub Release dengan tag yang sama (`v0.1.0`, `v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`, `v0.6.0`, `v0.7.0`, `v0.8.0`).
 
-Rilis v0.7.0 menambahkan mode batch JSONL `rb1 batch` (T29) di samping `rb1 explain` (T28),
-benchmark fuzzy v1, dan benchmark sinonim v1. Mode default tetap kosakata tertutup (T15 lulus).
-Bobot model 15 expert identik byte-per-byte dengan v0.2.0–v0.6.0.
+Rilis v0.8.0 menambahkan endpoint HTTP `POST /v1/explain` (T30) dan opsi `--fuzzy`/`--synonyms`
+pada `rb1 image` (T31), di samping `rb1 batch` (T29), `rb1 explain` (T28), benchmark fuzzy v1,
+dan benchmark sinonim v1. Mode default tetap kosakata tertutup (T15 lulus). Bobot model 15 expert
+identik byte-per-byte dengan v0.2.0–v0.7.0.

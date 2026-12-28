@@ -1159,6 +1159,18 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T31.sh`, `reports/IMAGE_OPT_IN_V1.md`.
 - Hasil (Instabox `tesoci`): T31 OK; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 60. Rilis v0.8.0 — HTTP Explain + Image Opt-in (2026-12-28)
+
+- Artefak: `releases/v0.8.0/rb1-v0.8.0-experts15.rbn` (471 B), `rb1-v0.8.0-experts15.rbn1`
+  (135 B), `data/aliases.txt`, `data/synonyms.txt`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`,
+  `SHA256SUMS`, `README.md`.
+- Isi: endpoint `POST /v1/explain` (T30), opsi `--fuzzy`/`--synonyms` pada `rb1 image` (T31),
+  `rb1 batch` (T29), `rb1 explain` (T28), benchmark fuzzy & sinonim, default tetap kosakata
+  tertutup (T15 lulus), biner 302.416 B.
+- Bobot model identik byte-per-byte dengan v0.2.0–v0.7.0; versi CMake/biner dinaikkan ke 0.8.0.
+- Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T31); `sha256sum -c SHA256SUMS` OK;
+  GitHub Release `v0.8.0` diterbitkan.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
