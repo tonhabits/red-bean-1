@@ -100,3 +100,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Setiap respons `serve` memuat `X-Request-Id` (client valid diteruskan, selain itu `rb1-<counter>`); respons pada koneksi yang dipakai ulang juga memuat `Keep-Alive: timeout=<idle>, max=<max>` (T45).
 - `serve` menulis satu baris log per request ke stderr: `REQUEST id=<X-Request-Id> method=<M> path=<P> status=<kode> duration_ms=<n.nn>`; stdout tetap hanya `LISTENING port=…` (T46).
 - `serve --quiet` mematikan log `REQUEST ...` di stderr; header respons dan stdout `LISTENING port=…` tidak berubah (T48).
+- `serve --log-file PATH` menulis baris `REQUEST ...` ke berkas mode append (dibuat bila belum ada); `--quiet` mematikannya; path tak terbuka ditolak sebelum bind (T49).

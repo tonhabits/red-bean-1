@@ -1435,6 +1435,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T48.sh`, `reports/SERVE_QUIET_V1.md`.
 - Bukti (Instabox `tesoci`): `T48 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 92. T49 — Opsi `--log-file` pada `serve` (2026-12-28)
+
+- `serve --log-file PATH` menulis baris `REQUEST ...` ke berkas (append); `--quiet` mematikannya.
+- Path tak terbuka → `RB1 ERROR: Cannot open log file: <path>`, exit 1 sebelum bind.
+- Berkas baru: `tests/accept/T49.sh`, `reports/SERVE_LOG_FILE_V1.md`.
+- Bukti (Instabox `tesoci`): `T49 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
