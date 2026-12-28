@@ -273,3 +273,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Dashboard default thread ID = REDB-3, jadwal automation `*/30 * * * *`, status v0.2.0.
 - `docs/research/RB1_OPENAPI.yaml` (OpenAPI 3.0.3) ditambahkan dan ditautkan dari kontrak API.
 - Berikutnya: benchmark indikator World Bank lain (GDP per kapita) dan parsing masukan desimal.
+
+## 15. Benchmark PDB per kapita World Bank (2026-12-28)
+
+- `data/worldbank_gdp_per_capita_2019_2023.txt`, `scripts/benchmark_worldbank_gdp_tasks.sh`,
+  `reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md`: 10 negara × 11 tugas = **110/110** cocok.
+- Dataset eksternal kedua (setelah populasi); nilai dibulatkan ke dolar AS terdekat.
+- Berikutnya: parsing masukan desimal (fixed-point) agar nilai seperti PDB per kapita bisa dipakai
+  tanpa pembulatan.

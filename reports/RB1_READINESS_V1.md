@@ -70,5 +70,7 @@ menyatakan tahap clear; RB2 belum disentuh.
   laporan, checksum, GitHub Release `v0.2.0`.
 - Benchmark serve v2 dengan model 15 expert v0.2.0: health 149,66 req/s, models 136,28 req/s,
   chat 159,15 req/s (p50 0,26–0,31 ms; 300 req/endpoint) — `reports/SERVE_BENCH_V2.md`.
+- Benchmark PDB per kapita World Bank: 110/110 tugas (10 negara × 11 tugas, indikator
+  `NY.GDP.PCAP.CD`, dibulatkan ke dolar AS terdekat) — `reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md`.
 - Kesenjangan yang masih terbuka: kosakata instruksi tertutup, belum ada benchmark AA/Epoch-style,
   parsing masukan desimal (nilai masih integer).

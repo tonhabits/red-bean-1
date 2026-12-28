@@ -1005,6 +1005,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   tervalidasi parse YAML (4 path, 7 schema).
 - `docs/research/RB1_API_V1.md` menautkan OpenAPI dan mencatat basis rilis v0.2.0.
 
+## 44. Benchmark PDB per kapita World Bank — 110 tugas (2026-12-28)
+
+- Berkas baru: `data/worldbank_gdp_per_capita_2019_2023.txt` (10 negara × 5 tahun, World Bank API
+  `NY.GDP.PCAP.CD`, lastupdated 2026-12-16, dibulatkan ke dolar AS terdekat),
+  `scripts/benchmark_worldbank_gdp_tasks.sh`, `reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md`.
+- Cakupan: 10 negara × 11 tugas = 110 tugas (7 agregat + DIFF, PERCENT, MODE, RANK) memakai model v3.
+- Hasil (Instabox `tesoci`): **110/110** cocok terhadap ekspektasi awk terpisah.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

@@ -1,0 +1,53 @@
+# PDB per kapita 2019-2023 (current US$) — sumber: World Bank API, indikator NY.GDP.PCAP.CD.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/NY.GDP.PCAP.CD?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke dolar AS terdekat. Format: negara | tahun | nilai
+Brazil | 2019 | 9030
+Brazil | 2020 | 7074
+Brazil | 2021 | 7973
+Brazil | 2022 | 9281
+Brazil | 2023 | 10378
+China | 2019 | 10343
+China | 2020 | 10627
+China | 2021 | 12887
+China | 2022 | 12971
+China | 2023 | 12951
+Germany | 2019 | 47930
+Germany | 2020 | 47765
+Germany | 2021 | 52786
+Germany | 2022 | 50775
+Germany | 2023 | 55239
+France | 2019 | 40408
+France | 2020 | 39170
+France | 2021 | 43682
+France | 2022 | 40941
+France | 2023 | 44697
+United Kingdom | 2019 | 43361
+United Kingdom | 2020 | 40950
+United Kingdom | 2021 | 47905
+United Kingdom | 2022 | 47214
+United Kingdom | 2023 | 50179
+Indonesia | 2019 | 4107
+Indonesia | 2020 | 3854
+Indonesia | 2021 | 4287
+Indonesia | 2022 | 4731
+Indonesia | 2023 | 4876
+India | 2019 | 2041
+India | 2020 | 1907
+India | 2021 | 2240
+India | 2022 | 2285
+India | 2023 | 2442
+Japan | 2019 | 41425
+Japan | 2020 | 41099
+Japan | 2021 | 41581
+Japan | 2022 | 35548
+Japan | 2023 | 35215
+Nigeria | 2019 | 3190
+Nigeria | 2020 | 2797
+Nigeria | 2021 | 2787
+Nigeria | 2022 | 2899
+Nigeria | 2023 | 2139
+United States | 2019 | 65228
+United States | 2020 | 64465
+United States | 2021 | 71441
+United States | 2022 | 78009
+United States | 2023 | 82587
