@@ -35,7 +35,8 @@ Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#34. Semua angk
 | `eval` | `<model> <dataset>` | `TOTAL`, `CORRECT`, `INCORRECT`, `UNKNOWN`, `ACCURACY`, `COVERAGE` |
 | `ask` | `<model> <instruksi> <nilai>` | `EXPERT=... RESULT=... ROUTER_MARGIN=...` atau `UNKNOWN` |
 | `ask` | `... --sentence` | baris yang sama + `SENTENCE=<kalimat templat>` |
-| `stream` | `<model>` (stdin baris `instruksi \| nilai`) | satu baris jawaban per input, `ERROR=` bila gagal |
+| `ask` | `... --decimals N` | hasil diformat dengan N digit desimal (0–6); bisa digabung dengan `--sentence` |
+| `stream` | `<model> [--decimals N]` (stdin baris `instruksi \| nilai`) | satu baris jawaban per input, `ERROR=` bila gagal |
 | `image` | `<model> <instruksi> <pbm>` | agregat atas nilai piksel PBM |
 | `pack` / `unpack` | `<model.rbn> <keluaran>` | `RB1W2` (pack) atau teks (unpack); tidak menimpa berkas yang ada |
 | `inspect` / `rbn` | `<berkas>` | `PROFILE`, `VERSION`, `SECTIONS`, `FEATURES`, `NONZERO_WEIGHTS`, `VALID` |
@@ -43,8 +44,8 @@ Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#34. Semua angk
 | `bench` | `<model> [n]` | ringkasan benchmark skor/LUT |
 | `lut` | `<model>` | ringkasan eksplisit state LUT6 |
 | `fuzz` | `<model>` | uji korupsi terbatas (`<= 4096` byte) |
-| `core` | `<EXPERT> <nilai...>` | eksekusi expert langsung tanpa router |
-| `serve` | `<model> [--port N] [--api-key K]` | server HTTP OpenAI-compatible |
+| `core` | `<EXPERT> <nilai...> [--decimals N]` | eksekusi expert langsung tanpa router |
+| `serve` | `<model> [--port N] [--api-key K] [--decimals N]` | server HTTP OpenAI-compatible |
 | `version` / `selftest` | — | informasi versi / tes internal (ctest) |
 
 ## 4. HTTP (`rb1 serve`)
@@ -54,6 +55,8 @@ Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#34. Semua angk
   `"<instruksi> | <angka...>"`; `stream: true` memakai SSE.
 - Respons memuat `content`/`text` (`EXPERT=... RESULT=...`) **dan** field `sentence` berisi kalimat
   templat C03 (atau `UNKNOWN`); chunk SSE terakhir juga memuat `sentence`.
+- Field JSON opsional `"decimals": N` (0–6) menimpa default `--decimals` server; nilai tidak valid
+  dijawab `400`.
 - Batas body 1 MiB (`413`), `--api-key` opsional (`Authorization: Bearer`), shutdown graceful pada
   SIGTERM.
 
@@ -62,6 +65,7 @@ Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#34. Semua angk
 - Determinisme: `train` dua kali identik, `pack`/`unpack` round-trip identik (T11, T19).
 - Negasi (`jangan`, `bukan`, `tidak`, `not`) dan instruksi campuran ditolak `UNKNOWN` (T07, T15).
 - 15 expert + `RB1W2` 15 expert + kompatibilitas model 11 expert diuji T23.
+- Format desimal `--decimals N` / field `decimals` diuji T24; default 0 tidak mengubah keluaran lama.
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).

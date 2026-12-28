@@ -238,3 +238,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Kompatibilitas: pembaca `RB1W2` menerima 6–15 expert; model 11 expert lama tetap terbaca.
 - Berikutnya: dukungan angka desimal (format keluaran `--decimals`), benchmark data nyata untuk
   expert non-agregat, lalu rilis v0.2.0.
+
+## 10. Format keluaran desimal (2026-12-28)
+
+- `--decimals N` (0–6) pada `ask`/`stream`/`core`/`serve` dan field JSON `decimals` di HTTP;
+  default 0 tidak mengubah keluaran integer. MEAN/MEDIAN dibulatkan setengah menjauhi nol.
+- Bukti: `tests/accept/T24.sh`, `reports/DECIMALS_V1.md`, ledger §39; `VERIFIKASI LULUS`.
+- Batasan: masukan masih integer; parsing angka desimal belum didukung.

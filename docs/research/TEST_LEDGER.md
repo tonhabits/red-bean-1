@@ -958,6 +958,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Hasil (Instabox `tesoci`): T23 OK; validasi 19/19; teks 471 B → `RB1W2` 135 B; `verify.sh`
   → `VERIFIKASI LULUS`; benchmark v0.5/v0.6/v0.7 tetap 1.320/1.320 per kategori.
 
+## 39. T24 — format keluaran desimal `--decimals N` (2026-12-28)
+
+- Opsi `--decimals N` (0–6) pada `ask`, `stream`, `core`, dan `serve`; body HTTP boleh memuat
+  `"decimals": N` untuk menimpa default server. Default 0 mempertahankan perilaku integer lama.
+- `MEAN`/`MEDIAN` dihitung pada skala `10^N` dengan pembulatan setengah menjauhi nol; expert lain
+  diformat dengan N digit nol; kalimat templat memakai teks hasil yang sama; overflow ditolak.
+- Berkas baru: `tests/accept/T24.sh`, `reports/DECIMALS_V1.md`.
+- Hasil (Instabox `tesoci`): T24 OK; `verify.sh` → `VERIFIKASI LULUS`; `selftest` lulus.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
