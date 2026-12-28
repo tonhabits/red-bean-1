@@ -6861,9 +6861,9 @@ void usage() {
 
         << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH] [--log-format text|json] [--log-max-bytes N] [--log-keep N]\n"
 
-        << "  rb1 pack <in.rbn> <out.rbn1>\n"
+        << "  rb1 pack <in.rbn> <out.rbn1> [--json]\n"
 
-        << "  rb1 unpack <in.rbn1> <out.rbn>\n"
+        << "  rb1 unpack <in.rbn1> <out.rbn> [--json]\n"
 
         << "  rb1 core <EXPERT> <numbers> [--decimals N] [--json]\n";
 }
@@ -7605,26 +7605,84 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        if (command == "pack" && argc == 4) {
+        if (
+            command == "pack" &&
+            (argc == 4 || argc == 5)
+        ) {
+            bool pack_json = false;
+
+            if (argc == 5) {
+                if (std::string_view(argv[4]) == "--json") {
+                    pack_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown pack option: " +
+                        std::string(argv[4])
+                    );
+                }
+            }
+
             const auto router = Router::load(argv[2]);
 
             router.save_packed(argv[3]);
 
-            std::cout
-                << "PACKED=" << argv[3] << '\n'
-                << "PROFILE=RB1W2\n";
+            const auto bytes = std::filesystem::file_size(
+                std::filesystem::path(argv[3])
+            );
+
+            if (pack_json) {
+                std::cout
+                    << "{\"packed\":\""
+                    << json_escape(argv[3])
+                    << "\",\"profile\":\"RB1W2\""
+                    << ",\"bytes\":" << bytes
+                    << '}' << '\n';
+            } else {
+                std::cout
+                    << "PACKED=" << argv[3] << '\n'
+                    << "PROFILE=RB1W2\n";
+            }
 
             return 0;
         }
 
-        if (command == "unpack" && argc == 4) {
+        if (
+            command == "unpack" &&
+            (argc == 4 || argc == 5)
+        ) {
+            bool unpack_json = false;
+
+            if (argc == 5) {
+                if (std::string_view(argv[4]) == "--json") {
+                    unpack_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown unpack option: " +
+                        std::string(argv[4])
+                    );
+                }
+            }
+
             const auto router = Router::load(argv[2]);
 
             router.save(argv[3]);
 
-            std::cout
-                << "UNPACKED=" << argv[3] << '\n'
-                << "PROFILE=RB1_ROUTER_LAB_V1\n";
+            const auto bytes = std::filesystem::file_size(
+                std::filesystem::path(argv[3])
+            );
+
+            if (unpack_json) {
+                std::cout
+                    << "{\"unpacked\":\""
+                    << json_escape(argv[3])
+                    << "\",\"profile\":\"RB1_ROUTER_LAB_V1\""
+                    << ",\"bytes\":" << bytes
+                    << '}' << '\n';
+            } else {
+                std::cout
+                    << "UNPACKED=" << argv[3] << '\n'
+                    << "PROFILE=RB1_ROUTER_LAB_V1\n";
+            }
 
             return 0;
         }
