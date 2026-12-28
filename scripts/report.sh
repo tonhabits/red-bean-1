@@ -14,7 +14,7 @@ rm -f "$M/v3.rbn" "$M/v3.rbn1"
 "$RB1" eval "$M/v3.rbn" data/experts_v3_validation.txt >"$OUT/eval_v3.log"
 "$RB1" eval "$M/v3.rbn1" data/experts_v3_validation.txt >"$OUT/eval_v3_packed.log"
 {
-    echo "# Laporan Empiris RB1 v0.6.0"
+    echo "# Laporan Empiris RB1 v0.7.0"
     echo
     echo "- Waktu (UTC): $(date -u +%FT%TZ)"
     echo "- Commit: $(git rev-parse --short HEAD 2>/dev/null || echo 'tidak tersedia')"
@@ -69,6 +69,7 @@ rm -f "$M/v3.rbn" "$M/v3.rbn1"
     echo "| tambah 2 3 9 --synonyms | $($RB1 ask $M/v3.rbn tambah "2 3 9" --synonyms | tr '\n' ' ') |"
     echo "| tambah 2 3 9 (tanpa --synonyms) | $($RB1 ask $M/v3.rbn tambah "2 3 9" | tr '\n' ' ') |"
     echo "| explain tambah --synonyms | $($RB1 explain $M/v3.rbn tambah --synonyms | tr '\n' ' ') |"
+    echo "| batch tambah --synonyms | $(printf 'tambah | 2 3 9\n' | $RB1 batch $M/v3.rbn --synonyms | tr '\n' ' ') |"
     echo
     echo "## Keterbatasan"
     echo
