@@ -6411,6 +6411,11 @@ std::string handle_http_request(
         return http_response(200, "OK", json.str());
     }
 
+    if (method == "POST" && path == "/v1/stats/reset") {
+        http_server_stats = HttpServerStats{};
+        return http_response(200, "OK", "{\"reset\":true}");
+    }
+
     if (method == "GET" && path == "/v1/stats") {
         const auto uptime_seconds =
             std::chrono::duration_cast<std::chrono::seconds>(

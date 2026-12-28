@@ -1589,6 +1589,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   110/110; `benchmark_worldbank_gdp_decimal_tasks.sh` 110/110 — sama seperti angka rilis sebelumnya.
 - Laporan: `reports/RECONFIRM_V0190.md`. Tidak ada perubahan kode.
 
+## 112. T62 — Endpoint `POST /v1/stats/reset` pada `serve` (2026-12-28)
+
+- `POST /v1/stats/reset` mengosongkan counter T53 dan mengulang `uptime_seconds`; request reset
+  terhitung setelah responsnya terkirim (`requests_total=1` pada pemeriksaan berikutnya).
+- Berkas baru: `tests/accept/T62.sh`, `reports/STATS_RESET_V1.md`.
+- Bukti (Instabox `tesoci`): `T62 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
