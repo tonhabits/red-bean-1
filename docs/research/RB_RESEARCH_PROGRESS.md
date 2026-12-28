@@ -531,3 +531,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - T61 `GET /v1/lut`, T62 `POST /v1/stats/reset`, T63 `train`/`upgrade --json`; artefak di `releases/v0.20.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T63), `sha256sum -c SHA256SUMS` OK, biner 344.400 B.
 
+## 16. Rilis v0.21.0 (2026-12-28)
+
+- T64 `POST /v1/ask`, T65 benchmark throughput 60.994,87 req/s; artefak di `releases/v0.21.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T64), `sha256sum -c SHA256SUMS` OK, biner 348.736 B.
+

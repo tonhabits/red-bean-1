@@ -1639,6 +1639,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Hasil run ini (biner 348.736 B): 60.994,87 req/s, 0,0164 ms/request.
 - Laporan: `reports/ASK_BENCH_V1.md`.
 
+## 118. Rilis v0.21.0 "Ask Endpoint" (2026-12-28)
+
+- Versi: `CMakeLists.txt` 0.21.0, `docs/research/RB1_OPENAPI.yaml` 0.21.0, `scripts/report.sh` header 0.21.0.
+- Fitur: `POST /v1/ask` (T64), benchmark throughput `POST /v1/ask` 60.994,87 req/s (T65), OpenAPI 11 path.
+- Aset `releases/v0.21.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.20.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.21.0: 348.736 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T64`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
