@@ -91,6 +91,8 @@ menyatakan tahap clear; RB2 belum disentuh.
   kosakata tertutup, biner 302.128 B.
 - Rilis v0.10.0 diterbitkan: opsi `--json` pada `rb1 eval` (T33), default tetap kosakata
   tertutup, biner 306.304 B.
+- Rilis v0.11.0 diterbitkan: opsi `--json` pada `rb1 explain` (T34), default tetap kosakata
+  tertutup, biner 306.472 B.
 - Pencocokan fuzzy opt-in (`--fuzzy`) menangani typo kata instruksi tanpa mengubah default
   kosakata tertutup (T26 OK, `reports/FUZZY_V1.md`).
 - Sinonim terkurasi opt-in (`--synonyms`) memetakan sinonim eksplisit tanpa mengubah default
