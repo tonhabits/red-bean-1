@@ -421,3 +421,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `rb1 image --fuzzy/--synonyms` (T31), `rb1 batch` (T29), `rb1 explain` (T28), benchmark fuzzy
   & sinonim, default tetap kosakata tertutup (T15 lulus), biner 302.128 B.
 - Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
+
+## 34. Keluaran JSON pada eval (2026-12-28)
+
+- `rb1 eval ... --json` mengeluarkan satu objek JSON berisi `total`, `correct`, `incorrect`,
+  `unknown`, `accuracy`, `coverage`, `fuzzy`, `synonyms` untuk otomasi/CI.
+- Bukti: `tests/accept/T33.sh`, `reports/EVAL_JSON_V1.md`, ledger §63; `VERIFIKASI LULUS`.
+- Batasan: hanya perintah `eval`; dataset tetap baris dan nilai integer.

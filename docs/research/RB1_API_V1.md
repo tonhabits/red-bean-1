@@ -1,6 +1,6 @@
 # Kontrak API RB1 v1 (2026-12-28)
 
-Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#68 (rilis v0.9.0). Semua angka
+Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#70 (rilis v0.9.0 + eval JSON). Semua angka
 batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 [`RB1_OPENAPI.yaml`](RB1_OPENAPI.yaml).
 
@@ -34,7 +34,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 |---|---|---|
 | `train` | `<data_latih> <validasi> <model.rbn>` | `DISCOVERED ...`, `TRAINING_CONVERGED n epochs`, `CANDIDATE_SAVED=...` |
 | `upgrade` | `<model> <data_latih> <validasi> <keluaran>` | model baru tanpa menimpa model lama; menolak konflik (exit 2) |
-| `eval` | `<model> <dataset> [--fuzzy] [--synonyms]` | `TOTAL`, `CORRECT`, `INCORRECT`, `UNKNOWN`, `ACCURACY`, `COVERAGE`; opt-in fuzzy/sinonim |
+| `eval` | `<model> <dataset> [--fuzzy] [--synonyms] [--json]` | `TOTAL`, `CORRECT`, `INCORRECT`, `UNKNOWN`, `ACCURACY`, `COVERAGE`; opt-in fuzzy/sinonim; `--json` mengeluarkan satu objek JSON (`total`, `correct`, `incorrect`, `unknown`, `accuracy`, `coverage`, `fuzzy`, `synonyms`) |
 | `ask` | `<model> <instruksi> <nilai>` | `EXPERT=... RESULT=... ROUTER_MARGIN=...` atau `UNKNOWN` |
 | `ask` | `... --sentence` | baris yang sama + `SENTENCE=<kalimat templat>` |
 | `ask` | `... --decimals N` | hasil diformat dengan N digit desimal (0–6); bisa digabung dengan `--sentence` |
@@ -86,6 +86,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Endpoint `POST /v1/explain` diuji T30; default server dan override `fuzzy`/`synonyms` per request.
 - Opsi `--fuzzy`/`--synonyms` pada `image` diuji T31; default tetap menolak kata di luar kosakata.
 - Opsi `--fuzzy`/`--synonyms` pada `eval` diuji T32; dataset kanonik tetap 19/19.
+- Opsi `--json` pada `eval` diuji T33; keluaran tetap satu baris JSON valid dan exit code lama.
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).
