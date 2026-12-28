@@ -1263,6 +1263,17 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T36.sh`, `reports/IMAGE_JSON_V1.md`.
 - Hasil (Instabox `tesoci`): T36 OK; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 70. Rilis v0.13.0 — Image JSON (2026-12-28)
+
+- Artefak: `releases/v0.13.0/rb1-v0.13.0-experts15.rbn` (471 B), `rb1-v0.13.0-experts15.rbn1`
+  (135 B), `data/aliases.txt`, `data/synonyms.txt`, model card, laporan, checksum.
+- Mencakup opsi `--json` pada `rb1 image` (T36), ask JSON (T35), explain JSON (T34), eval JSON
+  (T33), eval opt-in (T32), `POST /v1/explain` (T30), `rb1 image --fuzzy/--synonyms` (T31),
+  `rb1 batch` (T29), `rb1 explain` (T28), default tetap kosakata tertutup (T15 lulus).
+- Bobot model identik byte-per-byte dengan v0.2.0–v0.12.0; versi CMake/biner dinaikkan ke 0.13.0.
+- Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T36); `sha256sum -c SHA256SUMS` OK;
+  GitHub Release `v0.13.0` diterbitkan.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
