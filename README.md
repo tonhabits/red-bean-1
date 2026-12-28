@@ -100,6 +100,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Fuzz JSON | `rb1 fuzz <file.rbn> --json` mengeluarkan `ok`, `mutations`, `accepted`, `rejected`; opsi lain ditolak (T57) |
 | Bench JSON | `rb1 bench <model.rbn> [iterations] [--json]` mengeluarkan `uses_popcount`, `queries`, `iterations`, `instr_*_ns`, `instr_speedup`, `core_*_ns`, `core_speedup`, `scores_identical`, `predictions_identical` (T56) |
 | LUT JSON | `rb1 lut <model.rbn> --json` mengeluarkan `features`, `states`, `known`, `unknown`, `per_expert`, `table_bytes`, `lut6_table`, `equivalent`; opsi lain ditolak (T55) |
+| Endpoint LUT | `GET /v1/lut` mengembalikan objek yang sama dengan `rb1 lut --json`; mengikuti aturan `--api-key` (T61) |
 | Endpoint stats | `GET /v1/stats` mengembalikan `uptime_seconds`, `requests_total`, `requests_by_status`, `bytes_sent_total`, `keep_alive_connections` (T53) |
 | Rotasi log | `serve --log-max-bytes N` (default 0 = mati) memutar berkas log ke `PATH.1..PATH.N`; `--log-keep N` (default 3) mengatur jumlah arsip (T52) |
 | Benchmark observability | keep-alive 60.673,11 req/s vs koneksi baru 21.742,22 req/s (2,79x) dengan log request aktif, 2.000 request best of 3; baseline pra-observability 104.926,92 vs 40.362,36 (T47) |

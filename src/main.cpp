@@ -3574,8 +3574,9 @@ void print_lut(const LutSummary& summary) {
         << (summary.equivalent ? 1 : 0) << '\n';
 }
 
-void print_lut_json(const LutSummary& summary) {
-    std::cout
+std::string lut_summary_json(const LutSummary& summary) {
+    std::ostringstream json;
+    json
         << "{\"features\":" << summary.features
         << ",\"states\":" << summary.states
         << ",\"known\":" << summary.known
@@ -3588,22 +3589,28 @@ void print_lut_json(const LutSummary& summary) {
         ++e
     ) {
         if (e > 0) {
-            std::cout << ',';
+            json << ',';
         }
 
-        std::cout
+        json
             << '\"'
             << EXPERT_NAMES[e]
             << "\":"
             << summary.per_expert[e];
     }
 
-    std::cout
+    json
         << "},\"table_bytes\":" << summary.table_bytes
         << ",\"lut6_table\":" << summary.lut6_table
         << ",\"equivalent\":"
         << (summary.equivalent ? "true" : "false")
-        << '}' << '\n';
+        << '}';
+
+    return json.str();
+}
+
+void print_lut_json(const LutSummary& summary) {
+    std::cout << lut_summary_json(summary) << '\n';
 }
 
 struct BenchSummary {
@@ -6436,6 +6443,14 @@ std::string handle_http_request(
             << http_server_stats.keep_alive_connections << '}';
 
         return http_response(200, "OK", json.str());
+    }
+
+    if (method == "GET" && path == "/v1/lut") {
+        return http_response(
+            200,
+            "OK",
+            lut_summary_json(synthesize_lut(router))
+        );
     }
 
     if (method == "GET" && path == "/v1/experts") {

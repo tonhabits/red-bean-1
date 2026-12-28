@@ -110,3 +110,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - `rb1 parse <dataset.txt> --json` menulis satu objek JSON per record (`record`, `tokens`, `image`, `values`, `rows`, `expected`, `label`); tanpa `--json` format `RECORD=…` tetap (T58).
 - `rb1 core <EXPERT> <numbers> [--decimals N] [--json]` mengeluarkan `expert`, `result` (string), `decimals` (T59).
 - `rb1 pack <in.rbn> <out.rbn1> --json` → `packed`, `profile`, `bytes`; `rb1 unpack <in.rbn1> <out.rbn> --json` → `unpacked`, `profile`, `bytes` (T60).
+- `GET /v1/lut` mengembalikan `features`, `states`, `known`, `unknown`, `per_expert`, `table_bytes`, `lut6_table`, `equivalent` — sama dengan `rb1 lut --json` (T61).
