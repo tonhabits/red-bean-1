@@ -21,6 +21,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - ⚡ **[Popcount & LUT6 v1](reports/POPCOUNT_LUT6_V1.md)** — skor popcount native + sintesis LUT6 (`rb1 bench`, `rb1 lut`)
 - 🧩 **[Expert v3 — MODE/DIFF/PERCENT/RANK + RB1W2 15 expert](reports/EXPERTS_V3_RB1W2_V1.md)** — expert non-agregat, batas 4-bit, kompatibilitas model 11 expert
 - 🔢 **[Format Keluaran Desimal v1](reports/DECIMALS_V1.md)** — `--decimals N` (0–6) untuk MEAN/MEDIAN dan semua expert di CLI/HTTP/SSE
+- 🧮 **[Parsing Masukan Desimal v1](reports/DECIMAL_INPUT_V1.md)** — masukan seperti `1.5 2.5` dengan `--decimals N` (1–6) di CLI/HTTP/SSE
 - 🌍 **[Benchmark Tugas World Bank v2](reports/BENCHMARK_WORLDBANK_TASKS_V2.md)** — 110/110 tugas (10 negara × 11 tugas, termasuk DIFF/PERCENT/MODE/RANK)
 - ⏱️ **[Benchmark Serve v2](reports/SERVE_BENCH_V2.md)** — latensi/throughput `rb1 serve` dengan model 15 expert v0.2.0
 - 💵 **[Benchmark PDB per Kapita World Bank](reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md)** — 110/110 tugas (10 negara × 11 tugas, indikator `NY.GDP.PCAP.CD`)
@@ -38,6 +39,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Baseline dictionary (12 entri) | setara 100% pada semua set di atas |
 | Expert v3 (15 expert) | validasi 19/19; `RB1W2` 15 expert round-trip byte-identik; teks 471 B → biner 135 B (T23) |
 | Keluaran desimal | `--decimals N` (0–6) di ask/stream/core/serve + field JSON `decimals`; default integer tidak berubah (T24) |
+| Masukan desimal | `1.5 2.5` dengan `--decimals N` (1–6); fixed-point skala `10^N`, batas `10^12/10^N` (T25) |
 | Benchmark World Bank v2 | 110/110 tugas (10 negara × 11 tugas: 7 agregat + DIFF/PERCENT/MODE/RANK) |
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |

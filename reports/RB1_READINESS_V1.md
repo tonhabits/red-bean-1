@@ -72,5 +72,6 @@ menyatakan tahap clear; RB2 belum disentuh.
   chat 159,15 req/s (p50 0,26–0,31 ms; 300 req/endpoint) — `reports/SERVE_BENCH_V2.md`.
 - Benchmark PDB per kapita World Bank: 110/110 tugas (10 negara × 11 tugas, indikator
   `NY.GDP.PCAP.CD`, dibulatkan ke dolar AS terdekat) — `reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md`.
-- Kesenjangan yang masih terbuka: kosakata instruksi tertutup, belum ada benchmark AA/Epoch-style,
-  parsing masukan desimal (nilai masih integer).
+- Parsing masukan desimal fixed-point ditambahkan (`--decimals N`, 1–6; T25 OK,
+  `reports/DECIMAL_INPUT_V1.md`).
+- Kesenjangan yang masih terbuka: kosakata instruksi tertutup, belum ada benchmark AA/Epoch-style.

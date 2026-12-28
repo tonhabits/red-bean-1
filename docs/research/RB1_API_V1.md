@@ -18,7 +18,8 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 `SUM`, `MIN`, `MAX`, `COUNT`, `RANGE`, `SQUARE_SUM`, `PRODUCT`, `MEAN`, `MEDIAN`, `GCD`, `LCM`,
 `MODE`, `DIFF`, `PERCENT`, `RANK`.
 
-- Nilai integer, `|v| <= 10^12`, jumlah nilai per perintah `<= 65536`.
+- Nilai integer, `|v| <= 10^12`, jumlah nilai per perintah `<= 65536`. Dengan `--decimals N`
+  (1–6), masukan boleh berupa angka desimal fixed-point (titik desimal) dengan `|v| <= 10^12 / 10^N`.
 - `PRODUCT`/`LCM`/`SQUARE_SUM` melempar error overflow; `MEAN`/`MEDIAN` memotong ke bawah
   (truncation ke nol).
 - `MODE`: nilai paling sering; 0 bila tidak ada modus tunggal.
@@ -67,6 +68,8 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Negasi (`jangan`, `bukan`, `tidak`, `not`) dan instruksi campuran ditolak `UNKNOWN` (T07, T15).
 - 15 expert + `RB1W2` 15 expert + kompatibilitas model 11 expert diuji T23.
 - Format desimal `--decimals N` / field `decimals` diuji T24; default 0 tidak mengubah keluaran lama.
+- Parsing masukan desimal (`1.5 2.5` dengan `--decimals N`, 1–6) diuji T25; tanpa titik desimal
+  perilaku integer lama tidak berubah.
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).

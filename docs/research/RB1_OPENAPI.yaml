@@ -175,7 +175,7 @@ components:
           type: integer
           minimum: 0
           maximum: 6
-          description: Opsional; menimpa default `--decimals` server.
+          description: Opsional; menimpa default `--decimals` server. Nilai 1-6 juga mengaktifkan parsing masukan desimal fixed-point (mis. `1.5 2.5`).
     CompletionRequest:
       type: object
       required: [prompt]
