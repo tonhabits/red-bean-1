@@ -1524,6 +1524,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T55.sh`, `reports/LUT_JSON_V1.md`.
 - Bukti (Instabox `tesoci`): `T55 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 103. T56 — Keluaran JSON `rb1 bench` (2026-12-28)
+
+- `rb1 bench <model.rbn> [iterations] [--json]` mengeluarkan `uses_popcount`, `queries`, `iterations`,
+  `instr_loop_ns`, `instr_popcount_ns`, `instr_speedup`, `core_loop_ns`, `core_popcount_ns`, `core_speedup`,
+  `scores_identical`, `predictions_identical`; opsi lain ditolak.
+- Berkas baru: `tests/accept/T56.sh`, `reports/BENCH_JSON_V1.md`.
+- Bukti (Instabox `tesoci`): `T56 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
