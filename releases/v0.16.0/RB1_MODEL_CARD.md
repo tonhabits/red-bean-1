@@ -1,9 +1,9 @@
-# Red Bean Model Card — RB1 v0.16.0 "Experts + Inspect JSON"
+# Red Bean Model Card — RB1 v0.16.0 "Keep-Alive Serve"
 
 ## Model Identity
 
-- **Model:** Red Bean 1 (RB1) — v0.16.0 "Experts + Inspect JSON"
-- **Version:** 0.15.0
+- **Model:** Red Bean 1 (RB1) — v0.16.0 "Keep-Alive Serve"
+- **Version:** 0.16.0
 - **Architecture:** Multiclass perceptron router (integer weights, unigram token features + Indonesian affix/alias normalization) + 15 deterministic experts (SUM, MIN, MAX, COUNT, RANGE, SQUARE_SUM, PRODUCT, MEAN, MEDIAN, GCD, LCM, MODE, DIFF, PERCENT, RANK)
 - **Release Date:** 2026-12-28 (research artifact; published as GitHub Release v0.16.0)
 - **Source Commit:** `1e80e70` — `github.com/tonhabits/red-bean-1`
@@ -17,7 +17,7 @@
 - **Data Sources:** hand-written instruction/answer pairs; external benchmark data from World Bank API `SP.POP.TOTL` and `NY.GDP.PCAP.CD` 2019–2023
 - **Training Hardware:** CPU only — Linux x86_64 (g++ 14.2.0, CMake 3.31.6) and GitHub Actions
 - **Random Seed:** none (fully deterministic, no randomness)
-- **Model Weights:** identical byte-for-byte to v0.2.0–v0.14.0 (471 B text / 135 B `RB1W2`)
+- **Model Weights:** identical byte-for-byte to v0.2.0–v0.15.0 (471 B text / 135 B `RB1W2`)
 
 ## Capabilities
 
