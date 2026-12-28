@@ -359,6 +359,14 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Bukti: `tests/accept/T28.sh`, `reports/EXPLAIN_V1.md`, ledger §54; `VERIFIKASI LULUS`.
 - Batasan: diagnostik CLI saja, bukan endpoint HTTP; tidak mengubah keputusan router.
 
+## 27. Mode batch JSONL (2026-12-28)
+
+- `rb1 batch <model> [--decimals N] [--fuzzy] [--synonyms]` membaca `instruksi | nilai` dari
+  stdin dan menulis JSONL (`answer`, `sentence`, `expert`, `result`, `margin`, `known`);
+  default tetap kosakata tertutup.
+- Bukti: `tests/accept/T29.sh`, `reports/BATCH_V1.md`, ledger §56; `VERIFIKASI LULUS`.
+- Batasan: input tetap format baris, bukan JSON; tidak ada endpoint HTTP baru.
+
 ## 26. Rilis v0.6.0 — Explain + Benchmarks (2026-12-28)
 
 - `releases/v0.6.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,

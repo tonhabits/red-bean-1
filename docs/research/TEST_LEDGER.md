@@ -1120,6 +1120,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T28); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.6.0` diterbitkan.
 
+## 56. T29 — mode batch JSONL (2026-12-28)
+
+- Perintah `rb1 batch <model.rbn> [--decimals N] [--fuzzy] [--synonyms]` membaca baris
+  `instruksi | nilai` dari stdin dan menulis JSONL (`answer`, `sentence`, `expert`, `result`,
+  `margin`, `known`; `{"error":"..."}` untuk baris gagal).
+- Default tetap kosakata tertutup; `--synonyms`/`--fuzzy`/`--decimals` bekerja seperti CLI lain.
+- Berkas baru: `tests/accept/T29.sh`, `reports/BATCH_V1.md`.
+- Hasil (Instabox `tesoci`): T29 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

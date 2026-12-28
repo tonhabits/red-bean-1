@@ -89,5 +89,6 @@ menyatakan tahap clear; RB2 belum disentuh.
   kosakata tertutup (T27 OK, `reports/SYNONYMS_V1.md`).
 - Perintah diagnostik `rb1 explain` menampilkan token/fitur/skor/keputusan tanpa mengubah router
   (T28 OK, `reports/EXPLAIN_V1.md`).
+- Mode batch JSONL `rb1 batch` menambah antarmuka pipa untuk otomasi (T29 OK, `reports/BATCH_V1.md`).
 - Kesenjangan yang masih terbuka: sinonim/kosakata terbuka secara semantik (default tetap tertutup),
   belum ada benchmark AA/Epoch-style.

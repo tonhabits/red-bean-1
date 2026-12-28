@@ -6151,6 +6151,8 @@ void usage() {
 
         << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy] [--synonyms]\n"
 
+        << "  rb1 batch <model.rbn> [--decimals N] [--fuzzy] [--synonyms]\n"
+
         << "  rb1 eval <model.rbn> <dataset.txt>\n"
 
         << "  rb1 inspect <model.rbn>\n"
@@ -6471,6 +6473,103 @@ int main(int argc, char** argv) {
                         << "ERROR="
                         << error.what()
                         << '\n';
+                }
+
+                std::cout.flush();
+            }
+
+            return 0;
+        }
+
+        if (command == "batch" && argc >= 3) {
+            const auto router = Router::load(argv[2]);
+            int decimals = 0;
+            bool fuzzy = false;
+            bool synonyms = false;
+
+            for (int i = 3; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--decimals" && i + 1 < argc) {
+                    decimals = parse_decimals_value(argv[++i]);
+                } else if (flag == "--fuzzy") {
+                    fuzzy = true;
+                } else if (flag == "--synonyms") {
+                    synonyms = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown batch option: " +
+                        std::string(flag)
+                    );
+                }
+            }
+
+            std::string line;
+
+            while (read_bounded_line(std::cin, line)) {
+                try {
+                    const auto prompt =
+                        parse_prompt_line(line, decimals);
+                    ParsedInput input;
+                    input.values = prompt.values;
+                    input.has_decimal = prompt.has_decimal;
+
+                    const auto decision = router.predict_opt_in(
+                        prompt.instruction,
+                        fuzzy,
+                        synonyms
+                    );
+
+                    if (!decision.known) {
+                        std::cout
+                            << "{\"answer\":\"UNKNOWN\","
+                            << "\"sentence\":\"UNKNOWN\","
+                            << "\"expert\":\"\","
+                            << "\"result\":\"\","
+                            << "\"margin\":0,"
+                            << "\"known\":false}\n";
+                    } else {
+                        const Expert expert =
+                            static_cast<Expert>(decision.expert);
+                        const std::string result =
+                            format_input_result(expert, input, decimals);
+                        const std::string answer =
+                            format_answer(
+                                router,
+                                prompt.instruction,
+                                input,
+                                decimals,
+                                fuzzy,
+                                synonyms
+                            );
+                        const std::string sentence =
+                            format_sentence_field(
+                                router,
+                                prompt.instruction,
+                                input,
+                                decimals,
+                                fuzzy,
+                                synonyms
+                            );
+
+                        std::cout
+                            << "{\"answer\":\""
+                            << json_escape(answer)
+                            << "\",\"sentence\":\""
+                            << json_escape(sentence)
+                            << "\",\"expert\":\""
+                            << EXPERT_NAMES[decision.expert]
+                            << "\",\"result\":\""
+                            << json_escape(result)
+                            << "\",\"margin\":"
+                            << decision.margin
+                            << ",\"known\":true}\n";
+                    }
+                } catch (const std::exception& error) {
+                    std::cout
+                        << "{\"error\":\""
+                        << json_escape(error.what())
+                        << "\"}\n";
                 }
 
                 std::cout.flush();
