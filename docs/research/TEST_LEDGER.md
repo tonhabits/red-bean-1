@@ -1025,6 +1025,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T25.sh`, `reports/DECIMAL_INPUT_V1.md`.
 - Hasil (Instabox `tesoci`): T25 OK; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 46. Benchmark PDB per kapita 2 desimal — 110 tugas (2026-12-28)
+
+- Berkas baru: `data/worldbank_gdp_per_capita_2019_2023_2dp.txt` (nilai 2 desimal),
+  `scripts/benchmark_worldbank_gdp_decimal_tasks.sh`,
+  `reports/BENCHMARK_WORLDBANK_GDP_DECIMAL_V1.md`.
+- 10 negara × 11 tugas = 110 tugas dijalankan dengan `--decimals 2` (parsing masukan desimal
+  fixed-point); ekspektasi dihitung terpisah dengan awk pada skala 100.
+- Hasil (Instabox `tesoci`): **110/110** cocok (mis. MEAN Brazil 8747.10, DIFF 1347.76,
+  PERCENT 115.00, RANK 3.00).
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

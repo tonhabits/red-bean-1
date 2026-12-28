@@ -73,5 +73,6 @@ menyatakan tahap clear; RB2 belum disentuh.
 - Benchmark PDB per kapita World Bank: 110/110 tugas (10 negara × 11 tugas, indikator
   `NY.GDP.PCAP.CD`, dibulatkan ke dolar AS terdekat) — `reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md`.
 - Parsing masukan desimal fixed-point ditambahkan (`--decimals N`, 1–6; T25 OK,
-  `reports/DECIMAL_INPUT_V1.md`).
+  `reports/DECIMAL_INPUT_V1.md`); benchmark PDB per kapita 2 desimal 110/110 tugas
+  (`reports/BENCHMARK_WORLDBANK_GDP_DECIMAL_V1.md`).
 - Kesenjangan yang masih terbuka: kosakata instruksi tertutup, belum ada benchmark AA/Epoch-style.
