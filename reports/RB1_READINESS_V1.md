@@ -87,6 +87,8 @@ menyatakan tahap clear; RB2 belum disentuh.
   benchmark fuzzy v1 & sinonim v1, default tetap kosakata tertutup, biner 297.880 B.
 - Rilis v0.8.0 diterbitkan: endpoint `POST /v1/explain` (T30), opsi `--fuzzy`/`--synonyms`
   pada `rb1 image` (T31), default tetap kosakata tertutup, biner 302.416 B.
+- Rilis v0.9.0 diterbitkan: opsi `--fuzzy`/`--synonyms` pada `rb1 eval` (T32), default tetap
+  kosakata tertutup, biner 302.128 B.
 - Pencocokan fuzzy opt-in (`--fuzzy`) menangani typo kata instruksi tanpa mengubah default
   kosakata tertutup (T26 OK, `reports/FUZZY_V1.md`).
 - Sinonim terkurasi opt-in (`--synonyms`) memetakan sinonim eksplisit tanpa mengubah default
