@@ -1,7 +1,8 @@
 # Kontrak API RB1 v1 (2026-12-28)
 
-Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#34. Semua angka batas diambil dari
-`src/main.cpp`.
+Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#45 (rilis v0.2.0). Semua angka
+batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
+[`RB1_OPENAPI.yaml`](RB1_OPENAPI.yaml).
 
 ## 1. Format model
 

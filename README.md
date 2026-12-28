@@ -15,7 +15,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - ⚡ **[Bobot Sub-Ternary & Parser RBN](docs/research/ULTRALIGHT_WEIGHTS_AND_RBN_PARSER.md)** — packing 1-bit (`RB1W1`), logic gate, bare-metal ASM
 - 📚 **[Referensi Induksi Bobot Sub-Ternary](docs/research/SUB_TERNARY_WEIGHT_INDUCTION.md)** — BITCOS, BTC-LLM, NanoQuant, Boolean threshold, DLGN, LUT6, Tsetlin
 - 📈 **[Substrate Scaling v0](reports/SUBSTRATE_SCALING_V0.md)** · **[Ultralight Weights v0](reports/ULTRALIGHT_WEIGHTS_V0.md)** · **[Ultralight Weights v1](reports/ULTRALIGHT_WEIGHTS_V1.md)** · **[Popcount Bench v0](reports/POPCOUNT_BENCH_V0.md)** — hasil eksperimen 2026-12-25
-- 🧾 **[Ledger Lengkap Task & Uji](docs/research/TEST_LEDGER.md)** · **[Status Klaim](docs/research/CLAIM_STATUS.md)**
+- 🧾 **[Ledger Lengkap Task & Uji](docs/research/TEST_LEDGER.md)** · **[Status Klaim](docs/research/CLAIM_STATUS.md)** · **[Kontrak API v1](docs/research/RB1_API_V1.md)** · **[OpenAPI 3.0](docs/research/RB1_OPENAPI.yaml)**
 - 🧪 **[Laporan Empiris RB1](reports/RB1_REPORT.md)** — keluaran nyata CI (`scripts/report.sh`)
 - 🧮 **[Benchmark Sintetis v0.2](reports/BENCHMARK_V02.md)** · **[v0.3](reports/BENCHMARK_V03.md)** — 16.400 / 28.800 tugas sintetis (`scripts/benchmark.sh`, `scripts/benchmark_v03.sh`)
 - ⚡ **[Popcount & LUT6 v1](reports/POPCOUNT_LUT6_V1.md)** — skor popcount native + sintesis LUT6 (`rb1 bench`, `rb1 lut`)
