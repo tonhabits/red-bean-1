@@ -25,6 +25,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🌍 **[Benchmark Tugas World Bank v2](reports/BENCHMARK_WORLDBANK_TASKS_V2.md)** — 110/110 tugas (10 negara × 11 tugas, termasuk DIFF/PERCENT/MODE/RANK)
 - ⏱️ **[Benchmark Serve v2](reports/SERVE_BENCH_V2.md)** — latensi/throughput `rb1 serve` dengan model 15 expert v0.2.0
 - 💵 **[Benchmark PDB per Kapita World Bank](reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md)** — 110/110 tugas (10 negara × 11 tugas, indikator `NY.GDP.PCAP.CD`)
+- 💵 **[Benchmark PDB per Kapita 2 Desimal](reports/BENCHMARK_WORLDBANK_GDP_DECIMAL_V1.md)** — 110/110 tugas dengan masukan desimal fixed-point `--decimals 2`
 - 📦 **[Rilis v0.2.0](releases/v0.2.0/README.md)** — model 15 expert `.rbn`/`.rbn1`, model card, laporan
 - 📦 **[Rilis v0.1.0](releases/v0.1.0/README.md)** — arsip The Seed (6 expert)
 
@@ -43,6 +44,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark World Bank v2 | 110/110 tugas (10 negara × 11 tugas: 7 agregat + DIFF/PERCENT/MODE/RANK) |
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
+| Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
 | Ukuran biner / model | 230 KB (Linux, setelah T17) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 

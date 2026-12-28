@@ -1,0 +1,53 @@
+# PDB per kapita 2019-2023 (current US$, 2 desimal) — sumber: World Bank API, indikator NY.GDP.PCAP.CD.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/NY.GDP.PCAP.CD?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 2 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 9029.83
+Brazil | 2020 | 7074.19
+Brazil | 2021 | 7972.54
+Brazil | 2022 | 9281.33
+Brazil | 2023 | 10377.59
+China | 2019 | 10342.90
+China | 2020 | 10627.46
+China | 2021 | 12887.44
+China | 2022 | 12970.61
+China | 2023 | 12951.18
+Germany | 2019 | 47930.37
+Germany | 2020 | 47765.03
+Germany | 2021 | 52786.40
+Germany | 2022 | 50775.42
+Germany | 2023 | 55239.20
+France | 2019 | 40408.28
+France | 2020 | 39169.86
+France | 2021 | 43681.75
+France | 2022 | 40940.97
+France | 2023 | 44697.43
+United Kingdom | 2019 | 43361.30
+United Kingdom | 2020 | 40949.77
+United Kingdom | 2021 | 47905.00
+United Kingdom | 2022 | 47213.52
+United Kingdom | 2023 | 50178.74
+Indonesia | 2019 | 4106.95
+Indonesia | 2020 | 3853.70
+Indonesia | 2021 | 4287.17
+Indonesia | 2022 | 4730.83
+Indonesia | 2023 | 4876.30
+India | 2019 | 2041.43
+India | 2020 | 1907.04
+India | 2021 | 2239.61
+India | 2022 | 2285.16
+India | 2023 | 2441.96
+Japan | 2019 | 41424.87
+Japan | 2020 | 41098.97
+Japan | 2021 | 41580.74
+Japan | 2022 | 35548.26
+Japan | 2023 | 35215.00
+Nigeria | 2019 | 3189.81
+Nigeria | 2020 | 2797.18
+Nigeria | 2021 | 2787.49
+Nigeria | 2022 | 2899.16
+Nigeria | 2023 | 2138.76
+United States | 2019 | 65227.96
+United States | 2020 | 64465.30
+United States | 2021 | 71441.23
+United States | 2022 | 78008.69
+United States | 2023 | 82586.78

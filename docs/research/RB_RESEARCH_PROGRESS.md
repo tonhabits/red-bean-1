@@ -289,3 +289,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Bukti: `tests/accept/T25.sh`, `reports/DECIMAL_INPUT_V1.md`, ledger §45; `VERIFIKASI LULUS`.
 - Berikutnya: rilis v0.3.0 atau v0.2.1 yang memuat masukan desimal + benchmark PDB per kapita
   tanpa pembulatan.
+
+## 17. Benchmark PDB per kapita 2 desimal (2026-12-28)
+
+- `data/worldbank_gdp_per_capita_2019_2023_2dp.txt`,
+  `scripts/benchmark_worldbank_gdp_decimal_tasks.sh`,
+  `reports/BENCHMARK_WORLDBANK_GDP_DECIMAL_V1.md`: 10 negara × 11 tugas = **110/110** cocok
+  dengan `--decimals 2`.
+- Berikutnya: rilis v0.3.0 (masukan desimal, benchmark PDB 2 desimal, serve bench v2, OpenAPI).
