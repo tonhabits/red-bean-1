@@ -1356,6 +1356,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   aman bila `flock` tidak tersedia).
 - Bukti (Instabox `tesoci`): verify dengan lock → `VERIFIKASI LULUS`; 1/1 ctest.
 
+## 81. OPE-3 — kebocoran server T14 & pewarisan fd lock (2026-12-28)
+
+- Temuan REDB-14: `PORT=$(start_server ...)` di T14 menghilangkan PID dari array `PIDS` sehingga
+  proses `rb1 serve` bocor dan mewarisi fd 9 lock verify → lock tertahan.
+- Perbaikan: `start_server` di T14 menyimpan hasil di variabel global `SERVER_PORT` (tidak lagi
+  command substitution); `verify.sh` menjalankan tiap tes dengan `9>&-` agar fd lock tidak diwarisi.
+- Bukti (Instabox `tesoci`): `verify.sh` → `VERIFIKASI LULUS`; `pgrep -f "rb1 serve --port 0"`
+  tidak menemukan proses bocor.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

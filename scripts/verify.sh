@@ -74,7 +74,7 @@ else
 fi
 for test in "${tests[@]}"; do
     id=$(basename "$test" .sh)
-    bash "$test" "$RB1" "$M/upgraded.rbn"
+    bash "$test" "$RB1" "$M/upgraded.rbn" 9>&-
     echo "LULUS $id"
 done
 echo "VERIFIKASI LULUS"
