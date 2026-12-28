@@ -1,6 +1,6 @@
 # Kontrak API RB1 v1 (2026-12-28)
 
-Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#70 (rilis v0.9.0 + eval JSON). Semua angka
+Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#72 (rilis v0.10.0 + explain JSON). Semua angka
 batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 [`RB1_OPENAPI.yaml`](RB1_OPENAPI.yaml).
 
@@ -40,7 +40,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 | `ask` | `... --decimals N` | hasil diformat dengan N digit desimal (0–6); bisa digabung dengan `--sentence` |
 | `ask` | `... --fuzzy` | koreksi typo token instruksi (opt-in; default tetap kosakata tertutup) |
 | `ask` | `... --synonyms` | petakan sinonim terkurasi `data/synonyms.txt` (opt-in; bisa digabung `--fuzzy`) |
-| `explain` | `<model> <instruksi> [--fuzzy] [--synonyms]` | `TOKEN`, `NORMALIZED`, `FEATURE`, `FEATURES`, `SCORES`, `EXPERT`/`MARGIN`/`KNOWN` |
+| `explain` | `<model> <instruksi> [--fuzzy] [--synonyms] [--json]` | `TOKEN`, `NORMALIZED`, `FEATURE`, `FEATURES`, `SCORES`, `EXPERT`/`MARGIN`/`KNOWN`; `--json` mengeluarkan objek JSON yang sama dengan `POST /v1/explain` |
 | `stream` | `<model> [--decimals N] [--fuzzy] [--synonyms]` (stdin baris `instruksi \| nilai`) | satu baris jawaban per input, `ERROR=` bila gagal |
 | `batch` | `<model> [--decimals N] [--fuzzy] [--synonyms]` (stdin baris `instruksi \| nilai`) | satu objek JSON per baris: `answer`, `sentence`, `expert`, `result`, `margin`, `known`; `{"error":"..."}` bila gagal |
 | `image` | `<model> <instruksi> <pbm> [--fuzzy] [--synonyms]` | agregat atas nilai piksel PBM; opt-in fuzzy/sinonim untuk instruksi |
@@ -87,6 +87,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Opsi `--fuzzy`/`--synonyms` pada `image` diuji T31; default tetap menolak kata di luar kosakata.
 - Opsi `--fuzzy`/`--synonyms` pada `eval` diuji T32; dataset kanonik tetap 19/19.
 - Opsi `--json` pada `eval` diuji T33; keluaran tetap satu baris JSON valid dan exit code lama.
+- Opsi `--json` pada `explain` diuji T34; paritas byte-per-byte dengan body HTTP `/v1/explain`.
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).
