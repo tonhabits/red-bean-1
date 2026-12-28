@@ -3606,7 +3606,60 @@ void print_lut_json(const LutSummary& summary) {
         << '}' << '\n';
 }
 
-void run_bench(
+struct BenchSummary {
+    bool uses_popcount = false;
+    std::size_t queries = 0;
+    long long iterations = 0;
+    double instr_loop_ns = 0.0;
+    double instr_popcount_ns = 0.0;
+    double instr_speedup = 0.0;
+    double core_loop_ns = 0.0;
+    double core_popcount_ns = 0.0;
+    double core_speedup = 0.0;
+    bool scores_identical = false;
+    bool predictions_identical = false;
+};
+
+void print_bench_text(const BenchSummary& summary) {
+    std::cout
+        << "BENCH_USES_POPCOUNT="
+        << (summary.uses_popcount ? 1 : 0) << '\n'
+        << "BENCH_QUERIES=" << summary.queries << '\n'
+        << "BENCH_ITERATIONS=" << summary.iterations << '\n'
+        << "BENCH_INSTR_LOOP_NS=" << summary.instr_loop_ns << '\n'
+        << "BENCH_INSTR_POPCOUNT_NS="
+        << summary.instr_popcount_ns << '\n'
+        << "BENCH_INSTR_SPEEDUP=" << summary.instr_speedup << '\n'
+        << "BENCH_CORE_LOOP_NS=" << summary.core_loop_ns << '\n'
+        << "BENCH_CORE_POPCOUNT_NS="
+        << summary.core_popcount_ns << '\n'
+        << "BENCH_CORE_SPEEDUP=" << summary.core_speedup << '\n'
+        << "SCORES_IDENTICAL="
+        << (summary.scores_identical ? 1 : 0) << '\n'
+        << "PREDICTIONS_IDENTICAL="
+        << (summary.predictions_identical ? 1 : 0) << '\n';
+}
+
+void print_bench_json(const BenchSummary& summary) {
+    std::cout
+        << "{\"uses_popcount\":"
+        << (summary.uses_popcount ? "true" : "false")
+        << ",\"queries\":" << summary.queries
+        << ",\"iterations\":" << summary.iterations
+        << ",\"instr_loop_ns\":" << summary.instr_loop_ns
+        << ",\"instr_popcount_ns\":" << summary.instr_popcount_ns
+        << ",\"instr_speedup\":" << summary.instr_speedup
+        << ",\"core_loop_ns\":" << summary.core_loop_ns
+        << ",\"core_popcount_ns\":" << summary.core_popcount_ns
+        << ",\"core_speedup\":" << summary.core_speedup
+        << ",\"scores_identical\":"
+        << (summary.scores_identical ? "true" : "false")
+        << ",\"predictions_identical\":"
+        << (summary.predictions_identical ? "true" : "false")
+        << '}' << '\n';
+}
+
+BenchSummary run_bench(
     const Router& router,
     long long iterations
 ) {
@@ -3709,31 +3762,23 @@ void run_bench(
     const double core_loop = measure(false, true);
     const double core_popcount = measure(true, true);
 
-    std::cout
-        << "BENCH_USES_POPCOUNT="
-        << (router.uses_popcount() ? 1 : 0) << '\n'
-        << "BENCH_QUERIES=" << queries.size() << '\n'
-        << "BENCH_ITERATIONS=" << iterations << '\n'
-        << "BENCH_INSTR_LOOP_NS=" << instr_loop << '\n'
-        << "BENCH_INSTR_POPCOUNT_NS="
-        << instr_popcount << '\n'
-        << "BENCH_INSTR_SPEEDUP="
-        << (instr_popcount > 0
-                ? instr_loop / instr_popcount
-                : 0.0)
-        << '\n'
-        << "BENCH_CORE_LOOP_NS=" << core_loop << '\n'
-        << "BENCH_CORE_POPCOUNT_NS="
-        << core_popcount << '\n'
-        << "BENCH_CORE_SPEEDUP="
-        << (core_popcount > 0
-                ? core_loop / core_popcount
-                : 0.0)
-        << '\n'
-        << "SCORES_IDENTICAL="
-        << (scores_same ? 1 : 0) << '\n'
-        << "PREDICTIONS_IDENTICAL="
-        << (decisions_same ? 1 : 0) << '\n';
+    BenchSummary summary;
+    summary.uses_popcount = router.uses_popcount();
+    summary.queries = queries.size();
+    summary.iterations = iterations;
+    summary.instr_loop_ns = instr_loop;
+    summary.instr_popcount_ns = instr_popcount;
+    summary.instr_speedup = instr_popcount > 0
+        ? instr_loop / instr_popcount
+        : 0.0;
+    summary.core_loop_ns = core_loop;
+    summary.core_popcount_ns = core_popcount;
+    summary.core_speedup = core_popcount > 0
+        ? core_loop / core_popcount
+        : 0.0;
+    summary.scores_identical = scores_same;
+    summary.predictions_identical = decisions_same;
+    return summary;
 }
 
 const char* rbn3_modality_name(std::uint8_t modality) {
@@ -6810,7 +6855,7 @@ void usage() {
 
         << "  rb1 fuzz <file.rbn>\n"
 
-        << "  rb1 bench <model.rbn> [iterations]\n"
+        << "  rb1 bench <model.rbn> [iterations] [--json]\n"
 
         << "  rb1 lut <model.rbn> [--json]\n"
 
@@ -7412,27 +7457,44 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        if (
-            (command == "bench" && argc == 3) ||
-            (command == "bench" && argc == 4)
-        ) {
-            const auto router = Router::load(argv[2]);
-
+        if (command == "bench" && argc >= 3 && argc <= 5) {
+            bool bench_json = false;
+            bool has_iterations = false;
             long long iterations = 200000;
 
-            if (argc == 4) {
-                const Integer parsed = parse_integer(argv[3]);
+            for (int i = 3; i < argc; ++i) {
+                const std::string_view flag = argv[i];
 
-                if (parsed <= 0 || parsed > 100000000) {
+                if (flag == "--json") {
+                    bench_json = true;
+                } else if (!has_iterations) {
+                    const Integer parsed = parse_integer(argv[i]);
+
+                    if (parsed <= 0 || parsed > 100000000) {
+                        throw std::runtime_error(
+                            "Invalid bench iteration count"
+                        );
+                    }
+
+                    iterations = parsed;
+                    has_iterations = true;
+                } else {
                     throw std::runtime_error(
-                        "Invalid bench iteration count"
+                        "Unknown bench option: " +
+                        std::string(flag)
                     );
                 }
-
-                iterations = parsed;
             }
 
-            run_bench(router, iterations);
+            const auto router = Router::load(argv[2]);
+            const auto summary = run_bench(router, iterations);
+
+            if (bench_json) {
+                print_bench_json(summary);
+            } else {
+                print_bench_text(summary);
+            }
+
             return 0;
         }
 
