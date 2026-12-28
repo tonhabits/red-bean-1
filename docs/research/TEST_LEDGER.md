@@ -1517,6 +1517,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - `docs/research/CLAIM_STATUS.md`: baris ukuran biner ditambah 324.960 B (v0.17.0) dan 330.712 B (v0.18.0).
 - Tidak ada perubahan kode; angka diambil dari `bash scripts/verify.sh` + `bash scripts/report.sh` run ini.
 
+## 102. T55 — Keluaran JSON `rb1 lut` (2026-12-28)
+
+- `rb1 lut <model.rbn> [--json]` mengeluarkan objek `features`, `states`, `known`, `unknown`,
+  `per_expert`, `table_bytes`, `lut6_table`, `equivalent`; opsi lain ditolak.
+- Berkas baru: `tests/accept/T55.sh`, `reports/LUT_JSON_V1.md`.
+- Bukti (Instabox `tesoci`): `T55 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
