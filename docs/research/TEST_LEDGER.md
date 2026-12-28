@@ -986,6 +986,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T24); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.2.0` diterbitkan.
 
+## 42. Benchmark serve v2 — model 15 expert v0.2.0 (2026-12-28)
+
+- `scripts/benchmark_serve.sh` diperbarui: default model `releases/v0.2.0/rb1-v0.2.0-experts15.rbn`,
+  default laporan `reports/SERVE_BENCH_V2.md`, judul v2.
+- Hasil (Instabox `tesoci`, 300 request berurutan per endpoint, curl koneksi baru):
+  health 149,66 req/s (p50 0,26 ms, p95 1,15 ms), models 136,28 req/s (p50 0,28 ms),
+  chat 159,15 req/s (p50 0,31 ms, p95 1,08 ms).
+- Catatan: latensi termasuk overhead curl/koneksi TCP lokal; server single-threaded.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

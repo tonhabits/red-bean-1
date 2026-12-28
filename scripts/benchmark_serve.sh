@@ -5,9 +5,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 RB1="${RB1:-build/rb1}"
-MODEL="${1:-reports/local/models/upgraded.rbn}"
+MODEL="${1:-releases/v0.2.0/rb1-v0.2.0-experts15.rbn}"
 N="${2:-100}"
-OUT="${OUT:-reports/SERVE_BENCH_V1.md}"
+OUT="${OUT:-reports/SERVE_BENCH_V2.md}"
 WORK="$(mktemp -d)"
 SERVER_PID=""
 
@@ -105,7 +105,7 @@ bench "models" GET /v1/models
 bench "chat" POST /v1/chat/completions "$CHAT_BODY"
 
 {
-    echo "# Benchmark Latensi/Throughput \`rb1 serve\` v1"
+    echo "# Benchmark Latensi/Throughput \`rb1 serve\` v2"
     echo
     echo "- Waktu (UTC): $(date -u +%FT%TZ)"
     echo "- Commit: $(git rev-parse --short HEAD 2>/dev/null || echo 'tidak tersedia')"
