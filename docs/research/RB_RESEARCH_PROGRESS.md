@@ -321,3 +321,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Mencakup pencocokan fuzzy opt-in `--fuzzy` / field JSON `fuzzy` (T26), default tetap kosakata
   tertutup (T15 lulus), biner 280.520 B.
 - Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
+
+## 21. Benchmark fuzzy v1 (2026-12-28)
+
+- `scripts/benchmark_fuzzy.sh` / `reports/BENCHMARK_FUZZY_V1.md`: 15/15 typo dikoreksi dengan
+  `--fuzzy`, 15/15 ditolak default, 10/10 negatif/konflik/sinonim/asing ditolak (0 false accept),
+  15/15 instruksi kanonik tetap benar tanpa `--fuzzy`.
+- Batasan: satu varian typo per expert; smoke benchmark, bukan klaim generalisasi typo.
