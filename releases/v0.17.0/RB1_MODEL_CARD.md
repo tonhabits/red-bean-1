@@ -2,10 +2,10 @@
 
 ## Model Identity
 
-- **Model:** Red Bean 1 (RB1) — v0.16.0 "Keep-Alive Serve"
+- **Model:** Red Bean 1 (RB1) — v0.17.0 "Observability Serve"
 - **Version:** 0.17.0
 - **Architecture:** Multiclass perceptron router (integer weights, unigram token features + Indonesian affix/alias normalization) + 15 deterministic experts (SUM, MIN, MAX, COUNT, RANGE, SQUARE_SUM, PRODUCT, MEAN, MEDIAN, GCD, LCM, MODE, DIFF, PERCENT, RANK)
-- **Release Date:** 2026-12-28 (research artifact; published as GitHub Release v0.16.0)
+- **Release Date:** 2026-12-28 (research artifact; published as GitHub Release v0.17.0)
 - **Source Commit:** `1e80e70` — `github.com/tonhabits/red-bean-1`
 - **RBN Profiles:** `RB1_ROUTER_LAB_V1` (plain text, LF line endings), `RB1W2` (binary 4-bit/side, 15 expert; reader accepts 6–15), `RB1W1` legacy (6 expert, 3 bit/sisi)
 - **License:** Apache-2.0 (see `LICENSE`)
