@@ -267,3 +267,9 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   300 req/endpoint — health 149,66 req/s, models 136,28 req/s, chat 159,15 req/s (p50 0,26–0,31 ms).
 - Berikutnya: pembaruan dashboard/OpenAPI, benchmark indikator World Bank lain, dan parsing masukan
   desimal.
+
+## 14. Dashboard default REDB-3 + OpenAPI (2026-12-28)
+
+- Dashboard default thread ID = REDB-3, jadwal automation `*/30 * * * *`, status v0.2.0.
+- `docs/research/RB1_OPENAPI.yaml` (OpenAPI 3.0.3) ditambahkan dan ditautkan dari kontrak API.
+- Berikutnya: benchmark indikator World Bank lain (GDP per kapita) dan parsing masukan desimal.

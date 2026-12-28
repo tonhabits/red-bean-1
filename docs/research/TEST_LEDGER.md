@@ -995,6 +995,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   chat 159,15 req/s (p50 0,31 ms, p95 1,08 ms).
 - Catatan: latensi termasuk overhead curl/koneksi TCP lokal; server single-threaded.
 
+## 43. Dashboard default REDB-3 + spesifikasi OpenAPI (2026-12-28)
+
+- `dashboard/index.html`: default thread ID diperbarui ke REDB-3 (`jam_01MARCT4M9D01E6C1VG9XXJH3F`),
+  jadwal automation `*/30 * * * *`, status rilis v0.2.0/15 expert; `dashboard/README.md` ikut
+  diperbarui.
+- Berkas baru: `docs/research/RB1_OPENAPI.yaml` (OpenAPI 3.0.3 untuk `/health`, `/v1/models`,
+  `/v1/chat/completions`, `/v1/completions`, termasuk `decimals`, `sentence`, SSE, error 400/401/413);
+  tervalidasi parse YAML (4 path, 7 schema).
+- `docs/research/RB1_API_V1.md` menautkan OpenAPI dan mencatat basis rilis v0.2.0.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
