@@ -30,6 +30,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 📦 **[Mode Batch JSONL v1](reports/BATCH_V1.md)** — `rb1 batch` membaca `instruksi | nilai` dari stdin dan menulis JSONL (`answer`, `sentence`, `expert`, `result`, `margin`, `known`)
 - 🌐 **[Endpoint HTTP Explain v1](reports/EXPLAIN_HTTP_V1.md)** — `POST /v1/explain` mengembalikan token, fitur, skor 15 expert, dan keputusan router
 - 🖼️ **[Opsi Opt-in Image v1](reports/IMAGE_OPT_IN_V1.md)** — `rb1 image` menerima `--fuzzy` dan `--synonyms` untuk instruksi pada gambar PBM
+- 🤖 **[Autoloop Instabox v1](reports/INSTABOX_AUTOLOOP_V1.md)** — loop perawatan otonom self-hosted di Instabox: verify + benchmark + status tiap 15 menit
 - 🌍 **[Benchmark Tugas World Bank v2](reports/BENCHMARK_WORLDBANK_TASKS_V2.md)** — 110/110 tugas (10 negara × 11 tugas, termasuk DIFF/PERCENT/MODE/RANK)
 - ⏱️ **[Benchmark Serve v2](reports/SERVE_BENCH_V2.md)** — latensi/throughput `rb1 serve` dengan model 15 expert v0.2.0
 - 💵 **[Benchmark PDB per Kapita World Bank](reports/BENCHMARK_WORLDBANK_GDP_TASKS_V1.md)** — 110/110 tugas (10 negara × 11 tugas, indikator `NY.GDP.PCAP.CD`)
@@ -88,6 +89,13 @@ Butuh CMake 3.20+, compiler C++20, dan bash (Linux; di Windows pakai WSL).
 `bash scripts/verify.sh` menjalankan build, `ctest`, determinisme, `RB1W1`, PBM, upgrade, dan semua
 tes penerimaan `tests/accept/T*.sh`. CI `.github/workflows/verify.yml` menjalankan perintah yang sama
 di setiap push dan pull request.
+
+## Autoloop Instabox
+
+Program perawatan otonom di mesin Instabox (`scripts/instabox-autoloop.sh`, dipasang dengan
+`scripts/install-instabox-autoloop.sh`): tiap 15 menit menarik `main` bila bersih, menjalankan
+`verify.sh`, benchmark fuzzy/sinonim, dan menulis status ke `/data/home/.capy/autoloop/`.
+Bukan Capy automation; berjalan sebagai systemd user timer di Instabox.
 
 ## Berkas
 
