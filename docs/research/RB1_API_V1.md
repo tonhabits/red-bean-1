@@ -98,3 +98,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).
 - `serve` menerima `--idle-timeout N` (1–3600 detik, default 30) dan `--max-requests N` (default 100) untuk membatasi koneksi keep-alive (T44).
 - Setiap respons `serve` memuat `X-Request-Id` (client valid diteruskan, selain itu `rb1-<counter>`); respons pada koneksi yang dipakai ulang juga memuat `Keep-Alive: timeout=<idle>, max=<max>` (T45).
+- `serve` menulis satu baris log per request ke stderr: `REQUEST id=<X-Request-Id> method=<M> path=<P> status=<kode> duration_ms=<n.nn>`; stdout tetap hanya `LISTENING port=…` (T46).

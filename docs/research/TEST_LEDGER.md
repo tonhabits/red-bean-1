@@ -1413,6 +1413,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T45.sh`, `reports/SERVE_OBSERVABILITY_V1.md`.
 - Bukti (Instabox `tesoci`): `T45 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 89. T46 — Log request terstruktur `serve` (2026-12-28)
+
+- Setiap request selesai menulis ke stderr: `REQUEST id=<id> method=<M> path=<P> status=<kode> duration_ms=<n.nn>`.
+- Berkas baru: `tests/accept/T46.sh`, `reports/SERVE_REQUEST_LOG_V1.md`.
+- Bukti (Instabox `tesoci`): `T46 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

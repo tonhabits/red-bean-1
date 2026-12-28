@@ -85,6 +85,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark keep-alive | keep-alive 104.926,92 req/s vs koneksi baru 40.362,36 req/s (2,60x) untuk `GET /v1/version`, 2000 request best of 3 (T43) |
 | Batas keep-alive | `serve --idle-timeout N` (1–3600 dtk, default 30) dan `--max-requests N` (default 100) membatasi koneksi persistent; nilai di luar rentang ditolak (T44) |
 | Header observability | `X-Request-Id` diteruskan dari client bila valid (≤64 karakter) atau dibuat `rb1-<n>`; `Keep-Alive: timeout=…, max=…` dikirim saat koneksi dipakai ulang (T45) |
+| Log request | `serve` menulis `REQUEST id=… method=… path=… status=… duration_ms=…` ke stderr untuk setiap request yang selesai (T46) |
 | Image opt-in | `rb1 image ... [--fuzzy] [--synonyms]` untuk instruksi pada gambar PBM; default tetap tertutup (T31) |
 | Image JSON | `rb1 image ... --json` mengeluarkan satu objek JSON: `answer`, `sentence`, `expert`, `result`, `margin`, `known`; identik dengan `rb1 ask --json` untuk nilai baris PBM (T36) |
 | Eval opt-in | `rb1 eval ... [--fuzzy] [--synonyms]` untuk mengevaluasi dataset dengan mode opt-in; default tetap tertutup (T32) |
