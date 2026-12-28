@@ -1,6 +1,6 @@
 # Kontrak API RB1 v1 (2026-12-28)
 
-Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#76 (rilis v0.12.0 + image JSON). Semua angka
+Ringkasan antarmuka yang stabil di `red-bean-1` setelah PR #20–#78 (rilis v0.13.0 + HTTP version). Semua angka
 batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 [`RB1_OPENAPI.yaml`](RB1_OPENAPI.yaml).
 
@@ -57,6 +57,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 ## 4. HTTP (`rb1 serve`)
 
 - `GET /health` → `{"status":"ok"}`.
+- `GET /v1/version` → `{"version":"<versi>","profiles":["RB1_ROUTER_LAB_V1","RB1W1","RB1W2","RBN3CORE"],"experts":15,"runtime":"C++20 CPU"}`; mengikuti aturan `--api-key`.
 - `POST /v1/chat/completions` dan `POST /v1/completions`: body JSON, prompt berbentuk
   `"<instruksi> | <angka...>"`; `stream: true` memakai SSE.
 - `POST /v1/explain`: body `{"prompt":"<instruksi> | <angka...>","fuzzy":bool,"synonyms":bool}`;
@@ -90,6 +91,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Opsi `--json` pada `explain` diuji T34; paritas byte-per-byte dengan body HTTP `/v1/explain`.
 - Opsi `--json` pada `ask` diuji T35; paritas dengan baris `batch` untuk input yang sama.
 - Opsi `--json` pada `image` diuji T36; paritas dengan `ask --json` untuk nilai baris PBM.
+- Endpoint `GET /v1/version` diuji T37; versi dari definisi compile `RB1_VERSION` (CMake `PROJECT_VERSION`).
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).

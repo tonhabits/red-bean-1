@@ -488,3 +488,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `rb1 batch` (T29), `rb1 explain` (T28), benchmark fuzzy & sinonim, default tetap kosakata
   tertutup (T15 lulus), biner 306.752 B.
 - Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
+
+## 42. Endpoint HTTP version (2026-12-28)
+
+- `GET /v1/version` mengembalikan `version`, `profiles`, `experts`, `runtime`; mengikuti aturan
+  `--api-key`.
+- Versi memakai definisi compile `RB1_VERSION` (CMake `PROJECT_VERSION`) sebagai sumber tunggal.
+- Bukti: `tests/accept/T37.sh`, `reports/VERSION_HTTP_V1.md`, ledger §71; `VERIFIKASI LULUS`.
