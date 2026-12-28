@@ -1,4 +1,4 @@
-# Red Bean 1 v0.14.0 — Image JSON (Research Artifact)
+# Red Bean 1 v0.14.0 — Stream JSON + HTTP Version (Research Artifact)
 
 **Bukan LLM dan bukan aplikasi desktop.** RB1 adalah artefak riset C++20: router perceptron
 kecil (bobot integer, fitur unigram + normalisasi imbuhan/alias Indonesia) + **15 expert
@@ -79,6 +79,16 @@ curl -sS -X POST -H 'Content-Type: application/json' \
 # Tanpa flag opt-in tetap ditolak
 ./build/rb1 ask releases/v0.14.0/rb1-v0.14.0-experts15.rbn "tambah" "2 3 9"
 # -> UNKNOWN
+
+# Stream: --sentence menempel di baris jawaban
+printf 'jumlahkan | 2 3 9\n' | ./build/rb1 stream releases/v0.14.0/rb1-v0.14.0-experts15.rbn --sentence
+# -> EXPERT=SUM RESULT=14 ROUTER_MARGIN=1 SENTENCE=jumlah 2+3+9 adalah 14
+
+# Stream: --json satu objek per baris
+printf 'jumlahkan | 2 3 9\n' | ./build/rb1 stream releases/v0.14.0/rb1-v0.14.0-experts15.rbn --json
+
+# HTTP version (saat server berjalan)
+curl -s http://127.0.0.1:8080/v1/version
 ```
 
 ## Integritas dan reproduksibilitas
@@ -87,7 +97,7 @@ curl -sS -X POST -H 'Content-Type: application/json' \
   menghasilkan berkas identik).
 - Verifikasi checksum: `sha256sum -c SHA256SUMS` (dari dalam folder ini).
 - `bash scripts/verify.sh` menjalankan build, `ctest`, determinisme, `RB1W2`, PBM, upgrade,
-  dan tes penerimaan T07–T36.
+  dan tes penerimaan T07–T38.
 
 ## Lisensi
 
@@ -96,14 +106,6 @@ Apache-2.0 — lihat [`LICENSE`](../../LICENSE).
 ## Sitasi
 
 ```text
-Red Bean 1 v0.14.0 — Image JSON (Research Artifact)
+Red Bean 1 v0.14.0 — Stream JSON + HTTP Version (Research Artifact)
 tonhabits/red-bean-1, release v0.14.0
-```
-
-# Stream JSON / sentence
-printf 'jumlahkan | 2 3 9\n' | ./build/rb1 stream releases/v0.14.0/rb1-v0.14.0-experts15.rbn --sentence
-# -> EXPERT=SUM RESULT=14 ROUTER_MARGIN=1 SENTENCE=jumlah 2+3+9 adalah 14
-
-# HTTP version (saat server berjalan)
-curl -s http://127.0.0.1:8080/v1/version
 ```

@@ -1310,6 +1310,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   baris/dtk (196,0 ms), `--json` 255.141,25 baris/dtk (274,4 ms).
 - Catatan: satu proses single-run tercepat, indikasi biaya opsi; bukan benchmark lintas sistem.
 
+## 75. Perbaikan dokumen rilis v0.14.0 (2026-12-28)
+
+- Temuan verifikasi REDB-14 (issue OPE-1 / komentar PR #80): judul & sitasi README v0.14.0 masih
+  "Image JSON", kompatibilitas bobot tertulis v0.2.0–v0.12.0, T07–T36, bagian contoh stream yatim;
+  model card masih "Image JSON", Binary Size 306.752 B, bobot self-referential, T07–T31.
+- Diperbaiki: README v0.14.0 (judul "Stream JSON + HTTP Version", kompatibilitas bobot
+  v0.2.0–v0.13.0, T07–T38, contoh stream/version masuk blok Cara pakai), model card (judul,
+  Binary Size 307.040 B, T07–T38), SHA256SUMS dibuat ulang (`sha256sum -c` OK).
+- Aset GitHub Release v0.14.0 dilengkapi agar setara rilis sebelumnya.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

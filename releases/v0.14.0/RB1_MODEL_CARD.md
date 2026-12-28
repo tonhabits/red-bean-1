@@ -1,4 +1,4 @@
-# Red Bean Model Card — RB1 v0.14.0 "Image JSON"
+# Red Bean Model Card — RB1 v0.14.0 "Stream JSON + HTTP Version"
 
 ## Model Identity
 
@@ -17,7 +17,7 @@
 - **Data Sources:** hand-written instruction/answer pairs; external benchmark data from World Bank API `SP.POP.TOTL` and `NY.GDP.PCAP.CD` 2019–2023
 - **Training Hardware:** CPU only — Linux x86_64 (g++ 14.2.0, CMake 3.31.6) and GitHub Actions
 - **Random Seed:** none (fully deterministic, no randomness)
-- **Model Weights:** identical byte-for-byte to v0.2.0–v0.14.0 (471 B text / 135 B `RB1W2`)
+- **Model Weights:** identical byte-for-byte to v0.2.0–v0.13.0 (471 B text / 135 B `RB1W2`)
 
 ## Capabilities
 
@@ -48,7 +48,7 @@
 ## Efficiency
 
 - **Model Size:** 471 bytes text (15 features / 30 nonzero weights); 135 bytes `RB1W2` (15 experts)
-- **Binary Size:** 306,752 bytes (Linux x86_64, Release, g++ 14.2.0, 2026-12-28)
+- **Binary Size:** 307,040 bytes (Linux x86_64, Release, g++ 14.2.0, 2026-12-28)
 - **Peak VRAM:** 0 (CPU only)
 - **Serve Benchmark v2:** health 149.66 req/s (p50 0.26 ms), models 136.28 req/s, chat 159.15 req/s (p50 0.31 ms); 300 req/endpoint, curl new connection, single-threaded server
 
@@ -70,4 +70,4 @@
 - **Build Commands:** `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --parallel 2`
 - **Test Commands:** `ctest --test-dir build -C Release --output-on-failure`; `bash scripts/verify.sh`
 - **Dataset Version:** `data/` @ commit `7fb8325`
-- **Benchmark Version:** `verify.sh` T07–T31; benchmark v0.5–v0.7; World Bank tasks v2/v3/v4; serve bench v2; fuzzy benchmark v1; synonyms benchmark v1
+- **Benchmark Version:** `verify.sh` T07–T38; benchmark v0.5–v0.7; World Bank tasks v2/v3/v4; serve bench v2; fuzzy benchmark v1; synonyms benchmark v1
