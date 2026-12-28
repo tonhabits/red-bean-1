@@ -1,5 +1,5 @@
 // Red Bean 1 — The Seed
-// Version 0.2.0
+// Version 0.3.0
 // Copyright (c) 2026 Muhammad_Afgan.
 //
 // Experimental sparse expert routing system.
@@ -5706,7 +5706,7 @@ int parse_decimals_value(const std::string& text) {
 
 void usage() {
     std::cout
-        << "Red Bean 1 v0.2.0 — FIFTEEN EXPERTS\n\n"
+        << "Red Bean 1 v0.3.0 — FIFTEEN EXPERTS\n\n"
 
         << "Commands:\n"
 
@@ -5767,7 +5767,7 @@ int main(int argc, char** argv) {
 
         if (command == "version" && argc == 2) {
             std::cout
-                << "Red Bean 1 v0.2.0\n"
+                << "Red Bean 1 v0.3.0\n"
                 << "Profiles: RB1_ROUTER_LAB_V1, RB1W1, RB1W2, RBN3CORE\n"
                 << "Runtime: C++20 CPU\n"
                 << "Experts: " << EXPERT_COUNT << "\n";

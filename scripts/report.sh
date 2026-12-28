@@ -14,7 +14,7 @@ rm -f "$M/v3.rbn" "$M/v3.rbn1"
 "$RB1" eval "$M/v3.rbn" data/experts_v3_validation.txt >"$OUT/eval_v3.log"
 "$RB1" eval "$M/v3.rbn1" data/experts_v3_validation.txt >"$OUT/eval_v3_packed.log"
 {
-    echo "# Laporan Empiris RB1 v0.2.0"
+    echo "# Laporan Empiris RB1 v0.3.0"
     echo
     echo "- Waktu (UTC): $(date -u +%FT%TZ)"
     echo "- Commit: $(git rev-parse --short HEAD 2>/dev/null || echo 'tidak tersedia')"
@@ -61,6 +61,8 @@ rm -f "$M/v3.rbn" "$M/v3.rbn1"
     echo "| peringkat 30 10 20 40 --sentence | $($RB1 ask $M/v3.rbn peringkat "30 10 20 40" --sentence | tr '\n' ' ') |"
     echo "| mean 1 2 --decimals 2 --sentence | $($RB1 ask $M/v3.rbn mean "1 2" --decimals 2 --sentence | tr '\n' ' ') |"
     echo "| median 1 2 --decimals 1 --sentence | $($RB1 ask $M/v3.rbn median "1 2" --decimals 1 --sentence | tr '\n' ' ') |"
+    echo "| mean 1.5 2.5 --decimals 2 --sentence | $($RB1 ask $M/v3.rbn mean "1.5 2.5" --decimals 2 --sentence | tr '\n' ' ') |"
+    echo "| product 1.5 2.5 --decimals 2 | $($RB1 ask $M/v3.rbn product "1.5 2.5" --decimals 2 | tr '\n' ' ') |"
     echo
     echo "## Keterbatasan"
     echo
@@ -69,7 +71,7 @@ rm -f "$M/v3.rbn" "$M/v3.rbn1"
     echo "- Kata baru pada data upgrade tidak tumpang tindih dengan kata lama, jadi retensi di atas belum menguji forgetting secara berat."
     echo "- 15 expert ditulis tangan; yang dipelajari hanya pemetaan kata ke expert."
     echo "- MODE mengembalikan 0 bila tidak ada modus tunggal; RANK 0-based; PERCENT memakai dua nilai pertama."
-    echo "- Format desimal hanya untuk keluaran; nilai masukan masih integer."
+    echo "- Masukan desimal fixed-point didukung dengan --decimals 1..6; batas |v| <= 10^12/10^N; eval tetap integer."
     echo "- Format .rbn tanpa checksum atau tanda tangan."
     echo "- Belum diukur: RAM puncak, latensi, energi, Windows, macOS, perangkat kelas bawah."
     echo

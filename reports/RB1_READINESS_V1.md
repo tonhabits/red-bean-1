@@ -75,4 +75,6 @@ menyatakan tahap clear; RB2 belum disentuh.
 - Parsing masukan desimal fixed-point ditambahkan (`--decimals N`, 1–6; T25 OK,
   `reports/DECIMAL_INPUT_V1.md`); benchmark PDB per kapita 2 desimal 110/110 tugas
   (`reports/BENCHMARK_WORLDBANK_GDP_DECIMAL_V1.md`).
+- Rilis v0.3.0 diterbitkan: model 15 expert (471 B / 135 B), masukan desimal fixed-point,
+  benchmark PDB per kapita integer & 2 desimal (110/110), serve bench v2, OpenAPI 3.0.
 - Kesenjangan yang masih terbuka: kosakata instruksi tertutup, belum ada benchmark AA/Epoch-style.
