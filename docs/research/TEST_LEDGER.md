@@ -1582,6 +1582,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T61.sh`, `reports/LUT_HTTP_V1.md`.
 - Bukti (Instabox `tesoci`): `T61 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 111. Rekonfirmasi benchmark data nyata pada v0.19.0 (2026-12-28)
+
+- Basis `origin/main` = `644851e`; biner 339.544 B; `rb1 version --json` → 0.19.0.
+- `benchmark_realdata.sh` 7/7; `benchmark_worldbank_tasks_v2.sh` 110/110; `benchmark_worldbank_gdp_tasks.sh`
+  110/110; `benchmark_worldbank_gdp_decimal_tasks.sh` 110/110 — sama seperti angka rilis sebelumnya.
+- Laporan: `reports/RECONFIRM_V0190.md`. Tidak ada perubahan kode.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
