@@ -461,3 +461,13 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (`answer`, `sentence`, `expert`, `result`, `margin`, `known`).
 - Bukti: `tests/accept/T35.sh`, `reports/ASK_JSON_V1.md`, ledger §67; `VERIFIKASI LULUS`.
 - Batasan: `sentence` selalu disertakan di JSON; `--sentence` hanya memengaruhi keluaran teks.
+
+## 39. Rilis v0.12.0 — Ask JSON (2026-12-28)
+
+- `releases/v0.12.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), `data/aliases.txt`,
+  `data/synonyms.txt`, model card, laporan, checksum; GitHub Release `v0.12.0` diterbitkan.
+- Mencakup opsi `--json` pada `rb1 ask` (T35), explain JSON (T34), eval JSON (T33), eval opt-in
+  (T32), `POST /v1/explain` (T30), `rb1 image --fuzzy/--synonyms` (T31), `rb1 batch` (T29),
+  `rb1 explain` (T28), benchmark fuzzy & sinonim, default tetap kosakata tertutup (T15 lulus),
+  biner 306.752 B.
+- Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.
