@@ -6853,7 +6853,7 @@ void usage() {
 
         << "  rb1 parse <dataset.txt>\n"
 
-        << "  rb1 fuzz <file.rbn>\n"
+        << "  rb1 fuzz <file.rbn> [--json]\n"
 
         << "  rb1 bench <model.rbn> [iterations] [--json]\n"
 
@@ -7524,7 +7524,20 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        if (command == "fuzz" && argc == 3) {
+        if (command == "fuzz" && (argc == 3 || argc == 4)) {
+            bool fuzz_json = false;
+
+            if (argc == 4) {
+                if (std::string_view(argv[3]) == "--json") {
+                    fuzz_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown fuzz option: " +
+                        std::string(argv[3])
+                    );
+                }
+            }
+
             const auto bytes = read_file_bytes(
                 argv[2],
                 MAX_DATA_BYTES
@@ -7532,11 +7545,20 @@ int main(int argc, char** argv) {
 
             const auto result = fuzz_rbn_bytes(bytes);
 
-            std::cout
-                << "FUZZ_OK mutations=" << result.mutations
-                << " accepted=" << result.accepted
-                << " rejected=" << result.rejected
-                << '\n';
+            if (fuzz_json) {
+                std::cout
+                    << "{\"ok\":true"
+                    << ",\"mutations\":" << result.mutations
+                    << ",\"accepted\":" << result.accepted
+                    << ",\"rejected\":" << result.rejected
+                    << '}' << '\n';
+            } else {
+                std::cout
+                    << "FUZZ_OK mutations=" << result.mutations
+                    << " accepted=" << result.accepted
+                    << " rejected=" << result.rejected
+                    << '\n';
+            }
 
             return 0;
         }

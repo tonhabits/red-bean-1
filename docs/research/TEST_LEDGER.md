@@ -1532,6 +1532,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T56.sh`, `reports/BENCH_JSON_V1.md`.
 - Bukti (Instabox `tesoci`): `T56 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 104. T57 — Keluaran JSON `rb1 fuzz` (2026-12-28)
+
+- `rb1 fuzz <file.rbn> [--json]` mengeluarkan `ok`, `mutations`, `accepted`, `rejected`; opsi lain ditolak.
+- Berkas baru: `tests/accept/T57.sh`, `reports/FUZZ_JSON_V1.md`.
+- Bukti (Instabox `tesoci`): `T57 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
