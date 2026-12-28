@@ -102,3 +102,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - `serve --quiet` mematikan log `REQUEST ...` di stderr; header respons dan stdout `LISTENING port=…` tidak berubah (T48).
 - `serve --log-file PATH` menulis baris `REQUEST ...` ke berkas mode append (dibuat bila belum ada); `--quiet` mematikannya; path tak terbuka ditolak sebelum bind (T49).
 - `serve --log-format text|json`: `json` menulis satu objek per baris (`id`, `method`, `path`, `status`, `duration_ms`); default `text` sama seperti T46; nilai lain ditolak sebelum bind (T51).
+- `serve --log-max-bytes N` (0..1073741824, default 0) memutar berkas `--log-file` menjadi `PATH.1..PATH.N` saat mencapai batas; `--log-keep N` (1..100, default 3) mengatur jumlah arsip (T52).

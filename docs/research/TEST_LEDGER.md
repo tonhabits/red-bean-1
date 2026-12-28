@@ -1477,6 +1477,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.17.0: 324.960 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T51`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
 
+## 97. T52 — Rotasi berkas log `serve` (2026-12-28)
+
+- `serve --log-max-bytes N` (0..1073741824, default 0 = mati) memutar berkas log saat mencapai batas;
+  `--log-keep N` (1..100, default 3) menyimpan arsip `PATH.1`..`PATH.N`.
+- Rotasi berlaku untuk `text` dan `json`, hanya dengan `--log-file`; `--quiet` tetap mematikan log.
+- Berkas baru: `tests/accept/T52.sh`, `reports/SERVE_LOG_ROTATE_V1.md`.
+- Bukti (Instabox `tesoci`): `T52 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

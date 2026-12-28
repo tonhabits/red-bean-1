@@ -16,6 +16,7 @@
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <filesystem>
 #include <iomanip>
 #include <iostream>
 #include <limits>
@@ -6384,7 +6385,9 @@ int serve_http(
     int max_requests_per_connection = SERVE_DEFAULT_MAX_REQUESTS,
     bool quiet = false,
     const std::string& log_path = std::string(),
-    bool log_json = false
+    bool log_json = false,
+    std::size_t log_max_bytes = 0,
+    int log_keep = 3
 ) {
     std::ofstream log_file;
 
@@ -6397,6 +6400,56 @@ int serve_http(
             );
         }
     }
+
+    auto rotate_log = [&]() {
+        if (log_max_bytes == 0 || !log_file.is_open()) {
+            return;
+        }
+
+        log_file.flush();
+
+        const long long size = static_cast<long long>(
+            std::filesystem::file_size(
+                std::filesystem::path(log_path)
+            )
+        );
+
+        if (static_cast<std::size_t>(size) < log_max_bytes) {
+            return;
+        }
+
+        log_file.close();
+
+        std::error_code shift_error;
+
+        for (int index = log_keep - 1; index >= 1; --index) {
+            const std::string from =
+                log_path + "." + std::to_string(index);
+            const std::string to =
+                log_path + "." + std::to_string(index + 1);
+
+            if (std::filesystem::exists(std::filesystem::path(from))) {
+                std::filesystem::rename(
+                    std::filesystem::path(from),
+                    std::filesystem::path(to),
+                    shift_error
+                );
+            }
+        }
+
+        std::filesystem::rename(
+            std::filesystem::path(log_path),
+            std::filesystem::path(log_path + ".1"),
+            shift_error
+        );
+        log_file.open(log_path, std::ios::app);
+
+        if (!log_file) {
+            throw std::runtime_error(
+                "Cannot reopen log file: " + log_path
+            );
+        }
+    };
 
     const int listener = ::socket(AF_INET, SOCK_STREAM, 0);
 
@@ -6599,6 +6652,7 @@ int serve_http(
             }
 
             if (log_file.is_open()) {
+                rotate_log();
                 log_file << line.str() << std::endl;
             } else {
                 std::cerr << line.str() << std::endl;
@@ -6672,7 +6726,7 @@ void usage() {
 
         << "  rb1 lut <model.rbn>\n"
 
-        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH] [--log-format text|json]\n"
+        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH] [--log-format text|json] [--log-max-bytes N] [--log-keep N]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1>\n"
 
@@ -7362,6 +7416,8 @@ int main(int argc, char** argv) {
             bool quiet = false;
             bool log_json = false;
             std::string log_path;
+            std::size_t log_max_bytes = 0;
+            int log_keep = 3;
 
             for (int i = 3; i < argc; ++i) {
                 const std::string flag = argv[i];
@@ -7435,6 +7491,28 @@ int main(int argc, char** argv) {
                         );
                     }
                 } else if (
+                    flag == "--log-max-bytes" && i + 1 < argc
+                ) {
+                    const Integer parsed = parse_integer(argv[++i]);
+
+                    if (parsed < 0 || parsed > 1073741824) {
+                        throw std::runtime_error(
+                            "Invalid log max bytes (0..1073741824)"
+                        );
+                    }
+
+                    log_max_bytes = static_cast<std::size_t>(parsed);
+                } else if (flag == "--log-keep" && i + 1 < argc) {
+                    const Integer parsed = parse_integer(argv[++i]);
+
+                    if (parsed < 1 || parsed > 100) {
+                        throw std::runtime_error(
+                            "Invalid log keep (1..100)"
+                        );
+                    }
+
+                    log_keep = static_cast<int>(parsed);
+                } else if (
                     flag == "--max-requests" && i + 1 < argc
                 ) {
                     const Integer parsed = parse_integer(argv[++i]);
@@ -7465,7 +7543,9 @@ int main(int argc, char** argv) {
                 max_requests_per_connection,
                 quiet,
                 log_path,
-                log_json
+                log_json,
+                log_max_bytes,
+                log_keep
             );
 #endif
         }
