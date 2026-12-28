@@ -313,3 +313,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   tanpa mengubah default kosakata tertutup; T15 tetap lulus.
 - Bukti: `tests/accept/T26.sh`, `reports/FUZZY_V1.md`, ledger §48; `VERIFIKASI LULUS`.
 - Batasan: hanya typo, bukan sinonim semantik; opt-in karena false acceptance typo disengaja.
+
+## 20. Rilis v0.4.0 — Fuzzy Opt-in (2026-12-28)
+
+- `releases/v0.4.0/`: model 15 expert teks (471 B) + `RB1W2` (135 B), model card, laporan,
+  checksum; GitHub Release `v0.4.0` diterbitkan.
+- Mencakup pencocokan fuzzy opt-in `--fuzzy` / field JSON `fuzzy` (T26), default tetap kosakata
+  tertutup (T15 lulus), biner 280.520 B.
+- Berikutnya: generalisasi semantik/kosakata terbuka atau tahap RB2 sesuai arahan owner.

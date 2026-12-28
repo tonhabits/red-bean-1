@@ -8,9 +8,11 @@ Bukan aplikasi desktop.
 | [v0.1.0](v0.1.0/README.md) | 2026-12-23 | Research artifact | `rb1-v0.1.0-base.rbn` (248 B), `rb1-v0.1.0-upgraded.rbn` (383 B), model card, laporan | RB1 "The Seed" — router + 6 expert aritmetika; bukan LLM |
 | [v0.2.0](v0.2.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.2.0-experts15.rbn` (471 B), `rb1-v0.2.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Fifteen Experts" — 15 expert, RB1W2, server HTTP/SSE, templat C03, keluaran desimal |
 | [v0.3.0](v0.3.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.3.0-experts15.rbn` (471 B), `rb1-v0.3.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Decimal Input & Real Data" — masukan desimal fixed-point, benchmark PDB 2 desimal, serve bench v2, OpenAPI |
+| [v0.4.0](v0.4.0/README.md) | 2026-12-28 | Research artifact | `rb1-v0.4.0-experts15.rbn` (471 B), `rb1-v0.4.0-experts15.rbn1` (135 B), model card, laporan | RB1 "Fuzzy Opt-in" — koreksi typo opt-in `--fuzzy` (T26), default tetap kosakata tertutup |
 
-Setiap rilis juga diterbitkan sebagai GitHub Release dengan tag yang sama (`v0.1.0`, `v0.2.0`, `v0.3.0`).
+Setiap rilis juga diterbitkan sebagai GitHub Release dengan tag yang sama (`v0.1.0`, `v0.2.0`, `v0.3.0`, `v0.4.0`).
 
-Rilis v0.3.0 menambahkan parsing masukan desimal fixed-point (`--decimals 1..6`) di CLI/HTTP/SSE,
-benchmark PDB per kapita World Bank (integer dan 2 desimal, masing-masing 110/110), benchmark serve
-v2, dan spesifikasi OpenAPI 3.0. Bobot model 15 expert identik byte-per-byte dengan v0.2.0.
+Rilis v0.4.0 menambahkan pencocokan fuzzy opt-in (`--fuzzy` / field JSON `fuzzy`) untuk koreksi
+typo kata instruksi (Levenshtein ≥ 0,75, tunggal) di CLI/HTTP/SSE. Mode default tetap kosakata
+tertutup (T15 lulus); sinonim semantik tetap `UNKNOWN`. Bobot model 15 expert identik byte-per-byte
+dengan v0.2.0/v0.3.0.

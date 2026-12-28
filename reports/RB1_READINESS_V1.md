@@ -77,6 +77,8 @@ menyatakan tahap clear; RB2 belum disentuh.
   (`reports/BENCHMARK_WORLDBANK_GDP_DECIMAL_V1.md`).
 - Rilis v0.3.0 diterbitkan: model 15 expert (471 B / 135 B), masukan desimal fixed-point,
   benchmark PDB per kapita integer & 2 desimal (110/110), serve bench v2, OpenAPI 3.0.
+- Rilis v0.4.0 diterbitkan: pencocokan fuzzy opt-in `--fuzzy` (T26), default tetap kosakata
+  tertutup, biner 280.520 B.
 - Pencocokan fuzzy opt-in (`--fuzzy`) menangani typo kata instruksi tanpa mengubah default
   kosakata tertutup (T26 OK, `reports/FUZZY_V1.md`).
 - Kesenjangan yang masih terbuka: sinonim/kosakata terbuka secara semantik (default tetap tertutup),
