@@ -62,6 +62,33 @@ paths:
                           example: red-bean
         '401':
           $ref: '#/components/responses/Unauthorized'
+  /v1/version:
+    get:
+      summary: Versi biner, profil model, jumlah expert, dan runtime
+      responses:
+        '200':
+          description: Informasi versi
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version:
+                    type: string
+                    example: 0.13.0
+                  profiles:
+                    type: array
+                    items:
+                      type: string
+                    example: [RB1_ROUTER_LAB_V1, RB1W1, RB1W2, RBN3CORE]
+                  experts:
+                    type: integer
+                    example: 15
+                  runtime:
+                    type: string
+                    example: C++20 CPU
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /v1/chat/completions:
     post:
       summary: Chat completion (OpenAI-compatible)

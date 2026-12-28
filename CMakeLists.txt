@@ -14,6 +14,8 @@ add_executable(rb1
     src/main.cpp
 )
 
+target_compile_definitions(rb1 PRIVATE RB1_VERSION="${PROJECT_VERSION}")
+
 if(MSVC)
     target_compile_options(rb1 PRIVATE
         /W4

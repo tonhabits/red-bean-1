@@ -41,6 +41,10 @@
 #include <unistd.h>
 #endif
 
+#ifndef RB1_VERSION
+#define RB1_VERSION "0.13.0"
+#endif
+
 namespace rb1 {
 
 using Integer = std::int64_t;
@@ -6143,6 +6147,18 @@ std::string handle_http_request(
         );
     }
 
+    if (method == "GET" && path == "/v1/version") {
+        std::ostringstream json;
+        json
+            << "{\"version\":\"" << RB1_VERSION
+            << "\",\"profiles\":[\"RB1_ROUTER_LAB_V1\",\"RB1W1\","
+            << "\"RB1W2\",\"RBN3CORE\"],\"experts\":"
+            << EXPERT_COUNT
+            << ",\"runtime\":\"C++20 CPU\"}";
+
+        return http_response(200, "OK", json.str());
+    }
+
     if (method == "POST" && path == "/v1/chat/completions") {
         return handle_chat_completion(
             router,
@@ -6334,7 +6350,7 @@ int parse_decimals_value(const std::string& text) {
 
 void usage() {
     std::cout
-        << "Red Bean 1 v0.13.0 — FIFTEEN EXPERTS\n\n"
+        << "Red Bean 1 v" << RB1_VERSION << " — FIFTEEN EXPERTS\n\n"
 
         << "Commands:\n"
 
@@ -6400,7 +6416,7 @@ int main(int argc, char** argv) {
 
         if (command == "version" && argc == 2) {
             std::cout
-                << "Red Bean 1 v0.13.0\n"
+                << "Red Bean 1 v" << RB1_VERSION << "\n"
                 << "Profiles: RB1_ROUTER_LAB_V1, RB1W1, RB1W2, RBN3CORE\n"
                 << "Runtime: C++20 CPU\n"
                 << "Experts: " << EXPERT_COUNT << "\n";

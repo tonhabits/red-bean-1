@@ -1274,6 +1274,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T36); `sha256sum -c SHA256SUMS` OK;
   GitHub Release `v0.13.0` diterbitkan.
 
+## 71. T37 — endpoint HTTP GET /v1/version (2026-12-28)
+
+- `GET /v1/version` → `version`, `profiles`, `experts`, `runtime`; mengikuti aturan `--api-key`.
+- Versi diambil dari definisi compile `RB1_VERSION` (CMake `PROJECT_VERSION`), sama dengan
+  keluaran `rb1 version`.
+- Bukti: field JSON lengkap, paritas versi dengan `rb1 version`, tanpa key 401, dengan key 200.
+- Berkas baru: `tests/accept/T37.sh`, `reports/VERSION_HTTP_V1.md`; OpenAPI diperbarui.
+- Hasil (Instabox `tesoci`): T37 OK; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
