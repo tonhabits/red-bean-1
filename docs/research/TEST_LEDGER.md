@@ -1384,6 +1384,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T42.sh`, `reports/KEEPALIVE_V1.md`.
 - Bukti (Instabox `tesoci`): `T42 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 85. T43 — Benchmark keep-alive serve v1 (2026-12-28)
+
+- `scripts/benchmark_keepalive.sh`: 2000 `GET /v1/version`, best of 3 run, mode keep-alive vs koneksi baru.
+- Hasil (loopback, `build/rb1` 311.544 B, model v0.15.0 471 B): keep-alive 104.926,92 req/s (0,0095 ms/request);
+  koneksi baru per request 40.362,36 req/s (0,0248 ms/request); rasio 2,60x.
+- Laporan: `reports/KEEPALIVE_BENCH_V1.md`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
