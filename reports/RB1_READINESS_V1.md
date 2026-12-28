@@ -66,5 +66,7 @@ menyatakan tahap clear; RB2 belum disentuh.
   tidak berubah. Bukti: T24 OK, `reports/DECIMALS_V1.md`.
 - Benchmark World Bank v2: 110/110 tugas (10 negara × 11 tugas, termasuk DIFF/PERCENT/MODE/RANK)
   — `scripts/benchmark_worldbank_tasks_v2.sh`, `reports/BENCHMARK_WORLDBANK_TASKS_V2.md`.
+- Rilis v0.2.0 diterbitkan: model 15 expert teks (471 B) + `RB1W2` (135 B), model card,
+  laporan, checksum, GitHub Release `v0.2.0`.
 - Kesenjangan yang masih terbuka: kosakata instruksi tertutup, belum ada benchmark AA/Epoch-style,
   parsing masukan desimal (nilai masih integer).

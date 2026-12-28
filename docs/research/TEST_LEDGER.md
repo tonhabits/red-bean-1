@@ -976,6 +976,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   (peringkat 0-based populasi 2023 antar 10 negara).
 - Hasil (Instabox `tesoci`): **110/110** cocok terhadap ekspektasi awk terpisah.
 
+## 41. Rilis v0.2.0 — Fifteen Experts (2026-12-28)
+
+- Artefak: `releases/v0.2.0/rb1-v0.2.0-experts15.rbn` (471 B), `rb1-v0.2.0-experts15.rbn1`
+  (135 B), `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`, `README.md`.
+- Isi: 15 expert, `RB1W2` 15 expert, server HTTP/SSE, templat C03, keluaran desimal, batas 10^12,
+  benchmark v0.5–v0.7 + World Bank 110/110.
+- Versi CMake/biner dinaikkan ke 0.2.0; `scripts/report.sh` diperbarui memuat model 15 expert.
+- Verifikasi: `verify.sh` → `VERIFIKASI LULUS` (T07–T24); `sha256sum -c SHA256SUMS` OK;
+  GitHub Release `v0.2.0` diterbitkan.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
