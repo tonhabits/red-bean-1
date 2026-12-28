@@ -1391,6 +1391,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   koneksi baru per request 40.362,36 req/s (0,0248 ms/request); rasio 2,60x.
 - Laporan: `reports/KEEPALIVE_BENCH_V1.md`.
 
+## 86. T44 — Batas koneksi keep-alive `serve` (2026-12-28)
+
+- `serve` menerima `--idle-timeout N` (1..3600, default 30) dan `--max-requests N` (1..1000000, default 100).
+- Berkas baru: `tests/accept/T44.sh`, `reports/SERVE_LIMITS_V1.md`.
+- Bukti (Instabox `tesoci`): `T44 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
