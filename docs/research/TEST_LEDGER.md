@@ -1631,6 +1631,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T64.sh`, `reports/ASK_HTTP_V1.md`.
 - Bukti (Instabox `tesoci`): `T64 OK`; `verify.sh` → `VERIFIKASI LULUS`; ctest 1/1.
 
+## 117. T65 — Benchmark throughput `POST /v1/ask` (2026-12-28)
+
+- `scripts/benchmark_ask.sh`: prompt tetap `jumlahkan | 2 3 9`, satu koneksi keep-alive,
+  2.000 request per run, best of 3; respons pertama tiap run divalidasi (`expert=SUM`, `result=14`)
+  agar bukan pengukuran respons error.
+- Hasil run ini (biner 348.736 B): 60.994,87 req/s, 0,0164 ms/request.
+- Laporan: `reports/ASK_BENCH_V1.md`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
