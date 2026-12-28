@@ -38,7 +38,8 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 | `ask` | `<model> <instruksi> <nilai>` | `EXPERT=... RESULT=... ROUTER_MARGIN=...` atau `UNKNOWN` |
 | `ask` | `... --sentence` | baris yang sama + `SENTENCE=<kalimat templat>` |
 | `ask` | `... --decimals N` | hasil diformat dengan N digit desimal (0–6); bisa digabung dengan `--sentence` |
-| `stream` | `<model> [--decimals N]` (stdin baris `instruksi \| nilai`) | satu baris jawaban per input, `ERROR=` bila gagal |
+| `ask` | `... --fuzzy` | koreksi typo token instruksi (opt-in; default tetap kosakata tertutup) |
+| `stream` | `<model> [--decimals N] [--fuzzy]` (stdin baris `instruksi \| nilai`) | satu baris jawaban per input, `ERROR=` bila gagal |
 | `image` | `<model> <instruksi> <pbm>` | agregat atas nilai piksel PBM |
 | `pack` / `unpack` | `<model.rbn> <keluaran>` | `RB1W2` (pack) atau teks (unpack); tidak menimpa berkas yang ada |
 | `inspect` / `rbn` | `<berkas>` | `PROFILE`, `VERSION`, `SECTIONS`, `FEATURES`, `NONZERO_WEIGHTS`, `VALID` |
@@ -47,7 +48,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 | `lut` | `<model>` | ringkasan eksplisit state LUT6 |
 | `fuzz` | `<model>` | uji korupsi terbatas (`<= 4096` byte) |
 | `core` | `<EXPERT> <nilai...> [--decimals N]` | eksekusi expert langsung tanpa router |
-| `serve` | `<model> [--port N] [--api-key K] [--decimals N]` | server HTTP OpenAI-compatible |
+| `serve` | `<model> [--port N] [--api-key K] [--decimals N] [--fuzzy]` | server HTTP OpenAI-compatible |
 | `version` / `selftest` | — | informasi versi / tes internal (ctest) |
 
 ## 4. HTTP (`rb1 serve`)
@@ -58,7 +59,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Respons memuat `content`/`text` (`EXPERT=... RESULT=...`) **dan** field `sentence` berisi kalimat
   templat C03 (atau `UNKNOWN`); chunk SSE terakhir juga memuat `sentence`.
 - Field JSON opsional `"decimals": N` (0–6) menimpa default `--decimals` server; nilai tidak valid
-  dijawab `400`.
+  dijawab `400`. Field opsional `"fuzzy": true|false` menimpa default `--fuzzy` server.
 - Batas body 1 MiB (`413`), `--api-key` opsional (`Authorization: Bearer`), shutdown graceful pada
   SIGTERM.
 
@@ -70,6 +71,8 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Format desimal `--decimals N` / field `decimals` diuji T24; default 0 tidak mengubah keluaran lama.
 - Parsing masukan desimal (`1.5 2.5` dengan `--decimals N`, 1–6) diuji T25; tanpa titik desimal
   perilaku integer lama tidak berubah.
+- Pencocokan fuzzy opt-in (`--fuzzy` / field `fuzzy`) diuji T26; default tetap menolak kata di
+  luar kosakata (T15).
 - Kosakata instruksi tertutup: kata baru ditolak `UNKNOWN`; backoff trigram diuji dan ditolak karena
   false acceptance (C05, ledger §29).
 - Promosi tahap tetap keputusan owner (`reports/RB1_READINESS_V1.md`).

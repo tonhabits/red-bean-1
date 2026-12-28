@@ -306,3 +306,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   serve bench v2, OpenAPI 3.0, dashboard default REDB-3.
 - Berikutnya: generalisasi semantik/kosakata terbuka (butuh representasi berbeda) atau tahap RB2
   sesuai arahan owner.
+
+## 19. Pencocokan fuzzy opt-in (2026-12-28)
+
+- `--fuzzy` / field JSON `fuzzy` mengoreksi typo kata instruksi (Levenshtein ≥ 0,75, tunggal)
+  tanpa mengubah default kosakata tertutup; T15 tetap lulus.
+- Bukti: `tests/accept/T26.sh`, `reports/FUZZY_V1.md`, ledger §48; `VERIFIKASI LULUS`.
+- Batasan: hanya typo, bukan sinonim semantik; opt-in karena false acceptance typo disengaja.
