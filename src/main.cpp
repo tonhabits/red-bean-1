@@ -5143,6 +5143,17 @@ std::string http_request_method;
 std::string http_request_path;
 int http_response_status = 0;
 
+struct HttpServerStats {
+    std::chrono::steady_clock::time_point started_at =
+        std::chrono::steady_clock::now();
+    std::uint64_t requests_total = 0;
+    std::map<int, std::uint64_t> requests_by_status;
+    std::uint64_t bytes_sent_total = 0;
+    std::uint64_t keep_alive_connections = 0;
+};
+
+HttpServerStats http_server_stats;
+
 bool http_request_id_valid(const std::string& value) {
     if (value.empty() || value.size() > 64) {
         return false;
@@ -6316,6 +6327,40 @@ std::string handle_http_request(
         return http_response(200, "OK", json.str());
     }
 
+    if (method == "GET" && path == "/v1/stats") {
+        const auto uptime_seconds =
+            std::chrono::duration_cast<std::chrono::seconds>(
+                std::chrono::steady_clock::now() -
+                http_server_stats.started_at
+            ).count();
+        std::ostringstream json;
+        json
+            << "{\"uptime_seconds\":" << uptime_seconds
+            << ",\"requests_total\":"
+            << http_server_stats.requests_total
+            << ",\"requests_by_status\":{";
+
+        bool first_status = true;
+
+        for (const auto& [status, count] :
+            http_server_stats.requests_by_status) {
+            if (!first_status) {
+                json << ',';
+            }
+
+            first_status = false;
+            json << '\"' << status << "\":" << count;
+        }
+
+        json
+            << "},\"bytes_sent_total\":"
+            << http_server_stats.bytes_sent_total
+            << ",\"keep_alive_connections\":"
+            << http_server_stats.keep_alive_connections << '}';
+
+        return http_response(200, "OK", json.str());
+    }
+
     if (method == "GET" && path == "/v1/experts") {
         std::ostringstream json;
         json << "{\"experts\":[";
@@ -6389,6 +6434,7 @@ int serve_http(
     std::size_t log_max_bytes = 0,
     int log_keep = 3
 ) {
+    http_server_stats = HttpServerStats{};
     std::ofstream log_file;
 
     if (!log_path.empty()) {
@@ -6556,6 +6602,7 @@ int serve_http(
             ", max=" + std::to_string(max_requests_per_connection);
 
         bool reused_connection = false;
+        bool connection_counted_reused = false;
         bool connection_open = true;
         int served_requests = 0;
 
@@ -6605,6 +6652,15 @@ int serve_http(
 
             if (sent < response.size()) {
                 break;
+            }
+
+            ++http_server_stats.requests_total;
+            ++http_server_stats.requests_by_status[http_response_status];
+            http_server_stats.bytes_sent_total += sent;
+
+            if (reused_connection && !connection_counted_reused) {
+                ++http_server_stats.keep_alive_connections;
+                connection_counted_reused = true;
             }
 
             const auto elapsed_ms =
