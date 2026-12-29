@@ -6,6 +6,9 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 
 ## [0.38.0] — 2026-12-30 — Vault Facts HTTP (RB2 B3)
 
+### Verified
+- Verifikasi silang HOME-4 (2026-12-29 21:30 UTC, main `b4dcba8`, PR #174): `verify.sh` LULUS T07–T86 (71 baris `LULUS`, rc=0, 0 warning), ctest 1/1, `OPENAPI_OK paths=15 version=0.38.0`, `RELEASE_CHECKSUMS_OK dirs=38`, audit `RB2_AUDIT_OK cross=667/667 artifact=739439/34603008`, GitHub Release v0.38.0 117 aset. Tanpa temuan baru (temuan minor 500-vs-400 `/v1/vault/record` masih terbuka).
+
 ### Added
 - `GET /v1/vault/facts?file=<facts.txt>` (T86): mengembalikan JSON yang sama dengan
   `rb1 vault facts --json`; tanpa `--vault` 404, tanpa `file` 400, berkas tidak ada 404, berkas di
