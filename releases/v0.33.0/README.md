@@ -29,7 +29,7 @@ peningkatan v0.33.0 adalah slice B4 RB2: pembuktian plafon ukuran artefak 33 MB.
   berkas — biner Linux `rb1`, model 15 expert (`.rbn` + `.rbn1`), data (alias, sinonim, 5 dataset
   World Bank), source (`src/main.cpp` + `CMakeLists.txt`), dan vault contoh (BASE + turunan + LINK
   + fakta) — terhadap plafon **33 MB = 34.603.008 byte**.
-  Hasil: **710.423 B (2,05%)**, sisa ruang 33.892.076 B; rincian di `reports/RB2_ARTIFACT_SIZE_V1.md`.
+  Hasil: **710.423 B (2,05%)**, sisa ruang 33.892.585 B; rincian di `reports/RB2_ARTIFACT_SIZE_V1.md`.
   Skrip mencetak `RB2_ARTIFACT_SIZE_OK total=<byte> budget=<byte> pct=<x>` dan **exit 1** bila total
   melewati plafon (plafon dapat ditimpa lewat `BUDGET_BYTES` untuk uji).
 - Fitur v0.32.0 tetap: dataset rural `SP.RUR.TOTL` + benchmark lintas sumber v2 557/557 (T81),

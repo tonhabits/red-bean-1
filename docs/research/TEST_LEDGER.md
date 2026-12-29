@@ -1971,7 +1971,7 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `CMakeLists.txt`), vault contoh (BASE + turunan + LINK + fakta) — terhadap plafon 33 MB
   (34.603.008 byte); keluaran `RB2_ARTIFACT_SIZE_OK total=<byte> budget=<byte> pct=<x>`; exit 1 bila
   melewati plafon (`BUDGET_BYTES` dapat ditimpa untuk uji).
-- Laporan `reports/RB2_ARTIFACT_SIZE_V1.md`: total **710.423 B (2,05%)** dari 33 MB, sisa 33.892.076 B.
+- Laporan `reports/RB2_ARTIFACT_SIZE_V1.md`: total **710.423 B (2,05%)** dari 33 MB, sisa 33.892.585 B.
 - Berkas baru: `tests/accept/T82.sh`, `scripts/benchmark_artifact_size.sh`, laporan.
 - Bukti (Instabox `tesoci`): `T82 OK` (total ≤ plafon, konsisten dengan `wc -c` biner, deterministik
   dua run, gagal saat plafon 100 B); `verify.sh` → `VERIFIKASI LULUS` (T07–T82), 0 warning.

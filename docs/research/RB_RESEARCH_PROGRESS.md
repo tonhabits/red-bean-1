@@ -659,6 +659,6 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 ## 36. T82 + Rilis v0.33.0 (2026-12-30)
 
 - RB2 slice B4: `scripts/benchmark_artifact_size.sh` mengukur total paket RB1 terhadap plafon 33 MB
-  → **710.423 B (2,05%)**, sisa 33.892.076 B; gagal bila melewati plafon.
+  → **710.423 B (2,05%)**, sisa 33.892.585 B; gagal bila melewati plafon.
 - Artefak di `releases/v0.33.0/`; `CHANGELOG.md` entri 0.33.0; verifikasi: `verify.sh` LULUS
   (T07–T82), `sha256sum -c SHA256SUMS` OK, biner 446.544 B, OpenAPI 14 path.

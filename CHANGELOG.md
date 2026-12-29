@@ -14,7 +14,7 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   `RB2_ARTIFACT_SIZE_OK total=<byte> budget=<byte> pct=<x>`; exit 1 bila melewati plafon
   (`BUDGET_BYTES` dapat ditimpa untuk uji).
 - Laporan `reports/RB2_ARTIFACT_SIZE_V1.md`: total **710.423 B (2,05%)** dari 33 MB, sisa
-  33.892.076 B; rincian per komponen.
+  33.892.585 B; rincian per komponen.
 - `tests/accept/T82.sh`.
 
 ### Changed
