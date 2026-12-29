@@ -754,3 +754,13 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `reports/RB2_VAULT_ASK_RECORD_V1.md` (T91).
 - Artefak di `releases/v0.44.0/`; `CHANGELOG.md` entri 0.44.0; verifikasi: `verify.sh` LULUS
   (T07–T91), `check_release_checksums.sh` OK (44 direktori), OpenAPI 15 path.
+
+## 48. T92 + Rilis v0.45.0 (2026-12-30)
+
+- RB2 slice B3: field opsional `record_facts` per permintaan pada `POST /v1/vault/ask` merekam
+  jawaban `known` ke berkas fakta di dalam direktori vault (menimpa `--record-facts` global;
+  `UNKNOWN` tidak merekam; kegagalan rekam tidak mengubah jawaban); laporan
+  `reports/RB2_VAULT_ASK_RECORD_HTTP_V1.md` (T92).
+- Ukuran artefak B4 768.302 B (2,22%) dari 33 MB; biner 482.160 B.
+- Artefak di `releases/v0.45.0/`; `CHANGELOG.md` entri 0.45.0; verifikasi: `verify.sh` LULUS
+  (T07–T92), `check_release_checksums.sh` OK (45 direktori), OpenAPI 15 path.

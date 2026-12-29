@@ -2243,3 +2243,22 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.44.0: 482.160 B, 0 peringatan kompilasi; artefak B4 767.829 B (2,22%), sisa 33.835.179 B.
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T91`, `VERIFIKASI LULUS`; `audit_validation.sh` →
   `RB2_AUDIT_OK cross=667/667 sources=7 artifact=767829/34603008 checksums=44 openapi=ok ctest=ok`.
+
+## 175. T92 — `record_facts` per permintaan pada `POST /v1/vault/ask` (2026-12-30)
+
+- Field opsional `"record_facts":"<facts.txt>"` (relatif terhadap direktori vault) merekam jawaban
+  `known` lewat jalur `serve --record-facts` (idempoten, tolak konflik/instruksi asing/path di
+  luar vault, tulis atomik); menimpa `--record-facts` global untuk permintaan itu; `UNKNOWN` tidak
+  merekam/membuat berkas; kegagalan rekam tidak mengubah jawaban; tanpa `--vault` tetap 404.
+- `tests/accept/T92.sh` → `T92 OK`; laporan `reports/RB2_VAULT_ASK_RECORD_HTTP_V1.md`.
+
+## 176. Rilis v0.45.0 "Vault Ask Record HTTP (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.45.0, `docs/research/RB1_OPENAPI.yaml` 0.45.0, `scripts/report.sh` header 0.45.0.
+- Isi: T92 `record_facts` per permintaan pada `POST /v1/vault/ask`; model card `Benchmark Version`
+  = T07–T92.
+- Aset `releases/v0.45.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.44.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.45.0: 482.160 B, 0 peringatan kompilasi; artefak B4 768.302 B (2,22%), sisa 33.834.706 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T92`, `VERIFIKASI LULUS`; `audit_validation.sh` →
+  `RB2_AUDIT_OK cross=667/667 sources=7 artifact=768302/34603008 checksums=45 openapi=ok ctest=ok`.

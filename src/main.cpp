@@ -7231,6 +7231,25 @@ std::string handle_vault_ask(
         decimals = static_cast<int>(parsed_decimals);
     }
 
+    std::string record_facts_path = g_serve_record_facts;
+    {
+        std::string request_record_facts;
+        std::size_t record_end = 0;
+
+        if (
+            json_string_field(
+                body,
+                0,
+                "record_facts",
+                request_record_facts,
+                record_end
+            ) &&
+            !trim(request_record_facts).empty()
+        ) {
+            record_facts_path = trim(request_record_facts);
+        }
+    }
+
     std::string instruction;
     ParsedInput input;
 
@@ -7256,7 +7275,7 @@ std::string handle_vault_ask(
             synonyms
         );
 
-        if (!g_serve_record_facts.empty() && answer.known) {
+        if (!record_facts_path.empty() && answer.known) {
             std::string record_instruction;
             std::string record_numbers;
             const auto bar = prompt.find('|');
@@ -7312,7 +7331,7 @@ std::string handle_vault_ask(
                 !record_instruction.empty() &&
                 !record_numbers.empty()
             ) {
-                std::string facts_path = g_serve_record_facts;
+                std::string facts_path = record_facts_path;
                 const std::filesystem::path facts_relative(facts_path);
 
                 if (facts_relative.is_relative()) {
