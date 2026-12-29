@@ -100,6 +100,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Biaya logging | `--quiet` 67.372,48 req/s vs `--log-file` 66.767,98 (-0,9%) vs stderr default 67.004,73 (-0,5%), 2.000 request best of 3 (T50) |
 | Format log | `serve --log-format text|json` — `json` menulis `{"id","method","path","status","duration_ms"}` per baris; nilai lain ditolak (T51) |
 | Benchmark stats | `/v1/stats` 60.415,02 req/s vs `/v1/version` 59.105,56 req/s (1,02x), 2.000 request best of 3 pada biner yang sama (T54) |
+| Vault HTTP | `serve --vault vault.idx` + `GET /v1/vault` mengembalikan objek yang sama dengan `rb1 vault --json`; tanpa `--vault` 404 (T70) |
 | Vault relatif (RB2) | `rb1 vault <vault.idx> [--json]` memvalidasi indeks vault (`VERSION 1`, `BASE`, `LINK`) dan melaporkan `VAULT_BASE`/`VAULT_LINKS`/`VAULT_TOTAL_BYTES` (T69) |
 | Pemeriksa OpenAPI | `scripts/check_openapi.py` memastikan daftar path OpenAPI sama dengan rute di `src/main.cpp` dan versinya sinkron dengan `CMakeLists.txt` (T68) |
 | Alias CLI | `rb1 --version`/`-v` mencetak baris versi, `rb1 --help`/`-h` mencetak usage; alias hanya untuk tanpa argumen tambahan (T66) |

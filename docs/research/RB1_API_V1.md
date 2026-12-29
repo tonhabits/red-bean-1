@@ -117,3 +117,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - Alias CLI: `rb1 --version`/`-v` (baris versi) dan `rb1 --help`/`-h` (usage) untuk pemanggilan tanpa argumen tambahan (T66).
 - `rb1 pack`/`unpack` menerima `--force` untuk menimpa berkas keluaran yang sudah ada; tanpa `--force` perilaku lama (menolak menimpa) berlaku (T67).
 - `rb1 vault <vault.idx> [--json]` (RB2 slice B1) memvalidasi indeks vault relatif dan melaporkan `base`, `links`, `total_bytes` (T69).
+- `serve --vault <vault.idx>` menambah `GET /v1/vault` yang mengembalikan ringkasan vault sama dengan `rb1 vault --json`; tanpa opsi itu rute mengembalikan 404 (T70).

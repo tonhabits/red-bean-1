@@ -1726,6 +1726,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti (Instabox `tesoci`): `T69 OK`; `verify.sh` → `VERIFIKASI LULUS`.
 - Belum ada endpoint HTTP `GET /v1/vault`.
 
+## 129. T70 — Endpoint `GET /v1/vault` (2026-12-29)
+
+- `serve --vault PATH` + `GET /v1/vault` mengembalikan objek yang sama dengan `rb1 vault --json`;
+  tanpa `--vault` → 404, vault tidak valid → 500.
+- `RB1_OPENAPI.yaml` kini 12 path; `check_openapi.py` → `OPENAPI_OK paths=12`.
+- Berkas baru: `tests/accept/T70.sh`, `reports/RB2_VAULT_HTTP_V1.md`.
+- Bukti (Instabox `tesoci`): `T70 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

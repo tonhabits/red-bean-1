@@ -156,6 +156,36 @@ paths:
                     example: true
         '401':
           $ref: '#/components/responses/Unauthorized'
+  /v1/vault:
+    get:
+      summary: Ringkasan vault relatif (bila serve dijalankan dengan --vault)
+      responses:
+        '200':
+          description: Ringkasan vault
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  base:
+                    type: string
+                  links:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        path:
+                          type: string
+                        expert:
+                          type: string
+                        bytes:
+                          type: integer
+                  total_bytes:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Vault tidak dikonfigurasi
   /v1/lut:
     get:
       summary: Ringkasan LUT router (sama dengan rb1 lut --json)
