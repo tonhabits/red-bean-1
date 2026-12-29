@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.44.0)
+# Red Bean 1: Fifteen Experts (v0.45.0)
 
 Prototipe riset C++20: router perceptron kecil yang belajar memetakan instruksi ke
 lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
@@ -44,6 +44,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 💵 **[Benchmark PDB per Kapita 2 Desimal](reports/BENCHMARK_WORLDBANK_GDP_DECIMAL_V1.md)** — 110/110 tugas dengan masukan desimal fixed-point `--decimals 2`
 - 📋 **[Dossier keputusan clear RB1](reports/RB1_CLEAR_DOSSIER_V1.md)** — ringkasan bukti per komponen, hal yang belum proven, dan perintah reproduksi sebelum owner memutuskan clear tahap RB1
 - 🧭 **[Arsitektur RB1 v1](docs/research/RB1_ARCHITECTURE_V1.md)** — peta komponen: router + 15 expert, format model, 21 perintah CLI, 11 path HTTP, dan tabel bukti per komponen
+- 📦 **[Rilis v0.45.0](releases/v0.45.0/README.md)** — RB2 slice B3: `record_facts` per permintaan di `POST /v1/vault/ask` (T92)
 - 📦 **[Rilis v0.44.0](releases/v0.44.0/README.md)** — RB2 slice B3: `rb1 vault ask --record` (T91)
 - 📦 **[Rilis v0.43.0](releases/v0.43.0/README.md)** — RB2 slice B3: `POST /v1/vault/record` isi fakta invalid → 400 (T90)
 - 📦 **[Rilis v0.42.0](releases/v0.42.0/README.md)** — checkpoint validasi akhir bulan RB2 (`RB2_MONTHLY_CHECKPOINT_2026_12_30.md`)
@@ -136,6 +137,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark lintas sumber v2 (RB2 B2) | Dataset baru World Bank `SP.RUR.TOTL` (`data/worldbank_rural_population_2019_2023.txt`, 10 negara × 5 tahun) + `scripts/benchmark_worldbank_rural_tasks.sh` (110 tugas) + `scripts/benchmark_rb2_crosssource_v2.sh` → **557/557** tugas dari 6 sumber data nyata (T81) |
 | Benchmark harapan hidup & lintas sumber v3 (RB2 B2) | Dataset World Bank `SP.DYN.LE00.IN` 1 desimal (`data/worldbank_life_expectancy_2019_2023.txt`, 10 negara × 5 tahun) + `scripts/benchmark_worldbank_life_decimal_tasks.sh` (110 tugas, `--decimals 1`) + `scripts/benchmark_rb2_crosssource_v3.sh` → **667/667** tugas dari 7 sumber data nyata (T83) |
 | Audit validasi RB2 | `scripts/audit_validation.sh` menjalankan ctest + benchmark lintas sumber v3 + ukuran artefak B4 + checksum rilis + drift OpenAPI → `RB2_AUDIT_OK` dan laporan `reports/RB2_AUDIT_V1.md`; T79/T80 membersihkan proses server di trap (T84) |
+| Vault ask record HTTP (RB2 B3) | `POST /v1/vault/ask` menerima field opsional `record_facts` per permintaan untuk merekam jawaban `known` ke berkas fakta di dalam vault (menimpa `--record-facts` global; kegagalan rekam tidak mengubah jawaban); `UNKNOWN` tidak merekam (T92) |
 | Vault ask --record (RB2 B3) | `rb1 vault ask … --record <facts.txt> [--json]` merekam otomatis jawaban `known` ke berkas fakta di dalam vault (validasi + tulis atomik sama dengan `vault record`); `UNKNOWN` tidak merekam; `--record`+`--decimals` ditolak (T91) |
 | Vault record HTTP client errors (RB2 B3) | `POST /v1/vault/record` menjawab **400** untuk isi fakta invalid dari klien (angka bukan bilangan, desimal tanpa `--decimals`, di luar rentang, batch campuran) secara atomik tanpa menulis berkas; vault rusak tetap 500 (T90) |
 | Checkpoint bulanan RB2 | `reports/RB2_MONTHLY_CHECKPOINT_2026_12_30.md` — validasi akhir bulan: T07–T89 LULUS, ctest 1/1, 667/667, artefak 761.397 B (2,20%), checksum 42 rilis, 0 warning, biner 477.232 B |
@@ -171,7 +173,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 482.160 B (Linux, v0.44.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 482.160 B (Linux, v0.45.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
@@ -214,6 +216,7 @@ Bukan Capy automation; berjalan sebagai systemd user timer di Instabox.
 
 - [v0.13.0](releases/v0.13.0/README.md) — Image JSON (research artifact): `rb1-v0.13.0-experts15.rbn`, `rb1-v0.13.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.14.0](releases/v0.14.0/README.md) — Stream JSON + HTTP Version (research artifact): `rb1-v0.14.0-experts15.rbn`, `rb1-v0.14.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
+- [v0.45.0](releases/v0.45.0/README.md) — Vault Ask Record HTTP (RB2 B3) (research artifact): `rb1-v0.45.0-experts15.rbn`, `rb1-v0.45.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.44.0](releases/v0.44.0/README.md) — Vault Ask Record (RB2 B3) (research artifact): `rb1-v0.44.0-experts15.rbn`, `rb1-v0.44.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.43.0](releases/v0.43.0/README.md) — Vault Record HTTP Client Errors (RB2 B3) (research artifact): `rb1-v0.43.0-experts15.rbn`, `rb1-v0.43.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.42.0](releases/v0.42.0/README.md) — Monthly Validation Checkpoint (RB2) (research artifact): `rb1-v0.42.0-experts15.rbn`, `rb1-v0.42.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
