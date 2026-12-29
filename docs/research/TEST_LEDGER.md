@@ -2068,3 +2068,27 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.36.0: 446.544 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T84`, `VERIFIKASI LULUS`; `audit_validation.sh` →
   `RB2_AUDIT_OK`; `sha256sum -c SHA256SUMS` OK; `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.36.0`.
+
+## 159. T85 — `rb1 vault facts` (validasi dataset fakta, 2026-12-30)
+
+- `rb1 vault facts <vault.idx> <facts.txt> [--json]`: memvalidasi dataset `instruksi | angka | hasil`
+  terhadap jawaban vault; status per baris `OK`/`CONFLICT`/`UNKNOWN`/`INVALID`; teks `FACT … RESULT=…
+  EXPERT=… STATUS=…` + `FACTS total=… valid=… invalid=…`; JSON `{"file","total","valid","invalid","facts":[…]}`;
+  exit 1 bila ada baris tidak valid; path relatif diresolusi terhadap direktori vault dan wajib di dalamnya.
+- Berkas baru: `tests/accept/T85.sh`; implementasi `inspect_vault_facts` + dispatch CLI di `src/main.cpp`.
+- Bukti (Instabox `tesoci`): `T85 OK` (3 fakta valid, path relatif, CONFLICT, UNKNOWN, INVALID baris
+  rusak & desimal, berkas hilang/di luar vault/opsi asing ditolak, berkas komentar saja total 0);
+  `verify.sh` → `VERIFIKASI LULUS` (T07–T85), 0 warning.
+- Ukuran artefak B4 naik: total 732.745 B (2,12%) dari 33 MB, sisa 33.870.263 B; biner 459.808 B.
+- Perbaikan model card: label bullet kapabilitas v0.36.0 + v0.37.0 dirapikan; `SHA256SUMS` v0.36.0
+  diperbarui dan aset GitHub Release v0.36.0 (RB1_MODEL_CARD.md, SHA256SUMS) disinkronkan.
+
+## 160. Rilis v0.37.0 "Vault Facts (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.37.0, `docs/research/RB1_OPENAPI.yaml` 0.37.0, `scripts/report.sh` header 0.37.0.
+- Fitur: T85 `rb1 vault facts`; fitur v0.36.0 tetap.
+- Aset `releases/v0.37.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.36.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.37.0: 459.808 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T85`, `VERIFIKASI LULUS`; `check_release_checksums.sh`
+  → `RELEASE_CHECKSUMS_OK dirs=37`; `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.37.0`.

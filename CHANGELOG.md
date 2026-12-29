@@ -4,6 +4,22 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.37.0] — 2026-12-30 — Vault Facts (RB2 B3)
+
+### Added
+- `rb1 vault facts <vault.idx> <facts.txt> [--json]` (T85): memvalidasi dataset
+  `instruksi | angka | hasil` terhadap jawaban vault — setiap baris diberi status
+  `OK`/`CONFLICT`/`UNKNOWN`/`INVALID`; teks `FACT … RESULT=… EXPERT=… STATUS=…` +
+  `FACTS total=… valid=… invalid=…`; JSON `{"file","total","valid","invalid","facts":[…]}`;
+  exit 1 bila ada baris tidak valid; path relatif diresolusi terhadap direktori vault dan wajib
+  di dalamnya.
+- `tests/accept/T85.sh`.
+
+### Changed
+- Ukuran artefak B4 (T82) naik karena kode baru: total **732.745 B (2,12%)** dari 33 MB, sisa
+  33.870.263 B; biner Linux 459.808 B (0 peringatan kompilasi).
+- Versi 0.37.0 di CMake/OpenAPI/report; model byte-identik v0.2.0–v0.36.0.
+
 ## [0.36.0] — 2026-12-30 — Validation Audit (RB2)
 
 ### Added

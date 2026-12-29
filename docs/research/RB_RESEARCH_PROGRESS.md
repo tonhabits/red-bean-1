@@ -685,3 +685,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   T79/T80 membersihkan proses `rb1 serve` di trap.
 - Artefak di `releases/v0.36.0/`; `CHANGELOG.md` entri 0.36.0; verifikasi: `verify.sh` LULUS
   (T07–T84), `audit_validation.sh` `RB2_AUDIT_OK`, `check_release_checksums.sh` OK, OpenAPI 14 path.
+
+## 40. T85 + Rilis v0.37.0 (2026-12-30)
+
+- RB2 slice B3: `rb1 vault facts <vault.idx> <facts.txt> [--json]` memvalidasi dataset fakta
+  terhadap jawaban vault (status `OK`/`CONFLICT`/`UNKNOWN`/`INVALID`, exit 1 bila tidak valid).
+- Ukuran artefak B4 732.745 B (2,12%) dari 33 MB; biner 459.808 B.
+- Artefak di `releases/v0.37.0/`; `CHANGELOG.md` entri 0.37.0; model card v0.36.0/v0.37.0 dirapikan
+  dan aset v0.36.0 disinkronkan.
