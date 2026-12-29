@@ -1,0 +1,54 @@
+# Spesifikasi usulan vault relatif RB2 (draf v1, 2026-12-29)
+
+Status: **draf usulan** untuk slice B1 pada `docs/research/RB2_PLAN_V1.md`. Belum ada kode.
+RB1 dinyatakan clear oleh owner (disampaikan REDB-13, 2026-12-29); dokumen ini menunggu arahan
+owner soal lingkup RB2 sebelum diimplementasikan.
+
+## 1. Masalah yang dijawab
+
+RB1 menyimpan satu berkas model (`.rbn` / `.rbn1`) berisi bobot router + 15 expert. Pengetahuan
+turunan (hasil hitungan atas data nyata) tidak pernah disimpan kembali — setiap jawaban dihitung
+ulang dari masukan. RB2 perlu wadah agar fakta turunan bisa disimpan dan **saling menguatkan**
+antar-berkas tanpa mengubah determinisme.
+
+## 2. Bentuk yang diusulkan
+
+Sebuah vault adalah **direktori** berisi berkas `.rbn`/`.rbn1` biasa plus satu berkas indeks
+`vault.idx` (teks baris-per-baris, pola sama seperti `data/aliases.txt`):
+
+```
+VERSION 1
+BASE model.rbn
+LINK population.rbn1 SUM 471
+LINK gdp.rbn1 MEAN 135
+```
+
+- `BASE` menunjuk model router utama (wajib).
+- `LINK` menunjuk model turunan; kolom 3 = expert terkait, kolom 4 = ukuran berkas (byte) sebagai
+  penjaga integritas cepat.
+- Tidak ada siklus: `BASE` tidak boleh menjadi `LINK`.
+
+## 3. Aturan validasi deterministik (diusulkan untuk diuji)
+
+1. `vault.idx` harus diawali `VERSION 1` dan punya tepat satu `BASE`.
+2. Setiap berkas `LINK` harus ada dan ukurannya sama dengan kolom 4.
+3. Semua berkas harus lolos `RbnReader` (profil yang dikenali: `RB1_ROUTER_LAB_V1` atau `RB1W2`).
+4. Urutan baris tidak memengaruhi hasil (indeks dibaca ke peta terurut).
+5. Vault tanpa `BASE` ditolak; vault dengan `LINK` duplikat ditolak.
+
+## 4. Antarmuka yang diusulkan
+
+- CLI: `rb1 vault <vault.idx> [--json]` → ringkasan `{base, links, total_bytes}`.
+- HTTP: `GET /v1/vault` (mengikuti aturan `--api-key`).
+- Tidak ada penulisan otomatis ke vault pada draf ini (slice B3).
+
+## 5. Pertanyaan terbuka untuk owner
+
+1. Apakah RB2 memang dimulai dari vault relatif (B1) atau benchmark lintas sumber (B2) lebih dulu?
+2. Apakah `vault.idx` cukup teks baris-per-baris, atau perlu format biner sejak awal?
+3. Apakah `RB1W2` tetap menjadi format acuan RB2?
+
+## 6. Yang belum dibuktikan
+
+Dokumen ini hanya usulan format; belum ada benchmark yang menunjukkan vault relatif memperbaiki
+akurasi atau ukuran artefak. Klaim 33 MB tetap tidak didukung bukti.

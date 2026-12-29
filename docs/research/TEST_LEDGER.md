@@ -1711,6 +1711,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.23.0: 344.784 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T68`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
 
+## 127. Draf spesifikasi vault relatif RB2 (2026-12-29)
+
+- RB1 dinyatakan clear oleh owner (disampaikan REDB-13). `docs/research/RB2_VAULT_SPEC_V1.md`:
+  usulan slice B1 (direktori vault + `vault.idx` teks baris-per-baris, aturan validasi deterministik,
+  usulan antarmuka CLI/HTTP, dan tiga pertanyaan terbuka untuk owner). Tanpa kode.
+- `verify.sh` → `VERIFIKASI LULUS` (tidak ada perubahan perilaku).
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
