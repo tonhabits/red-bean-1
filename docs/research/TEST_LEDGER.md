@@ -1655,6 +1655,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - `docs/research/CLAIM_STATUS.md`: baris ukuran biner ditambah 344.400 B (v0.20.0) dan 348.736 B (v0.21.0).
 - Tidak ada perubahan kode; angka diambil dari laporan rilis dan `scripts/report.sh` run ini.
 
+## 120. Dokumen arsitektur RB1 v1 (2026-12-29)
+
+- `docs/research/RB1_ARCHITECTURE_V1.md`: peta komponen (router + 15 expert), format model
+  (`.rbn`, `.rbn1` RB1W2/RB1W1, RBN3CORE belum interoperabel), 21 perintah CLI, 11 path HTTP,
+  dan tabel bukti per komponen (tes + laporan).
+- Tidak ada perubahan kode; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
