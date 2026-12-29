@@ -578,3 +578,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   12/12, vault 631 B + indeks 49 B, derivasi deterministik.
 - Bukti: `tests/accept/T73.sh`, `reports/RB2_VAULT_BENCH_V1.md`, ledger §134; `VERIFIKASI LULUS`.
 - Berikutnya: penulisan otomatis dari jawaban `ask`/`serve` (B3 lanjutan) atau benchmark lintas sumber skala lebih besar (B2).
+
+## 24. RB2 slice B3 — `rb1 vault ask` (2026-12-29)
+
+- T74: `rb1 vault ask` menjawab lintas `BASE` + `LINK` (margin tertinggi, seri ke berkas lebih awal)
+  dan melaporkan `SOURCE=<path>`; instruksi baru `add` dijawab `derived.rbn` saat `BASE` saja
+  `UNKNOWN`.
+- Bukti: `tests/accept/T74.sh`, `reports/RB2_VAULT_ASK_V1.md`, ledger §135; `VERIFIKASI LULUS`.
+- Berikutnya: endpoint HTTP `vault ask` atau penulisan otomatis dari jawaban `ask`/`serve`.

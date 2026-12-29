@@ -1807,3 +1807,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `vault.idx` 49 B; derivasi kedua byte-identik.
 - Berkas baru: `scripts/benchmark_rb2_vault.sh`, `tests/accept/T73.sh`, `reports/RB2_VAULT_BENCH_V1.md`.
 - Bukti (Instabox `tesoci`): `T73 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
+## 135. T74 — `rb1 vault ask` (slice B3 RB2, 2026-12-29)
+
+- `rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms]`:
+  memuat `BASE` + semua `LINK`, memilih jawaban model yang mengenal instruksi dengan margin
+  tertinggi (seri ke berkas lebih awal), teks `EXPERT=… RESULT=… ROUTER_MARGIN=… SOURCE=<path>`
+  atau `UNKNOWN`, JSON `answer`/`sentence`/`expert`/`result`/`margin`/`known`/`source`.
+- Berkas baru: `tests/accept/T74.sh`, `reports/RB2_VAULT_ASK_V1.md`.
+- Bukti (Instabox `tesoci`): `T74 OK`; `verify.sh` → `VERIFIKASI LULUS`.
