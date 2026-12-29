@@ -6222,6 +6222,86 @@ std::string format_answer(
     return out.str();
 }
 
+struct VaultAnswer {
+    bool known = false;
+    std::string source;
+    std::string expert;
+    std::string result;
+    std::string answer;
+    std::string sentence;
+    long long margin = 0;
+};
+
+VaultAnswer vault_ask(
+    const std::string& index_path,
+    const std::string& instruction,
+    const ParsedInput& input,
+    int decimals,
+    bool fuzzy,
+    bool synonyms
+) {
+    const VaultSummary summary = load_vault(index_path);
+    const std::filesystem::path index_file(index_path);
+    const std::filesystem::path base_dir =
+        index_file.parent_path().empty()
+            ? std::filesystem::path(".")
+            : index_file.parent_path();
+
+    std::vector<std::pair<std::string, Router>> candidates;
+    candidates.emplace_back(
+        summary.base,
+        Router::load((base_dir / summary.base).string())
+    );
+
+    for (const auto& link : summary.links) {
+        candidates.emplace_back(
+            link.path,
+            Router::load((base_dir / link.path).string())
+        );
+    }
+
+    VaultAnswer best;
+
+    for (const auto& [source, router] : candidates) {
+        const auto decision =
+            router.predict_opt_in(instruction, fuzzy, synonyms);
+
+        if (!decision.known) {
+            continue;
+        }
+
+        if (best.known && decision.margin <= best.margin) {
+            continue;
+        }
+
+        const Expert expert =
+            static_cast<Expert>(decision.expert);
+        best.known = true;
+        best.source = source;
+        best.expert = EXPERT_NAMES[decision.expert];
+        best.result = format_input_result(expert, input, decimals);
+        best.margin = decision.margin;
+        best.answer = format_answer(
+            router,
+            instruction,
+            input,
+            decimals,
+            fuzzy,
+            synonyms
+        );
+        best.sentence = format_sentence_field(
+            router,
+            instruction,
+            input,
+            decimals,
+            fuzzy,
+            synonyms
+        );
+    }
+
+    return best;
+}
+
 void infer_input_sentence(
     const Router& router,
     const std::string& instruction,
@@ -7436,7 +7516,9 @@ void usage() {
 
         << "  rb1 vault add <vault.idx> <model> <EXPERT> [--json]\n"
 
-        << "  rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]\n";
+        << "  rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]\n"
+
+        << "  rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms]\n";
 }
 
 } // namespace rb1
@@ -8525,6 +8607,96 @@ int main(int argc, char** argv) {
                 vault_path
             );
 #endif
+        }
+
+        if (
+            command == "vault" &&
+            argc >= 3 &&
+            std::string_view(argv[2]) == "ask"
+        ) {
+            if (argc < 6) {
+                throw std::runtime_error(
+                    "Usage: rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms]"
+                );
+            }
+
+            const std::string instruction = argv[4];
+            bool vault_json = false;
+            bool fuzzy = false;
+            bool synonyms = false;
+            int decimals = 0;
+
+            for (int i = 6; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--json") {
+                    vault_json = true;
+                } else if (flag == "--fuzzy") {
+                    fuzzy = true;
+                } else if (flag == "--synonyms") {
+                    synonyms = true;
+                } else if (flag == "--decimals") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing decimals value"
+                        );
+                    }
+
+                    decimals = parse_decimals_value(argv[++i]);
+                } else {
+                    throw std::runtime_error(
+                        "Unknown vault option: " +
+                        std::string(flag)
+                    );
+                }
+            }
+
+            const ParsedInput input =
+                parse_input_numbers(argv[5], decimals);
+            const VaultAnswer answer = vault_ask(
+                argv[3],
+                instruction,
+                input,
+                decimals,
+                fuzzy,
+                synonyms
+            );
+
+            if (vault_json) {
+                if (!answer.known) {
+                    std::cout
+                        << "{\"answer\":\"UNKNOWN\",\"sentence\":\"UNKNOWN\",\"expert\":\"\",\"result\":\"\",\"margin\":0,\"known\":false,\"source\":\"\"}"
+                        << '\n';
+                } else {
+                    std::cout
+                        << "{\"answer\":\""
+                        << json_escape(answer.answer)
+                        << "\",\"sentence\":\""
+                        << json_escape(answer.sentence)
+                        << "\",\"expert\":\""
+                        << json_escape(answer.expert)
+                        << "\",\"result\":\""
+                        << json_escape(answer.result)
+                        << "\",\"margin\":" << answer.margin
+                        << ",\"known\":true,\"source\":\""
+                        << json_escape(answer.source)
+                        << "\"}" << '\n';
+                }
+                return 0;
+            }
+
+            if (!answer.known) {
+                std::cout << "UNKNOWN\n";
+                return 0;
+            }
+
+            std::cout
+                << "EXPERT=" << answer.expert
+                << " RESULT=" << answer.result
+                << " ROUTER_MARGIN=" << answer.margin
+                << " SOURCE=" << answer.source
+                << '\n';
+            return 0;
         }
 
         if (

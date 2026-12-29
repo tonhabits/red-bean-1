@@ -58,6 +58,9 @@ LINK gdp.rbn1 MEAN 135
   (T72) menguatkan model `BASE` dengan dataset fakta turunan, mewajibkan evaluasi validasi 100%
   benar, menyimpan model turunan ke direktori vault (round-trip), lalu menambahkannya sebagai
   `LINK`.
+- `rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms]`
+  (T74) menjawab lintas `BASE` + semua `LINK`: model yang mengenal instruksi dipilih berdasarkan
+  margin tertinggi (seri ke berkas lebih awal), keluaran menyertakan `SOURCE=<path>`.
 - Belum ada penulisan otomatis dari jawaban `ask`/`serve` maupun endpoint HTTP tulis.
 
 ## 7. Bukti awal dan yang belum dibuktikan
