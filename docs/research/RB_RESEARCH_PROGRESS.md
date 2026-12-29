@@ -734,3 +734,13 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   761.397 B (2,20%), checksum 42 direktori rilis, OpenAPI 15 path, biner 477.232 B, 0 warning;
   laporan `reports/RB2_MONTHLY_CHECKPOINT_2026_12_30.md`.
 - Artefak di `releases/v0.42.0/`; `CHANGELOG.md` entri 0.42.0; tanpa perubahan kode C++.
+
+## 46. T90 + Rilis v0.43.0 (2026-12-30)
+
+- RB2 slice B3: `POST /v1/vault/record` menjawab 400 untuk isi fakta invalid dari klien (angka
+  bukan bilangan, desimal tanpa `--decimals`, di luar rentang, batch campuran) secara atomik;
+  vault rusak tetap 500; menutup temuan minor berulang HOME-4/REDB-14.
+- Ukuran artefak B4 761.896 B (2,20%) dari 33 MB; biner 477.232 B; model card `Benchmark Version`
+  ke T07–T90.
+- Artefak di `releases/v0.43.0/`; `CHANGELOG.md` entri 0.43.0; verifikasi: `verify.sh` LULUS
+  (T07–T90), `check_release_checksums.sh` OK (43 direktori), OpenAPI 15 path.

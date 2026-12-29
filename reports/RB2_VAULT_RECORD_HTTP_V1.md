@@ -33,3 +33,24 @@
 
 `bash scripts/verify.sh` → `VERIFIKASI LULUS` (T07–T79), 0 peringatan kompilasi,
 `OPENAPI_OK paths=14 version=0.30.0`, `rb1 version` → Red Bean 1 v0.30.0.
+
+## T90 — Isi fakta invalid dari klien → 400 (2026-12-30)
+
+Temuan minor berulang verifikator HOME-4/REDB-14: `POST /v1/vault/record` menjawab 500 untuk isi
+angka yang invalid dari klien, padahal kontrak menyebut 400 untuk body/isi invalid dan 500 hanya
+untuk kegagalan server/vault rusak.
+
+Perbaikan di `handle_vault_record`: pesan parse dari `parse_input_numbers` yang berasal dari input
+klien dipetakan ke 400 dengan pesan yang sama seperti CLI — `Invalid integer…`, `Invalid number…`,
+`Decimal input requires --decimals N (1..6)`, `Too many decimal digits…`,
+`Input value outside supported range`, `Empty input sequence`, `Numeric sequence too large`,
+`Invalid decimals…`. Validasi tetap atomik (satu fakta gagal → seluruh batch ditolak, berkas tidak
+ditulis); vault rusak tetap 500.
+
+Bukti `tests/accept/T90.sh` → `T90 OK`: `numbers:"bukan"` → 400, `numbers:"1.5 2"` → 400, batch
+campuran valid+invalid → 400 tanpa berkas dibuat, `numbers:""` tetap 400, fakta valid tetap 200
+`appended:true` dan `facts.txt` tercatat.
+
+Verifikasi penuh: `bash scripts/verify.sh` → `VERIFIKASI LULUS` (T07–T90), 0 peringatan,
+`OPENAPI_OK paths=15 version=0.43.0`, `RB2_AUDIT_OK cross=667/667 sources=7
+artifact=761896/34603008 checksums=43 openapi=ok ctest=ok`.
