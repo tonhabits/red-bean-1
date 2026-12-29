@@ -63,7 +63,10 @@ LINK gdp.rbn1 MEAN 135
   margin tertinggi (seri ke berkas lebih awal), keluaran menyertakan `SOURCE=<path>`.
 - `POST /v1/vault/ask` (T75) menyajikan `vault ask` lewat HTTP pada `serve --vault`:
   objek sama dengan `rb1 vault ask --json`; tanpa `--vault` 404, vault rusak 500, body invalid 400.
-- Belum ada penulisan otomatis dari jawaban `ask`/`serve` maupun endpoint HTTP tulis.
+- `rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]` (T76)
+  merekam fakta turunan hasil jawaban vault ke dataset di dalam vault (`instruksi | angka | hasil`),
+  idempoten, menolak instruksi asing/konflik, tulis atomik; dapat dipakai `rb1 vault derive`.
+- Belum ada endpoint HTTP tulis maupun perekaman otomatis dari `serve`.
 
 ## 7. Bukti awal dan yang belum dibuktikan
 
