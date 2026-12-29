@@ -1754,3 +1754,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   berisi 0 file; dihapus.
 - **Klaim yang belum diverifikasi:** "paling ringan di dunia", "perdana di dunia" untuk ESD,
   angka JEPA dari catatan pengguna (LeWorldModel 15M/48×, VL-JEPA 7B≈70B) — perlu verifikasi paper.
+
+## 131. T71 — `rb1 vault add` (slice B3 RB2, 2026-12-29)
+
+- `rb1 vault add <vault.idx> <model> <EXPERT> [--json]`: menambah `LINK` ke vault relatif;
+  model wajib di dalam direktori vault (disimpan relatif), expert dikenal, lolos `Router::load`,
+  ukuran dari berkas nyata, `BASE`/duplikat ditolak, indeks ditulis atomik; keluaran identik
+  dengan `rb1 vault --json` setelah penambahan.
+- Berkas baru: `tests/accept/T71.sh`, `reports/RB2_VAULT_ADD_V1.md`.
+- Bukti (Instabox `tesoci`): `T71 OK`; `verify.sh` → `VERIFIKASI LULUS`.

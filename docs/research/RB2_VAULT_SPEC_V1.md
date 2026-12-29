@@ -48,7 +48,15 @@ LINK gdp.rbn1 MEAN 135
 2. Apakah `vault.idx` cukup teks baris-per-baris, atau perlu format biner sejak awal?
 3. Apakah `RB1W2` tetap menjadi format acuan RB2?
 
-## 6. Yang belum dibuktikan
+## 6. Slice B3 — penulisan eksplisit (T71, 2026-12-29)
+
+- `rb1 vault add <vault.idx> <model> <EXPERT> [--json]` menambahkan satu `LINK` ke indeks yang
+  sudah valid: model harus berada di dalam direktori vault (path disimpan relatif), expert dikenal,
+  berkas lolos `Router::load`, ukuran dihitung dari berkas nyata, `BASE`/duplikat ditolak, indeks
+  ditulis atomik (`vault.idx.tmp` → `rename`). Keluaran sama dengan `rb1 vault --json`.
+- Belum ada penulisan otomatis fakta turunan maupun endpoint HTTP tulis.
+
+## 7. Yang belum dibuktikan
 
 Dokumen ini hanya usulan format; belum ada benchmark yang menunjukkan vault relatif memperbaiki
 akurasi atau ukuran artefak. Klaim 33 MB tetap tidak didukung bukti.

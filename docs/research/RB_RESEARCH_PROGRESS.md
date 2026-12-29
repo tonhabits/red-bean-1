@@ -551,3 +551,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - RB2 slice B1: T69 `rb1 vault`, T70 `serve --vault` + `GET /v1/vault`; artefak di `releases/v0.24.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T70), `sha256sum -c SHA256SUMS` OK, biner 362.104 B.
 
+
+## 20. RB2 slice B3 — `rb1 vault add` (2026-12-29)
+
+- T71: `rb1 vault add <vault.idx> <model> <EXPERT> [--json]` menambah `LINK` ke vault relatif
+  (path relatif di dalam vault, validasi `Router::load`, ukuran nyata, tulis atomik; BASE/duplikat
+  ditolak); keluaran sama dengan `rb1 vault --json`.
+- Bukti: `tests/accept/T71.sh`, `reports/RB2_VAULT_ADD_V1.md`, ledger §131; `VERIFIKASI LULUS`.
+- Berikutnya: penulisan otomatis fakta turunan (B3 lanjutan) atau benchmark lintas sumber (B2).

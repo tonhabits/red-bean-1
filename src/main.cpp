@@ -3781,6 +3781,156 @@ VaultSummary load_vault(const std::string& index_path) {
     return summary;
 }
 
+std::string json_escape(const std::string& value);
+
+void print_vault_summary(const VaultSummary& summary, bool json) {
+    if (json) {
+        std::cout
+            << "{\"base\":\""
+            << json_escape(summary.base) << '"'
+            << ",\"links\":[";
+
+        bool first = true;
+
+        for (const auto& link : summary.links) {
+            if (!first) {
+                std::cout << ',';
+            }
+
+            first = false;
+
+            std::cout
+                << "{\"path\":\""
+                << json_escape(link.path)
+                << "\",\"expert\":\""
+                << json_escape(link.expert)
+                << "\",\"bytes\":" << link.bytes
+                << '}';
+        }
+
+        std::cout
+            << "],\"total_bytes\":"
+            << summary.total_bytes
+            << '}' << '\n';
+        return;
+    }
+
+    std::cout
+        << "VAULT_BASE=" << summary.base << '\n'
+        << "VAULT_LINKS=" << summary.links.size() << '\n'
+        << "VAULT_TOTAL_BYTES="
+        << summary.total_bytes << '\n'
+        << "VAULT_OK\n";
+}
+
+VaultSummary add_vault_link(
+    const std::string& index_path,
+    const std::string& model_path,
+    const std::string& expert
+) {
+    const VaultSummary current = load_vault(index_path);
+    expert_id(expert);
+
+    const std::filesystem::path index_file(index_path);
+    const std::filesystem::path base_dir =
+        index_file.parent_path().empty()
+            ? std::filesystem::path(".")
+            : index_file.parent_path();
+    const std::filesystem::path model_file(model_path);
+
+    if (!std::filesystem::exists(model_file)) {
+        throw std::runtime_error(
+            "Vault file missing: " + model_path
+        );
+    }
+
+    const std::filesystem::path canonical_base =
+        std::filesystem::weakly_canonical(base_dir);
+    const std::filesystem::path canonical_model =
+        std::filesystem::weakly_canonical(model_file);
+    const std::filesystem::path relative =
+        canonical_model.lexically_relative(canonical_base);
+
+    if (
+        relative.empty() ||
+        relative.is_absolute() ||
+        *relative.begin() == ".."
+    ) {
+        throw std::runtime_error(
+            "Model must be inside vault directory: " + model_path
+        );
+    }
+
+    const std::string relative_text = relative.generic_string();
+
+    if (relative_text == current.base) {
+        throw std::runtime_error(
+            "BASE cannot become a LINK: " + relative_text
+        );
+    }
+
+    for (const auto& link : current.links) {
+        if (link.path == relative_text) {
+            throw std::runtime_error(
+                "Duplicate LINK entry: " + relative_text
+            );
+        }
+    }
+
+    Router::load(canonical_model.string());
+
+    const auto size = static_cast<long long>(
+        std::filesystem::file_size(canonical_model)
+    );
+
+    std::ifstream input(index_file);
+    std::string content(
+        (std::istreambuf_iterator<char>(input)),
+        std::istreambuf_iterator<char>()
+    );
+
+    if (!content.empty() && content.back() != '\n') {
+        content.push_back('\n');
+    }
+
+    content += "LINK " + relative_text + " " + expert + " " +
+        std::to_string(size) + "\n";
+
+    const std::filesystem::path temp_file(index_path + ".tmp");
+    {
+        std::ofstream output(temp_file, std::ios::binary | std::ios::trunc);
+
+        if (!output) {
+            throw std::runtime_error(
+                "Cannot write vault index: " + index_path
+            );
+        }
+
+        output << content;
+
+        if (!output) {
+            std::error_code remove_error;
+            std::filesystem::remove(temp_file, remove_error);
+            throw std::runtime_error(
+                "Cannot write vault index: " + index_path
+            );
+        }
+    }
+
+    std::error_code rename_error;
+    std::filesystem::rename(temp_file, index_file, rename_error);
+
+    if (rename_error) {
+        std::error_code remove_error;
+        std::filesystem::remove(temp_file, remove_error);
+        throw std::runtime_error(
+            "Cannot replace vault index: " + index_path
+        );
+    }
+
+    return load_vault(index_path);
+}
+
 struct BenchSummary {
     bool uses_popcount = false;
     std::size_t queries = 0;
@@ -7200,7 +7350,9 @@ void usage() {
 
         << "  rb1 core <EXPERT> <numbers> [--decimals N] [--json]\n"
 
-        << "  rb1 vault <vault.idx> [--json]\n";
+        << "  rb1 vault <vault.idx> [--json]\n"
+
+        << "  rb1 vault add <vault.idx> <model> <EXPERT> [--json]\n";
 }
 
 } // namespace rb1
@@ -8291,6 +8443,36 @@ int main(int argc, char** argv) {
 #endif
         }
 
+        if (
+            command == "vault" &&
+            argc >= 3 &&
+            std::string_view(argv[2]) == "add"
+        ) {
+            if (argc != 6 && argc != 7) {
+                throw std::runtime_error(
+                    "Usage: rb1 vault add <vault.idx> <model> <EXPERT> [--json]"
+                );
+            }
+
+            bool vault_json = false;
+
+            if (argc == 7) {
+                if (std::string_view(argv[6]) == "--json") {
+                    vault_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown vault option: " +
+                        std::string(argv[6])
+                    );
+                }
+            }
+
+            const VaultSummary summary =
+                add_vault_link(argv[3], argv[4], argv[5]);
+            print_vault_summary(summary, vault_json);
+            return 0;
+        }
+
         if (command == "vault" && (argc == 3 || argc == 4)) {
             bool vault_json = false;
 
@@ -8306,44 +8488,7 @@ int main(int argc, char** argv) {
             }
 
             const VaultSummary summary = load_vault(argv[2]);
-
-            if (vault_json) {
-                std::cout
-                    << "{\"base\":\""
-                    << json_escape(summary.base) << '"'
-                    << ",\"links\":[";
-
-                bool first = true;
-
-                for (const auto& link : summary.links) {
-                    if (!first) {
-                        std::cout << ',';
-                    }
-
-                    first = false;
-
-                    std::cout
-                        << "{\"path\":\""
-                        << json_escape(link.path)
-                        << "\",\"expert\":\""
-                        << json_escape(link.expert)
-                        << "\",\"bytes\":" << link.bytes
-                        << '}';
-                }
-
-                std::cout
-                    << "],\"total_bytes\":"
-                    << summary.total_bytes
-                    << '}' << '\n';
-            } else {
-                std::cout
-                    << "VAULT_BASE=" << summary.base << '\n'
-                    << "VAULT_LINKS=" << summary.links.size() << '\n'
-                    << "VAULT_TOTAL_BYTES="
-                    << summary.total_bytes << '\n'
-                    << "VAULT_OK\n";
-            }
-
+            print_vault_summary(summary, vault_json);
             return 0;
         }
 
