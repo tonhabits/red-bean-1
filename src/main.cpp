@@ -6694,6 +6694,8 @@ std::string handle_ask(
     );
 }
 
+std::string g_serve_record_facts;
+
 std::string handle_vault_ask(
     const std::string& vault_path,
     const std::string& body,
@@ -6773,6 +6775,88 @@ std::string handle_vault_ask(
             fuzzy,
             synonyms
         );
+
+        if (!g_serve_record_facts.empty() && answer.known) {
+            std::string record_instruction;
+            std::string record_numbers;
+            const auto bar = prompt.find('|');
+
+            if (bar != std::string::npos) {
+                record_instruction = trim(prompt.substr(0, bar));
+                record_numbers = trim(prompt.substr(bar + 1));
+            } else {
+                std::istringstream stream(prompt);
+                std::vector<std::string> tokens;
+                std::string token;
+
+                while (stream >> token) {
+                    tokens.push_back(token);
+                }
+
+                std::size_t first_number = tokens.size();
+
+                while (
+                    first_number > 0 &&
+                    is_number_token(tokens[first_number - 1])
+                ) {
+                    --first_number;
+                }
+
+                if (
+                    first_number > 0 &&
+                    first_number < tokens.size()
+                ) {
+                    for (std::size_t i = 0; i < first_number; ++i) {
+                        if (i != 0) {
+                            record_instruction += ' ';
+                        }
+
+                        record_instruction += tokens[i];
+                    }
+
+                    for (
+                        std::size_t i = first_number;
+                        i < tokens.size();
+                        ++i
+                    ) {
+                        if (i != first_number) {
+                            record_numbers += ' ';
+                        }
+
+                        record_numbers += tokens[i];
+                    }
+                }
+            }
+
+            if (
+                !record_instruction.empty() &&
+                !record_numbers.empty()
+            ) {
+                std::string facts_path = g_serve_record_facts;
+                const std::filesystem::path facts_relative(facts_path);
+
+                if (facts_relative.is_relative()) {
+                    const std::filesystem::path base_dir =
+                        std::filesystem::path(vault_path).parent_path();
+
+                    if (!base_dir.empty()) {
+                        facts_path =
+                            (base_dir / facts_relative)
+                                .lexically_normal()
+                                .string();
+                    }
+                }
+
+                try {
+                    record_vault_facts(
+                        vault_path,
+                        facts_path,
+                        {{record_instruction, record_numbers}}
+                    );
+                } catch (const std::exception&) {
+                }
+            }
+        }
 
         return http_response(
             200,
@@ -8034,7 +8118,7 @@ void usage() {
 
         << "  rb1 lut <model.rbn> [--json]\n"
 
-        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH] [--log-format text|json] [--log-max-bytes N] [--log-keep N] [--vault PATH]\n"
+        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH] [--log-format text|json] [--log-max-bytes N] [--log-keep N] [--vault PATH] [--record-facts PATH]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1> [--json] [--force]\n"
 
@@ -9000,6 +9084,7 @@ int main(int argc, char** argv) {
             bool log_json = false;
             std::string log_path;
             std::string vault_path;
+            std::string record_facts_path;
             std::size_t log_max_bytes = 0;
             int log_keep = 3;
 
@@ -9057,6 +9142,17 @@ int main(int argc, char** argv) {
                     if (vault_path.empty()) {
                         throw std::runtime_error(
                             "Empty vault path"
+                        );
+                    }
+                } else if (
+                    flag == "--record-facts" &&
+                    i + 1 < argc
+                ) {
+                    record_facts_path = argv[++i];
+
+                    if (record_facts_path.empty()) {
+                        throw std::runtime_error(
+                            "Empty record facts path"
                         );
                     }
                 } else if (flag == "--quiet") {
@@ -9123,6 +9219,14 @@ int main(int argc, char** argv) {
                     );
                 }
             }
+
+            if (!record_facts_path.empty() && vault_path.empty()) {
+                throw std::runtime_error(
+                    "record-facts requires --vault"
+                );
+            }
+
+            g_serve_record_facts = record_facts_path;
 
             return serve_http(
                 router,

@@ -72,7 +72,10 @@ LINK gdp.rbn1 MEAN 135
 - `POST /v1/vault/record` (T79) merekam fakta batch lewat HTTP: body `facts_file` + `facts`,
   validasi atomik yang sama dengan `rb1 vault record --batch`, `facts_file` relatif terhadap direktori
   vault; 400 untuk invalid/konflik/di luar vault, 404 tanpa `--vault`, 500 vault rusak.
-- Belum ada perekaman otomatis dari `serve` maupun autentikasi khusus endpoint tulis.
+- `serve --vault <vault.idx> --record-facts <facts.txt>` (T80) merekam otomatis jawaban
+  `POST /v1/vault/ask` yang `known=true` (validasi + tulis atomik sama); `UNKNOWN`/non-integer tidak
+  terekam; `--record-facts` tanpa `--vault` ditolak.
+- Belum ada autentikasi khusus endpoint tulis di luar `--api-key` global.
 
 ## 7. Bukti awal dan yang belum dibuktikan
 

@@ -4,6 +4,20 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.31.0] — 2026-12-30 — Vault Serve Record (RB2 B3)
+
+### Added
+- `rb1 serve <model.rbn> --vault <vault.idx> --record-facts <facts.txt>` (T80): merekam otomatis
+  setiap jawaban `POST /v1/vault/ask` yang `known=true` ke berkas fakta (relatif terhadap direktori
+  vault) dengan validasi + tulis atomik yang sama; prompt tanpa `|` direkam dengan numbers
+  ternormalisasi; `UNKNOWN`/fakta non-integer tidak terekam; kegagalan rekam tidak mengubah jawaban;
+  `--record-facts` tanpa `--vault` ditolak saat start.
+- `tests/accept/T80.sh`, `reports/RB2_VAULT_SERVE_RECORD_V1.md`.
+
+### Changed
+- Usage `serve` menampilkan `[--record-facts PATH]`.
+- Versi 0.31.0 di CMake/OpenAPI/report; biner Linux 446.544 B; model byte-identik v0.2.0–v0.30.0.
+
 ## [0.30.0] — 2026-12-30 — Vault Record HTTP (RB2 B3)
 
 ### Added
