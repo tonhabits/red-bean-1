@@ -4,6 +4,21 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.46.0] — 2026-12-30 — Vault Compact HTTP (RB2 B3)
+
+### Added
+- `POST /v1/vault/compact` (T93): paritas HTTP penuh `rb1 vault compact` — body
+  `{"file":"facts.txt","check":false,"out":"…"}`; `check:true` melapor tanpa menulis; `out`
+  menulis ke berkas lain di dalam direktori vault tanpa mengubah sumber; `check`+`out` ditolak;
+  respons 200 JSON `{file,before,after,removed[,source][,check]}`; berkas tidak ada 404, dataset
+  invalid/path di luar vault 400, kegagalan tulis 500.
+- OpenAPI path `/v1/vault/compact` (paths=16) + `tests/accept/T93.sh` + laporan
+  `reports/RB2_VAULT_COMPACT_HTTP_V1.md`.
+
+### Changed
+- Versi 0.46.0 di CMake/OpenAPI/report; model card `Benchmark Version` = `verify.sh` T07–T93,
+  Binary Size 482.064 B; model byte-identik v0.2.0–v0.45.0; artefak B4 770.796 B (2,23%).
+
 ## [0.45.0] — 2026-12-30 — Vault Ask Record HTTP (RB2 B3)
 
 ### Added

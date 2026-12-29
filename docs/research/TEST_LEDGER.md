@@ -2262,3 +2262,25 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.45.0: 482.160 B, 0 peringatan kompilasi; artefak B4 768.302 B (2,22%), sisa 33.834.706 B.
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T92`, `VERIFIKASI LULUS`; `audit_validation.sh` →
   `RB2_AUDIT_OK cross=667/667 sources=7 artifact=768302/34603008 checksums=45 openapi=ok ctest=ok`.
+
+## 177. T93 — `POST /v1/vault/compact` (2026-12-30)
+
+- Endpoint baru `POST /v1/vault/compact` (paritas `rb1 vault compact` T87–T89): body
+  `{"file":"facts.txt","check":false,"out":"…"}`; `check:true` melapor tanpa menulis; `out` menulis
+  ke berkas lain di dalam direktori vault tanpa mengubah sumber; `check`+`out` ditolak 400; respons
+  200 JSON `{file,before,after,removed[,source][,check]}`; tanpa `--vault` 404, tanpa `file` 400,
+  berkas tidak ada 404, path luar/dataset invalid/instruksi asing/konflik 400, kegagalan tulis 500.
+- OpenAPI path `/v1/vault/compact` ditambahkan (`OPENAPI_OK paths=16 version=0.46.0`).
+- `tests/accept/T93.sh` → `T93 OK`; laporan `reports/RB2_VAULT_COMPACT_HTTP_V1.md`.
+
+## 178. Rilis v0.46.0 "Vault Compact HTTP (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.46.0, `docs/research/RB1_OPENAPI.yaml` 0.46.0, `scripts/report.sh` header 0.46.0.
+- Isi: T93 `POST /v1/vault/compact`; OpenAPI 16 path; model card `Benchmark Version` = T07–T93,
+  Binary Size 482.064 B.
+- Aset `releases/v0.46.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.45.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.46.0: 482.064 B, 0 peringatan kompilasi; artefak B4 770.796 B (2,23%), sisa 33.832.212 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T93`, `VERIFIKASI LULUS` (T75 flake "server tidak
+  siap" pada host load ~4–5, lulus pada run ulang); `audit_validation.sh` → `RB2_AUDIT_OK
+  cross=667/667 sources=7 artifact=770796/34603008 checksums=46 openapi=ok ctest=ok`.

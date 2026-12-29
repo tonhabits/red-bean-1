@@ -7371,6 +7371,105 @@ std::string handle_vault_ask(
     }
 }
 
+std::string handle_vault_compact(
+    const std::string& vault_path,
+    const std::string& body
+) {
+    if (vault_path.empty()) {
+        return http_error(
+            404,
+            "Not Found",
+            "Vault not configured"
+        );
+    }
+
+    std::string file;
+    std::size_t end_pos = 0;
+
+    if (
+        !json_string_field(body, 0, "file", file, end_pos) ||
+        trim(file).empty()
+    ) {
+        return http_error(
+            400,
+            "Bad Request",
+            "Invalid request: missing file"
+        );
+    }
+
+    bool check_only = false;
+    bool parsed_check = false;
+
+    if (json_bool_field(body, "check", parsed_check)) {
+        check_only = parsed_check;
+    }
+
+    std::string out_path;
+    std::size_t out_end = 0;
+
+    if (json_string_field(body, 0, "out", out_path, out_end)) {
+        out_path = trim(out_path);
+    }
+
+    if (check_only && !out_path.empty()) {
+        return http_error(
+            400,
+            "Bad Request",
+            "Cannot combine --check and --out"
+        );
+    }
+
+    try {
+        const VaultCompactResult result =
+            compact_vault_facts(
+                vault_path,
+                trim(file),
+                check_only,
+                out_path
+            );
+
+        const bool has_out = !out_path.empty();
+
+        std::ostringstream json;
+        json
+            << "{\"file\":\"" << json_escape(result.file)
+            << "\",\"before\":" << result.before
+            << ",\"after\":" << result.after
+            << ",\"removed\":" << result.removed;
+
+        if (has_out) {
+            json
+                << ",\"source\":\""
+                << json_escape(result.source) << "\"";
+        }
+
+        if (check_only) {
+            json << ",\"check\":true";
+        }
+
+        json << '}';
+
+        return http_response(200, "OK", json.str());
+    } catch (const std::exception& error) {
+        const std::string message = error.what();
+
+        if (
+            message.rfind("Facts file must be", 0) == 0 ||
+            message.rfind("Output file must be", 0) == 0 ||
+            message.rfind("Cannot combine", 0) == 0 ||
+            message.rfind("Cannot compact", 0) == 0
+        ) {
+            return http_error(400, "Bad Request", message);
+        }
+
+        if (message.rfind("Cannot read facts file", 0) == 0) {
+            return http_error(404, "Not Found", message);
+        }
+
+        return http_error(500, "Internal Server Error", message);
+    }
+}
+
 std::string handle_vault_record(
     const std::string& vault_path,
     const std::string& body
@@ -8232,6 +8331,10 @@ std::string handle_http_request(
             default_fuzzy,
             default_synonyms
         );
+    }
+
+    if (method == "POST" && path == "/v1/vault/compact") {
+        return handle_vault_compact(vault_path, body);
     }
 
     if (method == "POST" && path == "/v1/vault/record") {
