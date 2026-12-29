@@ -1903,3 +1903,22 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 
 - `releases/v0.29.0/RB1_MODEL_CARD.md`: baris "Model Weights: identical byte-for-byte" diperbaiki
   menjadi v0.2.0–v0.28.0 (sebelumnya v0.2.0–v0.27.0); `SHA256SUMS` diperbarui dan diverifikasi ulang.
+
+## 145. T79 — `POST /v1/vault/record` + hardening jendela tunggu server (2026-12-30)
+
+- Endpoint `POST /v1/vault/record` (`{"facts_file","facts":[{instruction,numbers}]}`) memakai
+  `record_vault_facts` dengan validasi atomik; `facts_file` relatif terhadap direktori vault; 404
+  tanpa `--vault`, 400 invalid/asing/konflik/di luar vault, 500 vault rusak; OpenAPI 14 path.
+- Hardening: loop tunggu kesiapan server di `tests/accept/*.sh` dinaikkan ke 300×0,1 dtk (30 dtk).
+- Berkas baru: `tests/accept/T79.sh`, `reports/RB2_VAULT_RECORD_HTTP_V1.md`.
+- Bukti (Instabox `tesoci`): `T79 OK`; `verify.sh` → `VERIFIKASI LULUS` (T07–T79), 0 warning.
+
+## 146. Rilis v0.30.0 "Vault Record HTTP (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.30.0, `docs/research/RB1_OPENAPI.yaml` 0.30.0, `scripts/report.sh` header 0.30.0.
+- Fitur: T79 `POST /v1/vault/record` + hardening jendela tunggu server; fitur v0.29.0 tetap.
+- Aset `releases/v0.30.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.29.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.30.0: 442.360 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T79`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
+  `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.30.0`.

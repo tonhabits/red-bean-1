@@ -123,7 +123,7 @@ expect_grep "core mean desimal" '^2\.00$' "$out"
 SERVER_PID=$!
 
 PORT=""
-for _ in $(seq 1 100); do
+for _ in $(seq 1 300); do
     PORT=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$TMP/server.log" | head -n 1)
     [[ -n "$PORT" ]] && break
     if ! kill -0 "$SERVER_PID" 2>/dev/null; then break; fi

@@ -28,7 +28,7 @@ printf 'VERSION 1\nBASE base.rbn\nLINK link.rbn1 SUM %s\n' "$SIZE" > "$V/vault.i
 "$RB1" serve "$MODEL" --port 0 >"$TMP/s1.out" 2>"$TMP/s1.err" &
 SERVER_PID=$!
 P1=""
-for _ in $(seq 1 100); do P1=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$TMP/s1.out" | head -n 1); [[ -n "$P1" ]] && break; sleep 0.1; done
+for _ in $(seq 1 300); do P1=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$TMP/s1.out" | head -n 1); [[ -n "$P1" ]] && break; sleep 0.1; done
 [[ -n "$P1" ]] || { fail_msg "server 1 gagal start"; exit 1; }
 code=$(curl -sS -m 5 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$P1/v1/vault" 2>&1) || code="000"
 [[ "$code" == "404" ]] || fail_msg "tanpa --vault -> $code (harus 404)"
@@ -38,7 +38,7 @@ kill "$SERVER_PID" 2>/dev/null || true; wait "$SERVER_PID" 2>/dev/null || true; 
 "$RB1" serve "$MODEL" --port 0 --vault "$V/vault.idx" >"$TMP/s2.out" 2>"$TMP/s2.err" &
 SERVER_PID=$!
 P2=""
-for _ in $(seq 1 100); do P2=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$TMP/s2.out" | head -n 1); [[ -n "$P2" ]] && break; sleep 0.1; done
+for _ in $(seq 1 300); do P2=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$TMP/s2.out" | head -n 1); [[ -n "$P2" ]] && break; sleep 0.1; done
 [[ -n "$P2" ]] || { fail_msg "server 2 gagal start"; exit 1; }
 
 http=$(curl -sS -m 5 "http://127.0.0.1:$P2/v1/vault" 2>&1) || http=""

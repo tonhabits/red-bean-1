@@ -30,7 +30,7 @@ start_server() {
     local pid=$!
     PIDS+=("$pid")
     local port=""
-    for _ in $(seq 1 100); do
+    for _ in $(seq 1 300); do
         port=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$log" | head -n 1)
         [[ -n "$port" ]] && break
         if ! kill -0 "$pid" 2>/dev/null; then

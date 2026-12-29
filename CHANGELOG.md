@@ -4,6 +4,20 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.30.0] — 2026-12-30 — Vault Record HTTP (RB2 B3)
+
+### Added
+- `POST /v1/vault/record` (T79): merekam fakta batch lewat HTTP dengan validasi atomik yang sama
+  dengan `rb1 vault record --batch`; `facts_file` relatif terhadap direktori vault; respons 200
+  `{"file","count","facts":[…]}`; 404 tanpa `--vault`, 400 invalid/konflik/di luar vault, 500 vault
+  rusak. OpenAPI 14 path.
+- `tests/accept/T79.sh`, `reports/RB2_VAULT_RECORD_HTTP_V1.md`.
+
+### Changed
+- Hardening tes: semua loop tunggu kesiapan server di `tests/accept/*.sh` dinaikkan ke 300×0,1 dtk
+  (30 dtk) untuk menghilangkan flake T75 "server tidak siap" di host ber-load tinggi.
+- Versi 0.30.0 di CMake/OpenAPI/report; biner Linux 442.360 B; model byte-identik v0.2.0–v0.29.0.
+
 ## [0.29.0] — 2026-12-29 — Vault Record Batch (RB2 B3)
 
 ### Added

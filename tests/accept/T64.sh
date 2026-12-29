@@ -20,7 +20,7 @@ fail_msg() { echo "GAGAL T64: $*"; fail=1; }
 "$RB1" serve "$MODEL" --port 0 >"$TMP/server.out" 2>"$TMP/server.err" &
 SERVER_PID=$!
 PORT=""
-for _ in $(seq 1 100); do
+for _ in $(seq 1 300); do
     PORT=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$TMP/server.out" | head -n 1)
     [[ -n "$PORT" ]] && break
     sleep 0.1
