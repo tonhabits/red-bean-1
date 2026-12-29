@@ -2043,3 +2043,28 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.35.0: 446.544 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T83`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
   `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.35.0`.
+
+## 157. T84 — Audit validasi menyeluruh RB2 + kebersihan proses tes (2026-12-30)
+
+- `scripts/audit_validation.sh` (baru): menjalankan `ctest`, benchmark lintas sumber v3 (667/667
+  dari 7 sumber), ukuran artefak B4 (711.932 / 34.603.008 B), `check_release_checksums.sh` (36
+  direktori), dan `check_openapi.py`; menulis `reports/RB2_AUDIT_V1.md` dengan status per
+  pemeriksaan; mencetak `RB2_AUDIT_OK cross=667/667 sources=7 artifact=711932/34603008
+  checksums=36 openapi=ok ctest=ok`; exit 1 bila ada yang gagal atau biner tidak ada.
+- `tests/accept/T79.sh` + `T80.sh`: trap `EXIT` memanggil `stop_server` sehingga tidak ada proses
+  `rb1 serve` tertinggal (ditemukan audit proses HOME-4: pid 2767340 dari worktree HOME-3 sudah
+  dihentikan).
+- Berkas baru: `scripts/audit_validation.sh`, `tests/accept/T84.sh`, `reports/RB2_AUDIT_V1.md`.
+- Bukti (Instabox `tesoci`): `T84 OK`; `audit_validation.sh` → `RB2_AUDIT_OK`; `verify.sh` →
+  `VERIFIKASI LULUS` (T07–T84), 0 warning.
+
+## 158. Rilis v0.36.0 "Validation Audit (RB2)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.36.0, `docs/research/RB1_OPENAPI.yaml` 0.36.0, `scripts/report.sh` header 0.36.0.
+- Fitur: T84 audit validasi menyeluruh + kebersihan proses tes T79/T80; fitur v0.35.0 tetap; tanpa
+  perubahan kode C++.
+- Aset `releases/v0.36.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.35.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.36.0: 446.544 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T84`, `VERIFIKASI LULUS`; `audit_validation.sh` →
+  `RB2_AUDIT_OK`; `sha256sum -c SHA256SUMS` OK; `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.36.0`.

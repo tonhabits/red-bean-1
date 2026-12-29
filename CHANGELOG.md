@@ -4,6 +4,25 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.36.0] — 2026-12-30 — Validation Audit (RB2)
+
+### Added
+- `scripts/audit_validation.sh` (T84): audit validasi menyeluruh — `ctest`, benchmark lintas sumber
+  v3 (667/667 dari 7 sumber), ukuran artefak B4 (711.932 / 34.603.008 B), checksum semua direktori
+  rilis, dan drift OpenAPI; laporan `reports/RB2_AUDIT_V1.md`; mencetak
+  `RB2_AUDIT_OK cross=… artifact=… checksums=… openapi=ok ctest=ok`; exit 1 bila ada yang gagal
+  atau biner tidak ada.
+- `tests/accept/T84.sh`.
+
+### Fixed
+- `tests/accept/T79.sh` dan `tests/accept/T80.sh`: trap `EXIT` kini memanggil `stop_server` sehingga
+  tidak meninggalkan proses `rb1 serve` bila tes berhenti lebih awal (ditemukan dari audit proses
+  oleh verifikator HOME-4).
+
+### Changed
+- Versi 0.36.0 di CMake/OpenAPI/report; biner Linux 446.544 B (tanpa perubahan kode C++); model
+  byte-identik v0.2.0–v0.35.0.
+
 ## [0.35.0] — 2026-12-30 — Life Expectancy & Cross-Source Benchmark v3 (RB2 B2)
 
 ### Added
