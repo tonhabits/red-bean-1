@@ -6,6 +6,9 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 
 ## [0.36.0] — 2026-12-30 — Validation Audit (RB2)
 
+### Verified
+- Verifikasi silang HOME-4 (2026-12-29 20:45 UTC, main `dc12de5`, PR #172): `verify.sh` LULUS T07–T84, ctest 1/1, `OPENAPI_OK paths=14 version=0.36.0`, `RELEASE_CHECKSUMS_OK dirs=36`, audit `RB2_AUDIT_OK cross=667/667 artifact=711932/34603008`, GitHub Release v0.36.0 114 aset, sha256sum OK. Tanpa temuan baru (temuan minor 500-vs-400 `/v1/vault/record` masih terbuka).
+
 ### Added
 - `scripts/audit_validation.sh` (T84): audit validasi menyeluruh — `ctest`, benchmark lintas sumber
   v3 (667/667 dari 7 sumber), ukuran artefak B4 (711.932 / 34.603.008 B), checksum semua direktori
