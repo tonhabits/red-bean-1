@@ -23,6 +23,12 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - Versi 0.34.0 di CMake/OpenAPI/report; biner Linux 446.544 B (tanpa perubahan kode C++); model
   byte-identik v0.2.0–v0.33.0.
 
+### Verified
+- 2026-12-29 20:01 UTC (HOME-4, verifikasi silang) di main `50fdf4c`: `verify.sh` VERIFIKASI
+  LULUS T07–T82 (rc=0), ctest 1/1, `OPENAPI_OK paths=14 version=0.34.0`,
+  `RELEASE_CHECKSUMS_OK dirs=34`, 0 proses bocor; satu run pertama flaky T75 “server tidak siap”
+  di host ber-load tinggi, run ulang LULUS. Tanpa temuan baru.
+
 ## [0.33.0] — 2026-12-30 — Artifact Size Evaluation (RB2 B4)
 
 ### Added
