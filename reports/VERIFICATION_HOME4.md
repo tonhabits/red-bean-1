@@ -37,3 +37,18 @@ eksternal) → `ctest --test-dir build -C Release` → `rb1 version` →
   requires --decimals N (1..6)"`. `numbers:""` sudah benar 400 dan tidak ada berkas berubah pada
   kasus 500 (atomik aman). Dikomentari di PR #165.
 - Tidak butuh keputusan owner. Ringkasan dikirim ke Gmail owner.
+
+## 2026-12-29 18:01 UTC — main `8153928` (tidak ada PR merged baru)
+
+- PR merged baru: **tidak ada** sejak #165 (`8153928`, 17:37 UTC); `gh pr list --state merged`
+  terbaru tetap #165, tidak ada PR open. `git fetch origin --prune` tidak membawa commit baru;
+  origin/main = `8153928`.
+- `bash scripts/verify.sh`: **VERIFIKASI LULUS T07–T79** (65 baris `LULUS T…`, rc=0, 0 peringatan
+  kompilasi) — lulus pada run pertama (host load 1,9 / 4 inti).
+- `ctest --test-dir build -C Release`: 1/1 Passed (100% tests passed, 0 failed).
+- `rb1 version` → Red Bean 1 v0.30.0 (4 profil, 15 expert).
+- `python3 scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.30.0`.
+- 0 proses `rb1 serve` bocor; lock `/tmp/rb1-verify.lock` bebas; worktree bersih.
+- Tidak ada issue berlabel `verification-finding` terbuka. Tidak butuh keputusan owner.
+- Tanpa temuan baru. Temuan minor 500-vs-400 pada `POST /v1/vault/record` dari run 17:50 UTC masih
+  berlaku (non-blocker, sudah dikomentari di PR #165, menunggu perbaikan HOME-3).

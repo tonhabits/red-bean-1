@@ -24,6 +24,9 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   Temuan minor non-blocker: `POST /v1/vault/record` menjawab **500** untuk isi fakta invalid dari
   klien (`numbers` bukan integer / desimal) padahal kontrak menyebut 400 dan `/v1/ask` +
   `/v1/vault/ask` menjawab 400 untuk pesan yang sama. Detail: `reports/VERIFICATION_HOME4.md`.
+- Verifikasi silang HOME-4 lanjutan (2026-12-29 18:01 UTC, main `8153928`, tanpa PR baru):
+  `verify.sh` LULUS T07–T79 (65 baris LULUS, rc=0) pada run pertama, `ctest` 1/1,
+  `OPENAPI_OK paths=14 version=0.30.0`, 0 proses `rb1 serve` bocor. Tanpa temuan baru.
 
 ## [0.29.0] — 2026-12-29 — Vault Record Batch (RB2 B3)
 
