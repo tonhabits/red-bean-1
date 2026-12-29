@@ -6,6 +6,9 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 
 ## [0.41.0] — 2026-12-30 — Vault Compact Out (RB2 B3)
 
+### Verified
+- Verifikasi silang HOME-4 (2026-12-29 22:25 UTC, main `cc4f947`, PR #177): tidak ada PR merged baru; `verify.sh` LULUS T07–T89 (74 baris `LULUS`, rc=0, 0 warning), ctest 1/1, `OPENAPI_OK paths=15 version=0.41.0`, `RELEASE_CHECKSUMS_OK dirs=41`, GitHub Release v0.41.0 120 aset, `sha256sum -c` 7/7 OK. Tanpa temuan baru (temuan minor 500-vs-400 `/v1/vault/record` + catatan `Benchmark Version` T07–T77 masih terbuka).
+
 ### Added
 - `rb1 vault compact <vault.idx> <facts.txt> --out <keluaran.txt> [--json]` (T89): menulis hasil
   deduplikasi ke berkas lain di dalam direktori vault tanpa mengubah berkas sumber; berkas keluaran
