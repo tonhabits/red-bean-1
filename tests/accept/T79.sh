@@ -4,7 +4,10 @@ set -uo pipefail
 
 RB1="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 TMP="$(mktemp -d)"
-cleanup() { rm -rf "$TMP"; }
+cleanup() {
+    if declare -F stop_server >/dev/null; then stop_server; fi
+    rm -rf "$TMP"
+}
 trap cleanup EXIT
 fail=0
 fail_msg() { echo "GAGAL T79: $*"; fail=1; }

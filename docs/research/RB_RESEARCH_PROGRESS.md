@@ -677,3 +677,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   benchmark lintas sumber v3 **667/667** dari 7 sumber data nyata; ukuran artefak B4 711.932 B (2,06%).
 - Artefak di `releases/v0.35.0/`; `CHANGELOG.md` entri 0.35.0; verifikasi: `verify.sh` LULUS
   (T07–T83), `check_release_checksums.sh` OK, `sha256sum -c SHA256SUMS` OK, OpenAPI 14 path.
+
+## 39. T84 + Rilis v0.36.0 (2026-12-30)
+
+- Audit validasi menyeluruh RB2: `scripts/audit_validation.sh` (ctest + benchmark v3 667/667 +
+  ukuran artefak 711.932 B + checksum 36 direktori + OpenAPI) → `reports/RB2_AUDIT_V1.md`;
+  T79/T80 membersihkan proses `rb1 serve` di trap.
+- Artefak di `releases/v0.36.0/`; `CHANGELOG.md` entri 0.36.0; verifikasi: `verify.sh` LULUS
+  (T07–T84), `audit_validation.sh` `RB2_AUDIT_OK`, `check_release_checksums.sh` OK, OpenAPI 14 path.
