@@ -1,0 +1,53 @@
+# Harapan hidup lahir 2019-2023 (tahun, 1 desimal) — sumber: World Bank API, indikator SP.DYN.LE00.IN.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.DYN.LE00.IN?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 1 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 75.8
+Brazil | 2020 | 74.5
+Brazil | 2021 | 73.0
+Brazil | 2022 | 74.9
+Brazil | 2023 | 75.8
+China | 2019 | 77.9
+China | 2020 | 78.0
+China | 2021 | 78.1
+China | 2022 | 78.2
+China | 2023 | 78.0
+France | 2019 | 82.8
+France | 2020 | 82.2
+France | 2021 | 82.3
+France | 2022 | 82.1
+France | 2023 | 82.8
+Germany | 2019 | 81.3
+Germany | 2020 | 81.0
+Germany | 2021 | 80.8
+Germany | 2022 | 80.6
+Germany | 2023 | 81.0
+India | 2019 | 70.7
+India | 2020 | 70.2
+India | 2021 | 67.3
+India | 2022 | 71.7
+India | 2023 | 72.0
+Indonesia | 2019 | 70.3
+Indonesia | 2020 | 68.8
+Indonesia | 2021 | 67.5
+Indonesia | 2022 | 70.9
+Indonesia | 2023 | 71.1
+Japan | 2019 | 84.4
+Japan | 2020 | 84.6
+Japan | 2021 | 84.4
+Japan | 2022 | 84.0
+Japan | 2023 | 84.0
+Nigeria | 2019 | 53.0
+Nigeria | 2020 | 53.1
+Nigeria | 2021 | 53.5
+Nigeria | 2022 | 54.1
+Nigeria | 2023 | 54.5
+United Kingdom | 2019 | 81.4
+United Kingdom | 2020 | 80.3
+United Kingdom | 2021 | 80.6
+United Kingdom | 2022 | 81.0
+United Kingdom | 2023 | 81.2
+United States | 2019 | 78.8
+United States | 2020 | 77.0
+United States | 2021 | 76.3
+United States | 2022 | 77.4
+United States | 2023 | 78.4
