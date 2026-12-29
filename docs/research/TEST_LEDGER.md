@@ -2183,3 +2183,23 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.41.0: 477.232 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T89`, `VERIFIKASI LULUS`; `check_release_checksums.sh`
   → `RELEASE_CHECKSUMS_OK dirs=41`; `scripts/check_openapi.py` → `OPENAPI_OK paths=15 version=0.41.0`.
+
+## 169. Checkpoint validasi akhir bulan RB2 (2026-12-30)
+
+- `reports/RB2_MONTHLY_CHECKPOINT_2026_12_30.md`: audit menyeluruh hari validasi — `verify.sh`
+  T07–T89 LULUS, ctest 1/1, 0 warning, benchmark lintas sumber v3 667/667 (v1 447/447, v2
+  557/557), artefak B4 761.397 B (2,20%) dari 34.603.008 B, checksum 42 direktori rilis OK,
+  `OPENAPI_OK paths=15 version=0.42.0`, biner 477.232 B, model byte-identik v0.2.0–v0.41.0,
+  0 proses `rb1 serve` tertinggal, verifikasi silang HOME-4/REDB-14 v0.41.0 tanpa temuan.
+- `reports/RB2_AUDIT_V1.md` diperbarui: `RB2_AUDIT_OK cross=667/667 sources=7
+  artifact=761397/34603008 checksums=42 openapi=ok ctest=ok`.
+
+## 170. Rilis v0.42.0 "Monthly Validation Checkpoint (RB2)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.42.0, `docs/research/RB1_OPENAPI.yaml` 0.42.0, `scripts/report.sh` header 0.42.0.
+- Isi: checkpoint validasi akhir bulan (tanpa perubahan kode C++); fitur v0.41.0 tetap.
+- Aset `releases/v0.42.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.41.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.42.0: 477.232 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T89`, `VERIFIKASI LULUS`; `audit_validation.sh` →
+  `RB2_AUDIT_OK … checksums=42`; `check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=42`.

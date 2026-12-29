@@ -727,3 +727,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Ukuran artefak B4 761.397 B (2,20%) dari 33 MB; biner 477.232 B.
 - Artefak di `releases/v0.41.0/`; `CHANGELOG.md` entri 0.41.0; verifikasi: `verify.sh` LULUS
   (T07–T89), `check_release_checksums.sh` OK, OpenAPI 15 path.
+
+## 45. Checkpoint akhir bulan + Rilis v0.42.0 (2026-12-30)
+
+- Audit validasi menyeluruh hari validasi: T07–T89 LULUS, ctest 1/1, 667/667 (7 sumber), artefak
+  761.397 B (2,20%), checksum 42 direktori rilis, OpenAPI 15 path, biner 477.232 B, 0 warning;
+  laporan `reports/RB2_MONTHLY_CHECKPOINT_2026_12_30.md`.
+- Artefak di `releases/v0.42.0/`; `CHANGELOG.md` entri 0.42.0; tanpa perubahan kode C++.
