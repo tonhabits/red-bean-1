@@ -4828,6 +4828,88 @@ void validate_holdout(
     }
 }
 
+VaultSummary derive_vault_link(
+    const std::string& index_path,
+    const std::string& train_path,
+    const std::string& validation_path,
+    const std::string& output_path,
+    const std::string& expert
+) {
+    const VaultSummary current = load_vault(index_path);
+    expert_id(expert);
+
+    const std::filesystem::path index_file(index_path);
+    const std::filesystem::path base_dir =
+        index_file.parent_path().empty()
+            ? std::filesystem::path(".")
+            : index_file.parent_path();
+    const std::filesystem::path canonical_base =
+        std::filesystem::weakly_canonical(base_dir);
+    const std::filesystem::path canonical_output =
+        std::filesystem::weakly_canonical(
+            std::filesystem::path(output_path)
+        );
+    const std::filesystem::path relative =
+        canonical_output.lexically_relative(canonical_base);
+
+    if (
+        relative.empty() ||
+        relative.is_absolute() ||
+        *relative.begin() == ".."
+    ) {
+        throw std::runtime_error(
+            "Model must be inside vault directory: " + output_path
+        );
+    }
+
+    const std::string relative_text = relative.generic_string();
+
+    if (relative_text == current.base) {
+        throw std::runtime_error(
+            "BASE cannot become a LINK: " + relative_text
+        );
+    }
+
+    for (const auto& link : current.links) {
+        if (link.path == relative_text) {
+            throw std::runtime_error(
+                "Duplicate LINK entry: " + relative_text
+            );
+        }
+    }
+
+    const auto training = load_examples(train_path);
+    const auto validation = load_examples(validation_path);
+    validate_holdout(training, validation);
+
+    Router candidate = Router::load(
+        (canonical_base / std::filesystem::path(current.base)).string()
+    );
+    candidate.train(training, false, nullptr);
+
+    const auto evaluation = evaluate(candidate, validation);
+
+    if (evaluation.correct != evaluation.total) {
+        throw std::runtime_error("CANDIDATE_REJECTED");
+    }
+
+    candidate.save(canonical_output.string());
+
+    const auto reloaded = Router::load(canonical_output.string());
+
+    if (!(candidate == reloaded)) {
+        throw std::runtime_error(
+            "Saved model failed round-trip"
+        );
+    }
+
+    return add_vault_link(
+        index_path,
+        canonical_output.string(),
+        expert
+    );
+}
+
 void infer_input(
     const Router& router,
     const std::string& instruction,
@@ -7352,7 +7434,9 @@ void usage() {
 
         << "  rb1 vault <vault.idx> [--json]\n"
 
-        << "  rb1 vault add <vault.idx> <model> <EXPERT> [--json]\n";
+        << "  rb1 vault add <vault.idx> <model> <EXPERT> [--json]\n"
+
+        << "  rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]\n";
 }
 
 } // namespace rb1
@@ -8441,6 +8525,41 @@ int main(int argc, char** argv) {
                 vault_path
             );
 #endif
+        }
+
+        if (
+            command == "vault" &&
+            argc >= 3 &&
+            std::string_view(argv[2]) == "derive"
+        ) {
+            if (argc != 8 && argc != 9) {
+                throw std::runtime_error(
+                    "Usage: rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]"
+                );
+            }
+
+            bool vault_json = false;
+
+            if (argc == 9) {
+                if (std::string_view(argv[8]) == "--json") {
+                    vault_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown vault option: " +
+                        std::string(argv[8])
+                    );
+                }
+            }
+
+            const VaultSummary summary = derive_vault_link(
+                argv[3],
+                argv[4],
+                argv[5],
+                argv[6],
+                argv[7]
+            );
+            print_vault_summary(summary, vault_json);
+            return 0;
         }
 
         if (

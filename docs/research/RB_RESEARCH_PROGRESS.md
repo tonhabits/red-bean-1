@@ -564,3 +564,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 
 - RB2 slice B3: T71 `rb1 vault add`; artefak di `releases/v0.25.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T71), `sha256sum -c SHA256SUMS` OK, biner 367.280 B.
+
+## 22. RB2 slice B3 — `rb1 vault derive` (2026-12-29)
+
+- T72: `rb1 vault derive` menguatkan model BASE dengan dataset fakta turunan, menyimpan model
+  turunan ke vault sebagai LINK (deterministik, round-trip, evaluasi validasi wajib 100%).
+- Bukti: `tests/accept/T72.sh`, `reports/RB2_VAULT_DERIVE_V1.md`, ledger §133; `VERIFIKASI LULUS`.
+- Berikutnya: penulisan otomatis dari jawaban `ask`/`serve` (B3 lanjutan) atau benchmark lintas sumber (B2).
