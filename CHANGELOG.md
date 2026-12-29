@@ -20,7 +20,7 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 
 ### Changed
 - `scripts/benchmark_artifact_size.sh` + T82: data sekarang mencakup 6 dataset World Bank →
-  total **711.932 B (2,05%)** dari 33 MB, sisa 33.891.076 B (`reports/RB2_ARTIFACT_SIZE_V1.md`
+  total **711.932 B (2,06%)** dari 33 MB, sisa 33.891.076 B (`reports/RB2_ARTIFACT_SIZE_V1.md`
   diperbarui).
 - Versi 0.35.0 di CMake/OpenAPI/report; biner Linux 446.544 B (tanpa perubahan kode C++); model
   byte-identik v0.2.0–v0.34.0.

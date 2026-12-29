@@ -674,6 +674,6 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 ## 38. T83 + Rilis v0.35.0 (2026-12-30)
 
 - RB2 slice B2: dataset World Bank `SP.DYN.LE00.IN` 1 desimal + benchmark harapan hidup 110/110 +
-  benchmark lintas sumber v3 **667/667** dari 7 sumber data nyata; ukuran artefak B4 711.932 B (2,05%).
+  benchmark lintas sumber v3 **667/667** dari 7 sumber data nyata; ukuran artefak B4 711.932 B (2,06%).
 - Artefak di `releases/v0.35.0/`; `CHANGELOG.md` entri 0.35.0; verifikasi: `verify.sh` LULUS
   (T07–T83), `check_release_checksums.sh` OK, `sha256sum -c SHA256SUMS` OK, OpenAPI 14 path.

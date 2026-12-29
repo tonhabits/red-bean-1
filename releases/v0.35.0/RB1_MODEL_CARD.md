@@ -61,7 +61,7 @@
 - **Life Expectancy & Cross-Source Benchmark v3 (RB2 B2):** `rb1 serve --vault <vault.idx> --record-facts <facts.txt>` merekam otomatis jawaban `POST /v1/vault/ask` yang `known=true` (validasi + tulis atomik sama); `UNKNOWN`/non-integer tidak terekam; `--record-facts` tanpa `--vault` ditolak (T80)
 - **Cross-Source Benchmark (RB2 B2):** `scripts/benchmark_rb2_crosssource.sh` — 447/447 tugas dari 5 sumber data nyata (repo + World Bank `SP.POP.TOTL`, `NY.GDP.PCAP.CD` integer/2 desimal, `SP.URB.TOTL`) (T77)
 - **Life Expectancy & Cross-Source Benchmark v3 (RB2 B2):** `scripts/benchmark_rb2_crosssource_v2.sh` — 557/557 tugas dari 6 sumber data nyata (tambah World Bank `SP.RUR.TOTL`, dataset `data/worldbank_rural_population_2019_2023.txt`) (T81)
-- **Artifact Size (RB2 B4):** `scripts/benchmark_artifact_size.sh` mengukur total paket (biner + model + data + source + vault contoh) terhadap plafon 33 MB → 711.932 B (2,05%), gagal bila melewati plafon (T82)
+- **Artifact Size (RB2 B4):** `scripts/benchmark_artifact_size.sh` mengukur total paket (biner + model + data + source + vault contoh) terhadap plafon 33 MB → 711.932 B (2,06%), gagal bila melewati plafon (T82)
 - **Release Checksums:** `scripts/check_release_checksums.sh` memeriksa `SHA256SUMS` semua `releases/v*/` (35 direktori) dan dipanggil T82; rilis v0.34.0 + v0.1.0 diperbaiki (OPE-7)
 - **Life Expectancy & Cross-Source Benchmark v3 (RB2 B2):** dataset World Bank `SP.DYN.LE00.IN` 1 desimal (`data/worldbank_life_expectancy_2019_2023.txt`) + `scripts/benchmark_worldbank_life_decimal_tasks.sh` 110/110 + `scripts/benchmark_rb2_crosssource_v3.sh` — 667/667 tugas dari 7 sumber data nyata (T83)
 - **Pack Force:** `rb1 pack`/`unpack --force` untuk menimpa berkas keluaran (T67)

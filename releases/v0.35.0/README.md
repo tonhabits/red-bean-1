@@ -35,7 +35,7 @@ peningkatan v0.35.0 adalah slice B2 RB2: indikator desimal baru + benchmark lint
   populasi 110 + PDB integer 110 + PDB 2 desimal 110 + urban 110 + rural 110 + harapan hidup 110 →
   **667/667**; laporan `reports/RB2_CROSSSOURCE_BENCH_V3.md`. Skrip v1/v2 dan T77/T81 tetap utuh.
 - **Ukuran artefak B4 diperbarui**: `scripts/benchmark_artifact_size.sh` kini menghitung 6 dataset
-  World Bank → total **711.932 B (2,05%)** dari 33 MB, sisa **33.891.076 B** (T82).
+  World Bank → total **711.932 B (2,06%)** dari 33 MB, sisa **33.891.076 B** (T82).
 - Fitur v0.34.0 tetap: `scripts/check_release_checksums.sh` + checksum semua rilis (OPE-7),
   evaluasi ukuran artefak B4 (T82), benchmark lintas sumber v2 557/557 (T81), `serve --record-facts`
   (T80), `POST /v1/vault/record` (T79), dan seluruh fitur sebelumnya.
