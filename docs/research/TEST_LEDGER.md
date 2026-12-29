@@ -1825,3 +1825,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - `RB1_OPENAPI.yaml` 13 path (`OPENAPI_OK paths=13 version=0.25.0`).
 - Berkas baru: `tests/accept/T75.sh`, `reports/RB2_VAULT_ASK_HTTP_V1.md`.
 - Bukti (Instabox `tesoci`): `T75 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
+## 137. Rilis v0.26.0 "Vault Derive & Ask (RB2 B3)" (2026-12-29)
+
+- Versi: `CMakeLists.txt` 0.26.0, `docs/research/RB1_OPENAPI.yaml` 0.26.0, `scripts/report.sh` header 0.26.0.
+- Fitur: `rb1 vault derive` (T72), benchmark vault RB2 (T73), `rb1 vault ask` (T74), `POST /v1/vault/ask` (T75); fitur v0.25.0 tetap.
+- Aset `releases/v0.26.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.25.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.26.0: 392.976 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T75`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK;
+  `scripts/check_openapi.py` → `OPENAPI_OK paths=13 version=0.26.0`.

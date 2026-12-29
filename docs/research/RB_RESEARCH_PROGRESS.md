@@ -593,3 +593,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   tanpa `--vault` 404, vault rusak 500, body invalid 400; OpenAPI 13 path.
 - Bukti: `tests/accept/T75.sh`, `reports/RB2_VAULT_ASK_HTTP_V1.md`, ledger §136; `VERIFIKASI LULUS`.
 - Berikutnya: penulisan otomatis dari jawaban `ask`/`serve` (B3 lanjutan) atau benchmark lintas sumber skala lebih besar (B2).
+
+## 26. Rilis v0.26.0 (2026-12-29)
+
+- RB2 slice B3: T72 `rb1 vault derive`, T73 benchmark vault, T74 `rb1 vault ask`, T75 `POST /v1/vault/ask`; artefak di `releases/v0.26.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T75), `sha256sum -c SHA256SUMS` OK, biner 392.976 B, OpenAPI 13 path.
