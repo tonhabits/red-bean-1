@@ -6,6 +6,9 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 
 ## [0.43.0] — 2026-12-30 — Vault Record HTTP Client Errors (RB2 B3)
 
+### Verified
+- Verifikasi silang HOME-4 (2026-12-29 22:55 UTC, main `d9ff9dd`, PR #179): `verify.sh` LULUS T07–T90 (rc=0, 0 warning), ctest 1/1, `OPENAPI_OK paths=15 version=0.43.0`, `RELEASE_CHECKSUMS_OK dirs=43`, `RB2_AUDIT_OK cross=667/667 artifact=761896/34603008 checksums=43`, GitHub Release v0.43.0 118 aset + `sha256sum -c` 7/7, biner 477.232 B. Temuan 500-vs-400 `/v1/vault/record` ditutup; sisa catatan minor: vault relatif + `facts_file` (HTTP) dan nama keluaran relatif pada `vault derive` (CLI).
+
 ### Fixed
 - `POST /v1/vault/record`: isi fakta invalid dari klien (angka bukan bilangan, angka desimal tanpa
   `--decimals`, angka di luar rentang, deret kosong/terlalu besar, `Invalid decimals`) kini dijawab
