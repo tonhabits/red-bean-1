@@ -202,13 +202,38 @@ jobs:
           message.attach(MIMEText(plain_body, "plain", "utf-8"))
           message.attach(MIMEText(html_body, "html", "utf-8"))
 
-          try:
+          def send_starttls(port):
+              with smtplib.SMTP("smtp.gmail.com", port, timeout=30) as smtp:
+                  smtp.ehlo()
+                  smtp.starttls()
+                  smtp.ehlo()
+                  smtp.login(user, password)
+                  smtp.send_message(message)
+
+          def send_ssl():
               with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
                   smtp.login(user, password)
                   smtp.send_message(message)
-          except Exception as error:
-              print(f"MAIL_FAILED issue={issue_number}: {type(error).__name__}: {error}")
-              sys.exit(1)
 
-          print(f"MAIL_SENT issue={issue_number} options={len(options)} subject={subject}")
+          methods = [
+              ("starttls587", lambda: send_starttls(587)),
+              ("ssl465", send_ssl),
+              ("starttls25", lambda: send_starttls(25)),
+          ]
+          failures = []
+          for method_name, method_send in methods:
+              try:
+                  method_send()
+              except Exception as error:
+                  failures.append(f"{method_name}: {type(error).__name__}: {error}")
+                  print(f"MAIL_METHOD_FAILED {method_name}: {type(error).__name__}: {error}")
+                  continue
+              print(
+                  f"MAIL_SENT issue={issue_number} options={len(options)} "
+                  f"method={method_name} subject={subject}"
+              )
+              sys.exit(0)
+
+          print(f"MAIL_FAILED issue={issue_number}: " + " | ".join(failures))
+          sys.exit(1)
           PY
