@@ -81,6 +81,9 @@ LINK gdp.rbn1 MEAN 135
 - `GET /v1/vault/facts?file=<facts.txt>` (T86) mengembalikan hasil validasi yang sama dengan
   `rb1 vault facts --json`; 404 tanpa `--vault`/berkas hilang, 400 tanpa `file`/di luar vault, 500 vault
   rusak.
+- `rb1 vault compact <vault.idx> <facts.txt> [--json]` (T87) memvalidasi dataset lalu menghapus
+  duplikat fakta (komentar dipertahankan, tulis atomik bila ada yang dihapus); dataset tidak valid
+  ditolak tanpa mengubah berkas.
 - Belum ada autentikasi khusus endpoint tulis di luar `--api-key` global.
 
 ## 7. Bukti awal dan yang belum dibuktikan
