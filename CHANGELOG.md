@@ -4,6 +4,23 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.33.0] — 2026-12-30 — Artifact Size Evaluation (RB2 B4)
+
+### Added
+- `scripts/benchmark_artifact_size.sh` (T82): mengukur total paket RB1 dari berkas nyata — biner
+  Linux, model 15 expert (`.rbn` + `.rbn1` dari rilis terbaru), data (alias, sinonim, 5 dataset
+  World Bank), source (`src/main.cpp` + `CMakeLists.txt`), dan vault contoh (BASE + turunan + LINK
+  + fakta) — terhadap plafon 33 MB (34.603.008 byte). Keluaran
+  `RB2_ARTIFACT_SIZE_OK total=<byte> budget=<byte> pct=<x>`; exit 1 bila melewati plafon
+  (`BUDGET_BYTES` dapat ditimpa untuk uji).
+- Laporan `reports/RB2_ARTIFACT_SIZE_V1.md`: total **710.423 B (2,05%)** dari 33 MB, sisa
+  33.892.585 B; rincian per komponen.
+- `tests/accept/T82.sh`.
+
+### Changed
+- Versi 0.33.0 di CMake/OpenAPI/report; biner Linux 446.544 B (tanpa perubahan kode C++); model
+  byte-identik v0.2.0–v0.32.0.
+
 ## [0.32.0] — 2026-12-30 — Cross-Source Benchmark v2 (RB2 B2)
 
 ### Added

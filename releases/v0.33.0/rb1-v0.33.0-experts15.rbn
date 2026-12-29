@@ -1,0 +1,32 @@
+RB1_ROUTER_LAB_V1
+banyaknya SUM -1
+banyaknya COUNT 1
+energi SUM -1
+energi SQUARE_SUM 1
+gcd SUM -1
+gcd GCD 1
+jumlahkan SUM 1
+jumlahkan MIN -1
+lcm SUM -1
+lcm LCM 1
+mean SUM -1
+mean MEAN 1
+median SUM -1
+median MEDIAN 1
+modus SUM -1
+modus MODE 1
+peringkat SUM -1
+peringkat RANK 1
+persen SUM -1
+persen PERCENT 1
+product SUM -1
+product PRODUCT 1
+rentang SUM -1
+rentang RANGE 1
+selisih SUM -1
+selisih DIFF 1
+terbesar SUM -1
+terbesar MAX 1
+terkecil SUM -1
+terkecil MIN 1
+END_RB1
