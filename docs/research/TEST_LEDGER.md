@@ -1888,3 +1888,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   → seluruh batch ditolak tanpa mengubah berkas. Keluaran JSONL atau `RECORDED … APPENDED=0/1`.
 - Berkas baru: `tests/accept/T78.sh`, `reports/RB2_VAULT_RECORD_BATCH_V1.md`.
 - Bukti (Instabox `tesoci`): `T78 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
+## 143. Rilis v0.29.0 "Vault Record Batch (RB2 B3)" (2026-12-29)
+
+- Versi: `CMakeLists.txt` 0.29.0, `docs/research/RB1_OPENAPI.yaml` 0.29.0, `scripts/report.sh` header 0.29.0.
+- Fitur: T78 `rb1 vault record --batch`; fitur v0.28.0 tetap. `CHANGELOG.md` ditambahkan di root repo.
+- Aset `releases/v0.29.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.28.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.29.0: 425.408 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T78`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
+  `scripts/check_openapi.py` → `OPENAPI_OK paths=13 version=0.29.0`.

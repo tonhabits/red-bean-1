@@ -629,3 +629,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   satu gagal → seluruh batch ditolak), duplikat ditandai `appended=false`, keluaran JSONL/teks.
 - Bukti: `tests/accept/T78.sh`, `reports/RB2_VAULT_RECORD_BATCH_V1.md`, ledger §142; `VERIFIKASI LULUS`.
 - Berikutnya: endpoint HTTP tulis atau indikator/sumber data lain (B2).
+
+## 32. Rilis v0.29.0 (2026-12-29)
+
+- RB2 slice B3: T78 `rb1 vault record --batch`; artefak di `releases/v0.29.0/`; `CHANGELOG.md` ditambahkan.
+- Verifikasi: `verify.sh` LULUS (T07–T78), `sha256sum -c SHA256SUMS` OK, biner 425.408 B, OpenAPI 13 path.
