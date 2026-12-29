@@ -2158,3 +2158,28 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.40.0: 477.544 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T88`, `VERIFIKASI LULUS`; `check_release_checksums.sh`
   → `RELEASE_CHECKSUMS_OK dirs=40`; `scripts/check_openapi.py` → `OPENAPI_OK paths=15 version=0.40.0`.
+
+## 167. T89 — `rb1 vault compact --out` + laporan T88/T89 (2026-12-30)
+
+- `rb1 vault compact <vault.idx> <facts.txt> --out <keluaran.txt> [--json]`: menulis hasil
+  deduplikasi ke berkas lain di dalam direktori vault tanpa mengubah sumber; berkas keluaran selalu
+  ditulis bila dataset valid (termasuk `removed=0`); tulis atomik; `--out` di luar vault ditolak;
+  `--check`+`--out` ditolak; keluaran `COMPACT file=… source=… before=… after=… removed=…` atau JSON
+  `{"file","before","after","removed","source"}`.
+- Berkas baru: `tests/accept/T89.sh`, `reports/RB2_VAULT_COMPACT_OUT_V1.md`,
+  `reports/RB2_VAULT_COMPACT_CHECK_V1.md` (T88, menutup catatan HOME-4).
+- Bukti (Instabox `tesoci`): `T89 OK` (6 fakta → 4 unik removed=2 ke `clean.txt` tanpa ubah sumber;
+  JSON `source`; salinan tanpa duplikat; `--out` di luar vault/`--check --out`/konflik ditolak tanpa
+  membuat berkas; hasil lolos `vault facts` + `vault derive`); `T87 OK`, `T88 OK`; `verify.sh` →
+  `VERIFIKASI LULUS` (T07–T89), 0 warning.
+- Artefak B4 761.397 B (2,20%), biner 477.232 B.
+
+## 168. Rilis v0.41.0 "Vault Compact Out (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.41.0, `docs/research/RB1_OPENAPI.yaml` 0.41.0, `scripts/report.sh` header 0.41.0.
+- Fitur: T89 `vault compact --out` + laporan T88/T89; fitur v0.40.0 tetap.
+- Aset `releases/v0.41.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.40.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.41.0: 477.232 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T89`, `VERIFIKASI LULUS`; `check_release_checksums.sh`
+  → `RELEASE_CHECKSUMS_OK dirs=41`; `scripts/check_openapi.py` → `OPENAPI_OK paths=15 version=0.41.0`.
