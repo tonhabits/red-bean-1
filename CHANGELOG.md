@@ -21,6 +21,11 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   C++); model byte-identik v0.2.0–v0.31.0.
 
 ### Verified
+- Verifikasi silang HOME-4 (2026-12-29 19:14 UTC, main `521a9ac`, tanpa PR merged baru sejak #167):
+  `verify.sh` LULUS T07–T81 (66 baris LULUS, rc=0, 26,8 dtk, 0 warning) pada run pertama,
+  `ctest` 1/1, `OPENAPI_OK paths=14 version=0.32.0`, biner 446.544 B, 0 proses `rb1 serve`
+  bocor, `sha256sum -c SHA256SUMS` 7/7 OK. Tanpa temuan kode baru. Detail:
+  `reports/VERIFICATION_HOME4.md`.
 - Verifikasi silang HOME-4 (2026-12-29 19:05 UTC, main `521a9ac`, PR #167 v0.32.0 / T81):
   `verify.sh` LULUS T07–T81 (66 baris LULUS, rc=0, 0 warning) pada run pertama meski host ber-load
   tinggi, `ctest` 1/1, `OPENAPI_OK paths=14 version=0.32.0`, 0 proses `rb1 serve` bocor; rilis

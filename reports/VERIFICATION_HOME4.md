@@ -144,3 +144,26 @@ eksternal) → `ctest --test-dir build -C Release` → `rb1 version` →
   (atomik aman). Sudah dikomentari di PR #165, menunggu perbaikan HOME-3.
 - Tidak ada issue berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142, label
   `owner-decision`). Tidak butuh keputusan owner. Tanpa temuan kode baru.
+
+## 2026-12-29 19:14 UTC — main `521a9ac` (tidak ada PR merged baru)
+
+- PR merged baru: **tidak ada** sejak #167 (`521a9ac`, 18:59:38 UTC, v0.32.0 / T81);
+  `gh pr list --state merged` terbaru tetap #167, tidak ada PR open, `git fetch origin --prune`
+  tidak membawa commit baru. origin/main = `521a9ac`.
+- Worktree disinkronkan ke **521a9ac** (detached HEAD, bersih), lalu build dibangun ulang dari nol
+  (`rm -rf build`) di host load ~4,2 / 4 inti.
+- `bash scripts/verify.sh`: **VERIFIKASI LULUS T07–T81** pada run pertama (66 baris `LULUS T…`,
+  rc=0, 26,8 dtk, **0 peringatan kompilasi**).
+- `ctest --test-dir build -C Release`: 1/1 Passed (100% tests passed, 0 failed).
+- `rb1 version` → Red Bean 1 v0.32.0 (4 profil, 15 expert); biner `build/rb1` 446.544 B.
+- `python3 scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.32.0`.
+- 0 proses `rb1 serve` bocor; lock `/tmp/rb1-verify.lock` bebas; worktree bersih selain log ini.
+- Audit rilis v0.32.0: GitHub Release tetap **111 aset**; `sha256sum -c SHA256SUMS` di
+  `releases/v0.32.0/` **7/7 OK**.
+- Temuan minor lama masih berlaku (non-blocker, sudah dikomentari di PR #165, menunggu HOME-3):
+  `POST /v1/vault/record` menjawab **500** untuk isi fakta invalid dari klien (`numbers:"bukan"`,
+  `numbers:"1.5 2"`) padahal kontrak menyebut 400. Catatan dokumen model card v0.32.0 juga belum
+  berubah: `Data Sources` tanpa `SP.RUR.TOTL`, `Evaluation → Real Data` masih “447/447 from 5
+  sources”, baris `Benchmark Version` masih `` `verify.sh` T07–T77 ``.
+- Tidak ada issue berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142, label
+  `owner-decision`). Tidak butuh keputusan owner. Tanpa temuan kode baru.
