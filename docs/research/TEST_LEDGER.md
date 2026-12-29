@@ -1687,6 +1687,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T67.sh`, `reports/PACK_FORCE_V1.md`.
 - Bukti (Instabox `tesoci`): `T67 OK`; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 124. Dossier keputusan clear RB1 v1 (2026-12-29)
+
+- `reports/RB1_CLEAR_DOSSIER_V1.md`: ringkasan bukti per komponen (dengan angka kunci dan
+  perintah reproduksi), daftar hal yang belum proven, serta dua pertanyaan eksplisit untuk owner
+  (clear RB1? mulai RB2?). Dokumen menegaskan dirinya bukan klaim clear.
+- Basis `02559cf`; run ini `verify.sh` → `LULUS T07–T67`, biner 344.784 B, 0 peringatan.
+- Tidak ada perubahan kode.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
