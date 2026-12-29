@@ -6302,6 +6302,191 @@ VaultAnswer vault_ask(
     return best;
 }
 
+struct VaultRecordResult {
+    std::string instruction;
+    std::string numbers;
+    std::string expert;
+    std::string result;
+    std::string source;
+    std::string file;
+    bool appended = false;
+};
+
+VaultRecordResult record_vault_fact(
+    const std::string& index_path,
+    const std::string& facts_path,
+    const std::string& instruction,
+    const std::string& numbers
+) {
+    load_vault(index_path);
+
+    const std::filesystem::path index_file(index_path);
+    const std::filesystem::path base_dir =
+        index_file.parent_path().empty()
+            ? std::filesystem::path(".")
+            : index_file.parent_path();
+    const std::filesystem::path canonical_base =
+        std::filesystem::weakly_canonical(base_dir);
+    const std::filesystem::path canonical_facts =
+        std::filesystem::weakly_canonical(
+            std::filesystem::path(facts_path)
+        );
+    const std::filesystem::path relative =
+        canonical_facts.lexically_relative(canonical_base);
+
+    if (
+        relative.empty() ||
+        relative.is_absolute() ||
+        *relative.begin() == ".."
+    ) {
+        throw std::runtime_error(
+            "Facts file must be inside vault directory: " + facts_path
+        );
+    }
+
+    const ParsedInput input = parse_input_numbers(numbers, 0);
+    const VaultAnswer answer = vault_ask(
+        index_path,
+        instruction,
+        input,
+        0,
+        false,
+        false
+    );
+
+    if (!answer.known) {
+        throw std::runtime_error(
+            "Cannot record unknown instruction: " + instruction
+        );
+    }
+
+    const std::string trimmed_instruction = trim(instruction);
+    const std::string trimmed_numbers = trim(numbers);
+    const std::string new_line =
+        trimmed_instruction + " | " + trimmed_numbers + " | " +
+        answer.result;
+
+    std::string content;
+    {
+        std::ifstream existing(canonical_facts);
+
+        if (existing) {
+            content.assign(
+                (std::istreambuf_iterator<char>(existing)),
+                std::istreambuf_iterator<char>()
+            );
+        }
+    }
+
+    bool appended = true;
+    {
+        std::istringstream lines(content);
+        std::string line;
+
+        while (std::getline(lines, line)) {
+            if (!line.empty() && line.back() == '\r') {
+                line.pop_back();
+            }
+
+            const std::string trimmed = trim(line);
+
+            if (trimmed.empty() || trimmed[0] == '#') {
+                continue;
+            }
+
+            const auto first = trimmed.find('|');
+
+            if (first == std::string::npos) {
+                continue;
+            }
+
+            const auto second = trimmed.find('|', first + 1);
+
+            if (second == std::string::npos) {
+                continue;
+            }
+
+            const std::string existing_instruction =
+                trim(trimmed.substr(0, first));
+            const std::string existing_numbers = trim(
+                trimmed.substr(first + 1, second - first - 1)
+            );
+
+            if (
+                existing_instruction == trimmed_instruction &&
+                existing_numbers == trimmed_numbers
+            ) {
+                const std::string existing_result =
+                    trim(trimmed.substr(second + 1));
+
+                if (existing_result != answer.result) {
+                    throw std::runtime_error(
+                        "Conflicting fact for " + trimmed_instruction +
+                        " | " + trimmed_numbers
+                    );
+                }
+
+                appended = false;
+            }
+        }
+    }
+
+    if (appended) {
+        if (!content.empty() && content.back() != '\n') {
+            content.push_back('\n');
+        }
+
+        content += new_line + "\n";
+
+        const std::filesystem::path temp_file =
+            canonical_facts.string() + ".tmp";
+
+        {
+            std::ofstream output(
+                temp_file,
+                std::ios::binary | std::ios::trunc
+            );
+
+            if (!output) {
+                throw std::runtime_error(
+                    "Cannot write facts file: " + facts_path
+                );
+            }
+
+            output << content;
+
+            if (!output) {
+                std::error_code remove_error;
+                std::filesystem::remove(temp_file, remove_error);
+                throw std::runtime_error(
+                    "Cannot write facts file: " + facts_path
+                );
+            }
+        }
+
+        std::error_code rename_error;
+        std::filesystem::rename(temp_file, canonical_facts, rename_error);
+
+        if (rename_error) {
+            std::error_code remove_error;
+            std::filesystem::remove(temp_file, remove_error);
+            throw std::runtime_error(
+                "Cannot replace facts file: " + facts_path
+            );
+        }
+    }
+
+    return VaultRecordResult{
+        trimmed_instruction,
+        trimmed_numbers,
+        answer.expert,
+        answer.result,
+        answer.source,
+        relative.generic_string(),
+        appended
+    };
+}
+
 std::string vault_answer_json(const VaultAnswer& answer) {
     if (!answer.known) {
         return "{\"answer\":\"UNKNOWN\",\"sentence\":\"UNKNOWN\",\"expert\":\"\",\"result\":\"\",\"margin\":0,\"known\":false,\"source\":\"\"}";
@@ -7640,7 +7825,9 @@ void usage() {
 
         << "  rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]\n"
 
-        << "  rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms]\n";
+        << "  rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms]\n"
+
+        << "  rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]\n";
 }
 
 } // namespace rb1
@@ -8800,6 +8987,67 @@ int main(int argc, char** argv) {
                 << " ROUTER_MARGIN=" << answer.margin
                 << " SOURCE=" << answer.source
                 << '\n';
+            return 0;
+        }
+
+        if (
+            command == "vault" &&
+            argc >= 3 &&
+            std::string_view(argv[2]) == "record"
+        ) {
+            if (argc != 7 && argc != 8) {
+                throw std::runtime_error(
+                    "Usage: rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]"
+                );
+            }
+
+            bool vault_json = false;
+
+            if (argc == 8) {
+                if (std::string_view(argv[7]) == "--json") {
+                    vault_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown vault option: " +
+                        std::string(argv[7])
+                    );
+                }
+            }
+
+            const VaultRecordResult record = record_vault_fact(
+                argv[3],
+                argv[4],
+                argv[5],
+                argv[6]
+            );
+
+            if (vault_json) {
+                std::cout
+                    << "{\"instruction\":\""
+                    << json_escape(record.instruction)
+                    << "\",\"numbers\":\""
+                    << json_escape(record.numbers)
+                    << "\",\"expert\":\""
+                    << json_escape(record.expert)
+                    << "\",\"result\":\""
+                    << json_escape(record.result)
+                    << "\",\"source\":\""
+                    << json_escape(record.source)
+                    << "\",\"file\":\""
+                    << json_escape(record.file)
+                    << "\",\"appended\":"
+                    << (record.appended ? "true" : "false")
+                    << '}' << '\n';
+            } else {
+                std::cout
+                    << "RECORD_EXPERT=" << record.expert << '\n'
+                    << "RECORD_RESULT=" << record.result << '\n'
+                    << "RECORD_SOURCE=" << record.source << '\n'
+                    << "RECORD_FILE=" << record.file << '\n'
+                    << "RECORD_APPENDED="
+                    << (record.appended ? 1 : 0) << '\n';
+            }
+
             return 0;
         }
 

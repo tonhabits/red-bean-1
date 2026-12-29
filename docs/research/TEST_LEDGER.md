@@ -1835,3 +1835,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.26.0: 392.976 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T75`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK;
   `scripts/check_openapi.py` → `OPENAPI_OK paths=13 version=0.26.0`.
+
+## 138. T76 — `rb1 vault record` (slice B3 RB2, 2026-12-29)
+
+- `rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]`: merekam fakta
+  turunan hasil `vault_ask` ke dataset `instruksi | angka | hasil` di dalam direktori vault;
+  idempoten (`appended=false` bila sama), menolak instruksi asing/angka desimal/konflik hasil,
+  tulis atomik; dataset bisa dipakai `rb1 vault derive`.
+- Berkas baru: `tests/accept/T76.sh`, `reports/RB2_VAULT_RECORD_V1.md`.
+- Bukti (Instabox `tesoci`): `T76 OK`; `verify.sh` → `VERIFIKASI LULUS`.
