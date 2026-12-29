@@ -6451,7 +6451,8 @@ std::string handle_http_request(
     int default_decimals = 0,
     bool default_fuzzy = false,
     bool default_synonyms = false,
-    bool reused_connection = false
+    bool reused_connection = false,
+    const std::string& vault_path = std::string()
 ) {
     static unsigned long request_counter = 0;
 
@@ -6712,6 +6713,52 @@ std::string handle_http_request(
         );
     }
 
+    if (method == "GET" && path == "/v1/vault") {
+        if (vault_path.empty()) {
+            return http_error(
+                404,
+                "Not Found",
+                "Vault not configured"
+            );
+        }
+
+        try {
+            const VaultSummary summary = load_vault(vault_path);
+            std::ostringstream json;
+            json
+                << "{\"base\":\"" << json_escape(summary.base)
+                << "\",\"links\":[";
+
+            bool first = true;
+
+            for (const auto& link : summary.links) {
+                if (!first) {
+                    json << ',';
+                }
+
+                first = false;
+
+                json
+                    << "{\"path\":\"" << json_escape(link.path)
+                    << "\",\"expert\":\"" << json_escape(link.expert)
+                    << "\",\"bytes\":" << link.bytes
+                    << '}';
+            }
+
+            json
+                << "],\"total_bytes\":" << summary.total_bytes
+                << '}';
+
+            return http_response(200, "OK", json.str());
+        } catch (const std::exception& error) {
+            return http_error(
+                500,
+                "Internal Server Error",
+                error.what()
+            );
+        }
+    }
+
     if (method == "GET" && path == "/v1/experts") {
         std::ostringstream json;
         json << "{\"experts\":[";
@@ -6793,7 +6840,8 @@ int serve_http(
     const std::string& log_path = std::string(),
     bool log_json = false,
     std::size_t log_max_bytes = 0,
-    int log_keep = 3
+    int log_keep = 3,
+    const std::string& vault_path = std::string()
 ) {
     http_server_stats = HttpServerStats{};
     std::ofstream log_file;
@@ -6984,7 +7032,8 @@ int serve_http(
                     default_decimals,
                     default_fuzzy,
                     default_synonyms,
-                    reused_connection
+                    reused_connection,
+                    vault_path
                 );
             } catch (const std::exception& error) {
                 response = http_error(400, "Bad Request", error.what());
@@ -7143,7 +7192,7 @@ void usage() {
 
         << "  rb1 lut <model.rbn> [--json]\n"
 
-        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH] [--log-format text|json] [--log-max-bytes N] [--log-keep N]\n"
+        << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH] [--log-format text|json] [--log-max-bytes N] [--log-keep N] [--vault PATH]\n"
 
         << "  rb1 pack <in.rbn> <out.rbn1> [--json] [--force]\n"
 
@@ -8098,6 +8147,7 @@ int main(int argc, char** argv) {
             bool quiet = false;
             bool log_json = false;
             std::string log_path;
+            std::string vault_path;
             std::size_t log_max_bytes = 0;
             int log_keep = 3;
 
@@ -8149,6 +8199,14 @@ int main(int argc, char** argv) {
 
                     idle_timeout_seconds =
                         static_cast<int>(parsed);
+                } else if (flag == "--vault" && i + 1 < argc) {
+                    vault_path = argv[++i];
+
+                    if (vault_path.empty()) {
+                        throw std::runtime_error(
+                            "Empty vault path"
+                        );
+                    }
                 } else if (flag == "--quiet") {
                     quiet = true;
                 } else if (flag == "--log-format" && i + 1 < argc) {
@@ -8227,7 +8285,8 @@ int main(int argc, char** argv) {
                 log_path,
                 log_json,
                 log_max_bytes,
-                log_keep
+                log_keep,
+                vault_path
             );
 #endif
         }
