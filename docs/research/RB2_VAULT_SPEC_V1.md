@@ -75,6 +75,9 @@ LINK gdp.rbn1 MEAN 135
 - `serve --vault <vault.idx> --record-facts <facts.txt>` (T80) merekam otomatis jawaban
   `POST /v1/vault/ask` yang `known=true` (validasi + tulis atomik sama); `UNKNOWN`/non-integer tidak
   terekam; `--record-facts` tanpa `--vault` ditolak.
+- `rb1 vault facts <vault.idx> <facts.txt> [--json]` (T85) memvalidasi dataset fakta terhadap
+  jawaban vault (status per baris `OK`/`CONFLICT`/`UNKNOWN`/`INVALID`, exit 1 bila ada yang tidak
+  valid) sebelum dipakai `vault derive`.
 - Belum ada autentikasi khusus endpoint tulis di luar `--api-key` global.
 
 ## 7. Bukti awal dan yang belum dibuktikan

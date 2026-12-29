@@ -6515,6 +6515,140 @@ VaultRecordResult record_vault_fact(
     return results.front();
 }
 
+struct VaultFactInspection {
+    std::string instruction;
+    std::string numbers;
+    std::string expected;
+    std::string result;
+    std::string expert;
+    std::string status;
+};
+
+std::vector<VaultFactInspection> inspect_vault_facts(
+    const std::string& index_path,
+    const std::string& facts_path
+) {
+    load_vault(index_path);
+
+    const std::filesystem::path index_file(index_path);
+    const std::filesystem::path base_dir =
+        index_file.parent_path().empty()
+            ? std::filesystem::path(".")
+            : index_file.parent_path();
+    const std::filesystem::path canonical_base =
+        std::filesystem::weakly_canonical(base_dir);
+    std::filesystem::path requested(facts_path);
+
+    if (requested.is_relative()) {
+        requested = base_dir / requested;
+    }
+
+    const std::filesystem::path canonical_facts =
+        std::filesystem::weakly_canonical(requested);
+    const std::filesystem::path relative =
+        canonical_facts.lexically_relative(canonical_base);
+
+    if (
+        relative.empty() ||
+        relative.is_absolute() ||
+        *relative.begin() == ".."
+    ) {
+        throw std::runtime_error(
+            "Facts file must be inside vault directory: " + facts_path
+        );
+    }
+
+    std::ifstream input(canonical_facts);
+
+    if (!input) {
+        throw std::runtime_error(
+            "Cannot read facts file: " + facts_path
+        );
+    }
+
+    std::vector<VaultFactInspection> results;
+    std::string line;
+
+    while (std::getline(input, line)) {
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
+
+        const std::string trimmed = trim(line);
+
+        if (trimmed.empty() || trimmed[0] == '#') {
+            continue;
+        }
+
+        const auto first = trimmed.find('|');
+        const auto second =
+            first == std::string::npos
+                ? std::string::npos
+                : trimmed.find('|', first + 1);
+
+        if (first == std::string::npos || second == std::string::npos) {
+            results.push_back(
+                VaultFactInspection{trimmed, "", "", "", "", "INVALID"}
+            );
+            continue;
+        }
+
+        const std::string instruction = trim(trimmed.substr(0, first));
+        const std::string numbers =
+            trim(trimmed.substr(first + 1, second - first - 1));
+        const std::string expected = trim(trimmed.substr(second + 1));
+
+        if (
+            instruction.empty() ||
+            numbers.empty() ||
+            expected.empty()
+        ) {
+            results.push_back(
+                VaultFactInspection{
+                    instruction, numbers, expected, "", "", "INVALID"
+                }
+            );
+            continue;
+        }
+
+        try {
+            const ParsedInput parsed = parse_input_numbers(numbers, 0);
+            const VaultAnswer answer = vault_ask(
+                index_path,
+                instruction,
+                parsed,
+                0,
+                false,
+                false
+            );
+            std::string status = "UNKNOWN";
+
+            if (answer.known) {
+                status = answer.result == expected ? "OK" : "CONFLICT";
+            }
+
+            results.push_back(
+                VaultFactInspection{
+                    instruction,
+                    numbers,
+                    expected,
+                    answer.result,
+                    answer.expert,
+                    status
+                }
+            );
+        } catch (const std::exception&) {
+            results.push_back(
+                VaultFactInspection{
+                    instruction, numbers, expected, "", "", "INVALID"
+                }
+            );
+        }
+    }
+
+    return results;
+}
+
 std::string vault_answer_json(const VaultAnswer& answer) {
     if (!answer.known) {
         return "{\"answer\":\"UNKNOWN\",\"sentence\":\"UNKNOWN\",\"expert\":\"\",\"result\":\"\",\"margin\":0,\"known\":false,\"source\":\"\"}";
@@ -8136,7 +8270,8 @@ void usage() {
 
         << "  rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]\n"
 
-        << "  rb1 vault record <vault.idx> <facts.txt> --batch [--json]\n";
+        << "  rb1 vault record <vault.idx> <facts.txt> --batch [--json]\n"
+        << "  rb1 vault facts <vault.idx> <facts.txt> [--json]\n";
 }
 
 } // namespace rb1
@@ -9317,6 +9452,116 @@ int main(int argc, char** argv) {
                 << " SOURCE=" << answer.source
                 << '\n';
             return 0;
+        }
+
+        if (
+            command == "vault" &&
+            argc >= 3 &&
+            std::string_view(argv[2]) == "facts"
+        ) {
+            if (argc != 5 && argc != 6) {
+                throw std::runtime_error(
+                    "Usage: rb1 vault facts <vault.idx> <facts.txt> [--json]"
+                );
+            }
+
+            bool vault_json = false;
+
+            if (argc == 6) {
+                if (std::string_view(argv[5]) == "--json") {
+                    vault_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown vault option: " +
+                        std::string(argv[5])
+                    );
+                }
+            }
+
+            const auto facts = inspect_vault_facts(argv[3], argv[4]);
+
+            const std::filesystem::path index_file(argv[3]);
+            const std::filesystem::path base_dir =
+                index_file.parent_path().empty()
+                    ? std::filesystem::path(".")
+                    : index_file.parent_path();
+            std::filesystem::path requested(argv[4]);
+
+            if (requested.is_relative()) {
+                requested = base_dir / requested;
+            }
+
+            const std::filesystem::path relative =
+                std::filesystem::weakly_canonical(requested)
+                    .lexically_relative(
+                        std::filesystem::weakly_canonical(base_dir)
+                    );
+
+            std::size_t valid = 0;
+
+            for (const auto& fact : facts) {
+                if (fact.status == "OK") {
+                    ++valid;
+                }
+            }
+
+            const std::size_t invalid = facts.size() - valid;
+
+            if (vault_json) {
+                std::ostringstream json;
+                json
+                    << "{\"file\":\""
+                    << json_escape(relative.generic_string())
+                    << "\",\"total\":" << facts.size()
+                    << ",\"valid\":" << valid
+                    << ",\"invalid\":" << invalid
+                    << ",\"facts\":[";
+
+                bool first = true;
+
+                for (const auto& fact : facts) {
+                    if (!first) {
+                        json << ',';
+                    }
+
+                    first = false;
+
+                    json
+                        << "{\"instruction\":\""
+                        << json_escape(fact.instruction)
+                        << "\",\"numbers\":\""
+                        << json_escape(fact.numbers)
+                        << "\",\"expected\":\""
+                        << json_escape(fact.expected)
+                        << "\",\"result\":\""
+                        << json_escape(fact.result)
+                        << "\",\"expert\":\""
+                        << json_escape(fact.expert)
+                        << "\",\"status\":\""
+                        << json_escape(fact.status)
+                        << "\"}";
+                }
+
+                json << "]}";
+                std::cout << json.str() << '\n';
+            } else {
+                for (const auto& fact : facts) {
+                    std::cout
+                        << "FACT " << fact.instruction
+                        << " | " << fact.numbers
+                        << " | " << fact.expected
+                        << " RESULT=" << fact.result
+                        << " EXPERT=" << fact.expert
+                        << " STATUS=" << fact.status << '\n';
+                }
+
+                std::cout
+                    << "FACTS total=" << facts.size()
+                    << " valid=" << valid
+                    << " invalid=" << invalid << '\n';
+            }
+
+            return invalid == 0 ? 0 : 1;
         }
 
         if (
