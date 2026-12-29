@@ -1942,3 +1942,24 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.31.0: 446.544 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T80`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
   `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.31.0`.
+
+## 149. T81 — Benchmark lintas sumber RB2 v2 + dataset rural (B2, 2026-12-30)
+
+- Dataset baru `data/worldbank_rural_population_2019_2023.txt` (World Bank `SP.RUR.TOTL`, 10 negara
+  × 5 tahun = 50 nilai integer, lastupdated 2026-12-16).
+- `scripts/benchmark_worldbank_rural_tasks.sh`: 110 tugas rural (10 negara × 11 tugas) → 110/110;
+  laporan `reports/BENCHMARK_WORLDBANK_RURAL_V1.md`.
+- `scripts/benchmark_rb2_crosssource_v2.sh`: agregasi 6 sumber (repo 7 + populasi 110 + PDB integer
+  110 + PDB 2 desimal 110 + urban 110 + rural 110) → 557/557; laporan `reports/RB2_CROSSSOURCE_BENCH_V2.md`.
+- Berkas baru: `tests/accept/T81.sh`, kedua skrip benchmark, dataset rural, dua laporan.
+- Bukti (Instabox `tesoci`): `T81 OK`; `verify.sh` → `VERIFIKASI LULUS` (T07–T81), 0 warning.
+
+## 150. Rilis v0.32.0 "Cross-Source Benchmark v2 (RB2 B2)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.32.0, `docs/research/RB1_OPENAPI.yaml` 0.32.0, `scripts/report.sh` header 0.32.0.
+- Fitur: T81 dataset rural + benchmark lintas sumber v2 557/557; fitur v0.31.0 tetap; tanpa perubahan kode C++.
+- Aset `releases/v0.32.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.31.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.32.0: 446.544 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T81`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
+  `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.32.0`.

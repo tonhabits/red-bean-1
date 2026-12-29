@@ -648,3 +648,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `known=true` (validasi + tulis atomik sama); UNKNOWN/non-integer tidak terekam.
 - Artefak di `releases/v0.31.0/`; `CHANGELOG.md` entri 0.31.0; verifikasi: `verify.sh` LULUS
   (T07–T80), `sha256sum -c SHA256SUMS` OK, biner 446.544 B, OpenAPI 14 path.
+
+## 35. T81 + Rilis v0.32.0 (2026-12-30)
+
+- RB2 slice B2: dataset World Bank `SP.RUR.TOTL` 2019–2023 + benchmark rural 110/110 +
+  benchmark lintas sumber v2 **557/557** dari 6 sumber data nyata.
+- Artefak di `releases/v0.32.0/`; `CHANGELOG.md` entri 0.32.0; verifikasi: `verify.sh` LULUS
+  (T07–T81), `sha256sum -c SHA256SUMS` OK, biner 446.544 B, OpenAPI 14 path.
