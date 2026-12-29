@@ -20,6 +20,15 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - Versi 0.32.0 di CMake/OpenAPI/report; biner Linux 446.544 B (tidak berubah, tanpa perubahan kode
   C++); model byte-identik v0.2.0–v0.31.0.
 
+### Verified
+- Verifikasi silang HOME-4 (2026-12-29 19:05 UTC, main `521a9ac`, PR #167 v0.32.0 / T81):
+  `verify.sh` LULUS T07–T81 (66 baris LULUS, rc=0, 0 warning) pada run pertama meski host ber-load
+  tinggi, `ctest` 1/1, `OPENAPI_OK paths=14 version=0.32.0`, 0 proses `rb1 serve` bocor; rilis
+  v0.32.0 111 aset, `sha256sum -c` 7/7 OK, biner 446.544 B, tar.gz/zip OK. Catatan dokumen minor:
+  model card v0.32.0 belum menyebut `SP.RUR.TOTL` di Data Sources dan masih menulis agregat
+  lintas sumber 447/447 dari 5 sumber (seharusnya 557/557 dari 6). Detail:
+  `reports/VERIFICATION_HOME4.md`.
+
 ## [0.31.0] — 2026-12-30 — Vault Serve Record (RB2 B3)
 
 ### Added
