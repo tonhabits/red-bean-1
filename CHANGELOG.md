@@ -4,6 +4,20 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.40.0] — 2026-12-30 — Vault Compact Check (RB2 B3)
+
+### Added
+- `rb1 vault compact <vault.idx> <facts.txt> --check [--json]` (T88): mode periksa — melaporkan
+  jumlah duplikat tanpa menulis berkas (`CHECK file=… before=… after=… removed=…` atau JSON dengan
+  field `"check":true`); validasi dataset tetap dijalankan (dataset tidak valid ditolak); urutan opsi
+  `--check --json` bebas.
+- `tests/accept/T88.sh`.
+
+### Changed
+- Ukuran artefak B4: total **759.545 B (2,20%)** dari 33 MB, sisa 33.843.463 B; biner Linux
+  477.544 B (0 peringatan kompilasi).
+- Versi 0.40.0 di CMake/OpenAPI/report; model byte-identik v0.2.0–v0.39.0.
+
 ## [0.39.0] — 2026-12-30 — Vault Compact (RB2 B3)
 
 ### Added

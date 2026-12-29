@@ -31,3 +31,11 @@
 `bash scripts/verify.sh` → `VERIFIKASI LULUS` (T07–T87), 0 peringatan kompilasi,
 `OPENAPI_OK paths=15 version=0.39.0`, `rb1 version` → Red Bean 1 v0.39.0, biner 477.544 B,
 total artefak B4 758.919 B (2,19%) dari 33 MB, sisa 33.844.089 B.
+
+## T88 — mode `--check` (2026-12-30)
+
+- `rb1 vault compact <vault.idx> <facts.txt> --check [--json]` melaporkan jumlah duplikat tanpa
+  menulis berkas: teks `CHECK file=… before=… after=… removed=…` atau JSON dengan field tambahan
+  `"check":true`; dataset tidak valid tetap ditolak; urutan opsi `--check --json` bebas.
+- Bukti: `tests/accept/T88.sh` → `T88 OK` (4 fakta → `removed=2` tanpa ubah berkas, `--json --check`,
+  konflik ditolak, opsi asing ditolak, compact biasa setelahnya tetap menghapus duplikat).

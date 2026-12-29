@@ -84,6 +84,7 @@ LINK gdp.rbn1 MEAN 135
 - `rb1 vault compact <vault.idx> <facts.txt> [--json]` (T87) memvalidasi dataset lalu menghapus
   duplikat fakta (komentar dipertahankan, tulis atomik bila ada yang dihapus); dataset tidak valid
   ditolak tanpa mengubah berkas.
+- `rb1 vault compact … --check` (T88) melaporkan duplikat tanpa menulis berkas.
 - Belum ada autentikasi khusus endpoint tulis di luar `--api-key` global.
 
 ## 7. Bukti awal dan yang belum dibuktikan

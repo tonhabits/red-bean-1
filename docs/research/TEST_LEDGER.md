@@ -2136,3 +2136,25 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.39.0: 477.544 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T87`, `VERIFIKASI LULUS`; `check_release_checksums.sh`
   → `RELEASE_CHECKSUMS_OK dirs=39`; `scripts/check_openapi.py` → `OPENAPI_OK paths=15 version=0.39.0`.
+
+## 165. T88 — `rb1 vault compact --check` (mode periksa, 2026-12-30)
+
+- `rb1 vault compact <vault.idx> <facts.txt> --check [--json]` melaporkan jumlah duplikat tanpa
+  menulis berkas: teks `CHECK file=… before=… after=… removed=…` atau JSON dengan field
+  `"check":true`; validasi dataset tetap dijalankan (dataset tidak valid ditolak); urutan opsi
+  `--check --json` bebas; perilaku tanpa `--check` tidak berubah.
+- Berkas baru: `tests/accept/T88.sh`; `reports/RB2_VAULT_COMPACT_V1.md` diperluas.
+- Bukti (Instabox `tesoci`): `T88 OK` (4 fakta → removed=2 tanpa ubah berkas, JSON check=true,
+  clean removed=0, konflik ditolak, opsi asing ditolak, compact biasa setelahnya menghapus
+  duplikat); `T87 OK`; `verify.sh` → `VERIFIKASI LULUS` (T07–T88), 0 warning.
+- Artefak B4 759.545 B (2,20%), biner 477.544 B.
+
+## 166. Rilis v0.40.0 "Vault Compact Check (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.40.0, `docs/research/RB1_OPENAPI.yaml` 0.40.0, `scripts/report.sh` header 0.40.0.
+- Fitur: T88 `vault compact --check`; fitur v0.39.0 tetap.
+- Aset `releases/v0.40.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.39.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.40.0: 477.544 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T88`, `VERIFIKASI LULUS`; `check_release_checksums.sh`
+  → `RELEASE_CHECKSUMS_OK dirs=40`; `scripts/check_openapi.py` → `OPENAPI_OK paths=15 version=0.40.0`.
