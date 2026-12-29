@@ -1743,6 +1743,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.24.0: 362.104 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T70`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
 
+## 131. Status RB2 di RB2_PLAN_V1.md (2026-12-29)
+
+- `docs/research/RB2_PLAN_V1.md` §5 mencatat status: B1 selesai slice pertama (T69–T70, v0.24.0),
+  B3 slice pertama `rb1 vault add` (T71, PR #143 oleh HOME-3), B2/B4 belum dimulai, dan keputusan
+  sementara (RB1W2 tetap acuan, indeks teks).
+- Tidak ada perubahan kode; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
