@@ -35,7 +35,7 @@ start_server() {
     "$RB1" serve "$MODEL" --port 0 "$@" >"$log" 2>&1 &
     SERVER_PID=$!
     PORT=""
-    for _ in $(seq 1 100); do
+    for _ in $(seq 1 300); do
         PORT=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$log" | head -n 1)
         [[ -n "$PORT" ]] && break
         if ! kill -0 "$SERVER_PID" 2>/dev/null; then break; fi

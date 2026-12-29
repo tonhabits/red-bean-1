@@ -634,3 +634,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 
 - RB2 slice B3: T78 `rb1 vault record --batch`; artefak di `releases/v0.29.0/`; `CHANGELOG.md` ditambahkan.
 - Verifikasi: `verify.sh` LULUS (T07–T78), `sha256sum -c SHA256SUMS` OK, biner 425.408 B, OpenAPI 13 path.
+
+## 33. T79 + Rilis v0.30.0 (2026-12-30)
+
+- RB2 slice B3: `POST /v1/vault/record` (perekaman fakta batch via HTTP, validasi atomik sama dengan
+  CLI `--batch`), OpenAPI 14 path; hardening loop tunggu server di tes penerimaan (30 dtk).
+- Artefak di `releases/v0.30.0/`; `CHANGELOG.md` entri 0.30.0; verifikasi: `verify.sh` LULUS
+  (T07–T79), `sha256sum -c SHA256SUMS` OK, biner 442.360 B, OpenAPI 14 path.

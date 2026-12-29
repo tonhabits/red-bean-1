@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(
     RedBean1
-    VERSION 0.29.0
+    VERSION 0.30.0
     LANGUAGES CXX
 )
 

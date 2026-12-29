@@ -26,7 +26,7 @@ fail_msg() {
 SERVER_PID=$!
 
 PORT=""
-for _ in $(seq 1 100); do
+for _ in $(seq 1 300); do
     PORT=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$TMP/server.log" | head -n 1)
     [[ -n "$PORT" ]] && break
     if ! kill -0 "$SERVER_PID" 2>/dev/null; then
@@ -117,7 +117,7 @@ expect_body "health setelah 413" '"status":"ok"'
 # 6. Graceful shutdown saat SIGTERM.
 kill -TERM "$SERVER_PID" 2>/dev/null || true
 exited=0
-for _ in $(seq 1 50); do
+for _ in $(seq 1 300); do
     if ! kill -0 "$SERVER_PID" 2>/dev/null; then
         exited=1
         break

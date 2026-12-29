@@ -6788,6 +6788,197 @@ std::string handle_vault_ask(
     }
 }
 
+std::string handle_vault_record(
+    const std::string& vault_path,
+    const std::string& body
+) {
+    if (vault_path.empty()) {
+        return http_error(
+            404,
+            "Not Found",
+            "Vault not configured"
+        );
+    }
+
+    std::string facts_file;
+    std::size_t end_pos = 0;
+
+    if (
+        !json_string_field(body, 0, "facts_file", facts_file, end_pos) ||
+        trim(facts_file).empty()
+    ) {
+        return http_error(
+            400,
+            "Bad Request",
+            "Invalid request: missing facts_file"
+        );
+    }
+
+    const std::size_t facts_key = body.find("\"facts\"");
+    std::size_t pos = std::string::npos;
+
+    if (facts_key != std::string::npos) {
+        pos = json_skip_ws(body, facts_key + 7);
+
+        if (pos < body.size() && body[pos] == ':') {
+            pos = json_skip_ws(body, pos + 1);
+
+            if (pos >= body.size() || body[pos] != '[') {
+                pos = std::string::npos;
+            }
+        } else {
+            pos = std::string::npos;
+        }
+    }
+
+    if (pos == std::string::npos) {
+        return http_error(
+            400,
+            "Bad Request",
+            "Invalid request: missing facts"
+        );
+    }
+
+    ++pos;
+
+    std::vector<std::pair<std::string, std::string>> queries;
+
+    while (true) {
+        pos = json_skip_ws(body, pos);
+
+        if (pos >= body.size()) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid request: invalid facts"
+            );
+        }
+
+        if (body[pos] == ']') {
+            break;
+        }
+
+        if (body[pos] == ',') {
+            ++pos;
+            continue;
+        }
+
+        if (body[pos] != '{') {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid request: invalid facts entry"
+            );
+        }
+
+        const std::size_t close = body.find('}', pos + 1);
+
+        if (close == std::string::npos) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid request: invalid facts entry"
+            );
+        }
+
+        const std::string item = body.substr(pos, close - pos + 1);
+        std::string instruction;
+        std::string numbers;
+        std::size_t item_end = 0;
+
+        if (
+            !json_string_field(item, 0, "instruction", instruction, item_end) ||
+            !json_string_field(item, 0, "numbers", numbers, item_end) ||
+            trim(instruction).empty() ||
+            trim(numbers).empty()
+        ) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid request: invalid fact at index " +
+                std::to_string(queries.size())
+            );
+        }
+
+        queries.emplace_back(trim(instruction), trim(numbers));
+        pos = close + 1;
+    }
+
+    if (queries.empty()) {
+        return http_error(
+            400,
+            "Bad Request",
+            "Invalid request: missing facts"
+        );
+    }
+
+    std::string resolved_facts = facts_file;
+    {
+        const std::filesystem::path facts_relative(facts_file);
+
+        if (facts_relative.is_relative()) {
+            const std::filesystem::path base_dir =
+                std::filesystem::path(vault_path).parent_path();
+
+            if (!base_dir.empty()) {
+                resolved_facts =
+                    (base_dir / facts_relative).lexically_normal().string();
+            }
+        }
+    }
+
+    try {
+        const auto records = record_vault_facts(
+            vault_path,
+            resolved_facts,
+            queries
+        );
+
+        std::ostringstream json;
+        json
+            << "{\"file\":\"" << json_escape(records.front().file)
+            << "\",\"count\":" << records.size()
+            << ",\"facts\":[";
+
+        bool first = true;
+
+        for (const auto& record : records) {
+            if (!first) {
+                json << ',';
+            }
+
+            first = false;
+
+            json
+                << "{\"instruction\":\"" << json_escape(record.instruction)
+                << "\",\"numbers\":\"" << json_escape(record.numbers)
+                << "\",\"expert\":\"" << json_escape(record.expert)
+                << "\",\"result\":\"" << json_escape(record.result)
+                << "\",\"source\":\"" << json_escape(record.source)
+                << "\",\"file\":\"" << json_escape(record.file)
+                << "\",\"appended\":"
+                << (record.appended ? "true" : "false")
+                << '}';
+        }
+
+        json << "]}";
+
+        return http_response(200, "OK", json.str());
+    } catch (const std::exception& error) {
+        const std::string message = error.what();
+
+        if (
+            message.rfind("Cannot record unknown", 0) == 0 ||
+            message.rfind("Conflicting fact", 0) == 0 ||
+            message.rfind("Facts file must be", 0) == 0
+        ) {
+            return http_error(400, "Bad Request", message);
+        }
+
+        return http_error(500, "Internal Server Error", message);
+    }
+}
+
 std::string handle_explain(
     const Router& router,
     const std::string& body,
@@ -7441,6 +7632,10 @@ std::string handle_http_request(
             default_fuzzy,
             default_synonyms
         );
+    }
+
+    if (method == "POST" && path == "/v1/vault/record") {
+        return handle_vault_record(vault_path, body);
     }
 
     if (method == "POST" && path == "/v1/ask") {

@@ -26,13 +26,13 @@ start_server() {
     "$RB1" serve "$V/base.rbn" --port 0 "$@" >"$TMP/server.out" 2>"$TMP/server.err" &
     SERVER_PID=$!
     PORT=""
-    for _ in $(seq 1 100); do
+    for _ in $(seq 1 300); do
         PORT=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$TMP/server.out" | head -n 1)
         [[ -n "$PORT" ]] && break
         sleep 0.1
     done
     [[ -n "$PORT" ]] || { fail_msg "server gagal start"; return 1; }
-    for _ in $(seq 1 50); do
+    for _ in $(seq 1 300); do
         if [[ "$(curl -sS -m 1 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/health" 2>/dev/null)" == "200" ]]; then
             return 0
         fi

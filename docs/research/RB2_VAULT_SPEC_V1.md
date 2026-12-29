@@ -69,7 +69,10 @@ LINK gdp.rbn1 MEAN 135
 - `rb1 vault record <vault.idx> <facts.txt> --batch [--json]` (T78) merekam banyak fakta dari
   stdin (`instruksi | angka`) secara atomik: semua baris divalidasi dulu, satu gagal → seluruh batch
   ditolak, duplikat ditandai `appended=false`.
-- Belum ada endpoint HTTP tulis maupun perekaman otomatis dari `serve`.
+- `POST /v1/vault/record` (T79) merekam fakta batch lewat HTTP: body `facts_file` + `facts`,
+  validasi atomik yang sama dengan `rb1 vault record --batch`, `facts_file` relatif terhadap direktori
+  vault; 400 untuk invalid/konflik/di luar vault, 404 tanpa `--vault`, 500 vault rusak.
+- Belum ada perekaman otomatis dari `serve` maupun autentikasi khusus endpoint tulis.
 
 ## 7. Bukti awal dan yang belum dibuktikan
 
