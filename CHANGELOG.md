@@ -4,6 +4,22 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.32.0] — 2026-12-30 — Cross-Source Benchmark v2 (RB2 B2)
+
+### Added
+- Dataset World Bank `SP.RUR.TOTL` 2019–2023: `data/worldbank_rural_population_2019_2023.txt`
+  (10 negara × 5 tahun = 50 nilai integer, diambil apa adanya dari API, lastupdated 2026-12-16).
+- `scripts/benchmark_worldbank_rural_tasks.sh` (T81): 110 tugas rural (10 negara × 11 tugas
+  termasuk MODE/DIFF/PERCENT/RANK), ekspektasi dihitung terpisah dengan awk → 110/110.
+- `scripts/benchmark_rb2_crosssource_v2.sh` (T81): agregasi 6 sumber data nyata (repo 7 + populasi
+  110 + PDB integer 110 + PDB 2 desimal 110 + urban 110 + rural 110) → **557/557**;
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V2.md`, `reports/BENCHMARK_WORLDBANK_RURAL_V1.md`.
+- `tests/accept/T81.sh`.
+
+### Changed
+- Versi 0.32.0 di CMake/OpenAPI/report; biner Linux 446.544 B (tidak berubah, tanpa perubahan kode
+  C++); model byte-identik v0.2.0–v0.31.0.
+
 ## [0.31.0] — 2026-12-30 — Vault Serve Record (RB2 B3)
 
 ### Added

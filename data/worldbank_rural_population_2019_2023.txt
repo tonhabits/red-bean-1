@@ -1,0 +1,53 @@
+# Populasi rural 2019-2023 (total) — sumber: World Bank API, indikator SP.RUR.TOTL.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.RUR.TOTL?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Format: negara | tahun | nilai
+Brazil | 2019 | 27633484
+Brazil | 2020 | 27311161
+Brazil | 2021 | 26956386
+Brazil | 2022 | 26604695
+Brazil | 2023 | 26147729
+China | 2019 | 524949305
+China | 2020 | 514720978
+China | 2021 | 498265397
+China | 2022 | 491187847
+China | 2023 | 486269694
+France | 2019 | 14359738
+France | 2020 | 14390983
+France | 2021 | 14440099
+France | 2022 | 14499794
+France | 2023 | 14546577
+Germany | 2019 | 15533898
+Germany | 2020 | 15409705
+Germany | 2021 | 15280967
+Germany | 2022 | 15149354
+Germany | 2023 | 15072134
+India | 2019 | 919344187
+India | 2020 | 923922894
+India | 2021 | 927115988
+India | 2022 | 930009287
+India | 2023 | 933771782
+Indonesia | 2019 | 120608691
+Indonesia | 2020 | 120153103
+Indonesia | 2021 | 119348672
+Indonesia | 2022 | 118521181
+Indonesia | 2023 | 117768206
+Japan | 2019 | 10489745
+Japan | 2020 | 10377401
+Japan | 2021 | 10212754
+Japan | 2022 | 10037960
+Japan | 2023 | 9858369
+Nigeria | 2019 | 85970564
+Nigeria | 2020 | 86099297
+Nigeria | 2021 | 86166415
+Nigeria | 2022 | 86197021
+Nigeria | 2023 | 86197462
+United Kingdom | 2019 | 11546671
+United Kingdom | 2020 | 11412539
+United Kingdom | 2021 | 11393867
+United Kingdom | 2022 | 11447124
+United Kingdom | 2023 | 11539646
+United States | 2019 | 65614368
+United States | 2020 | 66324070
+United States | 2021 | 66395204
+United States | 2022 | 66690719
+United States | 2023 | 67110025
