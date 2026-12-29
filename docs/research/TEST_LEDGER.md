@@ -1670,6 +1670,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   perintah asing (exit 1).
 - Berkas baru: `tests/accept/T66.sh`; bukti (Instabox `tesoci`): `T66 OK`; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 122. Rilis v0.22.0 "CLI Aliases" (2026-12-29)
+
+- Versi: `CMakeLists.txt` 0.22.0, `docs/research/RB1_OPENAPI.yaml` 0.22.0, `scripts/report.sh` header 0.22.0.
+- Fitur: alias `--version`/`-v` dan `--help`/`-h` (T66), dokumen arsitektur RB1 v1, audit kesiapan v0.21.0.
+- Aset `releases/v0.22.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.21.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.22.0: 352.832 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T66`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

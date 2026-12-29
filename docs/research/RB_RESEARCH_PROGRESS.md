@@ -536,3 +536,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - T64 `POST /v1/ask`, T65 benchmark throughput 60.994,87 req/s; artefak di `releases/v0.21.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T64), `sha256sum -c SHA256SUMS` OK, biner 348.736 B.
 
+## 17. Rilis v0.22.0 (2026-12-29)
+
+- T66 alias CLI `--version`/`-v`, `--help`/`-h`; dokumen `docs/research/RB1_ARCHITECTURE_V1.md`; artefak di `releases/v0.22.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T66), `sha256sum -c SHA256SUMS` OK, biner 352.832 B.
+
