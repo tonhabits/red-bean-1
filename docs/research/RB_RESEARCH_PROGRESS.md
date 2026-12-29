@@ -622,3 +622,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 
 - RB2 slice B2: T77 benchmark lintas sumber 447/447; artefak di `releases/v0.28.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T77), `sha256sum -c SHA256SUMS` OK, biner 414.808 B, OpenAPI 13 path.
+
+## 31. RB2 slice B3 — `rb1 vault record --batch` (2026-12-29)
+
+- T78: perekaman fakta batch via stdin (`instruksi | angka`), atomik (semua baris divalidasi dulu;
+  satu gagal → seluruh batch ditolak), duplikat ditandai `appended=false`, keluaran JSONL/teks.
+- Bukti: `tests/accept/T78.sh`, `reports/RB2_VAULT_RECORD_BATCH_V1.md`, ledger §142; `VERIFIKASI LULUS`.
+- Berikutnya: endpoint HTTP tulis atau indikator/sumber data lain (B2).

@@ -66,6 +66,9 @@ LINK gdp.rbn1 MEAN 135
 - `rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]` (T76)
   merekam fakta turunan hasil jawaban vault ke dataset di dalam vault (`instruksi | angka | hasil`),
   idempoten, menolak instruksi asing/konflik, tulis atomik; dapat dipakai `rb1 vault derive`.
+- `rb1 vault record <vault.idx> <facts.txt> --batch [--json]` (T78) merekam banyak fakta dari
+  stdin (`instruksi | angka`) secara atomik: semua baris divalidasi dulu, satu gagal → seluruh batch
+  ditolak, duplikat ditandai `appended=false`.
 - Belum ada endpoint HTTP tulis maupun perekaman otomatis dari `serve`.
 
 ## 7. Bukti awal dan yang belum dibuktikan
