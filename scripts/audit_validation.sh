@@ -76,7 +76,7 @@ status() { if [[ "$1" -eq 0 ]]; then echo OK; else echo GAGAL; fi; }
     echo
     echo "## Catatan"
     echo
-    echo "- \`verify.sh\` (tes penerimaan T07–T83) dijalankan terpisah sebelum audit ini; skrip ini tidak"
+    echo "- \`verify.sh\` (tes penerimaan T07–T84) dijalankan terpisah sebelum audit ini; skrip ini tidak"
     echo "  mengulanginya agar tidak membangun ulang biner."
     echo "- Benchmark memakai biner yang diberikan lewat \`RB1\` dan model v3 yang dilatih ulang oleh"
     echo "  masing-masing skrip benchmark; angka ekspektasi dihitung terpisah dengan awk."

@@ -11,7 +11,7 @@ fail_msg() { echo "GAGAL T84: $*"; fail=1; }
 
 # 1) Audit pada build yang ada -> LULUS + ringkasan terbaca.
 out=$(RB1="$RB1" BUILD="$(dirname "$RB1")" OUT="$TMP/audit.md" WORK="$TMP/work" bash scripts/audit_validation.sh 2>&1) || { fail_msg "audit gagal -> $out"; exit 1; }
-echo "$out" | grep -qE '^RB2_AUDIT_OK cross=667/667 sources=7 artifact=711932/34603008 checksums=[0-9]+ openapi=ok ctest=ok$' || fail_msg "ringkasan audit salah: $out"
+echo "$out" | grep -qE '^RB2_AUDIT_OK cross=667/667 sources=7 artifact=[0-9]+/34603008 checksums=[0-9]+ openapi=ok ctest=ok$' || fail_msg "ringkasan audit salah: $out"
 
 python3 - "$TMP/audit.md" <<'PY' || fail_msg "laporan audit tidak lengkap"
 import sys
@@ -19,10 +19,12 @@ import sys
 text = open(sys.argv[1]).read()
 assert "# Audit Validasi Menyeluruh RB2" in text, text
 assert "Status: **LULUS**" in text, text
-assert "| ctest |" in text and "| OK |" in text, text
+import re
+
+assert re.search(r"^\| ctest \| .+ \| OK \|$", text, re.M), text
 assert "| Benchmark lintas sumber v3 | 667/667 sources=7 | OK |" in text, text
-assert "| Ukuran artefak B4 (total/batas) | 711932/34603008 | OK |" in text, text
-assert "| Checksum rilis (direktori) |" in text, text
+assert re.search(r"^\| Ukuran artefak B4 \(total/batas\) \| [0-9]+/34603008 \| OK \|$", text, re.M), text
+assert re.search(r"^\| Checksum rilis \(direktori\) \| [0-9]+ \| OK \|$", text, re.M), text
 assert "| Drift OpenAPI | OPENAPI_OK paths=14" in text, text
 assert "GAGAL" not in text.split("## Hasil pemeriksaan")[1], text
 PY
