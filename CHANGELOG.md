@@ -4,6 +4,25 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.34.0] — 2026-12-30 — Release Checksum Fix (OPE-7)
+
+### Added
+- `scripts/check_release_checksums.sh`: memeriksa `sha256sum -c SHA256SUMS` di semua direktori
+  `releases/v*/` (34 rilis); mencetak `RELEASE_CHECKSUMS_OK dirs=<n>` dan exit 1 bila ada yang gagal.
+- `tests/accept/T82.sh` diperluas: menjalankan pemeriksa checksum semua rilis dan memastikan
+  `releases/v0.33.0` (termasuk `README.md`) konsisten — mencegah checksum basi saat berkas rilis
+  diedit setelah `SHA256SUMS` dibuat.
+
+### Fixed
+- `releases/v0.33.0/SHA256SUMS`: diperbarui setelah koreksi `README.md` (temuan verifikator
+  HOME-4/REDB-14, OPE-7); aset GitHub Release v0.33.0 disinkronkan ulang.
+- `releases/v0.1.0/SHA256SUMS`: checksum `RB1_MODEL_CARD.md` yang basi diperbaiki; aset GitHub
+  Release v0.1.0 diperbarui.
+
+### Changed
+- Versi 0.34.0 di CMake/OpenAPI/report; biner Linux 446.544 B (tanpa perubahan kode C++); model
+  byte-identik v0.2.0–v0.33.0.
+
 ## [0.33.0] — 2026-12-30 — Artifact Size Evaluation (RB2 B4)
 
 ### Added

@@ -52,5 +52,12 @@ t1=$(sed -nE 's/^RB2_ARTIFACT_SIZE_OK total=([0-9]+) .*/\1/p' <<<"$out")
 t2=$(sed -nE 's/^RB2_ARTIFACT_SIZE_OK total=([0-9]+) .*/\1/p' <<<"$out2")
 [[ -n "$t1" && "$t1" == "$t2" ]] || fail_msg "total tidak deterministik: $t1 vs $t2"
 
+# 4) Semua rilis punya SHA256SUMS yang konsisten (termasuk berkas yang diedit setelah rilis).
+out=$(bash scripts/check_release_checksums.sh 2>&1) || { fail_msg "checksum rilis gagal -> $out"; exit 1; }
+echo "$out" | grep -qE '^RELEASE_CHECKSUMS_OK dirs=[0-9]+$' || fail_msg "ringkasan checksum rilis salah: $out"
+echo "$out" | grep -q '^GAGAL' && fail_msg "ada direktori rilis dengan checksum gagal"
+out=$(cd releases/v0.33.0 && sha256sum -c SHA256SUMS 2>&1) || { fail_msg "SHA256SUMS v0.33.0 gagal -> $out"; exit 1; }
+echo "$out" | grep -q '^README.md: OK$' || fail_msg "README.md v0.33.0 tidak OK"
+
 if [[ $fail -ne 0 ]]; then exit 1; fi
 echo "T82 OK"

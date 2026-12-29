@@ -662,3 +662,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   → **710.423 B (2,05%)**, sisa 33.892.585 B; gagal bila melewati plafon.
 - Artefak di `releases/v0.33.0/`; `CHANGELOG.md` entri 0.33.0; verifikasi: `verify.sh` LULUS
   (T07–T82), `sha256sum -c SHA256SUMS` OK, biner 446.544 B, OpenAPI 14 path.
+
+## 37. OPE-7 + Rilis v0.34.0 (2026-12-30)
+
+- Perbaikan integritas rilis: `scripts/check_release_checksums.sh` memeriksa `SHA256SUMS` semua
+  rilis (34 direktori) dan dipanggil T82; `releases/v0.1.0` + `v0.33.0` diperbaiki dan aset GitHub
+  Release disinkronkan.
+- Artefak di `releases/v0.34.0/`; `CHANGELOG.md` entri 0.34.0; verifikasi: `verify.sh` LULUS
+  (T07–T82), `check_release_checksums.sh` OK, `sha256sum -c SHA256SUMS` OK, OpenAPI 14 path.
