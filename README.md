@@ -114,6 +114,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Vault ask (RB2 B3) | `rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms]` menjawab lintas `BASE` + `LINK` (margin tertinggi, seri ke berkas lebih awal), melaporkan `SOURCE=<path>` (T74) |
 | Vault ask HTTP (RB2 B3) | `POST /v1/vault/ask` (`{"prompt":"instruksi | angka"}`) mengembalikan objek sama dengan `rb1 vault ask --json`; tanpa `--vault` 404, vault rusak 500, body invalid 400; OpenAPI 13 path (T75) |
 | Vault record (RB2 B3) | `rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]` merekam fakta turunan (`instruksi | angka | hasil`) ke dataset di dalam vault; idempoten, tolak instruksi asing/konflik, tulis atomik; bisa dipakai `vault derive` (T76) |
+| Vault record batch (RB2 B3) | `rb1 vault record <vault.idx> <facts.txt> --batch [--json]` membaca `instruksi | angka` dari stdin; semua baris divalidasi dulu (satu gagal → seluruh batch ditolak), JSONL per fakta, tulis sekali secara atomik (T78) |
 | Pemeriksa OpenAPI | `scripts/check_openapi.py` memastikan daftar path OpenAPI sama dengan rute di `src/main.cpp` dan versinya sinkron dengan `CMakeLists.txt` (T68) |
 | Alias CLI | `rb1 --version`/`-v` mencetak baris versi, `rb1 --help`/`-h` mencetak usage; alias hanya untuk tanpa argumen tambahan (T66) |
 | Train JSON | `rb1 train … --json` dan `rb1 upgrade … --json` mengeluarkan `upgrading`, `epochs`, `discovered`, `evaluation` (plus `baseline`), `output`, `features`, `nonzero_weights` (T63) |

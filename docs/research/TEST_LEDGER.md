@@ -1879,3 +1879,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.28.0: 414.808 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T77`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK;
   `scripts/check_openapi.py` → `OPENAPI_OK paths=13 version=0.28.0`.
+
+## 142. T78 — `rb1 vault record --batch` (slice B3 RB2, 2026-12-29)
+
+- `rb1 vault record <vault.idx> <facts.txt> --batch [--json]`: membaca `instruksi | angka` dari
+  stdin; `record_vault_facts` memvalidasi semua baris lebih dulu (instruksi dikenal, integer, tidak
+  konflik/duplikat), lalu menulis sekali secara atomik; duplikat → `appended=false`; satu baris gagal
+  → seluruh batch ditolak tanpa mengubah berkas. Keluaran JSONL atau `RECORDED … APPENDED=0/1`.
+- Berkas baru: `tests/accept/T78.sh`, `reports/RB2_VAULT_RECORD_BATCH_V1.md`.
+- Bukti (Instabox `tesoci`): `T78 OK`; `verify.sh` → `VERIFIKASI LULUS`.
