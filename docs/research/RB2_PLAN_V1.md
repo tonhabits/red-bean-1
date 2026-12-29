@@ -41,3 +41,12 @@ memberi arahan. Tujuannya merapikan pertanyaan yang harus dijawab sebelum RB2 di
   turunan (B3 lanjutan).
 - Pertanyaan owner di §2 masih terbuka; keputusan sementara yang dipakai: RB1W2 tetap acuan,
   indeks vault teks baris-per-baris.
+
+## 6. Status 2026-12-29 (lanjutan)
+
+- **B3 slice kedua**: `rb1 vault derive` (T72, PR #146 oleh HOME-3, commit 82b8272) menyimpan fakta
+  turunan ke vault sebagai model turunan dengan evaluasi validasi wajib 100% dan penulisan LINK atomik.
+- **Rilis terbaru**: v0.25.0 "Vault Add (RB2 B3)" (503e546, 93 aset GitHub Release).
+- **Berikutnya (belum dimulai)**: penulisan otomatis dari jawaban `ask`/`serve` (B3 lanjutan) atau
+  benchmark lintas sumber data nyata (B2).
+
