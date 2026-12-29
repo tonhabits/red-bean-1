@@ -764,3 +764,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Ukuran artefak B4 768.302 B (2,22%) dari 33 MB; biner 482.160 B.
 - Artefak di `releases/v0.45.0/`; `CHANGELOG.md` entri 0.45.0; verifikasi: `verify.sh` LULUS
   (T07–T92), `check_release_checksums.sh` OK (45 direktori), OpenAPI 15 path.
+
+## 49. T93 + Rilis v0.46.0 (2026-12-30)
+
+- RB2 slice B3: `POST /v1/vault/compact` (`file`, `check`, `out`) dengan paritas penuh `rb1 vault
+  compact`; OpenAPI 16 path; laporan `reports/RB2_VAULT_COMPACT_HTTP_V1.md` (T93).
+- Ukuran artefak B4 770.796 B (2,23%) dari 33 MB; biner 482.064 B.
+- Artefak di `releases/v0.46.0/`; `CHANGELOG.md` entri 0.46.0; verifikasi: `verify.sh` LULUS
+  (T07–T93), `check_release_checksums.sh` OK (46 direktori), OpenAPI 16 path.

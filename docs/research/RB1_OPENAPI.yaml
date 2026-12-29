@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Red Bean 1 (RB1) HTTP API
-  version: 0.45.0
+  version: 0.46.0
   description: |
     Server HTTP OpenAI-compatible minimal dari `rb1 serve <model.rbn> [--port N] [--api-key K] [--decimals N] [--fuzzy] [--synonyms]`.
     Server bind ke 127.0.0.1 secara default, single-threaded, batas body 1 MiB.
@@ -288,6 +288,54 @@ paths:
           description: Vault tidak dikonfigurasi atau berkas fakta tidak ada
         '500':
           description: Vault rusak
+  /v1/vault/compact:
+    post:
+      summary: Deduplikasi dataset fakta vault (sama dengan rb1 vault compact)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  example: facts.txt
+                check:
+                  type: boolean
+                  description: Hanya laporkan duplikat tanpa menulis berkas
+                out:
+                  type: string
+                  description: Tulis hasil ke berkas lain di dalam direktori vault
+      responses:
+        '200':
+          description: Hasil deduplikasi
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  file:
+                    type: string
+                  before:
+                    type: integer
+                  after:
+                    type: integer
+                  removed:
+                    type: integer
+                  source:
+                    type: string
+                  check:
+                    type: boolean
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Vault tidak dikonfigurasi atau berkas fakta tidak ada
+        '500':
+          description: Gagal menulis berkas fakta
   /v1/vault/record:
     post:
       summary: Rekam fakta turunan ke dataset vault (sama dengan rb1 vault record --batch)
