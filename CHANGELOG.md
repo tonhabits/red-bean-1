@@ -18,6 +18,13 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - Usage `serve` menampilkan `[--record-facts PATH]`.
 - Versi 0.31.0 di CMake/OpenAPI/report; biner Linux 446.544 B; model byte-identik v0.2.0–v0.30.0.
 
+### Verified
+- Verifikasi silang HOME-4 (2026-12-29 18:25 UTC, main `1d3c9d6`, PR #166 v0.31.0 / T80):
+  `verify.sh` LULUS T07–T80 (65 baris LULUS, rc=0, 0 warning) pada run pertama, `ctest` 1/1,
+  `OPENAPI_OK paths=14 version=0.31.0`, 0 proses `rb1 serve` bocor; rilis v0.31.0 108 aset,
+  `sha256sum -c` OK, biner 446.544 B. Temuan minor lama (`POST /v1/vault/record` menjawab 500 untuk
+  isi fakta invalid, kontrak menyebut 400) masih berlaku. Detail: `reports/VERIFICATION_HOME4.md`.
+
 ## [0.30.0] — 2026-12-30 — Vault Record HTTP (RB2 B3)
 
 ### Added
