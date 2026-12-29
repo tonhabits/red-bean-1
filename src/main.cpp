@@ -2528,7 +2528,10 @@ public:
         );
     }
 
-    void save(const std::string& path) const {
+    void save(
+        const std::string& path,
+        bool force = false
+    ) const {
         if (weights_.empty()) {
             throw std::runtime_error(
                 "Cannot save empty router"
@@ -2536,8 +2539,8 @@ public:
         }
 
         // Refuse ordinary overwrite of an existing
-        // readable candidate artifact.
-        {
+        // readable candidate artifact unless forced.
+        if (!force) {
             std::ifstream existing(path);
 
             if (existing.good()) {
@@ -2597,14 +2600,17 @@ public:
         }
     }
 
-    void save_packed(const std::string& path) const {
+    void save_packed(
+        const std::string& path,
+        bool force = false
+    ) const {
         if (weights_.empty()) {
             throw std::runtime_error(
                 "Cannot save empty router"
             );
         }
 
-        {
+        if (!force) {
             std::ifstream existing(path);
 
             if (existing.good()) {
@@ -6988,9 +6994,9 @@ void usage() {
 
         << "  rb1 serve <model.rbn> [--port N] [--api-key KEY] [--decimals N] [--fuzzy] [--synonyms] [--idle-timeout N] [--max-requests N] [--quiet] [--log-file PATH] [--log-format text|json] [--log-max-bytes N] [--log-keep N]\n"
 
-        << "  rb1 pack <in.rbn> <out.rbn1> [--json]\n"
+        << "  rb1 pack <in.rbn> <out.rbn1> [--json] [--force]\n"
 
-        << "  rb1 unpack <in.rbn1> <out.rbn> [--json]\n"
+        << "  rb1 unpack <in.rbn1> <out.rbn> [--json] [--force]\n"
 
         << "  rb1 core <EXPERT> <numbers> [--decimals N] [--json]\n";
 }
@@ -7829,24 +7835,29 @@ int main(int argc, char** argv) {
 
         if (
             command == "pack" &&
-            (argc == 4 || argc == 5)
+            (argc >= 4 && argc <= 6)
         ) {
             bool pack_json = false;
+            bool pack_force = false;
 
-            if (argc == 5) {
-                if (std::string_view(argv[4]) == "--json") {
+            for (int i = 4; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--json") {
                     pack_json = true;
+                } else if (flag == "--force") {
+                    pack_force = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown pack option: " +
-                        std::string(argv[4])
+                        std::string(flag)
                     );
                 }
             }
 
             const auto router = Router::load(argv[2]);
 
-            router.save_packed(argv[3]);
+            router.save_packed(argv[3], pack_force);
 
             const auto bytes = std::filesystem::file_size(
                 std::filesystem::path(argv[3])
@@ -7870,24 +7881,29 @@ int main(int argc, char** argv) {
 
         if (
             command == "unpack" &&
-            (argc == 4 || argc == 5)
+            (argc >= 4 && argc <= 6)
         ) {
             bool unpack_json = false;
+            bool unpack_force = false;
 
-            if (argc == 5) {
-                if (std::string_view(argv[4]) == "--json") {
+            for (int i = 4; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--json") {
                     unpack_json = true;
+                } else if (flag == "--force") {
+                    unpack_force = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown unpack option: " +
-                        std::string(argv[4])
+                        std::string(flag)
                     );
                 }
             }
 
             const auto router = Router::load(argv[2]);
 
-            router.save(argv[3]);
+            router.save(argv[3], unpack_force);
 
             const auto bytes = std::filesystem::file_size(
                 std::filesystem::path(argv[3])

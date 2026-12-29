@@ -1679,6 +1679,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.22.0: 352.832 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T66`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
 
+## 123. T67 — Opsi `--force` pada `pack`/`unpack` (2026-12-29)
+
+- `rb1 pack`/`unpack` menerima `--force` untuk menimpa berkas keluaran; tanpa itu perilaku lama
+  (menolak menimpa) dipertahankan. `--json` dan `--force` bisa digabung.
+- `Router::save`/`save_packed` mendapat parameter `bool force = false`; `train`/`upgrade` tetap default.
+- Berkas baru: `tests/accept/T67.sh`, `reports/PACK_FORCE_V1.md`.
+- Bukti (Instabox `tesoci`): `T67 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
