@@ -1,0 +1,214 @@
+name: mail
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number containing ## Konteks / ## Opsi / ## Rekomendasi
+        required: true
+      subject:
+        description: Optional email subject override
+        required: false
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send HTML request email to owner Gmail
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ISSUE_NUMBER: ${{ inputs.issue }}
+          SUBJECT_OVERRIDE: ${{ inputs.subject }}
+        run: |
+          python3 - <<'PY'
+          import html
+          import json
+          import os
+          import re
+          import smtplib
+          import sys
+          import urllib.request
+          from email.header import Header
+          from email.mime.multipart import MIMEMultipart
+          from email.mime.text import MIMEText
+
+          user = os.environ.get("GMAIL_USER", "")
+          password = os.environ.get("GMAIL_APP_PASSWORD", "")
+          if not user or not password:
+              print("SKIP: GMAIL_USER or GMAIL_APP_PASSWORD secret is empty")
+              sys.exit(0)
+
+          repo = os.environ.get("GITHUB_REPOSITORY", "")
+          token = os.environ.get("GITHUB_TOKEN", "")
+          raw_issue = (os.environ.get("ISSUE_NUMBER") or "").strip()
+          override = (os.environ.get("SUBJECT_OVERRIDE") or "").strip()
+          if not repo or not raw_issue.isdigit():
+              print("ERROR: missing GITHUB_REPOSITORY or invalid ISSUE_NUMBER")
+              sys.exit(1)
+          issue_number = int(raw_issue)
+
+          url = f"https://api.github.com/repos/{repo}/issues/{issue_number}"
+          request = urllib.request.Request(
+              url,
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+                  "User-Agent": "rb1-mail-workflow",
+              },
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              issue = json.loads(response.read().decode("utf-8"))
+
+          body = issue.get("body") or ""
+          sections = {"konteks": [], "opsi": [], "rekomendasi": []}
+          current = ""
+          for line in body.splitlines():
+              match = re.match(r"^##\s+(.+?)\s*$", line)
+              if match:
+                  heading = match.group(1).lower()
+                  if "konteks" in heading:
+                      current = "konteks"
+                  elif "opsi" in heading:
+                      current = "opsi"
+                  elif "rekomendasi" in heading:
+                      current = "rekomendasi"
+                  else:
+                      current = ""
+                  continue
+              if current:
+                  sections[current].append(line)
+
+          context_text = "\n".join(sections["konteks"]).strip()
+          options_text = "\n".join(sections["opsi"]).strip()
+          recommendation_text = "\n".join(sections["rekomendasi"]).strip()
+
+          raw_items = re.split(r"\n(?=\d+\.\s)", options_text) if options_text else []
+          options = []
+          for raw in raw_items:
+              raw = raw.strip()
+              if not raw:
+                  continue
+              number_match = re.match(r"^(\d+)\.\s+([\s\S]*)$", raw)
+              number = number_match.group(1) if number_match else str(len(options) + 1)
+              text = (number_match.group(2) if number_match else raw)
+              text = re.sub(r"\s*\n\s*", " ", text).strip()
+              is_recommended = "rekomendasi" in text.lower()
+              text = re.sub(r"\s*\*?\(?rekomendasi\)?\*?\s*", " ", text, flags=re.IGNORECASE).strip()
+              options.append({"number": number, "text": text, "recommended": is_recommended})
+
+          owner, repo_name = repo.split("/", 1)
+          form_url = f"https://github.com/{owner}/{repo_name}/issues/new?template=owner-request.yml"
+          issue_url = issue.get("html_url") or f"https://github.com/{owner}/{repo_name}/issues/{issue_number}"
+          title = issue.get("title") or f"Issue #{issue_number}"
+          subject = override or f"[Capy request] {title}"
+
+          def esc(value):
+              return html.escape(value or "", quote=True)
+
+          def paragraphs(text):
+              parts = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+              if not parts:
+                  return "<p>-</p>"
+              return "".join(
+                  "<p style=\"margin:0 0 10px 0;line-height:1.5;\">"
+                  + esc(p).replace("\n", "<br>")
+                  + "</p>"
+                  for p in parts
+              )
+
+          rows = []
+          for item in options:
+              star = "⭐" if item["recommended"] else ""
+              rows.append(
+                  "<tr>"
+                  f"<td style=\"padding:8px 10px;border:1px solid #d0d7de;text-align:center;\">{esc(item['number'])}</td>"
+                  f"<td style=\"padding:8px 10px;border:1px solid #d0d7de;\">{esc(item['text'])}</td>"
+                  f"<td style=\"padding:8px 10px;border:1px solid #d0d7de;text-align:center;font-size:16px;\">{star}</td>"
+                  "</tr>"
+              )
+          rows.append(
+              "<tr>"
+              "<td style=\"padding:8px 10px;border:1px solid #d0d7de;text-align:center;\">—</td>"
+              "<td style=\"padding:8px 10px;border:1px solid #d0d7de;\">Isi sendiri — balas email ini atau isi form Capy request</td>"
+              "<td style=\"padding:8px 10px;border:1px solid #d0d7de;text-align:center;\"></td>"
+              "</tr>"
+          )
+
+          html_parts = [
+              "<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:0 auto;color:#1f2328;\">",
+              "<h2 style=\"margin:0 0 12px 0;font-size:20px;\">🫘 Capy request — butuh keputusan</h2>",
+              f"<h3 style=\"margin:0 0 12px 0;font-size:16px;\">{esc(title)}</h3>",
+              "<h4 style=\"margin:16px 0 6px 0;font-size:14px;\">Konteks</h4>",
+              paragraphs(context_text),
+              "<h4 style=\"margin:16px 0 6px 0;font-size:14px;\">Pilihan</h4>",
+              "<table style=\"border-collapse:collapse;width:100%;font-size:14px;\">",
+              "<thead><tr style=\"background:#f6f8fa;\">"
+              "<th style=\"padding:8px 10px;border:1px solid #d0d7de;\">No</th>"
+              "<th style=\"padding:8px 10px;border:1px solid #d0d7de;\">Opsi</th>"
+              "<th style=\"padding:8px 10px;border:1px solid #d0d7de;\">⭐</th>"
+              "</tr></thead>",
+              "<tbody>" + "".join(rows) + "</tbody>",
+              "</table>",
+              "<h4 style=\"margin:16px 0 6px 0;font-size:14px;\">Rekomendasi</h4>",
+              paragraphs(recommendation_text),
+              "<p style=\"margin:18px 0 10px 0;\">",
+              f"<a href=\"{esc(form_url)}\" style=\"display:inline-block;padding:10px 16px;background:#1f883d;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:bold;\">Isi form Capy request</a>",
+              "</p>",
+              f"<p style=\"margin:0 0 8px 0;font-size:13px;\"><a href=\"{esc(issue_url)}\">Lihat issue di GitHub</a></p>",
+              "<p style=\"margin:0;font-size:12px;color:#656d76;\">Balas email ini atau isi form. Jika tidak ada balasan dalam 5 menit, loop memilih opsi rekomendasi.</p>",
+              "</div>",
+          ]
+          html_body = "".join(html_parts)
+
+          plain_lines = [
+              "Capy request — butuh keputusan",
+              "",
+              title,
+              "",
+              "Konteks:",
+              context_text or "-",
+              "",
+              "Pilihan:",
+          ]
+          for item in options:
+              star = " (rekomendasi)" if item["recommended"] else ""
+              plain_lines.append(f"{item['number']}. {item['text']}{star}")
+          plain_lines.extend(
+              [
+                  "- Isi sendiri — balas email ini atau isi form Capy request",
+                  "",
+                  "Rekomendasi:",
+                  recommendation_text or "-",
+                  "",
+                  f"Form: {form_url}",
+                  f"Issue: {issue_url}",
+                  "",
+                  "Jika tidak ada balasan dalam 5 menit, loop memilih opsi rekomendasi.",
+              ]
+          )
+          plain_body = "\n".join(plain_lines)
+
+          message = MIMEMultipart("alternative")
+          message["Subject"] = Header(subject, "utf-8")
+          message["From"] = user
+          message["To"] = "opensukini16575@gmail.com"
+          message.attach(MIMEText(plain_body, "plain", "utf-8"))
+          message.attach(MIMEText(html_body, "html", "utf-8"))
+
+          try:
+              with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
+                  smtp.login(user, password)
+                  smtp.send_message(message)
+          except Exception as error:
+              print(f"MAIL_FAILED issue={issue_number}: {type(error).__name__}: {error}")
+              sys.exit(1)
+
+          print(f"MAIL_SENT issue={issue_number} options={len(options)} subject={subject}")
+          PY

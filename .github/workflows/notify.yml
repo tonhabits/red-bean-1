@@ -12,6 +12,7 @@ on:
         required: true
 
 permissions:
+  actions: write
   issues: write
   pull-requests: write
 
@@ -57,9 +58,23 @@ jobs:
               out += '↩️ Balas email ini, atau isi form: ' + formUrl + '\n\n_Jika tidak ada balasan dalam 5 menit, loop memilih opsi rekomendasi._';
               return out;
             };
+            const dispatchMail = async (issueNumber) => {
+              try {
+                await github.rest.actions.createWorkflowDispatch({
+                  owner,
+                  repo,
+                  workflow_id: 'mail.yml',
+                  ref: 'main',
+                  inputs: { issue: String(issueNumber) }
+                });
+              } catch (e) {
+                console.log('mail dispatch failed: ' + (e && e.message ? e.message : e));
+              }
+            };
             if (context.eventName === 'issues' && ['opened', 'labeled'].includes(context.payload.action) && isDecision(context.payload.issue)) {
               const i = context.payload.issue;
               await github.rest.issues.createComment({ owner, repo, issue_number: i.number, body: card(i) });
+              await dispatchMail(i.number);
             }
             if (context.eventName === 'issues' && context.payload.action === 'opened' && isRequest(context.payload.issue)) {
               const i = context.payload.issue;
@@ -84,4 +99,5 @@ jobs:
               const n = parseInt(context.payload.inputs.issue, 10);
               const i = await github.rest.issues.get({ owner, repo, issue_number: n });
               await github.rest.issues.createComment({ owner, repo, issue_number: n, body: card(i.data) });
+              await dispatchMail(n);
             }
