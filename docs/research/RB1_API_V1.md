@@ -118,3 +118,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - `rb1 pack`/`unpack` menerima `--force` untuk menimpa berkas keluaran yang sudah ada; tanpa `--force` perilaku lama (menolak menimpa) berlaku (T67).
 - `rb1 vault <vault.idx> [--json]` (RB2 slice B1) memvalidasi indeks vault relatif dan melaporkan `base`, `links`, `total_bytes` (T69).
 - `serve --vault <vault.idx>` menambah `GET /v1/vault` yang mengembalikan ringkasan vault sama dengan `rb1 vault --json`; tanpa opsi itu rute mengembalikan 404 (T70).
+- `rb1 vault add <vault.idx> <model> <EXPERT> [--json]` (RB2 slice B3) menambahkan satu `LINK` ke indeks vault: model harus di dalam direktori vault (disimpan relatif), expert dikenal, lolos `Router::load`, ukuran dari berkas nyata, BASE/duplikat ditolak, indeks ditulis atomik; keluaran sama dengan `rb1 vault --json` (T71).
