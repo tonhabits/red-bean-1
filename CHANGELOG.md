@@ -6,6 +6,9 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 
 ## [0.40.0] — 2026-12-30 — Vault Compact Check (RB2 B3)
 
+### Verified
+- Verifikasi silang HOME-4 (2026-12-29 22:15 UTC, main `a855772`, PR #176): `verify.sh` LULUS T07–T88 (73 baris `LULUS`, rc=0, 0 warning), ctest 1/1, `OPENAPI_OK paths=15 version=0.40.0`, `RELEASE_CHECKSUMS_OK dirs=40`, audit `RB2_AUDIT_OK cross=667/667 artifact=759545/34603008`, GitHub Release v0.40.0 118 aset. Tanpa temuan baru (temuan minor 500-vs-400 `/v1/vault/record` masih terbuka).
+
 ### Added
 - `rb1 vault compact <vault.idx> <facts.txt> --check [--json]` (T88): mode periksa — melaporkan
   jumlah duplikat tanpa menulis berkas (`CHECK file=… before=… after=… removed=…` atau JSON dengan
