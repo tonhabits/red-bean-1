@@ -4,6 +4,20 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.44.0] — 2026-12-30 — Vault Ask Record (RB2 B3)
+
+### Added
+- `rb1 vault ask <vault.idx> <instruction> <numbers> --record <facts.txt>` (T91): jawaban `known`
+  direkam otomatis ke berkas fakta di dalam direktori vault lewat `record_vault_facts` (idempoten,
+  tolak konflik/instruksi asing/path di luar vault, tulis atomik); keluaran ask tidak berubah;
+  `UNKNOWN` tidak merekam dan tidak membuat berkas; `--record`+`--decimals` ditolak; `--record`
+  tanpa nilai ditolak.
+- `tests/accept/T91.sh` + laporan `reports/RB2_VAULT_ASK_RECORD_V1.md`.
+
+### Changed
+- Versi 0.44.0 di CMake/OpenAPI/report; model card `Benchmark Version` = `verify.sh` T07–T91,
+  Binary Size 482.160 B; model byte-identik v0.2.0–v0.43.0; artefak B4 767.829 B (2,22%).
+
 ## [0.43.0] — 2026-12-30 — Vault Record HTTP Client Errors (RB2 B3)
 
 ### Fixed
