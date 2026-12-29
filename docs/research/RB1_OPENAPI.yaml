@@ -186,6 +186,56 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           description: Vault tidak dikonfigurasi
+  /v1/vault/ask:
+    post:
+      summary: Jawaban lintas berkas vault (sama dengan rb1 vault ask --json)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prompt]
+              properties:
+                prompt:
+                  type: string
+                  example: add | 21 31 41
+                fuzzy:
+                  type: boolean
+                synonyms:
+                  type: boolean
+                decimals:
+                  type: integer
+                  minimum: 0
+                  maximum: 6
+      responses:
+        '200':
+          description: Jawaban atau UNKNOWN
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  answer:
+                    type: string
+                  sentence:
+                    type: string
+                  expert:
+                    type: string
+                  result:
+                    type: string
+                  margin:
+                    type: integer
+                  known:
+                    type: boolean
+                  source:
+                    type: string
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Vault tidak dikonfigurasi
   /v1/lut:
     get:
       summary: Ringkasan LUT router (sama dengan rb1 lut --json)

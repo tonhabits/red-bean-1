@@ -108,6 +108,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Vault derive (RB2 B3) | `rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]` menguatkan model BASE dengan fakta turunan, menyimpan model turunan ke vault sebagai LINK (deterministik, round-trip, evaluasi wajib 100%) (T72) |
 | Benchmark vault RB2 | `scripts/benchmark_rb2_vault.sh` — penguatan data 6/11 → 11/11 pada fakta turunan, retensi 12/12, vault 631 B + indeks 49 B, derivasi deterministik (T73) |
 | Vault ask (RB2 B3) | `rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms]` menjawab lintas `BASE` + `LINK` (margin tertinggi, seri ke berkas lebih awal), melaporkan `SOURCE=<path>` (T74) |
+| Vault ask HTTP (RB2 B3) | `POST /v1/vault/ask` (`{"prompt":"instruksi | angka"}`) mengembalikan objek sama dengan `rb1 vault ask --json`; tanpa `--vault` 404, vault rusak 500, body invalid 400; OpenAPI 13 path (T75) |
 | Pemeriksa OpenAPI | `scripts/check_openapi.py` memastikan daftar path OpenAPI sama dengan rute di `src/main.cpp` dan versinya sinkron dengan `CMakeLists.txt` (T68) |
 | Alias CLI | `rb1 --version`/`-v` mencetak baris versi, `rb1 --help`/`-h` mencetak usage; alias hanya untuk tanpa argumen tambahan (T66) |
 | Train JSON | `rb1 train … --json` dan `rb1 upgrade … --json` mengeluarkan `upgrading`, `epochs`, `discovered`, `evaluation` (plus `baseline`), `output`, `features`, `nonzero_weights` (T63) |
