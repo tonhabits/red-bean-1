@@ -1702,6 +1702,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T68.sh`, `reports/OPENAPI_DRIFT_V1.md`.
 - Bukti (Instabox `tesoci`): `T68 OK`; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 126. Rilis v0.23.0 "Pack Force + OpenAPI Check" (2026-12-29)
+
+- Versi: `CMakeLists.txt` 0.23.0, `docs/research/RB1_OPENAPI.yaml` 0.23.0, `scripts/report.sh` header 0.23.0.
+- Fitur: `--force` pada `pack`/`unpack` (T67), pemeriksa drift OpenAPI (T68), dossier clear RB1.
+- Aset `releases/v0.23.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.22.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.23.0: 344.784 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T68`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
