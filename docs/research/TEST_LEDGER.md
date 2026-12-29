@@ -2018,3 +2018,28 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.34.0: 446.544 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T82`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
   `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.34.0`.
+
+## 155. T83 — Dataset harapan hidup 1 desimal + benchmark lintas sumber v3 (B2, 2026-12-30)
+
+- Dataset baru `data/worldbank_life_expectancy_2019_2023.txt` (World Bank `SP.DYN.LE00.IN`, 10
+  negara × 5 tahun = 50 nilai, dibulatkan ke 1 desimal half-up, lastupdated 2026-12-16).
+- `scripts/benchmark_worldbank_life_decimal_tasks.sh`: 110 tugas dengan `--decimals 1` → 110/110;
+  laporan `reports/BENCHMARK_WORLDBANK_LIFE_DECIMAL_V1.md`.
+- `scripts/benchmark_rb2_crosssource_v3.sh`: agregasi 7 sumber (repo 7 + populasi 110 + PDB integer
+  110 + PDB 2 desimal 110 + urban 110 + rural 110 + harapan hidup 110) → 667/667; laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V3.md`.
+- `scripts/benchmark_artifact_size.sh` + T82: data kini 6 dataset World Bank → total 711.932 B
+  (2,05%) dari 33 MB, sisa 33.891.076 B.
+- Berkas baru: `tests/accept/T83.sh`, kedua skrip benchmark, dataset harapan hidup, dua laporan.
+- Bukti (Instabox `tesoci`): `T83 OK`; `verify.sh` → `VERIFIKASI LULUS` (T07–T83), 0 warning.
+
+## 156. Rilis v0.35.0 "Life Expectancy & Cross-Source Benchmark v3 (RB2 B2)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.35.0, `docs/research/RB1_OPENAPI.yaml` 0.35.0, `scripts/report.sh` header 0.35.0.
+- Fitur: T83 dataset harapan hidup + benchmark lintas sumber v3 667/667 + ukuran artefak 711.932 B;
+  fitur v0.34.0 tetap; tanpa perubahan kode C++.
+- Aset `releases/v0.35.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.34.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.35.0: 446.544 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T83`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
+  `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.35.0`.

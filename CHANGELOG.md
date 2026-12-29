@@ -4,6 +4,27 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.35.0] — 2026-12-30 — Life Expectancy & Cross-Source Benchmark v3 (RB2 B2)
+
+### Added
+- Dataset World Bank `SP.DYN.LE00.IN` 2019–2023 (1 desimal):
+  `data/worldbank_life_expectancy_2019_2023.txt` — 10 negara × 5 tahun = 50 nilai, dibulatkan
+  ke 1 angka desimal (half-up) dari API (lastupdated 2026-12-16).
+- `scripts/benchmark_worldbank_life_decimal_tasks.sh` (T83): 110 tugas harapan hidup dengan
+  `--decimals 1` (10 negara × 11 tugas termasuk MODE/DIFF/PERCENT/RANK) → **110/110**;
+  laporan `reports/BENCHMARK_WORLDBANK_LIFE_DECIMAL_V1.md`.
+- `scripts/benchmark_rb2_crosssource_v3.sh` (T83): agregasi 7 sumber data nyata (repo 7 +
+  populasi 110 + PDB integer 110 + PDB 2 desimal 110 + urban 110 + rural 110 + harapan hidup 110)
+  → **667/667**; laporan `reports/RB2_CROSSSOURCE_BENCH_V3.md`.
+- `tests/accept/T83.sh`.
+
+### Changed
+- `scripts/benchmark_artifact_size.sh` + T82: data sekarang mencakup 6 dataset World Bank →
+  total **711.932 B (2,06%)** dari 33 MB, sisa 33.891.076 B (`reports/RB2_ARTIFACT_SIZE_V1.md`
+  diperbarui).
+- Versi 0.35.0 di CMake/OpenAPI/report; biner Linux 446.544 B (tanpa perubahan kode C++); model
+  byte-identik v0.2.0–v0.34.0.
+
 ## [0.34.0] — 2026-12-30 — Release Checksum Fix (OPE-7)
 
 ### Added
