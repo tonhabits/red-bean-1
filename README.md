@@ -100,6 +100,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark stats | `/v1/stats` 60.415,02 req/s vs `/v1/version` 59.105,56 req/s (1,02x), 2.000 request best of 3 pada biner yang sama (T54) |
 | Alias CLI | `rb1 --version`/`-v` mencetak baris versi, `rb1 --help`/`-h` mencetak usage; alias hanya untuk tanpa argumen tambahan (T66) |
 | Train JSON | `rb1 train … --json` dan `rb1 upgrade … --json` mengeluarkan `upgrading`, `epochs`, `discovered`, `evaluation` (plus `baseline`), `output`, `features`, `nonzero_weights` (T63) |
+| Pack force | `rb1 pack`/`unpack` menerima `--force` untuk menimpa berkas keluaran; tanpa itu tetap menolak menimpa (T67) |
 | Pack JSON | `rb1 pack <in.rbn> <out.rbn1> --json` dan `rb1 unpack <in.rbn1> <out.rbn> --json` mengeluarkan `packed`/`unpacked`, `profile`, `bytes`; opsi lain ditolak (T60) |
 | Core JSON | `rb1 core <EXPERT> <numbers> --json` mengeluarkan `expert`, `result` (string), `decimals`; opsi lain ditolak (T59) |
 | Parse JSON | `rb1 parse <dataset.txt> --json` menulis JSONL per record: `record`, `tokens`, `image`, `values`, `rows`, `expected`, `label`; opsi lain ditolak (T58) |
