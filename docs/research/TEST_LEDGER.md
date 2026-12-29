@@ -1816,3 +1816,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   atau `UNKNOWN`, JSON `answer`/`sentence`/`expert`/`result`/`margin`/`known`/`source`.
 - Berkas baru: `tests/accept/T74.sh`, `reports/RB2_VAULT_ASK_V1.md`.
 - Bukti (Instabox `tesoci`): `T74 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
+## 136. T75 — Endpoint `POST /v1/vault/ask` (slice B3 RB2, 2026-12-29)
+
+- `POST /v1/vault/ask` pada `serve --vault`: body `{"prompt":"<instruksi> | <angka>", "fuzzy",
+  "synonyms", "decimals"}` → objek sama dengan `rb1 vault ask --json`; tanpa `--vault` 404, vault
+  rusak 500, body invalid 400; ikut aturan `--api-key`. Helper `vault_answer_json` dipakai CLI+HTTP.
+- `RB1_OPENAPI.yaml` 13 path (`OPENAPI_OK paths=13 version=0.25.0`).
+- Berkas baru: `tests/accept/T75.sh`, `reports/RB2_VAULT_ASK_HTTP_V1.md`.
+- Bukti (Instabox `tesoci`): `T75 OK`; `verify.sh` → `VERIFIKASI LULUS`.

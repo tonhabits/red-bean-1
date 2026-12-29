@@ -61,6 +61,8 @@ LINK gdp.rbn1 MEAN 135
 - `rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms]`
   (T74) menjawab lintas `BASE` + semua `LINK`: model yang mengenal instruksi dipilih berdasarkan
   margin tertinggi (seri ke berkas lebih awal), keluaran menyertakan `SOURCE=<path>`.
+- `POST /v1/vault/ask` (T75) menyajikan `vault ask` lewat HTTP pada `serve --vault`:
+  objek sama dengan `rb1 vault ask --json`; tanpa `--vault` 404, vault rusak 500, body invalid 400.
 - Belum ada penulisan otomatis dari jawaban `ask`/`serve` maupun endpoint HTTP tulis.
 
 ## 7. Bukti awal dan yang belum dibuktikan

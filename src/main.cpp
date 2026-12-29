@@ -6302,6 +6302,24 @@ VaultAnswer vault_ask(
     return best;
 }
 
+std::string vault_answer_json(const VaultAnswer& answer) {
+    if (!answer.known) {
+        return "{\"answer\":\"UNKNOWN\",\"sentence\":\"UNKNOWN\",\"expert\":\"\",\"result\":\"\",\"margin\":0,\"known\":false,\"source\":\"\"}";
+    }
+
+    std::ostringstream out;
+    out
+        << "{\"answer\":\"" << json_escape(answer.answer)
+        << "\",\"sentence\":\"" << json_escape(answer.sentence)
+        << "\",\"expert\":\"" << json_escape(answer.expert)
+        << "\",\"result\":\"" << json_escape(answer.result)
+        << "\",\"margin\":" << answer.margin
+        << ",\"known\":true,\"source\":\""
+        << json_escape(answer.source) << "\"}";
+
+    return out.str();
+}
+
 void infer_input_sentence(
     const Router& router,
     const std::string& instruction,
@@ -6461,6 +6479,100 @@ std::string handle_ask(
             synonyms
         )
     );
+}
+
+std::string handle_vault_ask(
+    const std::string& vault_path,
+    const std::string& body,
+    int default_decimals = 0,
+    bool default_fuzzy = false,
+    bool default_synonyms = false
+) {
+    if (vault_path.empty()) {
+        return http_error(
+            404,
+            "Not Found",
+            "Vault not configured"
+        );
+    }
+
+    std::string prompt;
+    std::size_t end_pos = 0;
+
+    if (!json_string_field(body, 0, "prompt", prompt, end_pos)) {
+        return http_error(
+            400,
+            "Bad Request",
+            "Invalid request: missing prompt"
+        );
+    }
+
+    bool fuzzy = default_fuzzy;
+    bool parsed_fuzzy = false;
+
+    if (json_bool_field(body, "fuzzy", parsed_fuzzy)) {
+        fuzzy = parsed_fuzzy;
+    }
+
+    bool synonyms = default_synonyms;
+    bool parsed_synonyms = false;
+
+    if (json_bool_field(body, "synonyms", parsed_synonyms)) {
+        synonyms = parsed_synonyms;
+    }
+
+    int decimals = default_decimals;
+    Integer parsed_decimals = 0;
+
+    if (json_integer_field(body, "decimals", parsed_decimals)) {
+        if (parsed_decimals < 0 || parsed_decimals > MAX_DECIMALS) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid decimals (0..6)"
+            );
+        }
+
+        decimals = static_cast<int>(parsed_decimals);
+    }
+
+    std::string instruction;
+    ParsedInput input;
+
+    try {
+        if (!split_chat_prompt(prompt, instruction, input, decimals)) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid prompt: expected '<instruction> | <numbers>'"
+            );
+        }
+    } catch (const std::exception& error) {
+        return http_error(400, "Bad Request", error.what());
+    }
+
+    try {
+        const VaultAnswer answer = vault_ask(
+            vault_path,
+            instruction,
+            input,
+            decimals,
+            fuzzy,
+            synonyms
+        );
+
+        return http_response(
+            200,
+            "OK",
+            vault_answer_json(answer)
+        );
+    } catch (const std::exception& error) {
+        return http_error(
+            500,
+            "Internal Server Error",
+            error.what()
+        );
+    }
 }
 
 std::string handle_explain(
@@ -7101,6 +7213,16 @@ std::string handle_http_request(
     if (method == "POST" && path == "/v1/completions") {
         return handle_completion(
             router,
+            body,
+            default_decimals,
+            default_fuzzy,
+            default_synonyms
+        );
+    }
+
+    if (method == "POST" && path == "/v1/vault/ask") {
+        return handle_vault_ask(
+            vault_path,
             body,
             default_decimals,
             default_fuzzy,
@@ -8663,25 +8785,7 @@ int main(int argc, char** argv) {
             );
 
             if (vault_json) {
-                if (!answer.known) {
-                    std::cout
-                        << "{\"answer\":\"UNKNOWN\",\"sentence\":\"UNKNOWN\",\"expert\":\"\",\"result\":\"\",\"margin\":0,\"known\":false,\"source\":\"\"}"
-                        << '\n';
-                } else {
-                    std::cout
-                        << "{\"answer\":\""
-                        << json_escape(answer.answer)
-                        << "\",\"sentence\":\""
-                        << json_escape(answer.sentence)
-                        << "\",\"expert\":\""
-                        << json_escape(answer.expert)
-                        << "\",\"result\":\""
-                        << json_escape(answer.result)
-                        << "\",\"margin\":" << answer.margin
-                        << ",\"known\":true,\"source\":\""
-                        << json_escape(answer.source)
-                        << "\"}" << '\n';
-                }
+                std::cout << vault_answer_json(answer) << '\n';
                 return 0;
             }
 

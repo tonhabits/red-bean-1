@@ -586,3 +586,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `UNKNOWN`.
 - Bukti: `tests/accept/T74.sh`, `reports/RB2_VAULT_ASK_V1.md`, ledger §135; `VERIFIKASI LULUS`.
 - Berikutnya: endpoint HTTP `vault ask` atau penulisan otomatis dari jawaban `ask`/`serve`.
+
+## 25. RB2 slice B3 — `POST /v1/vault/ask` (2026-12-29)
+
+- T75: endpoint HTTP `POST /v1/vault/ask` pada `serve --vault` sejajar dengan `rb1 vault ask --json`;
+  tanpa `--vault` 404, vault rusak 500, body invalid 400; OpenAPI 13 path.
+- Bukti: `tests/accept/T75.sh`, `reports/RB2_VAULT_ASK_HTTP_V1.md`, ledger §136; `VERIFIKASI LULUS`.
+- Berikutnya: penulisan otomatis dari jawaban `ask`/`serve` (B3 lanjutan) atau benchmark lintas sumber skala lebih besar (B2).
