@@ -17,7 +17,7 @@
 - **Data Sources:** hand-written instruction/answer pairs; external benchmark data from World Bank API `SP.POP.TOTL`, `NY.GDP.PCAP.CD`, and `SP.URB.TOTL` 2019–2023
 - **Training Hardware:** CPU only — Linux x86_64 (g++ 14.2.0, CMake 3.31.6) and GitHub Actions
 - **Random Seed:** none (fully deterministic, no randomness)
-- **Model Weights:** identical byte-for-byte to v0.2.0–v0.27.0 (471 B text / 135 B `RB1W2`)
+- **Model Weights:** identical byte-for-byte to v0.2.0–v0.28.0 (471 B text / 135 B `RB1W2`)
 
 ## Capabilities
 

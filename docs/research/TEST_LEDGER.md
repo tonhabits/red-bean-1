@@ -1898,3 +1898,8 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.29.0: 425.408 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T78`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
   `scripts/check_openapi.py` → `OPENAPI_OK paths=13 version=0.29.0`.
+
+## 144. Perbaikan model card v0.29.0 (temuan HOME-4, 2026-12-29)
+
+- `releases/v0.29.0/RB1_MODEL_CARD.md`: baris "Model Weights: identical byte-for-byte" diperbaiki
+  menjadi v0.2.0–v0.28.0 (sebelumnya v0.2.0–v0.27.0); `SHA256SUMS` diperbarui dan diverifikasi ulang.
