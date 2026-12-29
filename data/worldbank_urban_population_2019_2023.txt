@@ -1,0 +1,53 @@
+# Populasi urban 2019-2023 (total) — sumber: World Bank API, indikator SP.URB.TOTL.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.URB.TOTL?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Format: negara | tahun | nilai
+Brazil | 2019 | 179821975
+Brazil | 2020 | 181349681
+Brazil | 2021 | 182593908
+Brazil | 2022 | 183701720
+Brazil | 2023 | 184993000
+China | 2019 | 882795695
+China | 2020 | 896379022
+China | 2021 | 914094603
+China | 2022 | 920987153
+China | 2023 | 924440306
+France | 2019 | 53022323
+France | 2020 | 53210127
+France | 2021 | 53470037
+France | 2022 | 53764059
+France | 2023 | 54006076
+Germany | 2019 | 67559064
+Germany | 2020 | 67751166
+Germany | 2021 | 67915111
+Germany | 2022 | 68028459
+Germany | 2023 | 68215139
+India | 2019 | 469686125
+India | 2020 | 478694801
+India | 2021 | 487087908
+India | 2022 | 495413925
+India | 2023 | 504297814
+Indonesia | 2019 | 151880690
+Indonesia | 2020 | 154661763
+Indonesia | 2021 | 157409381
+Indonesia | 2022 | 160309348
+Indonesia | 2023 | 163421861
+Japan | 2019 | 116143255
+Japan | 2020 | 115883599
+Japan | 2021 | 115468839
+Japan | 2022 | 115087029
+Japan | 2023 | 114658281
+Nigeria | 2019 | 123515077
+Nigeria | 2020 | 127896884
+Nigeria | 2021 | 132362871
+Nigeria | 2022 | 136953875
+Nigeria | 2023 | 141685483
+United Kingdom | 2019 | 55081329
+United Kingdom | 2020 | 55327461
+United Kingdom | 2021 | 55584133
+United Kingdom | 2022 | 56188876
+United Kingdom | 2023 | 56986354
+United States | 2019 | 264611859
+United States | 2020 | 265254034
+United States | 2021 | 265704962
+United States | 2022 | 267305585
+United States | 2023 | 269645027
