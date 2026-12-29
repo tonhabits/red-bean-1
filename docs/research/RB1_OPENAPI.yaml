@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Red Bean 1 (RB1) HTTP API
-  version: 0.37.0
+  version: 0.38.0
   description: |
     Server HTTP OpenAI-compatible minimal dari `rb1 serve <model.rbn> [--port N] [--api-key K] [--decimals N] [--fuzzy] [--synonyms]`.
     Server bind ke 127.0.0.1 secara default, single-threaded, batas body 1 MiB.
@@ -236,6 +236,58 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           description: Vault tidak dikonfigurasi
+  /v1/vault/facts:
+    get:
+      summary: Validasi dataset fakta terhadap jawaban vault (sama dengan rb1 vault facts --json)
+      parameters:
+        - name: file
+          in: query
+          required: true
+          schema:
+            type: string
+          example: facts.txt
+      responses:
+        '200':
+          description: Hasil validasi per baris
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  file:
+                    type: string
+                  total:
+                    type: integer
+                  valid:
+                    type: integer
+                  invalid:
+                    type: integer
+                  facts:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        instruction:
+                          type: string
+                        numbers:
+                          type: string
+                        expected:
+                          type: string
+                        result:
+                          type: string
+                        expert:
+                          type: string
+                        status:
+                          type: string
+                          enum: [OK, CONFLICT, UNKNOWN, INVALID]
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Vault tidak dikonfigurasi atau berkas fakta tidak ada
+        '500':
+          description: Vault rusak
   /v1/vault/record:
     post:
       summary: Rekam fakta turunan ke dataset vault (sama dengan rb1 vault record --batch)

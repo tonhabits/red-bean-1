@@ -4,6 +4,23 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.38.0] — 2026-12-30 — Vault Facts HTTP (RB2 B3)
+
+### Added
+- `GET /v1/vault/facts?file=<facts.txt>` (T86): mengembalikan JSON yang sama dengan
+  `rb1 vault facts --json`; tanpa `--vault` 404, tanpa `file` 400, berkas tidak ada 404, berkas di
+  luar direktori vault 400, vault rusak 500; konflik/UNKNOWN/INVALID tetap 200 dengan status per
+  baris. OpenAPI 15 path.
+- Laporan `reports/RB2_VAULT_FACTS_V1.md` (T85 + T86).
+- `tests/accept/T86.sh`.
+
+### Changed
+- Refaktor: `vault_facts_json` + `vault_facts_file_name` dipakai bersama CLI `vault facts` dan HTTP.
+- T84: asersi drift OpenAPI memakai regex `paths=[0-9]+` (tidak hardcode jumlah path).
+- Ukuran artefak B4: total **739.439 B (2,14%)** dari 33 MB, sisa 33.863.569 B; biner Linux
+  464.664 B (0 peringatan kompilasi).
+- Versi 0.38.0 di CMake/OpenAPI/report; model byte-identik v0.2.0–v0.37.0.
+
 ## [0.37.0] — 2026-12-30 — Vault Facts (RB2 B3)
 
 ### Added

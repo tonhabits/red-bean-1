@@ -2092,3 +2092,24 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.37.0: 459.808 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T85`, `VERIFIKASI LULUS`; `check_release_checksums.sh`
   → `RELEASE_CHECKSUMS_OK dirs=37`; `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.37.0`.
+
+## 161. T86 — `GET /v1/vault/facts` + laporan validasi fakta (2026-12-30)
+
+- `GET /v1/vault/facts?file=<facts.txt>` mengembalikan JSON yang sama dengan `rb1 vault facts --json`;
+  tanpa `--vault` 404, tanpa `file` 400, berkas tidak ada 404, berkas di luar direktori vault 400,
+  vault rusak 500; konflik/UNKNOWN/INVALID tetap 200. OpenAPI 15 path.
+- Refaktor: `vault_facts_json` + `vault_facts_file_name` dipakai bersama CLI dan HTTP; T84 memakai
+  regex `paths=[0-9]+` untuk drift OpenAPI.
+- Berkas baru: `tests/accept/T86.sh`, `reports/RB2_VAULT_FACTS_V1.md` (T85 + T86).
+- Bukti (Instabox `tesoci`): `T86 OK` (paritas JSON dengan CLI, 404/400/500, campuran status);
+  `verify.sh` → `VERIFIKASI LULUS` (T07–T86), 0 warning; artefak B4 739.439 B (2,14%), biner 464.664 B.
+
+## 162. Rilis v0.38.0 "Vault Facts HTTP (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.38.0, `docs/research/RB1_OPENAPI.yaml` 0.38.0, `scripts/report.sh` header 0.38.0.
+- Fitur: T86 `GET /v1/vault/facts` + laporan `RB2_VAULT_FACTS_V1.md`; fitur v0.37.0 tetap.
+- Aset `releases/v0.38.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.37.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.38.0: 464.664 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T86`, `VERIFIKASI LULUS`; `check_release_checksums.sh`
+  → `RELEASE_CHECKSUMS_OK dirs=38`; `scripts/check_openapi.py` → `OPENAPI_OK paths=15 version=0.38.0`.

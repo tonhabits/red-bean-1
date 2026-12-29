@@ -6649,6 +6649,130 @@ std::vector<VaultFactInspection> inspect_vault_facts(
     return results;
 }
 
+std::string vault_facts_json(
+    const std::string& file,
+    const std::vector<VaultFactInspection>& facts
+) {
+    std::size_t valid = 0;
+
+    for (const auto& fact : facts) {
+        if (fact.status == "OK") {
+            ++valid;
+        }
+    }
+
+    std::ostringstream json;
+    json
+        << "{\"file\":\"" << json_escape(file)
+        << "\",\"total\":" << facts.size()
+        << ",\"valid\":" << valid
+        << ",\"invalid\":" << (facts.size() - valid)
+        << ",\"facts\":[";
+
+    bool first = true;
+
+    for (const auto& fact : facts) {
+        if (!first) {
+            json << ',';
+        }
+
+        first = false;
+
+        json
+            << "{\"instruction\":\"" << json_escape(fact.instruction)
+            << "\",\"numbers\":\"" << json_escape(fact.numbers)
+            << "\",\"expected\":\"" << json_escape(fact.expected)
+            << "\",\"result\":\"" << json_escape(fact.result)
+            << "\",\"expert\":\"" << json_escape(fact.expert)
+            << "\",\"status\":\"" << json_escape(fact.status)
+            << "\"}";
+    }
+
+    json << "]}";
+    return json.str();
+}
+
+std::string vault_facts_file_name(
+    const std::string& index_path,
+    const std::string& facts_path
+) {
+    const std::filesystem::path index_file(index_path);
+    const std::filesystem::path base_dir =
+        index_file.parent_path().empty()
+            ? std::filesystem::path(".")
+            : index_file.parent_path();
+    std::filesystem::path requested(facts_path);
+
+    if (requested.is_relative()) {
+        requested = base_dir / requested;
+    }
+
+    return std::filesystem::weakly_canonical(requested)
+        .lexically_relative(std::filesystem::weakly_canonical(base_dir))
+        .generic_string();
+}
+
+std::string handle_vault_facts(
+    const std::string& vault_path,
+    const std::string& query_string
+) {
+    if (vault_path.empty()) {
+        return http_error(404, "Not Found", "Vault not configured");
+    }
+
+    std::string file;
+    std::size_t pos = 0;
+
+    while (pos < query_string.size()) {
+        const auto amp = query_string.find('&', pos);
+        const std::string part = query_string.substr(
+            pos,
+            amp == std::string::npos ? std::string::npos : amp - pos
+        );
+        const auto eq = part.find('=');
+
+        if (eq != std::string::npos && part.substr(0, eq) == "file") {
+            file = part.substr(eq + 1);
+            break;
+        }
+
+        if (amp == std::string::npos) {
+            break;
+        }
+
+        pos = amp + 1;
+    }
+
+    if (file.empty()) {
+        return http_error(
+            400,
+            "Bad Request",
+            "Invalid request: missing file"
+        );
+    }
+
+    try {
+        const auto facts = inspect_vault_facts(vault_path, file);
+        return http_response(
+            200,
+            "OK",
+            vault_facts_json(vault_facts_file_name(vault_path, file), facts)
+        );
+    } catch (const std::exception& error) {
+        const std::string message = error.what();
+
+        if (message.rfind("Facts file must be", 0) == 0) {
+            return http_error(400, "Bad Request", message);
+        }
+
+        if (message.rfind("Cannot read facts file", 0) == 0) {
+            return http_error(404, "Not Found", message);
+        }
+
+        return http_error(500, "Internal Server Error", message);
+    }
+}
+
 std::string vault_answer_json(const VaultAnswer& answer) {
     if (!answer.known) {
         return "{\"answer\":\"UNKNOWN\",\"sentence\":\"UNKNOWN\",\"expert\":\"\",\"result\":\"\",\"margin\":0,\"known\":false,\"source\":\"\"}";
@@ -7803,6 +7927,15 @@ std::string handle_http_request(
                 error.what()
             );
         }
+    }
+
+    if (method == "GET" && path == "/v1/vault/facts") {
+        const std::string query_string =
+            query == std::string::npos
+                ? std::string()
+                : target.substr(query + 1);
+
+        return handle_vault_facts(vault_path, query_string);
     }
 
     if (method == "GET" && path == "/v1/experts") {
@@ -9480,23 +9613,6 @@ int main(int argc, char** argv) {
 
             const auto facts = inspect_vault_facts(argv[3], argv[4]);
 
-            const std::filesystem::path index_file(argv[3]);
-            const std::filesystem::path base_dir =
-                index_file.parent_path().empty()
-                    ? std::filesystem::path(".")
-                    : index_file.parent_path();
-            std::filesystem::path requested(argv[4]);
-
-            if (requested.is_relative()) {
-                requested = base_dir / requested;
-            }
-
-            const std::filesystem::path relative =
-                std::filesystem::weakly_canonical(requested)
-                    .lexically_relative(
-                        std::filesystem::weakly_canonical(base_dir)
-                    );
-
             std::size_t valid = 0;
 
             for (const auto& fact : facts) {
@@ -9508,42 +9624,12 @@ int main(int argc, char** argv) {
             const std::size_t invalid = facts.size() - valid;
 
             if (vault_json) {
-                std::ostringstream json;
-                json
-                    << "{\"file\":\""
-                    << json_escape(relative.generic_string())
-                    << "\",\"total\":" << facts.size()
-                    << ",\"valid\":" << valid
-                    << ",\"invalid\":" << invalid
-                    << ",\"facts\":[";
-
-                bool first = true;
-
-                for (const auto& fact : facts) {
-                    if (!first) {
-                        json << ',';
-                    }
-
-                    first = false;
-
-                    json
-                        << "{\"instruction\":\""
-                        << json_escape(fact.instruction)
-                        << "\",\"numbers\":\""
-                        << json_escape(fact.numbers)
-                        << "\",\"expected\":\""
-                        << json_escape(fact.expected)
-                        << "\",\"result\":\""
-                        << json_escape(fact.result)
-                        << "\",\"expert\":\""
-                        << json_escape(fact.expert)
-                        << "\",\"status\":\""
-                        << json_escape(fact.status)
-                        << "\"}";
-                }
-
-                json << "]}";
-                std::cout << json.str() << '\n';
+                std::cout
+                    << vault_facts_json(
+                        vault_facts_file_name(argv[3], argv[4]),
+                        facts
+                    )
+                    << '\n';
             } else {
                 for (const auto& fact : facts) {
                     std::cout
