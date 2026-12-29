@@ -546,3 +546,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - T67 `--force` pada `pack`/`unpack`, T68 pemeriksa drift OpenAPI, dossier clear RB1; artefak di `releases/v0.23.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T68), `sha256sum -c SHA256SUMS` OK, biner 344.784 B.
 
+## 19. Rilis v0.24.0 (2026-12-29)
+
+- RB2 slice B1: T69 `rb1 vault`, T70 `serve --vault` + `GET /v1/vault`; artefak di `releases/v0.24.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T70), `sha256sum -c SHA256SUMS` OK, biner 362.104 B.
+

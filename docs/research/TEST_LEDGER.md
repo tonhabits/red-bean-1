@@ -1734,6 +1734,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Berkas baru: `tests/accept/T70.sh`, `reports/RB2_VAULT_HTTP_V1.md`.
 - Bukti (Instabox `tesoci`): `T70 OK`; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 130. Rilis v0.24.0 "Relative Vault (RB2 B1)" (2026-12-29)
+
+- Versi: `CMakeLists.txt` 0.24.0, `docs/research/RB1_OPENAPI.yaml` 0.24.0, `scripts/report.sh` header 0.24.0.
+- Fitur: `rb1 vault` (T69), `serve --vault` + `GET /v1/vault` (T70); OpenAPI 12 path.
+- Aset `releases/v0.24.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.23.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.24.0: 362.104 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T70`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
