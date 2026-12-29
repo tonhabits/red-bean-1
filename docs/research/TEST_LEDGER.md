@@ -1869,3 +1869,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `scripts/benchmark_worldbank_urban_tasks.sh`, `scripts/benchmark_rb2_crosssource.sh`,
   `tests/accept/T77.sh`, `reports/RB2_CROSSSOURCE_BENCH_V1.md`.
 - Bukti (Instabox `tesoci`): `T77 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
+## 141. Rilis v0.28.0 "Cross-Source Benchmark (RB2 B2)" (2026-12-29)
+
+- Versi: `CMakeLists.txt` 0.28.0, `docs/research/RB1_OPENAPI.yaml` 0.28.0, `scripts/report.sh` header 0.28.0.
+- Fitur: T77 benchmark lintas sumber (`scripts/benchmark_rb2_crosssource.sh`, dataset `SP.URB.TOTL`); fitur v0.27.0 tetap.
+- Aset `releases/v0.28.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.27.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.28.0: 414.808 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T77`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK;
+  `scripts/check_openapi.py` → `OPENAPI_OK paths=13 version=0.28.0`.

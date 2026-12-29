@@ -617,3 +617,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   tugas lulus dari 5 sumber data nyata (repo + populasi + PDB integer + PDB 2 desimal + urban).
 - Bukti: `tests/accept/T77.sh`, `reports/RB2_CROSSSOURCE_BENCH_V1.md`, ledger §140; `VERIFIKASI LULUS`.
 - Berikutnya: perekaman batch/HTTP tulis (B3) atau perluasan benchmark ke sumber data lain (B2).
+
+## 30. Rilis v0.28.0 (2026-12-29)
+
+- RB2 slice B2: T77 benchmark lintas sumber 447/447; artefak di `releases/v0.28.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T77), `sha256sum -c SHA256SUMS` OK, biner 414.808 B, OpenAPI 13 path.
