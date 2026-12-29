@@ -18,6 +18,14 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - Versi 0.45.0 di CMake/OpenAPI/report; model card `Benchmark Version` = `verify.sh` T07–T92;
   model byte-identik v0.2.0–v0.44.0; biner 482.160 B; artefak B4 768.302 B (2,22%).
 
+### Verified
+- 2026-12-29 23:25 UTC (HOME-4, verifikasi silang) main `52eedf8` (PR #181 / v0.45.0): `verify.sh`
+  LULUS T07–T92 (77 baris, 0 warning), ctest 1/1, `OPENAPI_OK paths=15 version=0.45.0`,
+  `RELEASE_CHECKSUMS_OK dirs=45`, `RB2_AUDIT_OK cross=667/667 artifact=768302 checksums=45`,
+  biner 482.160 B. T92 (`record_facts` per permintaan) lolos probe manual; tanpa temuan kode baru;
+  1 catatan minor berulang (`vault ask --record` path relatif ditolak). Log:
+  `reports/VERIFICATION_HOME4.md`.
+
 ## [0.44.0] — 2026-12-30 — Vault Ask Record (RB2 B3)
 
 ### Added
