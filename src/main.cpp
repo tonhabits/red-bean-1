@@ -6658,7 +6658,8 @@ struct VaultCompactResult {
 
 VaultCompactResult compact_vault_facts(
     const std::string& index_path,
-    const std::string& facts_path
+    const std::string& facts_path,
+    bool check_only = false
 ) {
     load_vault(index_path);
 
@@ -6784,7 +6785,7 @@ VaultCompactResult compact_vault_facts(
         ++after;
     }
 
-    if (removed > 0) {
+    if (removed > 0 && !check_only) {
         std::string content;
 
         for (const auto& output_line : output_lines) {
@@ -8593,7 +8594,7 @@ void usage() {
 
         << "  rb1 vault record <vault.idx> <facts.txt> --batch [--json]\n"
         << "  rb1 vault facts <vault.idx> <facts.txt> [--json]\n"
-        << "  rb1 vault compact <vault.idx> <facts.txt> [--json]\n";
+        << "  rb1 vault compact <vault.idx> <facts.txt> [--json] [--check]\n";
 }
 
 } // namespace rb1
@@ -9844,27 +9845,32 @@ int main(int argc, char** argv) {
             argc >= 3 &&
             std::string_view(argv[2]) == "compact"
         ) {
-            if (argc != 5 && argc != 6) {
+            if (argc < 5 || argc > 7) {
                 throw std::runtime_error(
-                    "Usage: rb1 vault compact <vault.idx> <facts.txt> [--json]"
+                    "Usage: rb1 vault compact <vault.idx> <facts.txt> [--json] [--check]"
                 );
             }
 
             bool vault_json = false;
+            bool check_only = false;
 
-            if (argc == 6) {
-                if (std::string_view(argv[5]) == "--json") {
+            for (int i = 5; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--json") {
                     vault_json = true;
+                } else if (flag == "--check") {
+                    check_only = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown vault option: " +
-                        std::string(argv[5])
+                        std::string(flag)
                     );
                 }
             }
 
             const VaultCompactResult result =
-                compact_vault_facts(argv[3], argv[4]);
+                compact_vault_facts(argv[3], argv[4], check_only);
 
             if (vault_json) {
                 std::ostringstream json;
@@ -9872,9 +9878,20 @@ int main(int argc, char** argv) {
                     << "{\"file\":\"" << json_escape(result.file)
                     << "\",\"before\":" << result.before
                     << ",\"after\":" << result.after
-                    << ",\"removed\":" << result.removed
-                    << '}';
+                    << ",\"removed\":" << result.removed;
+
+                if (check_only) {
+                    json << ",\"check\":true";
+                }
+
+                json << '}';
                 std::cout << json.str() << '\n';
+            } else if (check_only) {
+                std::cout
+                    << "CHECK file=" << result.file
+                    << " before=" << result.before
+                    << " after=" << result.after
+                    << " removed=" << result.removed << '\n';
             } else {
                 std::cout
                     << "COMPACT file=" << result.file
