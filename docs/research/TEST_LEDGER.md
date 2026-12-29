@@ -1662,6 +1662,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   dan tabel bukti per komponen (tes + laporan).
 - Tidak ada perubahan kode; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 121. T66 — Alias `--version`/`-v` dan `--help`/`-h` (2026-12-29)
+
+- `rb1 --version` dan `rb1 -v` (argc == 2) mencetak baris pertama `rb1 version`
+  (`Red Bean 1 v<versi>`); `rb1 --help`/`rb1 -h` mencetak usage yang sama dengan tanpa argumen.
+- Dengan argumen tambahan (mis. `--version --json`) alias tidak berlaku dan perilakunya sama seperti
+  perintah asing (exit 1).
+- Berkas baru: `tests/accept/T66.sh`; bukti (Instabox `tesoci`): `T66 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

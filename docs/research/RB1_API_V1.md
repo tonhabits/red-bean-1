@@ -114,3 +114,4 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - `POST /v1/stats/reset` mengosongkan counter `GET /v1/stats` dan mengulang `uptime_seconds`, respons `{"reset":true}` (T62).
 - `rb1 train … [--json]` / `rb1 upgrade … [--json]` mengeluarkan `upgrading`, `epochs`, `discovered`, `evaluation`, `output`, `features`, `nonzero_weights` (ditambah `baseline` untuk upgrade) (T63).
 - `POST /v1/ask` (`{"prompt":"<instruksi> | <angka>", "fuzzy", "synonyms", "decimals"}`) mengembalikan objek yang sama dengan `rb1 ask --json` (T64).
+- Alias CLI: `rb1 --version`/`-v` (baris versi) dan `rb1 --help`/`-h` (usage) untuk pemanggilan tanpa argumen tambahan (T66).

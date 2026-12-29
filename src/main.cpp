@@ -7006,6 +7006,28 @@ int main(int argc, char** argv) {
             return 0;
         }
 
+        const std::string_view first = argv[1];
+
+        if (
+            (first == "--help" || first == "-h") &&
+            argc == 2
+        ) {
+            usage();
+            return 0;
+        }
+
+        if (
+            (first == "--version" || first == "-v") &&
+            argc == 2
+        ) {
+            std::cout
+                << "Red Bean 1 v"
+                << RB1_VERSION
+                << '\n';
+
+            return 0;
+        }
+
         const std::string command = argv[1];
 
         if (command == "version" && argc >= 2 && argc <= 3) {
