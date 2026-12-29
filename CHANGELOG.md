@@ -18,6 +18,13 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   (30 dtk) untuk menghilangkan flake T75 "server tidak siap" di host ber-load tinggi.
 - Versi 0.30.0 di CMake/OpenAPI/report; biner Linux 442.360 B; model byte-identik v0.2.0–v0.29.0.
 
+### Verified
+- Verifikasi silang HOME-4 (2026-12-29 17:50 UTC, main `8153928`): `verify.sh` LULUS T07–T79,
+  `ctest` 1/1, `OPENAPI_OK paths=14 version=0.30.0`, 0 peringatan kompilasi, `sha256sum -c` 7/7 OK.
+  Temuan minor non-blocker: `POST /v1/vault/record` menjawab **500** untuk isi fakta invalid dari
+  klien (`numbers` bukan integer / desimal) padahal kontrak menyebut 400 dan `/v1/ask` +
+  `/v1/vault/ask` menjawab 400 untuk pesan yang sama. Detail: `reports/VERIFICATION_HOME4.md`.
+
 ## [0.29.0] — 2026-12-29 — Vault Record Batch (RB2 B3)
 
 ### Added
