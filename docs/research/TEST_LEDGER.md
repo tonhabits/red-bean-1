@@ -2203,3 +2203,25 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.42.0: 477.232 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T89`, `VERIFIKASI LULUS`; `audit_validation.sh` →
   `RB2_AUDIT_OK … checksums=42`; `check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=42`.
+
+## 171. T90 — `POST /v1/vault/record`: isi fakta invalid dari klien → 400 (2026-12-30)
+
+- `handle_vault_record` memetakan pesan parse input klien (`Invalid integer…`, `Invalid number…`,
+  `Decimal input requires --decimals N (1..6)`, `Too many decimal digits…`,
+  `Input value outside supported range`, `Empty input sequence`, `Numeric sequence too large`,
+  `Invalid decimals…`) ke **400 Bad Request**, bukan 500; validasi tetap atomik; vault rusak 500.
+- `tests/accept/T90.sh` → `T90 OK`: `numbers:"bukan"` → 400, `numbers:"1.5 2"` → 400, batch campuran
+  → 400 tanpa menulis `facts.txt`, `numbers:""` → 400, fakta valid → 200 `appended:true`.
+- Menutup temuan minor berulang verifikator HOME-4/REDB-14; laporan `RB2_VAULT_RECORD_HTTP_V1.md`
+  diperluas §T90.
+
+## 172. Rilis v0.43.0 "Vault Record HTTP Client Errors (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.43.0, `docs/research/RB1_OPENAPI.yaml` 0.43.0, `scripts/report.sh` header 0.43.0.
+- Isi: perbaikan kode status HTTP `POST /v1/vault/record` + T90; model card `Benchmark Version`
+  diperbarui ke `verify.sh` T07–T90.
+- Aset `releases/v0.43.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.42.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.43.0: 477.232 B, 0 peringatan kompilasi; artefak B4 761.896 B (2,20%).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T90`, `VERIFIKASI LULUS`; `audit_validation.sh` →
+  `RB2_AUDIT_OK cross=667/667 sources=7 artifact=761896/34603008 checksums=43 openapi=ok ctest=ok`.

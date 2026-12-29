@@ -7534,7 +7534,15 @@ std::string handle_vault_record(
         if (
             message.rfind("Cannot record unknown", 0) == 0 ||
             message.rfind("Conflicting fact", 0) == 0 ||
-            message.rfind("Facts file must be", 0) == 0
+            message.rfind("Facts file must be", 0) == 0 ||
+            message.rfind("Invalid integer", 0) == 0 ||
+            message.rfind("Invalid number", 0) == 0 ||
+            message.rfind("Decimal input requires", 0) == 0 ||
+            message.rfind("Too many decimal digits", 0) == 0 ||
+            message.rfind("Input value outside supported range", 0) == 0 ||
+            message.rfind("Empty input sequence", 0) == 0 ||
+            message.rfind("Numeric sequence too large", 0) == 0 ||
+            message.rfind("Invalid decimals", 0) == 0
         ) {
             return http_error(400, "Bad Request", message);
         }

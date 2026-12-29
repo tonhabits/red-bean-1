@@ -4,6 +4,22 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.43.0] — 2026-12-30 — Vault Record HTTP Client Errors (RB2 B3)
+
+### Fixed
+- `POST /v1/vault/record`: isi fakta invalid dari klien (angka bukan bilangan, angka desimal tanpa
+  `--decimals`, angka di luar rentang, deret kosong/terlalu besar, `Invalid decimals`) kini dijawab
+  **400 Bad Request** dengan pesan yang sama seperti CLI, bukan 500; validasi tetap atomik dan
+  vault rusak tetap 500 (T90, menutup temuan minor berulang HOME-4/REDB-14).
+
+### Added
+- `tests/accept/T90.sh`: 400 untuk angka invalid/desimal/batch campuran tanpa menulis berkas,
+  body invalid lama tetap 400, fakta valid tetap 200 `appended:true`.
+
+### Changed
+- Versi 0.43.0 di CMake/OpenAPI/report; model card `Benchmark Version` diperbarui ke `verify.sh`
+  T07–T90; model byte-identik v0.2.0–v0.42.0; biner 477.232 B.
+
 ## [0.42.0] — 2026-12-30 — Monthly Validation Checkpoint (RB2)
 
 ### Added
