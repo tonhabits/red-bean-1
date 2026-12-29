@@ -7,6 +7,7 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 ## [0.43.0] — 2026-12-30 — Vault Record HTTP Client Errors (RB2 B3)
 
 ### Verified
+- Verifikasi silang HOME-4 (2026-12-29 23:05 UTC, main `d9ff9dd`, tanpa PR baru sejak #179): `verify.sh` LULUS T07–T90 (rc=0, 75 baris LULUS, 0 warning), ctest 1/1 Passed, `OPENAPI_OK paths=15 version=0.43.0`, `RELEASE_CHECKSUMS_OK dirs=43`, `RB2_AUDIT_OK cross=667/667 sources=7 artifact=761896/34603008 checksums=43`, biner 477.232 B, 0 proses `rb1 serve` bocor, GitHub Release v0.43.0 tetap Latest 118 aset. Tanpa temuan baru; dua catatan minor (vault relatif + `facts_file`, nama keluaran relatif `vault derive`) masih berlaku.
 - Verifikasi silang HOME-4 (2026-12-29 22:55 UTC, main `d9ff9dd`, PR #179): `verify.sh` LULUS T07–T90 (rc=0, 0 warning), ctest 1/1, `OPENAPI_OK paths=15 version=0.43.0`, `RELEASE_CHECKSUMS_OK dirs=43`, `RB2_AUDIT_OK cross=667/667 artifact=761896/34603008 checksums=43`, GitHub Release v0.43.0 118 aset + `sha256sum -c` 7/7, biner 477.232 B. Temuan 500-vs-400 `/v1/vault/record` ditutup; sisa catatan minor: vault relatif + `facts_file` (HTTP) dan nama keluaran relatif pada `vault derive` (CLI).
 
 ### Fixed

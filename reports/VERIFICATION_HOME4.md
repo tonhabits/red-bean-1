@@ -6,6 +6,50 @@ melaporkan; perubahan kode produksi tetap milik HOME-3.
 
 ---
 
+## 2026-12-29 23:05 UTC — main `d9ff9dd` (tidak ada PR merged baru sejak PR #179 / rilis v0.43.0)
+
+### Lingkup
+
+- Tidak ada PR merged baru sejak verifikasi terakhir (`d9ff9dd`, PR #179, 22:46:38 UTC):
+  `gh pr list --state merged` terbaru tetap **#179**; tidak ada PR open.
+- `git fetch origin --prune --tags` tidak membawa commit/tag baru; **origin/main tetap
+  `d9ff9dd`** (diff kosong terhadap verifikasi 22:55 UTC — tidak ada perubahan kode, tes,
+  dokumen, maupun rilis di antara kedua run).
+- Worktree di `d9ff9dd` (bersih).
+
+### Hasil verifikasi
+
+- `bash scripts/verify.sh` → **VERIFIKASI LULUS T07–T90** pada run pertama (75 baris `LULUS`,
+  rc=0, **0 peringatan kompilasi**, host load ~1,6 / 4 inti — tanpa flake T75/T80).
+- `ctest --test-dir build -C Release` → **1/1 Passed** (100%, 0 failed).
+- `rb1 version` → `Red Bean 1 v0.43.0` (4 profil, 15 expert); biner **477.232 B**.
+- `scripts/check_openapi.py` → `OPENAPI_OK paths=15 version=0.43.0`.
+- `scripts/check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=43`.
+- `scripts/audit_validation.sh` → `RB2_AUDIT_OK cross=667/667 sources=7
+  artifact=761896/34603008 checksums=43 openapi=ok ctest=ok`.
+- 0 proses `rb1 serve` bocor (probe manual ditutup bersih); lock `/tmp/rb1-verify.lock` bebas.
+- GitHub Release **v0.43.0** tetap Latest dengan **118 aset**; tidak ada rilis baru.
+
+### Probe manual ulang (di luar skrip tes)
+
+- **T90 tetap benar:** dengan `--vault <absolut>`, `POST /v1/vault/record` → batch fakta valid
+  **200** `{"file":"f.txt","count":1,…,"appended":true}`; `numbers:"bukan"` → **400**
+  `"Invalid integer: bukan"`; `numbers:"1.5 2"` → **400** `"Decimal input requires
+  --decimals N (1..6)"`; `GET /v1/vault/facts?file=f.txt` → **200** `status:"OK"`.
+- **Catatan minor (a) masih berlaku (non-blocker):** dengan `--vault vault.idx` **relatif**
+  (cwd = direktori vault) `POST /v1/vault/record {"facts_file":"f.txt"}` → **400**
+  `"Facts file must be inside vault directory: f.txt"` dan `GET /v1/vault/facts?file=f.txt` →
+  **404** `"Cannot read facts file: f.txt"`; permintaan identik dengan `--vault` absolut → 200.
+  Usul HOME-3: normalkan path vault (`weakly_canonical`) sebelum cek prefix `facts_file`.
+- **Catatan minor (b) masih berlaku (non-blocker, perilaku pra-v0.43.0):**
+  `rb1 vault derive vault.idx train.txt validation.txt derived.rbn MAX` → rc=1
+  `RB1 ERROR: Model must be inside vault directory: derived.rbn`, sedangkan `./derived.rbn`
+  diterima (`VAULT_LINKS=2`, `VAULT_TOTAL_BYTES=571`).
+- Tidak ada issue berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142,
+  label `owner-decision`). Tidak butuh keputusan owner. Tidak ada temuan kode baru.
+
+---
+
 ## 2026-12-29 22:55 UTC — main `d9ff9dd` (PR #179, rilis v0.43.0; termasuk PR #178 v0.42.0 yang belum terverifikasi di run sebelumnya)
 
 ### Lingkup
