@@ -54,7 +54,11 @@ LINK gdp.rbn1 MEAN 135
   sudah valid: model harus berada di dalam direktori vault (path disimpan relatif), expert dikenal,
   berkas lolos `Router::load`, ukuran dihitung dari berkas nyata, `BASE`/duplikat ditolak, indeks
   ditulis atomik (`vault.idx.tmp` → `rename`). Keluaran sama dengan `rb1 vault --json`.
-- Belum ada penulisan otomatis fakta turunan maupun endpoint HTTP tulis.
+- `rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]`
+  (T72) menguatkan model `BASE` dengan dataset fakta turunan, mewajibkan evaluasi validasi 100%
+  benar, menyimpan model turunan ke direktori vault (round-trip), lalu menambahkannya sebagai
+  `LINK`.
+- Belum ada penulisan otomatis dari jawaban `ask`/`serve` maupun endpoint HTTP tulis.
 
 ## 7. Yang belum dibuktikan
 

@@ -1780,3 +1780,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.25.0: 367.280 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T71`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK;
   `scripts/check_openapi.py` → `OPENAPI_OK paths=12 version=0.25.0`.
+
+## 133. T72 — `rb1 vault derive` (slice B3 RB2, 2026-12-29)
+
+- `rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]`:
+  menguatkan model `BASE` dengan dataset fakta turunan (`load_examples` + `validate_holdout`),
+  evaluasi validasi wajib 100% benar (`CANDIDATE_REJECTED` bila tidak), simpan via `Router::save`
+  + cek round-trip, lalu tambah `LINK` lewat `add_vault_link` (ukuran nyata, tulis atomik);
+  output di luar vault / sudah ada / duplikat / BASE ditolak.
+- Berkas baru: `tests/accept/T72.sh`, `reports/RB2_VAULT_DERIVE_V1.md`.
+- Bukti (Instabox `tesoci`): `T72 OK`; `verify.sh` → `VERIFIKASI LULUS`.
