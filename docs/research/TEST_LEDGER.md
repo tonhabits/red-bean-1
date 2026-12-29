@@ -2225,3 +2225,21 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.43.0: 477.232 B, 0 peringatan kompilasi; artefak B4 761.896 B (2,20%).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T90`, `VERIFIKASI LULUS`; `audit_validation.sh` →
   `RB2_AUDIT_OK cross=667/667 sources=7 artifact=761896/34603008 checksums=43 openapi=ok ctest=ok`.
+
+## 173. T91 — `rb1 vault ask --record` (2026-12-30)
+
+- Opsi `--record <facts.txt>` pada `rb1 vault ask`: jawaban `known` direkam otomatis lewat
+  `record_vault_facts` (validasi + tulis atomik sama dengan `vault record`); keluaran ask tidak
+  berubah; `UNKNOWN` tidak merekam/membuat berkas; `--record`+`--decimals` ditolak; `--record`
+  tanpa nilai ditolak; path di luar vault ditolak; konflik hasil ditolak tanpa mengubah berkas.
+- `tests/accept/T91.sh` → `T91 OK`; laporan `reports/RB2_VAULT_ASK_RECORD_V1.md`.
+
+## 174. Rilis v0.44.0 "Vault Ask Record (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.44.0, `docs/research/RB1_OPENAPI.yaml` 0.44.0, `scripts/report.sh` header 0.44.0.
+- Isi: T91 `rb1 vault ask --record`; model card `Benchmark Version` = T07–T91, Binary Size 482.160 B.
+- Aset `releases/v0.44.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.43.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.44.0: 482.160 B, 0 peringatan kompilasi; artefak B4 767.829 B (2,22%), sisa 33.835.179 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T91`, `VERIFIKASI LULUS`; `audit_validation.sh` →
+  `RB2_AUDIT_OK cross=667/667 sources=7 artifact=767829/34603008 checksums=44 openapi=ok ctest=ok`.

@@ -8629,7 +8629,7 @@ void usage() {
 
         << "  rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]\n"
 
-        << "  rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms]\n"
+        << "  rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms] [--record <facts.txt>]\n"
 
         << "  rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]\n"
 
@@ -9753,7 +9753,7 @@ int main(int argc, char** argv) {
         ) {
             if (argc < 6) {
                 throw std::runtime_error(
-                    "Usage: rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms]"
+                    "Usage: rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms] [--record <facts.txt>]"
                 );
             }
 
@@ -9762,6 +9762,7 @@ int main(int argc, char** argv) {
             bool fuzzy = false;
             bool synonyms = false;
             int decimals = 0;
+            std::string record_path;
 
             for (int i = 6; i < argc; ++i) {
                 const std::string_view flag = argv[i];
@@ -9780,12 +9781,32 @@ int main(int argc, char** argv) {
                     }
 
                     decimals = parse_decimals_value(argv[++i]);
+                } else if (flag == "--record") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing record facts file"
+                        );
+                    }
+
+                    record_path = argv[++i];
+
+                    if (record_path.empty()) {
+                        throw std::runtime_error(
+                            "Missing record facts file"
+                        );
+                    }
                 } else {
                     throw std::runtime_error(
                         "Unknown vault option: " +
                         std::string(flag)
                     );
                 }
+            }
+
+            if (!record_path.empty() && decimals != 0) {
+                throw std::runtime_error(
+                    "Cannot combine --record with --decimals"
+                );
             }
 
             const ParsedInput input =
@@ -9798,6 +9819,14 @@ int main(int argc, char** argv) {
                 fuzzy,
                 synonyms
             );
+
+            if (!record_path.empty() && answer.known) {
+                record_vault_facts(
+                    argv[3],
+                    record_path,
+                    {{instruction, argv[5]}}
+                );
+            }
 
             if (vault_json) {
                 std::cout << vault_answer_json(answer) << '\n';
