@@ -1922,3 +1922,23 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.30.0: 442.360 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T79`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
   `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.30.0`.
+
+## 147. T80 — `serve --record-facts` (perekaman otomatis jawaban vault, 2026-12-30)
+
+- Opsi `rb1 serve … --vault <vault.idx> --record-facts <facts.txt>`: setiap jawaban
+  `POST /v1/vault/ask` dengan `known=true` direkam otomatis ke berkas fakta (relatif terhadap
+  direktori vault) lewat `record_vault_facts`; prompt tanpa `|` direkam dengan numbers
+  ternormalisasi; `UNKNOWN`/non-integer tidak terekam; kegagalan rekam tidak mengubah jawaban;
+  `--record-facts` tanpa `--vault` ditolak saat start.
+- Berkas baru: `tests/accept/T80.sh`, `reports/RB2_VAULT_SERVE_RECORD_V1.md`.
+- Bukti (Instabox `tesoci`): `T80 OK`; `verify.sh` → `VERIFIKASI LULUS` (T07–T80), 0 warning.
+
+## 148. Rilis v0.31.0 "Vault Serve Record (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.31.0, `docs/research/RB1_OPENAPI.yaml` 0.31.0, `scripts/report.sh` header 0.31.0.
+- Fitur: T80 `serve --record-facts`; fitur v0.30.0 tetap.
+- Aset `releases/v0.31.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.30.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.31.0: 446.544 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T80`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
+  `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.31.0`.

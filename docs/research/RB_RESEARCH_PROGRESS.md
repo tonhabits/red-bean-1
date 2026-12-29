@@ -641,3 +641,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   CLI `--batch`), OpenAPI 14 path; hardening loop tunggu server di tes penerimaan (30 dtk).
 - Artefak di `releases/v0.30.0/`; `CHANGELOG.md` entri 0.30.0; verifikasi: `verify.sh` LULUS
   (T07–T79), `sha256sum -c SHA256SUMS` OK, biner 442.360 B, OpenAPI 14 path.
+
+## 34. T80 + Rilis v0.31.0 (2026-12-30)
+
+- RB2 slice B3: `serve --vault … --record-facts <facts.txt>` merekam otomatis jawaban vault yang
+  `known=true` (validasi + tulis atomik sama); UNKNOWN/non-integer tidak terekam.
+- Artefak di `releases/v0.31.0/`; `CHANGELOG.md` entri 0.31.0; verifikasi: `verify.sh` LULUS
+  (T07–T80), `sha256sum -c SHA256SUMS` OK, biner 446.544 B, OpenAPI 14 path.
