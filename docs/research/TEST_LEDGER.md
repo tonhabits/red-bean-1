@@ -1695,6 +1695,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Basis `02559cf`; run ini `verify.sh` → `LULUS T07–T67`, biner 344.784 B, 0 peringatan.
 - Tidak ada perubahan kode.
 
+## 125. T68 — Pemeriksa drift OpenAPI vs rute (2026-12-29)
+
+- `scripts/check_openapi.py`: set path OpenAPI == set `path == "..."` di `src/main.cpp`, dan
+  `info.version` == `VERSION` CMakeLists; mendukung argumen file untuk uji negatif.
+- Berkas baru: `tests/accept/T68.sh`, `reports/OPENAPI_DRIFT_V1.md`.
+- Bukti (Instabox `tesoci`): `T68 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
