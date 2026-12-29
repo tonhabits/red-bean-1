@@ -2113,3 +2113,26 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.38.0: 464.664 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T86`, `VERIFIKASI LULUS`; `check_release_checksums.sh`
   → `RELEASE_CHECKSUMS_OK dirs=38`; `scripts/check_openapi.py` → `OPENAPI_OK paths=15 version=0.38.0`.
+
+## 163. T87 — `rb1 vault compact` (deduplikasi dataset fakta, 2026-12-30)
+
+- `rb1 vault compact <vault.idx> <facts.txt> [--json]`: memvalidasi seluruh baris seperti
+  `vault facts`, menghapus duplikat `instruksi | angka | hasil` (kemunculan pertama dipertahankan),
+  mempertahankan komentar, membuang baris kosong, menulis atomik hanya bila ada duplikat terhapus;
+  dataset tidak valid ditolak tanpa mengubah berkas; keluaran `COMPACT … before=… after=… removed=…`
+  atau JSON `{"file","before","after","removed"}`.
+- Berkas baru: `tests/accept/T87.sh`, `reports/RB2_VAULT_COMPACT_V1.md`.
+- Bukti (Instabox `tesoci`): `T87 OK` (7 fakta → 4 unik removed=3, compact ulang removed=0, path
+  relatif, konflik/asing/rusak/desimal ditolak tanpa ubah, komentar saja total 0, hasil compact
+  lolos `vault facts` dan `vault derive`); `verify.sh` → `VERIFIKASI LULUS` (T07–T87), 0 warning.
+- Artefak B4 758.919 B (2,19%), biner 477.544 B.
+
+## 164. Rilis v0.39.0 "Vault Compact (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.39.0, `docs/research/RB1_OPENAPI.yaml` 0.39.0, `scripts/report.sh` header 0.39.0.
+- Fitur: T87 `rb1 vault compact`; fitur v0.38.0 tetap.
+- Aset `releases/v0.39.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.38.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.39.0: 477.544 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T87`, `VERIFIKASI LULUS`; `check_release_checksums.sh`
+  → `RELEASE_CHECKSUMS_OK dirs=39`; `scripts/check_openapi.py` → `OPENAPI_OK paths=15 version=0.39.0`.

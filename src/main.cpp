@@ -6649,6 +6649,194 @@ std::vector<VaultFactInspection> inspect_vault_facts(
     return results;
 }
 
+struct VaultCompactResult {
+    std::string file;
+    std::size_t before;
+    std::size_t after;
+    std::size_t removed;
+};
+
+VaultCompactResult compact_vault_facts(
+    const std::string& index_path,
+    const std::string& facts_path
+) {
+    load_vault(index_path);
+
+    const std::filesystem::path index_file(index_path);
+    const std::filesystem::path base_dir =
+        index_file.parent_path().empty()
+            ? std::filesystem::path(".")
+            : index_file.parent_path();
+    const std::filesystem::path canonical_base =
+        std::filesystem::weakly_canonical(base_dir);
+    std::filesystem::path requested(facts_path);
+
+    if (requested.is_relative()) {
+        requested = base_dir / requested;
+    }
+
+    const std::filesystem::path canonical_facts =
+        std::filesystem::weakly_canonical(requested);
+    const std::filesystem::path relative =
+        canonical_facts.lexically_relative(canonical_base);
+
+    if (
+        relative.empty() ||
+        relative.is_absolute() ||
+        *relative.begin() == ".."
+    ) {
+        throw std::runtime_error(
+            "Facts file must be inside vault directory: " + facts_path
+        );
+    }
+
+    std::ifstream input(canonical_facts);
+
+    if (!input) {
+        throw std::runtime_error(
+            "Cannot read facts file: " + facts_path
+        );
+    }
+
+    std::vector<std::string> output_lines;
+    std::set<std::string> seen;
+    std::size_t before = 0;
+    std::size_t after = 0;
+    std::size_t removed = 0;
+    std::string line;
+
+    while (std::getline(input, line)) {
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
+
+        const std::string trimmed = trim(line);
+
+        if (trimmed.empty()) {
+            continue;
+        }
+
+        if (trimmed[0] == '#') {
+            output_lines.push_back(trimmed);
+            continue;
+        }
+
+        const auto first = trimmed.find('|');
+        const auto second =
+            first == std::string::npos
+                ? std::string::npos
+                : trimmed.find('|', first + 1);
+
+        if (first == std::string::npos || second == std::string::npos) {
+            throw std::runtime_error(
+                "Cannot compact invalid fact: " + trimmed
+            );
+        }
+
+        const std::string instruction = trim(trimmed.substr(0, first));
+        const std::string numbers =
+            trim(trimmed.substr(first + 1, second - first - 1));
+        const std::string expected = trim(trimmed.substr(second + 1));
+
+        if (
+            instruction.empty() ||
+            numbers.empty() ||
+            expected.empty()
+        ) {
+            throw std::runtime_error(
+                "Cannot compact invalid fact: " + trimmed
+            );
+        }
+
+        const ParsedInput parsed = parse_input_numbers(numbers, 0);
+        const VaultAnswer answer = vault_ask(
+            index_path,
+            instruction,
+            parsed,
+            0,
+            false,
+            false
+        );
+
+        if (!answer.known) {
+            throw std::runtime_error(
+                "Cannot compact unknown instruction: " + instruction
+            );
+        }
+
+        if (answer.result != expected) {
+            throw std::runtime_error(
+                "Cannot compact conflicting fact: " + trimmed
+            );
+        }
+
+        ++before;
+        const std::string key =
+            instruction + "|" + numbers + "|" + expected;
+
+        if (seen.contains(key)) {
+            ++removed;
+            continue;
+        }
+
+        seen.insert(key);
+        output_lines.push_back(trimmed);
+        ++after;
+    }
+
+    if (removed > 0) {
+        std::string content;
+
+        for (const auto& output_line : output_lines) {
+            content += output_line + "\n";
+        }
+
+        const std::filesystem::path temp_file =
+            canonical_facts.string() + ".tmp";
+
+        {
+            std::ofstream output(
+                temp_file,
+                std::ios::binary | std::ios::trunc
+            );
+
+            if (!output) {
+                throw std::runtime_error(
+                    "Cannot write facts file: " + facts_path
+                );
+            }
+
+            output << content;
+
+            if (!output) {
+                std::error_code remove_error;
+                std::filesystem::remove(temp_file, remove_error);
+                throw std::runtime_error(
+                    "Cannot write facts file: " + facts_path
+                );
+            }
+        }
+
+        std::error_code rename_error;
+        std::filesystem::rename(temp_file, canonical_facts, rename_error);
+
+        if (rename_error) {
+            std::error_code remove_error;
+            std::filesystem::remove(temp_file, remove_error);
+            throw std::runtime_error(
+                "Cannot replace facts file: " + facts_path
+            );
+        }
+    }
+
+    return VaultCompactResult{
+        relative.generic_string(),
+        before,
+        after,
+        removed
+    };
+}
+
 std::string vault_facts_json(
     const std::string& file,
     const std::vector<VaultFactInspection>& facts
@@ -8404,7 +8592,8 @@ void usage() {
         << "  rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]\n"
 
         << "  rb1 vault record <vault.idx> <facts.txt> --batch [--json]\n"
-        << "  rb1 vault facts <vault.idx> <facts.txt> [--json]\n";
+        << "  rb1 vault facts <vault.idx> <facts.txt> [--json]\n"
+        << "  rb1 vault compact <vault.idx> <facts.txt> [--json]\n";
 }
 
 } // namespace rb1
@@ -9648,6 +9837,53 @@ int main(int argc, char** argv) {
             }
 
             return invalid == 0 ? 0 : 1;
+        }
+
+        if (
+            command == "vault" &&
+            argc >= 3 &&
+            std::string_view(argv[2]) == "compact"
+        ) {
+            if (argc != 5 && argc != 6) {
+                throw std::runtime_error(
+                    "Usage: rb1 vault compact <vault.idx> <facts.txt> [--json]"
+                );
+            }
+
+            bool vault_json = false;
+
+            if (argc == 6) {
+                if (std::string_view(argv[5]) == "--json") {
+                    vault_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown vault option: " +
+                        std::string(argv[5])
+                    );
+                }
+            }
+
+            const VaultCompactResult result =
+                compact_vault_facts(argv[3], argv[4]);
+
+            if (vault_json) {
+                std::ostringstream json;
+                json
+                    << "{\"file\":\"" << json_escape(result.file)
+                    << "\",\"before\":" << result.before
+                    << ",\"after\":" << result.after
+                    << ",\"removed\":" << result.removed
+                    << '}';
+                std::cout << json.str() << '\n';
+            } else {
+                std::cout
+                    << "COMPACT file=" << result.file
+                    << " before=" << result.before
+                    << " after=" << result.after
+                    << " removed=" << result.removed << '\n';
+            }
+
+            return 0;
         }
 
         if (
