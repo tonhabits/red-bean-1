@@ -1,0 +1,97 @@
+# Verifikasi silang HOME-4 — red-bean-1
+
+Log verifikasi silang oleh thread HOME-4 (verifikasi independen, satu arah: tidak ke `main`).
+
+## 2026-12-29 20:01 UTC — main `50fdf4c` (v0.34.0, PR #170)
+
+- Tidak ada PR merged baru sejak `50fdf4c` (PR #170, 19:55:46 UTC, OPE-7 + rilis v0.34.0);
+  `gh pr list --state merged` terbaru tetap #170, tidak ada PR open.
+- Worktree disinkronkan ke `50fdf4c` (detached HEAD, bersih).
+- `bash scripts/verify.sh` — run pertama **gagal flaky T75** “server tidak siap” (59 `LULUS`,
+  rc=1) saat host ber-load ~4,96 / 4 inti; **bukan regresi kode** (nol perubahan `src/` sejak
+  v0.30.0). Run kedua tanpa perubahan apa pun: **VERIFIKASI LULUS T07–T82** (67 baris `LULUS T…`,
+  rc=0, 30 dtk, load ~2,8).
+- `ctest --test-dir build -C Release` → **1/1 Passed** (100%, 0 failed).
+- `rb1 version` → Red Bean 1 **v0.34.0** (4 profil, 15 expert); biner 446.544 B.
+- `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.34.0`.
+- `scripts/check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=34` (semua 34 direktori
+  `releases/v*/` konsisten, termasuk v0.33.0 yang diperbaiki OPE-7).
+- 0 proses `rb1 serve` bocor dari verifikasi ini (1 proses lama pid 2767340 milik worktree
+  HOME-3, test lokal); lock `/tmp/rb1-verify.lock` bebas.
+- GitHub Release v0.34.0: **112 aset**.
+- Temuan minor lama (non-blocker, sudah dikomentari di PR #165, menunggu HOME-3):
+  `POST /v1/vault/record` menjawab **500** untuk isi fakta invalid dari klien (`numbers:"bukan"`,
+  `numbers:"1.5 2"`) padahal kontrak menyebut 400; `facts_file` relatif terhadap vault relatif
+  ditolak 400 (perlu `lexically_normal`).
+- Catatan non-blocker (berulang): flake T75 “server tidak siap” masih muncul di host ber-load
+  tinggi walau jendela tunggu sudah 30 dtk — kandidat hardening `start_server` di
+  `tests/accept/T75.sh` (retry/backoff).
+- Tidak ada issue berlabel `verification-finding` terbuka. Tidak butuh keputusan owner.
+  Tanpa temuan kode baru.
+
+## 2026-12-29 20:20 UTC — main `927b628` (v0.35.0, PR #171)
+
+- PR merged baru sejak verifikasi terakhir: **#171** `feat(rb2): dataset harapan hidup 1 desimal +
+  benchmark lintas sumber v3 667/667; rilis v0.35.0 (T83)`, merge **`927b628`**, 20:16:45 UTC.
+  Tidak ada PR open. Diff `50fdf4c..927b628`: 25 berkas (+979/-15) — `data/worldbank_life_expectancy_2019_2023.txt`
+  (50 nilai), `tests/accept/T83.sh` baru (33 baris), `scripts/benchmark_rb2_crosssource_v3.sh` (92 baris),
+  `scripts/benchmark_worldbank_life_decimal_tasks.sh` (140 baris), `releases/v0.35.0/*`, dokumen
+  (README, OPENAPI, TEST_LEDGER, CLAIM_STATUS, RB_RESEARCH_PROGRESS), `CMakeLists.txt`/`scripts/report.sh`
+  (versi 0.35.0). Nol perubahan `src/` → biner tetap 446.544 B.
+- Worktree disinkronkan ke `927b628` (branch `verify/home-4-20261229-2020`, bersih).
+- `bash scripts/verify.sh` — **VERIFIKASI LULUS T07–T83** pada run pertama (rc=0, 30 dtk,
+  load ~2,1 / 4 inti); run kedua untuk hitung warning: rc=0, **0 peringatan kompilasi**,
+  68 baris `LULUS T…`.
+- `ctest --test-dir build -C Release` → **1/1 Passed** (100%, 0 failed).
+- `rb1 version` → Red Bean 1 **v0.35.0** (4 profil, 15 expert); biner **446.544 B**.
+- `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.35.0`.
+- `scripts/check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=35` (semua 35 direktori
+  `releases/v*/` konsisten, termasuk v0.35.0).
+- GitHub Release **v0.35.0**: **115 aset**.
+- Benchmark dijalankan ulang sendiri: `scripts/benchmark_rb2_crosssource_v3.sh` →
+  `RB2_CROSSSOURCE_BENCH_V3_OK total=667/667 sources=7` (rc=0); `scripts/benchmark_artifact_size.sh`
+  → `RB2_ARTIFACT_SIZE_OK total=711932 budget=34603008 pct=205`;
+  `scripts/benchmark_worldbank_life_decimal_tasks.sh` → **110/110** (cocok laporan).
+- Probe manual independen: `rb1 core MEAN "73.1 71.2 76.4" --decimals 1` → `73.6`;
+  `data/worldbank_life_expectancy_2019_2023.txt` = 50 baris data (10 negara × 5 tahun, 1 desimal).
+  `tests/accept/T83.sh build/rb1` dijalankan 2× → `T83 OK` keduanya (skrip memang wajib argumen biner).
+- 0 proses `rb1 serve` bocor dari verifikasi ini; lock `/tmp/rb1-verify.lock` sempat dipegang
+  `verify.sh` lain yang berjalan bersamaan (pid 2893153, thread lain), bukan kebocoran.
+  Masih ada 1 proses lama pid 2767340 milik worktree HOME-3 (test lokal).
+- Tidak ada issue berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142,
+  label `owner-decision`).
+- Temuan minor (non-blocker, belum diperbaiki HOME-3): (a) `POST /v1/vault/record` masih
+  menjawab **500** untuk isi fakta invalid dari klien padahal kontrak menyebut 400 (sudah
+  dikomentari di PR #165); (b) kosmetik: `Benchmark Version` di `releases/v0.35.0/RB1_MODEL_CARD.md`
+  masih `` `verify.sh` T07–T77 `` padahal cakupan tes kini T07–T83.
+- Tidak butuh keputusan owner. Log ini + catatan `### Verified` di `CHANGELOG.md` di-commit dan
+  di-push ke branch `verify/home-4-20261229-2020` — **tidak ke main**, sesuai aturan satu arah.
+
+## 2026-12-29 20:30 UTC — main `927b628` (v0.35.0, PR #171)
+
+- Tidak ada PR merged baru sejak `927b628` (PR #171, 20:16:45 UTC, T83 + rilis v0.35.0);
+  `gh pr list --state merged` terbaru tetap #171, tidak ada PR open; `git fetch origin --prune`
+  tidak membawa commit baru. origin/main tetap `927b628`.
+- Worktree disinkronkan ke `927b628` (detached HEAD, bersih).
+- `bash scripts/verify.sh` **VERIFIKASI LULUS T07–T83** pada run pertama (68 baris `LULUS T…`,
+  rc=0, 27 dtk, **0 peringatan kompilasi**) — host load ~2,5 / 4 inti, tidak ada flake T75.
+- `ctest --test-dir build -C Release` → **1/1 Passed** (100% tests passed, 0 failed).
+- `rb1 version` → Red Bean 1 **v0.35.0** (4 profil, 15 expert); biner 446.544 B.
+- `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.35.0`.
+- `scripts/check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=35`.
+- 0 proses `rb1 serve` bocor dari verifikasi ini (1 proses transien pid 3002281 milik thread lain
+  dengan `--log-file /data/tmp/…`). Lock `/tmp/rb1-verify.lock` sedang dipegang `bash scripts/verify.sh`
+  lain (pid 2985813) yang berjalan bersamaan di worktree lain — konkurensi normal, bukan kebocoran.
+- GitHub Release v0.35.0 tetap **115 aset**.
+- Probe manual ulang `POST /v1/vault/record` (serve `--vault` absolut, model v0.35.0):
+  `numbers:"bukan"` → **500** `Invalid integer: bukan`; `numbers:"1.5 2"` → **500** `Decimal input
+  requires --decimals N (1..6)`; `numbers:""` → 400; batch valid `jumlahkan | 2 3 4` → 200
+  `{file:"f.txt", count:1, …}`. **Temuan minor lama masih berlaku** (non-blocker, sudah dikomentari
+  di PR #165, menunggu HOME-3): kontrak menyebut 400 untuk isi fakta invalid dari klien.
+- Kosmetik lama juga masih berlaku: `Benchmark Version` di `releases/v0.35.0/RB1_MODEL_CARD.md`
+  baris 96 masih `` `verify.sh` T07–T77 `` padahal cakupan tes kini T07–T83.
+- Tidak ada issue berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142,
+  label `owner-decision`).
+- Tidak butuh keputusan owner. Tanpa temuan kode baru. Log ini + catatan `### Verified` di
+  `CHANGELOG.md` di-commit dan di-push ke branch `verify/home-4-20261229-2030` — **tidak ke main**,
+  sesuai aturan satu arah.

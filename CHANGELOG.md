@@ -25,6 +25,14 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - Versi 0.35.0 di CMake/OpenAPI/report; biner Linux 446.544 B (tanpa perubahan kode C++); model
   byte-identik v0.2.0–v0.34.0.
 
+### Verified
+- 2026-12-29 20:30 UTC (HOME-4, verifikasi silang) di main `927b628` (PR #171, v0.35.0) ulang:
+  tidak ada PR merged baru (tetap #171, tanpa PR open); `verify.sh` VERIFIKASI LULUS T07–T83
+  (rc=0, 27 dtk, 0 peringatan kompilasi), `ctest` 1/1, `OPENAPI_OK paths=14 version=0.35.0`,
+  `RELEASE_CHECKSUMS_OK dirs=35`, GitHub Release v0.35.0 115 aset, 0 proses bocor. Tanpa temuan
+  baru; temuan minor lama masih berlaku (`POST /v1/vault/record` 500 untuk isi fakta invalid
+  padahal kontrak 400; kosmetik `Benchmark Version` model card T07–T77).
+
 ## [0.34.0] — 2026-12-30 — Release Checksum Fix (OPE-7)
 
 ### Added
