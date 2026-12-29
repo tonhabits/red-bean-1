@@ -1750,6 +1750,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   sementara (RB1W2 tetap acuan, indeks teks).
 - Tidak ada perubahan kode; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 132. Status RB2 lanjutan (2026-12-29)
+
+- `docs/research/RB2_PLAN_V1.md` §6: mencatat T72 `rb1 vault derive` (PR #146 oleh HOME-3), rilis
+  v0.25.0, dan paket berikutnya yang belum dimulai (B3 lanjutan penulisan otomatis, B2 lintas sumber).
+- Tidak ada perubahan kode; `verify.sh` → `VERIFIKASI LULUS`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
