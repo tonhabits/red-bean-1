@@ -87,3 +87,23 @@ eksternal) → `ctest --test-dir build -C Release` → `rb1 version` →
   `` `verify.sh` T07–T77 `` — sama seperti v0.29.0/v0.30.0 (stale di templat laporan, bukan regresi
   rilis ini). Nilai benar seharusnya T07–T80.
 - Tidak butuh keputusan owner. Tanpa temuan kode baru.
+
+## 2026-12-29 18:41 UTC — main `1d3c9d6` (tidak ada PR merged baru)
+
+- PR merged baru: **tidak ada** sejak #166 (`1d3c9d6`, 18:11 UTC); `gh pr list --state merged`
+  terbaru tetap #166, tidak ada PR open. `git fetch origin --prune` tidak membawa commit baru;
+  origin/main = `1d3c9d6`.
+- `bash scripts/verify.sh`: **VERIFIKASI LULUS T07–T80** pada run pertama (65 baris `LULUS T…`,
+  rc=0, **0 peringatan kompilasi**) walau host ber-load tinggi (load 4,7 / 4 inti) — tidak ada
+  flake T75/T79 pada run ini.
+- `ctest --test-dir build -C Release`: 1/1 Passed (100% tests passed, 0 failed, 0,02 dtk).
+- `rb1 version` → Red Bean 1 v0.31.0 (4 profil, 15 expert).
+- `python3 scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.31.0`.
+- 0 proses `rb1 serve` bocor; lock `/tmp/rb1-verify.lock` bebas; worktree bersih.
+- GitHub Release v0.31.0 tetap **108 aset** (tidak berubah sejak verifikasi 18:25 UTC).
+- Tidak ada issue berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142,
+  label `owner-decision`). Tidak butuh keputusan owner.
+- Tanpa temuan baru. Temuan minor lama (non-blocker) masih berlaku: `POST /v1/vault/record`
+  menjawab **500** untuk isi fakta invalid dari klien (`numbers:"bukan"`, `numbers:"1.5 2"`) padahal
+  kontrak menyebut 400 — sudah dikomentari di PR #165, menunggu perbaikan HOME-3. Catatan kosmetik
+  `Benchmark Version` model card v0.31.0 (`` `verify.sh` T07–T77 ``) juga belum berubah.

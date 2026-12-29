@@ -24,6 +24,11 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   `OPENAPI_OK paths=14 version=0.31.0`, 0 proses `rb1 serve` bocor; rilis v0.31.0 108 aset,
   `sha256sum -c` OK, biner 446.544 B. Temuan minor lama (`POST /v1/vault/record` menjawab 500 untuk
   isi fakta invalid, kontrak menyebut 400) masih berlaku. Detail: `reports/VERIFICATION_HOME4.md`.
+- Verifikasi silang HOME-4 (2026-12-29 18:41 UTC, main `1d3c9d6`, tidak ada PR merged baru):
+  `verify.sh` LULUS T07–T80 (65 baris LULUS, rc=0, 0 warning) pada run pertama meski host ber-load
+  tinggi, `ctest` 1/1, `OPENAPI_OK paths=14 version=0.31.0`, 0 proses `rb1 serve` bocor; GitHub
+  Release v0.31.0 tetap 108 aset. Tanpa temuan baru; temuan minor 500-vs-400 pada
+  `POST /v1/vault/record` masih berlaku.
 
 ## [0.30.0] — 2026-12-30 — Vault Record HTTP (RB2 B3)
 
