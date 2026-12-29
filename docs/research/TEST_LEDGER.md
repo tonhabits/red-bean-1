@@ -1854,3 +1854,18 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.27.0: 414.808 B, 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T76`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK;
   `scripts/check_openapi.py` → `OPENAPI_OK paths=13 version=0.27.0`.
+
+## 140. T77 — Benchmark lintas sumber RB2 (B2, 2026-12-29)
+
+- Dataset baru: `data/worldbank_urban_population_2019_2023.txt` (World Bank API `SP.URB.TOTL`,
+  10 negara x 5 tahun = 50 nilai integer, lastupdated 2026-12-16).
+- `scripts/benchmark_worldbank_urban_tasks.sh`: 110 tugas (11 tugas x 10 negara) untuk populasi
+  urban, ekspektasi dihitung terpisah dengan awk.
+- `scripts/benchmark_rb2_crosssource.sh`: menjalankan 5 sumber (agregat repo 7 + populasi 110 +
+  PDB integer 110 + PDB 2 desimal 110 + populasi urban 110) dan mengagregasi ke
+  `reports/RB2_CROSSSOURCE_BENCH_V1.md`.
+- Hasil nyata: **447/447** tugas lulus dari 5 sumber data nyata.
+- Berkas baru: `data/worldbank_urban_population_2019_2023.txt`,
+  `scripts/benchmark_worldbank_urban_tasks.sh`, `scripts/benchmark_rb2_crosssource.sh`,
+  `tests/accept/T77.sh`, `reports/RB2_CROSSSOURCE_BENCH_V1.md`.
+- Bukti (Instabox `tesoci`): `T77 OK`; `verify.sh` → `VERIFIKASI LULUS`.

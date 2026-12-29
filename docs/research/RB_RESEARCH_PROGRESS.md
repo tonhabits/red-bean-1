@@ -610,3 +610,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 
 - RB2 slice B3: T76 `rb1 vault record`; artefak di `releases/v0.27.0/`.
 - Verifikasi: `verify.sh` LULUS (T07–T76), `sha256sum -c SHA256SUMS` OK, biner 414.808 B, OpenAPI 13 path.
+
+## 29. Benchmark lintas sumber RB2 (B2, 2026-12-29)
+
+- T77: dataset World Bank baru `SP.URB.TOTL` + `scripts/benchmark_rb2_crosssource.sh` — 447/447
+  tugas lulus dari 5 sumber data nyata (repo + populasi + PDB integer + PDB 2 desimal + urban).
+- Bukti: `tests/accept/T77.sh`, `reports/RB2_CROSSSOURCE_BENCH_V1.md`, ledger §140; `VERIFIKASI LULUS`.
+- Berikutnya: perekaman batch/HTTP tulis (B3) atau perluasan benchmark ke sumber data lain (B2).
