@@ -1718,6 +1718,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   usulan antarmuka CLI/HTTP, dan tiga pertanyaan terbuka untuk owner). Tanpa kode.
 - `verify.sh` → `VERIFIKASI LULUS` (tidak ada perubahan perilaku).
 
+## 128. T69 — Perintah `rb1 vault` (slice B1 RB2, 2026-12-29)
+
+- `rb1 vault <vault.idx> [--json]`: parser + validator indeks vault relatif (VERSION 1, satu BASE,
+  LINK dengan expert dan ukuran), memvalidasi berkas via `Router::load`.
+- Berkas baru: `tests/accept/T69.sh`, `reports/RB2_VAULT_CLI_V1.md`.
+- Bukti (Instabox `tesoci`): `T69 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+- Belum ada endpoint HTTP `GET /v1/vault`.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`

@@ -3630,6 +3630,157 @@ void print_lut_json(const LutSummary& summary) {
     std::cout << lut_summary_json(summary) << '\n';
 }
 
+struct VaultLink {
+    std::string path;
+    std::string expert;
+    std::size_t bytes = 0;
+};
+
+struct VaultSummary {
+    std::string base;
+    std::vector<VaultLink> links;
+    std::size_t total_bytes = 0;
+};
+
+VaultSummary load_vault(const std::string& index_path) {
+    std::ifstream input(index_path);
+
+    if (!input) {
+        throw std::runtime_error(
+            "Cannot open vault index: " + index_path
+        );
+    }
+
+    const std::filesystem::path base_dir =
+        std::filesystem::path(index_path).parent_path();
+
+    VaultSummary summary;
+    std::set<std::string> seen_links;
+    std::string line;
+    bool seen_version = false;
+
+    while (std::getline(input, line)) {
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
+
+        const std::string trimmed = trim(line);
+
+        if (trimmed.empty() || trimmed[0] == '#') {
+            continue;
+        }
+
+        std::istringstream fields(trimmed);
+        std::string kind;
+        fields >> kind;
+
+        if (!seen_version) {
+            std::string value;
+
+            if (
+                kind != "VERSION" ||
+                !(fields >> value) ||
+                value != "1"
+            ) {
+                throw std::runtime_error(
+                    "Vault index must start with VERSION 1"
+                );
+            }
+
+            seen_version = true;
+            continue;
+        }
+
+        if (kind == "BASE") {
+            std::string path;
+
+            if (!(fields >> path)) {
+                throw std::runtime_error("Malformed BASE line");
+            }
+
+            if (!summary.base.empty()) {
+                throw std::runtime_error("Duplicate BASE entry");
+            }
+
+            summary.base = path;
+            continue;
+        }
+
+        if (kind == "LINK") {
+            VaultLink link;
+            Integer bytes = 0;
+
+            if (!(fields >> link.path >> link.expert >> bytes)) {
+                throw std::runtime_error("Malformed LINK line");
+            }
+
+            if (bytes < 0) {
+                throw std::runtime_error("Negative LINK size");
+            }
+
+            if (!seen_links.insert(link.path).second) {
+                throw std::runtime_error(
+                    "Duplicate LINK entry: " + link.path
+                );
+            }
+
+            expert_id(link.expert);
+            link.bytes = static_cast<std::size_t>(bytes);
+            summary.links.push_back(link);
+            continue;
+        }
+
+        throw std::runtime_error(
+            "Unknown vault entry: " + kind
+        );
+    }
+
+    if (!seen_version) {
+        throw std::runtime_error("Vault index is empty");
+    }
+
+    if (summary.base.empty()) {
+        throw std::runtime_error("Vault index has no BASE entry");
+    }
+
+    const auto check_file =
+        [&](const std::string& relative, long long expected) {
+            const std::filesystem::path full =
+                base_dir / std::filesystem::path(relative);
+
+            if (!std::filesystem::exists(full)) {
+                throw std::runtime_error(
+                    "Vault file missing: " + relative
+                );
+            }
+
+            const auto size = static_cast<long long>(
+                std::filesystem::file_size(full)
+            );
+
+            if (expected >= 0 && size != expected) {
+                throw std::runtime_error(
+                    "Vault size mismatch for " + relative
+                );
+            }
+
+            Router::load(full.string());
+            summary.total_bytes +=
+                static_cast<std::size_t>(size);
+        };
+
+    check_file(summary.base, -1);
+
+    for (const auto& link : summary.links) {
+        check_file(
+            link.path,
+            static_cast<long long>(link.bytes)
+        );
+    }
+
+    return summary;
+}
+
 struct BenchSummary {
     bool uses_popcount = false;
     std::size_t queries = 0;
@@ -6998,7 +7149,9 @@ void usage() {
 
         << "  rb1 unpack <in.rbn1> <out.rbn> [--json] [--force]\n"
 
-        << "  rb1 core <EXPERT> <numbers> [--decimals N] [--json]\n";
+        << "  rb1 core <EXPERT> <numbers> [--decimals N] [--json]\n"
+
+        << "  rb1 vault <vault.idx> [--json]\n";
 }
 
 } // namespace rb1
@@ -8077,6 +8230,62 @@ int main(int argc, char** argv) {
                 log_keep
             );
 #endif
+        }
+
+        if (command == "vault" && (argc == 3 || argc == 4)) {
+            bool vault_json = false;
+
+            if (argc == 4) {
+                if (std::string_view(argv[3]) == "--json") {
+                    vault_json = true;
+                } else {
+                    throw std::runtime_error(
+                        "Unknown vault option: " +
+                        std::string(argv[3])
+                    );
+                }
+            }
+
+            const VaultSummary summary = load_vault(argv[2]);
+
+            if (vault_json) {
+                std::cout
+                    << "{\"base\":\""
+                    << json_escape(summary.base) << '"'
+                    << ",\"links\":[";
+
+                bool first = true;
+
+                for (const auto& link : summary.links) {
+                    if (!first) {
+                        std::cout << ',';
+                    }
+
+                    first = false;
+
+                    std::cout
+                        << "{\"path\":\""
+                        << json_escape(link.path)
+                        << "\",\"expert\":\""
+                        << json_escape(link.expert)
+                        << "\",\"bytes\":" << link.bytes
+                        << '}';
+                }
+
+                std::cout
+                    << "],\"total_bytes\":"
+                    << summary.total_bytes
+                    << '}' << '\n';
+            } else {
+                std::cout
+                    << "VAULT_BASE=" << summary.base << '\n'
+                    << "VAULT_LINKS=" << summary.links.size() << '\n'
+                    << "VAULT_TOTAL_BYTES="
+                    << summary.total_bytes << '\n'
+                    << "VAULT_OK\n";
+            }
+
+            return 0;
         }
 
         if (command == "core" && argc >= 4) {
