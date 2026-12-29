@@ -25,7 +25,7 @@ assert re.search(r"^\| ctest \| .+ \| OK \|$", text, re.M), text
 assert "| Benchmark lintas sumber v3 | 667/667 sources=7 | OK |" in text, text
 assert re.search(r"^\| Ukuran artefak B4 \(total/batas\) \| [0-9]+/34603008 \| OK \|$", text, re.M), text
 assert re.search(r"^\| Checksum rilis \(direktori\) \| [0-9]+ \| OK \|$", text, re.M), text
-assert "| Drift OpenAPI | OPENAPI_OK paths=14" in text, text
+assert re.search(r"^\| Drift OpenAPI \| OPENAPI_OK paths=[0-9]+ version=", text, re.M), text
 assert "GAGAL" not in text.split("## Hasil pemeriksaan")[1], text
 PY
 

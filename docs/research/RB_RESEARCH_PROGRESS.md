@@ -693,3 +693,11 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Ukuran artefak B4 732.745 B (2,12%) dari 33 MB; biner 459.808 B.
 - Artefak di `releases/v0.37.0/`; `CHANGELOG.md` entri 0.37.0; model card v0.36.0/v0.37.0 dirapikan
   dan aset v0.36.0 disinkronkan.
+
+## 41. T86 + Rilis v0.38.0 (2026-12-30)
+
+- RB2 slice B3: `GET /v1/vault/facts?file=<facts.txt>` (paritas JSON dengan `rb1 vault facts --json`,
+  kontrak 404/400/500, OpenAPI 15 path) + laporan `reports/RB2_VAULT_FACTS_V1.md`.
+- Ukuran artefak B4 739.439 B (2,14%) dari 33 MB; biner 464.664 B.
+- Artefak di `releases/v0.38.0/`; `CHANGELOG.md` entri 0.38.0; verifikasi: `verify.sh` LULUS
+  (T07–T86), `check_release_checksums.sh` OK, OpenAPI 15 path.

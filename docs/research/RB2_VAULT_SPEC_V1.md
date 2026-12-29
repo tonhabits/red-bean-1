@@ -78,6 +78,9 @@ LINK gdp.rbn1 MEAN 135
 - `rb1 vault facts <vault.idx> <facts.txt> [--json]` (T85) memvalidasi dataset fakta terhadap
   jawaban vault (status per baris `OK`/`CONFLICT`/`UNKNOWN`/`INVALID`, exit 1 bila ada yang tidak
   valid) sebelum dipakai `vault derive`.
+- `GET /v1/vault/facts?file=<facts.txt>` (T86) mengembalikan hasil validasi yang sama dengan
+  `rb1 vault facts --json`; 404 tanpa `--vault`/berkas hilang, 400 tanpa `file`/di luar vault, 500 vault
+  rusak.
 - Belum ada autentikasi khusus endpoint tulis di luar `--api-key` global.
 
 ## 7. Bukti awal dan yang belum dibuktikan
