@@ -2000,12 +2000,12 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   koreksi `README.md`; aset GitHub Release ikut tidak konsisten. Sudah diperbaiki di PR #169
   (SHA256SUMS + aset Release v0.33.0 disinkronkan ulang).
 - `scripts/check_release_checksums.sh` (baru): `sha256sum -c SHA256SUMS` untuk semua
-  `releases/v*/` (33 rilis) → `RELEASE_CHECKSUMS_OK dirs=33`; exit 1 bila ada yang gagal.
+  `releases/v*/` (34 rilis) → `RELEASE_CHECKSUMS_OK dirs=34`; exit 1 bila ada yang gagal.
 - `releases/v0.1.0/SHA256SUMS` diperbaiki (checksum `RB1_MODEL_CARD.md` basi); aset GitHub Release
   v0.1.0 diunggah ulang.
 - `tests/accept/T82.sh` diperluas: menjalankan pemeriksa checksum semua rilis + memastikan
   `releases/v0.33.0` (termasuk `README.md`) OK.
-- Bukti (Instabox `tesoci`): `T82 OK`; `check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=33`;
+- Bukti (Instabox `tesoci`): `T82 OK`; `check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=34`;
   `verify.sh` → `VERIFIKASI LULUS` (T07–T82), 0 warning.
 
 ## 154. Rilis v0.34.0 "Release Checksum Fix" (2026-12-30)

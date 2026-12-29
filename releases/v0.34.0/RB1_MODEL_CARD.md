@@ -62,7 +62,7 @@
 - **Cross-Source Benchmark (RB2 B2):** `scripts/benchmark_rb2_crosssource.sh` — 447/447 tugas dari 5 sumber data nyata (repo + World Bank `SP.POP.TOTL`, `NY.GDP.PCAP.CD` integer/2 desimal, `SP.URB.TOTL`) (T77)
 - **Release Checksum Fix:** `scripts/benchmark_rb2_crosssource_v2.sh` — 557/557 tugas dari 6 sumber data nyata (tambah World Bank `SP.RUR.TOTL`, dataset `data/worldbank_rural_population_2019_2023.txt`) (T81)
 - **Artifact Size (RB2 B4):** `scripts/benchmark_artifact_size.sh` mengukur total paket (biner + model + data + source + vault contoh) terhadap plafon 33 MB → 710.423 B (2,05%), gagal bila melewati plafon (T82)
-- **Release Checksums:** `scripts/check_release_checksums.sh` memeriksa `SHA256SUMS` semua `releases/v*/` (33 direktori) dan dipanggil T82; rilis v0.34.0 + v0.1.0 diperbaiki (OPE-7)
+- **Release Checksums:** `scripts/check_release_checksums.sh` memeriksa `SHA256SUMS` semua `releases/v*/` (34 direktori) dan dipanggil T82; rilis v0.34.0 + v0.1.0 diperbaiki (OPE-7)
 - **Pack Force:** `rb1 pack`/`unpack --force` untuk menimpa berkas keluaran (T67)
 - **OpenAPI Drift Check:** `scripts/check_openapi.py` + T68 memastikan path OpenAPI == rute kode dan versi sinkron
 - **CLI Aliases:** `rb1 --version`/`-v` dan `rb1 --help`/`-h` (hanya tanpa argumen tambahan) (T66)

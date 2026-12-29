@@ -125,7 +125,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Vault serve record (RB2 B3) | `rb1 serve … --vault <vault.idx> --record-facts <facts.txt>` merekam otomatis setiap jawaban `POST /v1/vault/ask` yang `known=true` ke berkas fakta (validasi + tulis atomik sama); UNKNOWN/desimal tidak terekam; `--record-facts` tanpa `--vault` ditolak (T80) |
 | Benchmark lintas sumber v2 (RB2 B2) | Dataset baru World Bank `SP.RUR.TOTL` (`data/worldbank_rural_population_2019_2023.txt`, 10 negara × 5 tahun) + `scripts/benchmark_worldbank_rural_tasks.sh` (110 tugas) + `scripts/benchmark_rb2_crosssource_v2.sh` → **557/557** tugas dari 6 sumber data nyata (T81) |
 | Ukuran artefak B4 (RB2) | `scripts/benchmark_artifact_size.sh` mengukur total paket (biner + model + data + source + vault contoh) terhadap plafon 33 MB → **710.423 B (2,05%)**, sisa 33.892.585 B; gagal bila melewati plafon (T82) |
-| Cek checksum rilis | `scripts/check_release_checksums.sh` memverifikasi `SHA256SUMS` di semua `releases/v*/` (33 direktori) dan dipanggil T82; rilis v0.1.0 diperbaiki (T82) |
+| Cek checksum rilis | `scripts/check_release_checksums.sh` memverifikasi `SHA256SUMS` di semua `releases/v*/` (34 direktori) dan dipanggil T82; rilis v0.1.0 diperbaiki (T82) |
 | Pemeriksa OpenAPI | `scripts/check_openapi.py` memastikan daftar path OpenAPI sama dengan rute di `src/main.cpp` dan versinya sinkron dengan `CMakeLists.txt` (T68) |
 | Alias CLI | `rb1 --version`/`-v` mencetak baris versi, `rb1 --help`/`-h` mencetak usage; alias hanya untuk tanpa argumen tambahan (T66) |
 | Train JSON | `rb1 train … --json` dan `rb1 upgrade … --json` mengeluarkan `upgrading`, `epochs`, `discovered`, `evaluation` (plus `baseline`), `output`, `features`, `nonzero_weights` (T63) |

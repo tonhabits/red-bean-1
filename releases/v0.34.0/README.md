@@ -26,7 +26,7 @@ peningkatan v0.34.0 adalah perbaikan integritas checksum rilis.
 ## Yang baru di v0.34.0
 
 - **`scripts/check_release_checksums.sh`** (baru): menjalankan `sha256sum -c SHA256SUMS` di semua
-  direktori `releases/v*/` (33 rilis) dan mencetak `RELEASE_CHECKSUMS_OK dirs=33`; exit 1 bila ada
+  direktori `releases/v*/` (34 rilis) dan mencetak `RELEASE_CHECKSUMS_OK dirs=34`; exit 1 bila ada
   berkas yang tidak cocok.
 - **T82 diperluas**: `verify.sh` kini menjalankan pemeriksa checksum semua rilis dan memastikan
   `releases/v0.33.0` (termasuk `README.md`) konsisten, sehingga checksum basi (berkas rilis diedit
@@ -50,7 +50,7 @@ cmake --build build --config Release --parallel 2
 ctest --test-dir build -C Release --output-on-failure
 
 bash scripts/check_release_checksums.sh
-# RELEASE_CHECKSUMS_OK dirs=33
+# RELEASE_CHECKSUMS_OK dirs=34
 ```
 
 ## Kompatibilitas

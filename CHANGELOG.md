@@ -8,7 +8,7 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 
 ### Added
 - `scripts/check_release_checksums.sh`: memeriksa `sha256sum -c SHA256SUMS` di semua direktori
-  `releases/v*/` (33 rilis); mencetak `RELEASE_CHECKSUMS_OK dirs=<n>` dan exit 1 bila ada yang gagal.
+  `releases/v*/` (34 rilis); mencetak `RELEASE_CHECKSUMS_OK dirs=<n>` dan exit 1 bila ada yang gagal.
 - `tests/accept/T82.sh` diperluas: menjalankan pemeriksa checksum semua rilis dan memastikan
   `releases/v0.33.0` (termasuk `README.md`) konsisten — mencegah checksum basi saat berkas rilis
   diedit setelah `SHA256SUMS` dibuat.
