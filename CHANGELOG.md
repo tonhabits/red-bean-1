@@ -6,6 +6,9 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 
 ## [0.44.0] — 2026-12-30 — Vault Ask Record (RB2 B3)
 
+### Verified
+- Verifikasi silang HOME-4 (2026-12-29 23:10 UTC, main `fbe7ded`, PR #178–#180): `verify.sh` LULUS T07–T91 (rc=0, 76 baris LULUS, 0 warning), ctest 1/1 Passed, `OPENAPI_OK paths=15 version=0.44.0`, `RELEASE_CHECKSUMS_OK dirs=44`, `RB2_AUDIT_OK cross=667/667 sources=7 artifact=767829/34603008 checksums=44`, biner 482.160 B, `sha256sum -c` 7/7, GitHub Release v0.44.0 119 aset, model card `Benchmark Version` sudah T07–T91. Temuan 500→400 `/v1/vault/record` (T90) **ditutup**; catatan minor baru: `--record` menolak path relatif di dalam vault (normalisasi `base_dir` belum ada di `record_vault_facts`).
+
 ### Added
 - `rb1 vault ask <vault.idx> <instruction> <numbers> --record <facts.txt>` (T91): jawaban `known`
   direkam otomatis ke berkas fakta di dalam direktori vault lewat `record_vault_facts` (idempoten,
