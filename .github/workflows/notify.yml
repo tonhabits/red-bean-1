@@ -31,6 +31,7 @@ jobs:
             const isDecision = (issue) => labelsOf(issue).includes('owner-decision');
             const isRequest = (issue) => labelsOf(issue).includes('owner-request');
             const formUrl = 'https://github.com/' + owner + '/' + repo + '/issues/new?template=owner-request.yml';
+            const tableUrl = 'https://' + owner + '.github.io/' + repo + '/request.html';
             const card = (i) => {
               const lines = (i.body || '').split('\n');
               let ctx = [], opts = [], rec = [], cur = '';
@@ -55,7 +56,7 @@ jobs:
               if (items.length) out += '**Pilihan:**\n' + items.map(fmt).join('\n') + '\n- **Isi sendiri** — balas email ini dengan jawabanmu\n\n';
               const recText = rec.join('\n').trim();
               if (recText) out += '**Rekomendasi:** ' + recText + '\n\n';
-              out += '↩️ Balas email ini, atau isi form: ' + formUrl + '\n\n_Jika tidak ada balasan dalam 5 menit, loop memilih opsi rekomendasi._';
+              out += '↩️ Balas email ini, atau isi form: ' + formUrl + '\n\n🗳️ Tabel request interaktif: ' + tableUrl + '\n\n_Jika tidak ada balasan dalam 5 menit, loop memilih opsi rekomendasi._';
               return out;
             };
             const dispatchMail = async (issueNumber) => {
