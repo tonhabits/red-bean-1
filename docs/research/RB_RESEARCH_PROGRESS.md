@@ -559,3 +559,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   ditolak); keluaran sama dengan `rb1 vault --json`.
 - Bukti: `tests/accept/T71.sh`, `reports/RB2_VAULT_ADD_V1.md`, ledger §131; `VERIFIKASI LULUS`.
 - Berikutnya: penulisan otomatis fakta turunan (B3 lanjutan) atau benchmark lintas sumber (B2).
+
+## 21. Rilis v0.25.0 (2026-12-29)
+
+- RB2 slice B3: T71 `rb1 vault add`; artefak di `releases/v0.25.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T71), `sha256sum -c SHA256SUMS` OK, biner 367.280 B.

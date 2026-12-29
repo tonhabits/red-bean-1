@@ -1770,3 +1770,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   dengan `rb1 vault --json` setelah penambahan.
 - Berkas baru: `tests/accept/T71.sh`, `reports/RB2_VAULT_ADD_V1.md`.
 - Bukti (Instabox `tesoci`): `T71 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
+## 132. Rilis v0.25.0 "Vault Add (RB2 B3)" (2026-12-29)
+
+- Versi: `CMakeLists.txt` 0.25.0, `docs/research/RB1_OPENAPI.yaml` 0.25.0, `scripts/report.sh` header 0.25.0.
+- Fitur: `rb1 vault add` (T71, slice B3 RB2); fitur v0.24.0 tetap (`rb1 vault`, `serve --vault` + `GET /v1/vault`).
+- Aset `releases/v0.25.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.24.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.25.0: 367.280 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T71`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK;
+  `scripts/check_openapi.py` → `OPENAPI_OK paths=12 version=0.25.0`.

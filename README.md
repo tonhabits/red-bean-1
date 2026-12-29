@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.24.0)
+# Red Bean 1: Fifteen Experts (v0.25.0)
 
 Prototipe riset C++20: router perceptron kecil yang belajar memetakan instruksi ke
 lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
@@ -44,6 +44,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 💵 **[Benchmark PDB per Kapita 2 Desimal](reports/BENCHMARK_WORLDBANK_GDP_DECIMAL_V1.md)** — 110/110 tugas dengan masukan desimal fixed-point `--decimals 2`
 - 📋 **[Dossier keputusan clear RB1](reports/RB1_CLEAR_DOSSIER_V1.md)** — ringkasan bukti per komponen, hal yang belum proven, dan perintah reproduksi sebelum owner memutuskan clear tahap RB1
 - 🧭 **[Arsitektur RB1 v1](docs/research/RB1_ARCHITECTURE_V1.md)** — peta komponen: router + 15 expert, format model, 21 perintah CLI, 11 path HTTP, dan tabel bukti per komponen
+- 📦 **[Rilis v0.25.0](releases/v0.25.0/README.md)** — RB2 slice B3: `rb1 vault add` untuk menulis `LINK` ke vault relatif (T71)
 - 📦 **[Rilis v0.24.0](releases/v0.24.0/README.md)** — RB2 slice B1: `rb1 vault`, `serve --vault` + `GET /v1/vault` (T69–T70)
 - 📦 **[Rilis v0.23.0](releases/v0.23.0/README.md)** — `--force` pada `pack`/`unpack`, pemeriksa drift OpenAPI, dossier clear RB1 (T67–T68)
 - 📦 **[Rilis v0.22.0](releases/v0.22.0/README.md)** — alias CLI `--version`/`--help`, dokumen arsitektur RB1 v1 (T66)
@@ -129,7 +130,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 362.104 B (Linux, v0.24.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 367.280 B (Linux, v0.25.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
@@ -172,6 +173,7 @@ Bukan Capy automation; berjalan sebagai systemd user timer di Instabox.
 
 - [v0.13.0](releases/v0.13.0/README.md) — Image JSON (research artifact): `rb1-v0.13.0-experts15.rbn`, `rb1-v0.13.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.14.0](releases/v0.14.0/README.md) — Stream JSON + HTTP Version (research artifact): `rb1-v0.14.0-experts15.rbn`, `rb1-v0.14.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
+- [v0.25.0](releases/v0.25.0/README.md) — Vault Add (RB2 B3) (research artifact): `rb1-v0.25.0-experts15.rbn`, `rb1-v0.25.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.24.0](releases/v0.24.0/README.md) — Relative Vault (RB2 B1) (research artifact): `rb1-v0.24.0-experts15.rbn`, `rb1-v0.24.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.23.0](releases/v0.23.0/README.md) — Pack Force + OpenAPI Check (research artifact): `rb1-v0.23.0-experts15.rbn`, `rb1-v0.23.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.22.0](releases/v0.22.0/README.md) — CLI Aliases (research artifact): `rb1-v0.22.0-experts15.rbn`, `rb1-v0.22.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
