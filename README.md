@@ -106,6 +106,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Vault relatif (RB2) | `rb1 vault <vault.idx> [--json]` memvalidasi indeks vault (`VERSION 1`, `BASE`, `LINK`) dan melaporkan `VAULT_BASE`/`VAULT_LINKS`/`VAULT_TOTAL_BYTES` (T69) |
 | Vault add (RB2 B3) | `rb1 vault add <vault.idx> <model> <EXPERT> [--json]` menambah `LINK` (path relatif di dalam vault, ukuran nyata, validasi `Router::load`, tulis atomik); BASE/duplikat/berkas luar vault ditolak (T71) |
 | Vault derive (RB2 B3) | `rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]` menguatkan model BASE dengan fakta turunan, menyimpan model turunan ke vault sebagai LINK (deterministik, round-trip, evaluasi wajib 100%) (T72) |
+| Benchmark vault RB2 | `scripts/benchmark_rb2_vault.sh` — penguatan data 6/11 → 11/11 pada fakta turunan, retensi 12/12, vault 631 B + indeks 49 B, derivasi deterministik (T73) |
 | Pemeriksa OpenAPI | `scripts/check_openapi.py` memastikan daftar path OpenAPI sama dengan rute di `src/main.cpp` dan versinya sinkron dengan `CMakeLists.txt` (T68) |
 | Alias CLI | `rb1 --version`/`-v` mencetak baris versi, `rb1 --help`/`-h` mencetak usage; alias hanya untuk tanpa argumen tambahan (T66) |
 | Train JSON | `rb1 train … --json` dan `rb1 upgrade … --json` mengeluarkan `upgrading`, `epochs`, `discovered`, `evaluation` (plus `baseline`), `output`, `features`, `nonzero_weights` (T63) |

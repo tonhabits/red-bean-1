@@ -571,3 +571,10 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   turunan ke vault sebagai LINK (deterministik, round-trip, evaluasi validasi wajib 100%).
 - Bukti: `tests/accept/T72.sh`, `reports/RB2_VAULT_DERIVE_V1.md`, ledger §133; `VERIFIKASI LULUS`.
 - Berikutnya: penulisan otomatis dari jawaban `ask`/`serve` (B3 lanjutan) atau benchmark lintas sumber (B2).
+
+## 23. Benchmark vault relatif RB2 (2026-12-29)
+
+- T73: `scripts/benchmark_rb2_vault.sh` — penguatan data 6/11 → 11/11 pada fakta turunan, retensi
+  12/12, vault 631 B + indeks 49 B, derivasi deterministik.
+- Bukti: `tests/accept/T73.sh`, `reports/RB2_VAULT_BENCH_V1.md`, ledger §134; `VERIFIKASI LULUS`.
+- Berikutnya: penulisan otomatis dari jawaban `ask`/`serve` (B3 lanjutan) atau benchmark lintas sumber skala lebih besar (B2).

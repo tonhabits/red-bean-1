@@ -60,7 +60,10 @@ LINK gdp.rbn1 MEAN 135
   `LINK`.
 - Belum ada penulisan otomatis dari jawaban `ask`/`serve` maupun endpoint HTTP tulis.
 
-## 7. Yang belum dibuktikan
+## 7. Bukti awal dan yang belum dibuktikan
 
-Dokumen ini hanya usulan format; belum ada benchmark yang menunjukkan vault relatif memperbaiki
-akurasi atau ukuran artefak. Klaim 33 MB tetap tidak didukung bukti.
+- `scripts/benchmark_rb2_vault.sh` / `reports/RB2_VAULT_BENCH_V1.md` (T73): penguatan data lewat
+  `vault derive` menaikkan akurasi pada fakta turunan 6/11 → 11/11 dengan retensi 12/12 pada
+  validasi dasar; vault 631 B + indeks 49 B; derivasi deterministik (byte-identik).
+- Dataset masih kecil (30/20/18/12 baris); belum ada benchmark lintas sumber skala besar dan klaim
+  33 MB tetap tidak didukung bukti.

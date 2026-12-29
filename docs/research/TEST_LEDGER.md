@@ -1790,3 +1790,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   output di luar vault / sudah ada / duplikat / BASE ditolak.
 - Berkas baru: `tests/accept/T72.sh`, `reports/RB2_VAULT_DERIVE_V1.md`.
 - Bukti (Instabox `tesoci`): `T72 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
+## 134. T73 — Benchmark vault relatif RB2 (slice B3, 2026-12-29)
+
+- `scripts/benchmark_rb2_vault.sh`: model dasar (data/train.txt) + `rb1 vault derive` dengan
+  `data/upgrade_train.txt`/`data/upgrade_validation.txt`; mengukur akurasi base vs derived,
+  retensi, ukuran artefak, dan determinisme derivasi.
+- Hasil nyata: base pada validasi dasar 12/12, base pada fakta turunan 6/11 (UNKNOWN=5), derived
+  pada fakta turunan 11/11, retensi 12/12; `base.rbn` 248 B, `derived.rbn` 383 B, vault 631 B,
+  `vault.idx` 49 B; derivasi kedua byte-identik.
+- Berkas baru: `scripts/benchmark_rb2_vault.sh`, `tests/accept/T73.sh`, `reports/RB2_VAULT_BENCH_V1.md`.
+- Bukti (Instabox `tesoci`): `T73 OK`; `verify.sh` → `VERIFIKASI LULUS`.
