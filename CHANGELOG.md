@@ -6,6 +6,9 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 
 ## [0.42.0] — 2026-12-30 — Monthly Validation Checkpoint (RB2)
 
+### Verified
+- Verifikasi silang HOME-4 (2026-12-29 22:45 UTC, main `46d95c3`, PR #178): `verify.sh` LULUS T07–T89 (rc=0), ctest 1/1, `OPENAPI_OK paths=15 version=0.42.0`, `RELEASE_CHECKSUMS_OK dirs=42`, `RB2_AUDIT_OK cross=667/667 artifact=761397/34603008 checksums=42`, GitHub Release v0.42.0 118 aset, biner 477.232 B. Tanpa temuan baru (catatan minor 500-vs-400 `/v1/vault/record`, vault relatif + `facts_file`, dan `Benchmark Version` T07–T77 masih terbuka).
+
 ### Added
 - Laporan `reports/RB2_MONTHLY_CHECKPOINT_2026_12_30.md`: checkpoint validasi akhir bulan — bukti
   diukur ulang (T07–T89 LULUS, ctest 1/1, benchmark lintas sumber v3 667/667, artefak B4
