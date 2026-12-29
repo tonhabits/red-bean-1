@@ -1844,3 +1844,13 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   tulis atomik; dataset bisa dipakai `rb1 vault derive`.
 - Berkas baru: `tests/accept/T76.sh`, `reports/RB2_VAULT_RECORD_V1.md`.
 - Bukti (Instabox `tesoci`): `T76 OK`; `verify.sh` → `VERIFIKASI LULUS`.
+
+## 139. Rilis v0.27.0 "Vault Record (RB2 B3)" (2026-12-29)
+
+- Versi: `CMakeLists.txt` 0.27.0, `docs/research/RB1_OPENAPI.yaml` 0.27.0, `scripts/report.sh` header 0.27.0.
+- Fitur: `rb1 vault record` (T76); fitur v0.26.0 tetap (`vault derive`, `vault ask`, `POST /v1/vault/ask`, benchmark vault).
+- Aset `releases/v0.27.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.26.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.27.0: 414.808 B, 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T76`, `VERIFIKASI LULUS`, ctest 1/1; `sha256sum -c SHA256SUMS` OK;
+  `scripts/check_openapi.py` → `OPENAPI_OK paths=13 version=0.27.0`.

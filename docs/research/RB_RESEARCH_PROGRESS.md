@@ -605,3 +605,8 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (idempoten, tolak instruksi asing/konflik, tulis atomik); dataset langsung dipakai `vault derive`.
 - Bukti: `tests/accept/T76.sh`, `reports/RB2_VAULT_RECORD_V1.md`, ledger §138; `VERIFIKASI LULUS`.
 - Berikutnya: perekaman otomatis/batch atau endpoint HTTP tulis, atau benchmark lintas sumber (B2).
+
+## 28. Rilis v0.27.0 (2026-12-29)
+
+- RB2 slice B3: T76 `rb1 vault record`; artefak di `releases/v0.27.0/`.
+- Verifikasi: `verify.sh` LULUS (T07–T76), `sha256sum -c SHA256SUMS` OK, biner 414.808 B, OpenAPI 13 path.
