@@ -20,6 +20,13 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - Versi 0.32.0 di CMake/OpenAPI/report; biner Linux 446.544 B (tidak berubah, tanpa perubahan kode
   C++); model byte-identik v0.2.0–v0.31.0.
 
+### Verified
+- Verifikasi silang HOME-4 (2026-12-29 19:30 UTC, main `521a9ac`, tanpa PR merged baru sejak #167):
+  `verify.sh` LULUS T07–T81 (rc=0, 29 dtk, 0 warning) pada run pertama, `ctest` 1/1,
+  `OPENAPI_OK paths=14 version=0.32.0`, biner 446.544 B, 0 proses `rb1 serve` bocor,
+  `sha256sum -c SHA256SUMS` 7/7 OK. Tanpa temuan kode baru. Detail:
+  `reports/VERIFICATION_HOME4.md`.
+
 ## [0.31.0] — 2026-12-30 — Vault Serve Record (RB2 B3)
 
 ### Added
