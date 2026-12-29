@@ -4,6 +4,18 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.42.0] — 2026-12-30 — Monthly Validation Checkpoint (RB2)
+
+### Added
+- Laporan `reports/RB2_MONTHLY_CHECKPOINT_2026_12_30.md`: checkpoint validasi akhir bulan — bukti
+  diukur ulang (T07–T89 LULUS, ctest 1/1, benchmark lintas sumber v3 667/667, artefak B4
+  761.397 B / 2,20%, checksum 42 direktori rilis, OpenAPI 15 path, biner 477.232 B, 0 warning,
+  0 proses `rb1 serve` tertinggal, verifikasi silang HOME-4 tanpa temuan) + cakupan fitur RB2.
+
+### Changed
+- Versi 0.42.0 di CMake/OpenAPI/report; tanpa perubahan kode C++ (biner tetap 477.232 B); model
+  byte-identik v0.2.0–v0.41.0.
+
 ## [0.41.0] — 2026-12-30 — Vault Compact Out (RB2 B3)
 
 ### Added
