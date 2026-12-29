@@ -85,6 +85,8 @@ LINK gdp.rbn1 MEAN 135
   duplikat fakta (komentar dipertahankan, tulis atomik bila ada yang dihapus); dataset tidak valid
   ditolak tanpa mengubah berkas.
 - `rb1 vault compact … --check` (T88) melaporkan duplikat tanpa menulis berkas.
+- `rb1 vault compact … --out <keluaran.txt>` (T89) menulis hasil deduplikasi ke berkas lain di
+  dalam vault tanpa mengubah sumber.
 - Belum ada autentikasi khusus endpoint tulis di luar `--api-key` global.
 
 ## 7. Bukti awal dan yang belum dibuktikan

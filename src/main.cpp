@@ -6651,6 +6651,7 @@ std::vector<VaultFactInspection> inspect_vault_facts(
 
 struct VaultCompactResult {
     std::string file;
+    std::string source;
     std::size_t before;
     std::size_t after;
     std::size_t removed;
@@ -6659,7 +6660,8 @@ struct VaultCompactResult {
 VaultCompactResult compact_vault_facts(
     const std::string& index_path,
     const std::string& facts_path,
-    bool check_only = false
+    bool check_only = false,
+    const std::string& out_path = std::string()
 ) {
     load_vault(index_path);
 
@@ -6689,6 +6691,31 @@ VaultCompactResult compact_vault_facts(
         throw std::runtime_error(
             "Facts file must be inside vault directory: " + facts_path
         );
+    }
+
+    std::filesystem::path canonical_output = canonical_facts;
+    std::filesystem::path output_relative = relative;
+
+    if (!out_path.empty()) {
+        std::filesystem::path requested_out(out_path);
+
+        if (requested_out.is_relative()) {
+            requested_out = base_dir / requested_out;
+        }
+
+        canonical_output = std::filesystem::weakly_canonical(requested_out);
+        output_relative =
+            canonical_output.lexically_relative(canonical_base);
+
+        if (
+            output_relative.empty() ||
+            output_relative.is_absolute() ||
+            *output_relative.begin() == ".."
+        ) {
+            throw std::runtime_error(
+                "Output file must be inside vault directory: " + out_path
+            );
+        }
     }
 
     std::ifstream input(canonical_facts);
@@ -6785,7 +6812,11 @@ VaultCompactResult compact_vault_facts(
         ++after;
     }
 
-    if (removed > 0 && !check_only) {
+    const bool should_write =
+        !check_only &&
+        (removed > 0 || !out_path.empty());
+
+    if (should_write) {
         std::string content;
 
         for (const auto& output_line : output_lines) {
@@ -6819,18 +6850,20 @@ VaultCompactResult compact_vault_facts(
         }
 
         std::error_code rename_error;
-        std::filesystem::rename(temp_file, canonical_facts, rename_error);
+        std::filesystem::rename(temp_file, canonical_output, rename_error);
 
         if (rename_error) {
             std::error_code remove_error;
             std::filesystem::remove(temp_file, remove_error);
             throw std::runtime_error(
-                "Cannot replace facts file: " + facts_path
+                "Cannot replace facts file: " +
+                (out_path.empty() ? facts_path : out_path)
             );
         }
     }
 
     return VaultCompactResult{
+        output_relative.generic_string(),
         relative.generic_string(),
         before,
         after,
@@ -8594,7 +8627,7 @@ void usage() {
 
         << "  rb1 vault record <vault.idx> <facts.txt> --batch [--json]\n"
         << "  rb1 vault facts <vault.idx> <facts.txt> [--json]\n"
-        << "  rb1 vault compact <vault.idx> <facts.txt> [--json] [--check]\n";
+        << "  rb1 vault compact <vault.idx> <facts.txt> [--json] [--check] [--out PATH]\n";
 }
 
 } // namespace rb1
@@ -9845,14 +9878,15 @@ int main(int argc, char** argv) {
             argc >= 3 &&
             std::string_view(argv[2]) == "compact"
         ) {
-            if (argc < 5 || argc > 7) {
+            if (argc < 5) {
                 throw std::runtime_error(
-                    "Usage: rb1 vault compact <vault.idx> <facts.txt> [--json] [--check]"
+                    "Usage: rb1 vault compact <vault.idx> <facts.txt> [--json] [--check] [--out PATH]"
                 );
             }
 
             bool vault_json = false;
             bool check_only = false;
+            std::string out_path;
 
             for (int i = 5; i < argc; ++i) {
                 const std::string_view flag = argv[i];
@@ -9861,6 +9895,12 @@ int main(int argc, char** argv) {
                     vault_json = true;
                 } else if (flag == "--check") {
                     check_only = true;
+                } else if (flag == "--out" && i + 1 < argc) {
+                    out_path = argv[++i];
+
+                    if (out_path.empty()) {
+                        throw std::runtime_error("Empty out path");
+                    }
                 } else {
                     throw std::runtime_error(
                         "Unknown vault option: " +
@@ -9869,8 +9909,21 @@ int main(int argc, char** argv) {
                 }
             }
 
+            if (check_only && !out_path.empty()) {
+                throw std::runtime_error(
+                    "Cannot combine --check and --out"
+                );
+            }
+
             const VaultCompactResult result =
-                compact_vault_facts(argv[3], argv[4], check_only);
+                compact_vault_facts(
+                    argv[3],
+                    argv[4],
+                    check_only,
+                    out_path
+                );
+
+            const bool has_out = !out_path.empty();
 
             if (vault_json) {
                 std::ostringstream json;
@@ -9879,6 +9932,12 @@ int main(int argc, char** argv) {
                     << "\",\"before\":" << result.before
                     << ",\"after\":" << result.after
                     << ",\"removed\":" << result.removed;
+
+                if (has_out) {
+                    json
+                        << ",\"source\":\""
+                        << json_escape(result.source) << "\"";
+                }
 
                 if (check_only) {
                     json << ",\"check\":true";
@@ -9889,6 +9948,13 @@ int main(int argc, char** argv) {
             } else if (check_only) {
                 std::cout
                     << "CHECK file=" << result.file
+                    << " before=" << result.before
+                    << " after=" << result.after
+                    << " removed=" << result.removed << '\n';
+            } else if (has_out) {
+                std::cout
+                    << "COMPACT file=" << result.file
+                    << " source=" << result.source
                     << " before=" << result.before
                     << " after=" << result.after
                     << " removed=" << result.removed << '\n';

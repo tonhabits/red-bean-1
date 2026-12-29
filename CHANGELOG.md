@@ -4,6 +4,23 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.41.0] — 2026-12-30 — Vault Compact Out (RB2 B3)
+
+### Added
+- `rb1 vault compact <vault.idx> <facts.txt> --out <keluaran.txt> [--json]` (T89): menulis hasil
+  deduplikasi ke berkas lain di dalam direktori vault tanpa mengubah berkas sumber; berkas keluaran
+  selalu ditulis bila dataset valid (termasuk `removed=0`); tulis atomik; `--out` di luar vault
+  ditolak; `--check` dan `--out` tidak bisa digabung; keluaran
+  `COMPACT file=… source=… before=… after=… removed=…` atau JSON
+  `{"file","before","after","removed","source"}`.
+- `tests/accept/T89.sh`, laporan `reports/RB2_VAULT_COMPACT_OUT_V1.md` dan
+  `reports/RB2_VAULT_COMPACT_CHECK_V1.md` (T88, catatan HOME-4).
+
+### Changed
+- Ukuran artefak B4: total **761.397 B (2,20%)** dari 33 MB, sisa 33.841.611 B; biner Linux
+  477.232 B (0 peringatan kompilasi).
+- Versi 0.41.0 di CMake/OpenAPI/report; model byte-identik v0.2.0–v0.40.0.
+
 ## [0.40.0] — 2026-12-30 — Vault Compact Check (RB2 B3)
 
 ### Added

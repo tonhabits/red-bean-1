@@ -14,7 +14,7 @@ rm -f "$M/v3.rbn" "$M/v3.rbn1"
 "$RB1" eval "$M/v3.rbn" data/experts_v3_validation.txt >"$OUT/eval_v3.log"
 "$RB1" eval "$M/v3.rbn1" data/experts_v3_validation.txt >"$OUT/eval_v3_packed.log"
 {
-    echo "# Laporan Empiris RB1 v0.40.0"
+    echo "# Laporan Empiris RB1 v0.41.0"
     echo
     echo "- Waktu (UTC): $(date -u +%FT%TZ)"
     echo "- Commit: $(git rev-parse --short HEAD 2>/dev/null || echo 'tidak tersedia')"
