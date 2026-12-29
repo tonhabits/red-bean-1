@@ -1963,3 +1963,25 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.32.0: 446.544 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T81`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
   `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.32.0`.
+
+## 151. T82 — Evaluasi ukuran artefak RB2 (B4, 2026-12-30)
+
+- `scripts/benchmark_artifact_size.sh`: mengukur dari berkas nyata — biner Linux, model 15 expert
+  (rilis terbaru), data (alias, sinonim, 5 dataset World Bank), source (`src/main.cpp` +
+  `CMakeLists.txt`), vault contoh (BASE + turunan + LINK + fakta) — terhadap plafon 33 MB
+  (34.603.008 byte); keluaran `RB2_ARTIFACT_SIZE_OK total=<byte> budget=<byte> pct=<x>`; exit 1 bila
+  melewati plafon (`BUDGET_BYTES` dapat ditimpa untuk uji).
+- Laporan `reports/RB2_ARTIFACT_SIZE_V1.md`: total **710.423 B (2,05%)** dari 33 MB, sisa 33.892.076 B.
+- Berkas baru: `tests/accept/T82.sh`, `scripts/benchmark_artifact_size.sh`, laporan.
+- Bukti (Instabox `tesoci`): `T82 OK` (total ≤ plafon, konsisten dengan `wc -c` biner, deterministik
+  dua run, gagal saat plafon 100 B); `verify.sh` → `VERIFIKASI LULUS` (T07–T82), 0 warning.
+
+## 152. Rilis v0.33.0 "Artifact Size Evaluation (RB2 B4)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.33.0, `docs/research/RB1_OPENAPI.yaml` 0.33.0, `scripts/report.sh` header 0.33.0.
+- Fitur: T82 evaluasi ukuran artefak B4; fitur v0.32.0 tetap; tanpa perubahan kode C++.
+- Aset `releases/v0.33.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.32.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.33.0: 446.544 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T82`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
+  `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.33.0`.
