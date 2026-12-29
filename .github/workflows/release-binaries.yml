@@ -1,0 +1,109 @@
+name: release-binaries
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (e.g. v0.28.0)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux-x86_64
+            binary: rb1
+            python: python3
+            archive_ext: tar.gz
+          - os: windows-latest
+            platform: windows-x86_64
+            binary: rb1.exe
+            python: python
+            archive_ext: zip
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel 2
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Package
+        shell: bash
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          PLATFORM: ${{ matrix.platform }}
+          BINARY: ${{ matrix.binary }}
+          PYTHON: ${{ matrix.python }}
+          ARCHIVE_EXT: ${{ matrix.archive_ext }}
+        run: |
+          set -euo pipefail
+          STAGE="dist/rb1-${TAG}-${PLATFORM}"
+          rm -rf dist
+          mkdir -p "$STAGE/data"
+          if [[ "$PLATFORM" == "windows-x86_64" ]]; then
+            cp "build/Release/${BINARY}" "$STAGE/${BINARY}"
+          else
+            cp "build/${BINARY}" "$STAGE/${BINARY}"
+          fi
+          cp README.md LICENSE "$STAGE/"
+          cp data/aliases.txt data/synonyms.txt "$STAGE/data/"
+          "$STAGE/${BINARY}" version
+          export STAGE
+          "$PYTHON" - <<'PY'
+          import hashlib
+          import os
+          import tarfile
+          import zipfile
+
+          tag = os.environ["TAG"]
+          platform = os.environ["PLATFORM"]
+          ext = os.environ["ARCHIVE_EXT"]
+          stage = os.environ["STAGE"]
+          archive = f"dist/rb1-{tag}-{platform}.{ext}"
+
+          if ext == "zip":
+              with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
+                  for root, _dirs, files in os.walk(stage):
+                      for name in sorted(files):
+                          full = os.path.join(root, name)
+                          zf.write(full, os.path.relpath(full, "dist"))
+          else:
+              with tarfile.open(archive, "w:gz") as tf:
+                  tf.add(stage, arcname=os.path.basename(stage))
+
+          digest = hashlib.sha256(open(archive, "rb").read()).hexdigest()
+          with open(archive + ".sha256", "w") as out:
+              out.write(f"{digest}  {os.path.basename(archive)}\n")
+          print(f"PACKAGED {archive} sha256={digest}")
+          PY
+
+      - name: Upload to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          PLATFORM: ${{ matrix.platform }}
+          ARCHIVE_EXT: ${{ matrix.archive_ext }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" \
+            "dist/rb1-${TAG}-${PLATFORM}.${ARCHIVE_EXT}" \
+            "dist/rb1-${TAG}-${PLATFORM}.${ARCHIVE_EXT}.sha256" \
+            --clobber
