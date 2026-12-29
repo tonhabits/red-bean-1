@@ -1993,3 +1993,28 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.33.0: 446.544 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T82`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
   `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.33.0`.
+
+## 153. OPE-7 / T82 lanjutan — Cek checksum rilis + perbaikan v0.1.0 (2026-12-30)
+
+- Temuan verifikator HOME-4/REDB-14 (OPE-7): `releases/v0.33.0/SHA256SUMS` basi setelah commit
+  koreksi `README.md`; aset GitHub Release ikut tidak konsisten. Sudah diperbaiki di PR #169
+  (SHA256SUMS + aset Release v0.33.0 disinkronkan ulang).
+- `scripts/check_release_checksums.sh` (baru): `sha256sum -c SHA256SUMS` untuk semua
+  `releases/v*/` (33 rilis) → `RELEASE_CHECKSUMS_OK dirs=33`; exit 1 bila ada yang gagal.
+- `releases/v0.1.0/SHA256SUMS` diperbaiki (checksum `RB1_MODEL_CARD.md` basi); aset GitHub Release
+  v0.1.0 diunggah ulang.
+- `tests/accept/T82.sh` diperluas: menjalankan pemeriksa checksum semua rilis + memastikan
+  `releases/v0.33.0` (termasuk `README.md`) OK.
+- Bukti (Instabox `tesoci`): `T82 OK`; `check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=33`;
+  `verify.sh` → `VERIFIKASI LULUS` (T07–T82), 0 warning.
+
+## 154. Rilis v0.34.0 "Release Checksum Fix" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.34.0, `docs/research/RB1_OPENAPI.yaml` 0.34.0, `scripts/report.sh` header 0.34.0.
+- Fitur: pemeriksa checksum rilis + T82 diperluas + perbaikan SHA256SUMS v0.1.0/v0.33.0 (OPE-7);
+  tanpa perubahan kode C++.
+- Aset `releases/v0.34.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.33.0), `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.34.0: 446.544 B (tidak berubah), 0 peringatan kompilasi (`scripts/report.sh`).
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T82`, `VERIFIKASI LULUS`; `sha256sum -c SHA256SUMS` OK;
+  `scripts/check_openapi.py` → `OPENAPI_OK paths=14 version=0.34.0`.
