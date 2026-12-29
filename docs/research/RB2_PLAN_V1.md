@@ -28,3 +28,16 @@ memberi arahan. Tujuannya merapikan pertanyaan yang harus dijawab sebelum RB2 di
 
 - RB1 dinyatakan clear oleh owner (lihat `reports/RB1_READINESS_V1.md`).
 - Keputusan C05 (kosakata tertutup) dipahami sebagai batasan yang diwarisi RB2.
+
+## 5. Status 2026-12-29 (RB1 clear; RB2 berjalan)
+
+- **B1 (vault relatif) — selesai slice pertama**: `docs/research/RB2_VAULT_SPEC_V1.md`,
+  `rb1 vault <vault.idx> [--json]` (T69), `serve --vault` + `GET /v1/vault` (T70);
+  dirilis pada v0.24.0.
+- **B3 (penguatan data) — slice pertama**: `rb1 vault add` (T71, PR #143 oleh HOME-3, commit 462d4ce)
+  menambah entri `LINK` ke indeks vault secara eksplisit.
+- **Belum dimulai**: B2 (benchmark lintas sumber data nyata di luar World Bank), B4 (evaluasi
+  biaya/ukuran artefak vs RB1 — batas 33 MB tetap harus dibuktikan), dan penulisan otomatis fakta
+  turunan (B3 lanjutan).
+- Pertanyaan owner di §2 masih terbuka; keputusan sementara yang dipakai: RB1W2 tetap acuan,
+  indeks vault teks baris-per-baris.
