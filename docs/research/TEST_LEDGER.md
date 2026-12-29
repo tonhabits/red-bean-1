@@ -1756,6 +1756,14 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   v0.25.0, dan paket berikutnya yang belum dimulai (B3 lanjutan penulisan otomatis, B2 lintas sumber).
 - Tidak ada perubahan kode; `verify.sh` → `VERIFIKASI LULUS`.
 
+## 140. OPE-7 — perbaikan SHA256SUMS rilis v0.33.0 (2026-12-29)
+
+- Temuan REDB-14: `releases/v0.33.0/SHA256SUMS` tidak cocok untuk `README.md` karena commit
+  a9e4ee4 mengubah README setelah checksum dibuat.
+- Perbaikan: `SHA256SUMS` v0.33.0 dibuat ulang dari berkas saat ini; seluruh 7 baris lolos
+  `sha256sum -c`. Aset `SHA256SUMS` dan `README.md` di GitHub Release v0.33.0 diunggah ulang.
+- Tidak ada perubahan kode.
+
 ## 19. Insiden & catatan
 
 - **Kredensial git (2026-12-23):** global git config `credential.helper = store --file=C:\Users\lenovo\.git-credentials`
