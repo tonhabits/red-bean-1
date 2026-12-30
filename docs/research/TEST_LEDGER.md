@@ -2526,3 +2526,26 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T102` (87 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=781685/34603008
   checksums=56 openapi=ok ctest=ok`.
+
+## 199. T103 — `rb1 ask --from-file` (INSIGHTS P2: angka dari berkas teks/CSV) (2026-12-30)
+
+- Fitur baru `rb1 ask <model> <instruksi> --from-file <path>`: membaca deretan angka dari berkas
+  teks/CSV; pemisah spasi, koma, titik koma, atau baris baru; baris kosong diabaikan; baris
+  berawalan `#` komentar; pemisah berulang diabaikan. Angka posisi dan `--from-file` tidak boleh
+  digabung (`Cannot combine numbers argument with --from-file`).
+- Kompatibel dengan `--decimals N`, `--expect` (AUDIT=COCOK/BEDA), `--json` (`expect`/`match`),
+  `--sentence`, `--fuzzy`, `--synonyms`; tanpa angka dan tanpa `--from-file` → `Missing numbers
+  (or --from-file)`; berkas hilang → `Cannot open numbers file:`; berkas kosong/komentar saja →
+  `Empty numbers file:`; `--from-file` tanpa path → `Missing from-file path`.
+- `tests/accept/T103.sh` → `T103 OK` (16 skenario); `T102` tetap OK.
+
+## 200. Rilis v0.57.0 "`rb1 ask --from-file` (INSIGHTS P2: angka dari berkas teks/CSV)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.57.0, `docs/research/RB1_OPENAPI.yaml` 0.57.0, `scripts/report.sh` header 0.57.0.
+- Isi: T103 (`--from-file`), status P2 di `docs/INSIGHTS.md`; model card `Benchmark Version` = T07–T103.
+- Aset `releases/v0.57.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.56.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.57.0: 490.984 B, 0 peringatan kompilasi; artefak B4 796.609 B (2,30%), sisa 33.806.399 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T103` (88 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=796609/34603008
+  checksums=57 openapi=ok ctest=ok`.
