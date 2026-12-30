@@ -2395,3 +2395,27 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T97` (82 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=997/997 sources=10 artifact=775546/34603008
   checksums=51 openapi=ok ctest=ok`.
+
+## 189. T98 — Benchmark lintas sumber RB2 v7: pengangguran usia muda World Bank (2026-12-30)
+
+- Dataset baru `data/worldbank_youth_unemployment_2019_2023.txt`: indikator `SL.UEM.1524.ZS`
+  (10 negara × 5 tahun 2019–2023, dibulatkan ke 2 desimal; World Bank API lastupdated 2026-12-16).
+- Skrip baru `scripts/benchmark_worldbank_youth_tasks.sh` (110 tugas, `--decimals 2`, ekspektasi
+  awk terpisah) → 110/110; `scripts/benchmark_rb2_crosssource_v7.sh` → **1107/1107 tugas dari 11
+  sumber data nyata**; laporan `reports/RB2_CROSSSOURCE_BENCH_V7.md` dan
+  `reports/BENCHMARK_WORLDBANK_YOUTH_V1.md`.
+- `scripts/audit_validation.sh` memakai v7 (`RB2_AUDIT_OK cross=1107/1107 sources=11`); ukuran
+  artefak menghitung 10 dataset World Bank (777.133 B / 2,25%); T82/T84 diperbarui.
+- `tests/accept/T98.sh` → `T98 OK`.
+
+## 190. Rilis v0.52.0 "Cross-Source Benchmark v7 (RB2 B2)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.52.0, `docs/research/RB1_OPENAPI.yaml` 0.52.0, `scripts/report.sh` header 0.52.0.
+- Isi: T98 (dataset pengangguran usia muda + benchmark v7 1107/1107 dari 11 sumber), audit v7,
+  ukuran artefak 10 dataset; model card `Benchmark Version` = T07–T98.
+- Aset `releases/v0.52.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.51.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.52.0: 482.064 B, 0 peringatan kompilasi; artefak B4 777.133 B (2,25%), sisa 33.825.875 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T98` (83 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1107/1107 sources=11 artifact=777133/34603008
+  checksums=52 openapi=ok ctest=ok`.

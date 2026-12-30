@@ -4,6 +4,23 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.52.0] — 2026-12-30 — Cross-Source Benchmark v7 (RB2 B2)
+
+### Added
+- Dataset World Bank baru `data/worldbank_youth_unemployment_2019_2023.txt` (indikator
+  `SL.UEM.1524.ZS`, pengangguran usia muda, 10 negara × 5 tahun, 2 desimal) +
+  `scripts/benchmark_worldbank_youth_tasks.sh` (110 tugas, `--decimals 2`) +
+  `reports/BENCHMARK_WORLDBANK_YOUTH_V1.md` (T98).
+- `scripts/benchmark_rb2_crosssource_v7.sh` + `reports/RB2_CROSSSOURCE_BENCH_V7.md`:
+  **1107/1107 tugas dari 11 sumber data nyata**; `tests/accept/T98.sh`.
+
+### Changed
+- `scripts/audit_validation.sh` memakai benchmark v7 (`RB2_AUDIT_OK cross=1107/1107 sources=11`);
+  `scripts/benchmark_artifact_size.sh` menghitung 10 dataset World Bank (777.133 B / 2,25%).
+- `tests/accept/T82.sh` (label 10 dataset) dan `tests/accept/T84.sh` (audit v7) diperbarui.
+- Versi 0.52.0 di CMake/OpenAPI/report; model card `Benchmark Version` = `verify.sh` T07–T98;
+  model byte-identik v0.2.0–v0.51.0; biner 482.064 B.
+
 ## [0.51.0] — 2026-12-30 — Vault Record Relative Path + Test Race Fix (RB2 B3)
 
 ### Fixed
