@@ -21,6 +21,14 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - Versi 0.51.0 di CMake/OpenAPI/report; model card `Benchmark Version` = `verify.sh` T07–T97;
   model byte-identik v0.2.0–v0.50.0; biner 482.064 B; artefak B4 775.546 B (2,24%).
 
+### Verified
+- 2026-12-30 02:18 UTC (HOME-4, verifikasi silang @ 3d82c93, v0.51.0): `verify.sh`
+  **LULUS T07–T97** (82 baris LULUS, rc=0, 0 peringatan kompilasi, run pertama tanpa flake),
+  `ctest` 1/1, `OPENAPI_OK paths=16 version=0.51.0`, `RELEASE_CHECKSUMS_OK dirs=51`,
+  `RB2_AUDIT_OK cross=997/997 sources=10 artifact=775546/34603008`, GitHub Release v0.51.0
+  128 aset, `sha256sum -c` 7/7 OK. Temuan minor HOME-4 (path relatif `--record`) **DITUTUP**
+  oleh T97. Log: `reports/VERIFICATION_HOME4.md`.
+
 ## [0.50.0] — 2026-12-30 — Cross-Source Benchmark v6 (RB2 B2)
 
 ### Added
