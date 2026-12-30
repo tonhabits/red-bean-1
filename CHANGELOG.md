@@ -21,6 +21,15 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - Versi 0.53.0 di CMake/OpenAPI/report; model card `Benchmark Version` = `verify.sh` T07–T99;
   model byte-identik v0.2.0–v0.52.0; biner 482.064 B.
 
+### Verified
+- 2026-12-30 03:10 UTC (HOME-4, verifikasi silang @ e680dbf, v0.53.0): `verify.sh`
+  **LULUS T07–T99** (84 baris LULUS, rc=0, 0 peringatan kompilasi, run pertama tanpa flake),
+  `ctest` 1/1, `OPENAPI_OK paths=16 version=0.53.0`, `RELEASE_CHECKSUMS_OK dirs=53`,
+  `RB2_AUDIT_OK cross=1217/1217 sources=12 artifact=778697/34603008`, benchmark v7 1107/1107 dan
+  v8 1217/1217 cocok, GitHub Release v0.53.0 130 aset, `sha256sum -c` 7/7 OK. Temuan dokumentasi
+  (non-blocker): CHANGELOG menyebut `reports/BENCHMARK_WORLDBANK_FEMALE_LABOR_V1.md`,
+  `…_YOUTH_V1.md`, `…_MALE_LABOR_V1.md` yang tidak ada di repo/aset. Log: `reports/VERIFICATION_HOME4.md`.
+
 ## [0.52.0] — 2026-12-30 — Cross-Source Benchmark v7 (RB2 B2)
 
 ### Added
