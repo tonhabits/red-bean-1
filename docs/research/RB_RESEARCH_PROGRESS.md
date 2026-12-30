@@ -772,3 +772,13 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Ukuran artefak B4 770.796 B (2,23%) dari 33 MB; biner 482.064 B.
 - Artefak di `releases/v0.46.0/`; `CHANGELOG.md` entri 0.46.0; verifikasi: `verify.sh` LULUS
   (T07–T93), `check_release_checksums.sh` OK (46 direktori), OpenAPI 16 path.
+
+## 50. T94 + Rilis v0.47.0 (2026-12-30)
+
+- RB2 B2 gelombang 4: indikator World Bank baru `SL.UEM.TOTL.ZS` (pengangguran, 2 desimal) +
+  `benchmark_rb2_crosssource_v4.sh` — **777/777 tugas dari 8 sumber data nyata**; laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V4.md` (T94).
+- Audit validasi memakai v4 (`cross=777/777 sources=8`); artefak B4 772.326 B (2,23%) dari 33 MB
+  (7 dataset World Bank); biner 482.064 B.
+- Artefak di `releases/v0.47.0/`; `CHANGELOG.md` entri 0.47.0; verifikasi: `verify.sh` LULUS
+  (T07–T94), `check_release_checksums.sh` OK (47 direktori), OpenAPI 16 path.

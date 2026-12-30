@@ -1,0 +1,53 @@
+# Tingkat pengangguran total (% angkatan kerja, model ILO) 2019-2023 — sumber: World Bank API, indikator SL.UEM.TOTL.ZS.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SL.UEM.TOTL.ZS?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 2 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 11.94
+Brazil | 2020 | 13.70
+Brazil | 2021 | 13.16
+Brazil | 2022 | 9.23
+Brazil | 2023 | 7.95
+China | 2019 | 4.56
+China | 2020 | 5.00
+China | 2021 | 4.55
+China | 2022 | 4.98
+China | 2023 | 4.67
+Germany | 2019 | 3.16
+Germany | 2020 | 3.88
+Germany | 2021 | 3.59
+Germany | 2022 | 3.14
+Germany | 2023 | 3.07
+France | 2019 | 8.42
+France | 2020 | 8.01
+France | 2021 | 7.87
+France | 2022 | 7.30
+France | 2023 | 7.34
+United Kingdom | 2019 | 3.66
+United Kingdom | 2020 | 4.47
+United Kingdom | 2021 | 4.86
+United Kingdom | 2022 | 3.77
+United Kingdom | 2023 | 4.03
+Indonesia | 2019 | 3.59
+Indonesia | 2020 | 4.26
+Indonesia | 2021 | 3.83
+Indonesia | 2022 | 3.46
+Indonesia | 2023 | 3.31
+India | 2019 | 6.51
+India | 2020 | 7.86
+India | 2021 | 6.38
+India | 2022 | 4.82
+India | 2023 | 4.17
+Japan | 2019 | 2.35
+Japan | 2020 | 2.81
+Japan | 2021 | 2.81
+Japan | 2022 | 2.61
+Japan | 2023 | 2.60
+Nigeria | 2019 | 5.21
+Nigeria | 2020 | 5.71
+Nigeria | 2021 | 5.40
+Nigeria | 2022 | 3.83
+Nigeria | 2023 | 3.07
+United States | 2019 | 3.67
+United States | 2020 | 8.06
+United States | 2021 | 5.35
+United States | 2022 | 3.65
+United States | 2023 | 3.64

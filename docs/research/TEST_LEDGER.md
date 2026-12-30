@@ -2284,3 +2284,26 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T93`, `VERIFIKASI LULUS` (T75 flake "server tidak
   siap" pada host load ~4–5, lulus pada run ulang); `audit_validation.sh` → `RB2_AUDIT_OK
   cross=667/667 sources=7 artifact=770796/34603008 checksums=46 openapi=ok ctest=ok`.
+
+## 179. T94 — Benchmark lintas sumber RB2 v4: indikator pengangguran World Bank (2026-12-30)
+
+- Dataset baru `data/worldbank_unemployment_2019_2023.txt`: indikator `SL.UEM.TOTL.ZS`
+  (10 negara × 5 tahun 2019–2023, dibulatkan ke 2 desimal; World Bank API lastupdated 2026-12-16).
+- Skrip baru `scripts/benchmark_worldbank_unemployment_tasks.sh` (110 tugas, `--decimals 2`,
+  ekspektasi awk terpisah) → 110/110; `scripts/benchmark_rb2_crosssource_v4.sh` → **777/777 tugas
+  dari 8 sumber data nyata**; laporan `reports/RB2_CROSSSOURCE_BENCH_V4.md` dan
+  `reports/BENCHMARK_WORLDBANK_UNEMPLOYMENT_V1.md`.
+- `scripts/audit_validation.sh` memakai v4 (`RB2_AUDIT_OK cross=777/777 sources=8`); ukuran artefak
+  menghitung 7 dataset World Bank (772.326 B / 2,23%); T82/T84 diperbarui untuk label/audit v4.
+- `tests/accept/T94.sh` → `T94 OK`.
+
+## 180. Rilis v0.47.0 "Cross-Source Benchmark v4 (RB2 B2)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.47.0, `docs/research/RB1_OPENAPI.yaml` 0.47.0, `scripts/report.sh` header 0.47.0.
+- Isi: T94 (dataset pengangguran + benchmark v4 777/777 dari 8 sumber), audit v4, ukuran artefak
+  7 dataset; model card `Benchmark Version` = T07–T94.
+- Aset `releases/v0.47.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.46.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.47.0: 482.064 B, 0 peringatan kompilasi; artefak B4 772.326 B (2,23%), sisa 33.830.682 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T94`, `VERIFIKASI LULUS`; `audit_validation.sh` →
+  `RB2_AUDIT_OK cross=777/777 sources=8 artifact=772326/34603008 checksums=47 openapi=ok ctest=ok`.

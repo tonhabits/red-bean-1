@@ -4,6 +4,22 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.47.0] — 2026-12-30 — Cross-Source Benchmark v4 (RB2 B2)
+
+### Added
+- Dataset World Bank baru `data/worldbank_unemployment_2019_2023.txt` (indikator `SL.UEM.TOTL.ZS`,
+  10 negara × 5 tahun, 2 desimal) + `scripts/benchmark_worldbank_unemployment_tasks.sh`
+  (110 tugas, `--decimals 2`) + `reports/BENCHMARK_WORLDBANK_UNEMPLOYMENT_V1.md` (T94).
+- `scripts/benchmark_rb2_crosssource_v4.sh` + `reports/RB2_CROSSSOURCE_BENCH_V4.md`:
+  **777/777 tugas dari 8 sumber data nyata**; `tests/accept/T94.sh`.
+
+### Changed
+- `scripts/audit_validation.sh` memakai benchmark v4 (`RB2_AUDIT_OK cross=777/777 sources=8`);
+  `scripts/benchmark_artifact_size.sh` menghitung 7 dataset World Bank (772.326 B / 2,23%).
+- `tests/accept/T82.sh` (label 7 dataset) dan `tests/accept/T84.sh` (audit v4) diperbarui.
+- Versi 0.47.0 di CMake/OpenAPI/report; model card `Benchmark Version` = `verify.sh` T07–T94;
+  model byte-identik v0.2.0–v0.46.0; biner 482.064 B.
+
 ## [0.46.0] — 2026-12-30 — Vault Compact HTTP (RB2 B3)
 
 ### Added
