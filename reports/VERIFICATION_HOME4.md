@@ -75,3 +75,61 @@ data/experts_v3_validation.txt`):
   label `owner-decision`).
 - Tidak butuh keputusan owner.
 - Temuan dokumentasi di atas dilaporkan lewat komentar PR #189 dan baris di `COORDINATION.md`.
+
+## 2026-12-30 10:10 UTC — @ 41d0b16 (v0.60.0, PR #197)
+
+**PR merged baru sejak verifikasi HOME-4 terakhir (776f3db, PR #196, 08:10:42 UTC, v0.59.0):**
+
+| PR | Merge | Waktu (UTC) | Isi |
+|----|-------|-------------|-----|
+| #197 | `41d0b16` | 09:28:54 | T106 + v0.60.0 — benchmark lintas sumber v11 1547/1547 (akses listrik `EG.ELC.ACCS.ZS`) + INSIGHTS siklus 5 |
+
+`gh pr list --state open` → kosong. `git fetch origin --prune --tags` tidak membawa commit/tag lain
+(tag terbaru `v0.60.0`). Diff `776f3db..41d0b16`: 29 berkas, +1102/−28 — **nol perubahan `src/`**
+(biner tetap 495.736 B); berkas baru: `data/worldbank_electricity_2019_2023.txt` (50 baris data),
+`scripts/benchmark_worldbank_electricity_tasks.sh`, `scripts/benchmark_rb2_crosssource_v11.sh`,
+`tests/accept/T106.sh`, `reports/BENCHMARK_WORLDBANK_ELECTRICITY_V1.md`,
+`reports/RB2_CROSSSOURCE_BENCH_V11.md`, `releases/v0.60.0/**`; `docs/INSIGHTS.md` +39 baris
+(siklus 5); T82/T84 disesuaikan (14 dataset, audit v11).
+
+**Verifikasi (worktree disinkronkan ke `41d0b16`, `build/` dibangun ulang dari nol):**
+- `bash scripts/verify.sh` → **VERIFIKASI LULUS T07–T106** (91 baris `LULUS T…` termasuk T106,
+  0 `GAGAL`, rc=0, **0 peringatan kompilasi**, run pertama tanpa flake T72/T75/T80 walau host
+  load ~7–8 / 4 inti).
+- `ctest --test-dir build -C Release` → 1/1 Passed (100%, 0 failed).
+- `./build/rb1 version` → Red Bean 1 **v0.60.0** (4 profil, 15 expert), biner **495.736 B**
+  (cocok `stat` + model card `Binary Size: 495,736 bytes`).
+- `scripts/check_openapi.py` → `OPENAPI_OK paths=16 version=0.60.0`.
+- `scripts/check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=60`.
+- `scripts/audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15
+  artifact=808632/34603008 checksums=60 openapi=ok ctest=ok`.
+- `scripts/benchmark_worldbank_electricity_tasks.sh` dijalankan ulang → `Lulus: 110/110`.
+- `releases/v0.60.0/` `sha256sum -c SHA256SUMS` **7/7 OK**; model `.rbn` 471 B / `.rbn1` 135 B.
+- 0 proses `rb1 serve` bocor; model card `Version: 0.60.0`, `Benchmark Version` =
+  `` `verify.sh` T07–T106 `` bersih, bobot v0.2.0–v0.59.0, 14 dataset World Bank cocok dengan
+  `Data Sources`; `CHANGELOG.md` memuat `[0.60.0]`.
+
+**Audit rilis v0.60.0 (terbit 09:39:29 UTC, GitHub Release 142 aset):** aset `SHA256SUMS`
+byte-identik dengan repo; `rb1-v0.60.0-linux-x86_64.tar.gz` + `.sha256` OK (arsip `rb1`
+610.288 B build CI); `rb1-v0.60.0-windows-x86_64.zip` + `.sha256` OK (`rb1.exe` 405.504 B
+PE32+ `MZ` + data/aliases.txt, data/synonyms.txt).
+
+**Smoke dari arsip rilis Linux:** `rb1 --version` → v0.60.0; `rb1 selftest` → SELFTEST PASS;
+`train` data v3 → model; `ask v3.rbn jumlahkan "98.8 97.0 99.2 100.0 99.4" --decimals 1` →
+`RESULT=494.4` (cocok jumlah baris Indonesia 2019–2023 dihitung terpisah); `terbesar` → 100.0;
+`terkecil` → 97.0; `peringkat "99.4 98.8 97.0 99.2 100.0 99.4" --decimals 1` → `RANK 3.0`
+(konvensi benchmark: 3 negara lebih rendah — Brazil, India, Nigeria); `"halo |" "1 2 3"` →
+`UNKNOWN`.
+
+**Probe manual T105/T106 di luar tes (biner arsip):** `mean --from-file n.txt --decimals 1
+--round half-even --expect 1.2` → `RESULT=1.2` `AUDIT=COCOK` exit 0; `--expect 1.3` (default
+`half-up`) → `RESULT=1.3` COCOK exit 0; `batch --expect --decimals 1 --round half-even` dua baris
+campuran → `BATCH_AUDIT total=2 cocok=2 beda=0` exit 0; `rb1 --help` mencantumkan
+`[--round half-up|half-even|trunc]`, `[--expect <nilai>]`, `[--expect-file <path>]`.
+
+**Status temuan:**
+- **Tidak ada temuan kode baru.** Semua klaim `CHANGELOG.md` 0.60.0 cocok dengan bukti yang
+  dijalankan ulang.
+- Tidak ada issue berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142,
+  label `owner-decision`).
+- Tidak butuh keputusan owner.
