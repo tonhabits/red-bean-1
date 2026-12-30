@@ -1,0 +1,53 @@
+# Tingkat partisipasi angkatan kerja perempuan (% populasi perempuan usia 15+, model ILO) 2019-2023 — sumber: World Bank API, indikator SL.TLF.CACT.FE.ZS.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SL.TLF.CACT.FE.ZS?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 1 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 55.3
+Brazil | 2020 | 50.3
+Brazil | 2021 | 52.5
+Brazil | 2022 | 53.9
+Brazil | 2023 | 53.2
+China | 2019 | 61.3
+China | 2020 | 59.7
+China | 2021 | 61.2
+China | 2022 | 60.1
+China | 2023 | 60.2
+Germany | 2019 | 55.7
+Germany | 2020 | 55.1
+Germany | 2021 | 55.0
+Germany | 2022 | 55.5
+Germany | 2023 | 55.8
+France | 2019 | 50.6
+France | 2020 | 50.1
+France | 2021 | 51.6
+France | 2022 | 51.9
+France | 2023 | 52.1
+United Kingdom | 2019 | 58.0
+United Kingdom | 2020 | 58.3
+United Kingdom | 2021 | 58.0
+United Kingdom | 2022 | 57.7
+United Kingdom | 2023 | 57.4
+Indonesia | 2019 | 53.9
+Indonesia | 2020 | 53.2
+Indonesia | 2021 | 52.1
+Indonesia | 2022 | 52.6
+Indonesia | 2023 | 53.5
+India | 2019 | 26.5
+India | 2020 | 26.0
+India | 2021 | 27.7
+India | 2022 | 29.3
+India | 2023 | 31.0
+Japan | 2019 | 53.2
+Japan | 2020 | 53.1
+Japan | 2021 | 53.5
+Japan | 2022 | 54.2
+Japan | 2023 | 54.8
+Nigeria | 2019 | 76.6
+Nigeria | 2020 | 74.9
+Nigeria | 2021 | 75.9
+Nigeria | 2022 | 76.9
+Nigeria | 2023 | 80.7
+United States | 2019 | 56.9
+United States | 2020 | 55.7
+United States | 2021 | 55.6
+United States | 2022 | 56.0
+United States | 2023 | 56.6

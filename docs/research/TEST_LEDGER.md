@@ -2351,3 +2351,27 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T95` (80 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=887/887 sources=9 artifact=773864/34603008
   checksums=49 openapi=ok ctest=ok`.
+
+## 185. T96 — Benchmark lintas sumber RB2 v6: partisipasi angkatan kerja perempuan World Bank (2026-12-30)
+
+- Dataset baru `data/worldbank_female_labor_2019_2023.txt`: indikator `SL.TLF.CACT.FE.ZS`
+  (10 negara × 5 tahun 2019–2023, dibulatkan ke 1 desimal; World Bank API lastupdated 2026-12-16).
+- Skrip baru `scripts/benchmark_worldbank_female_labor_tasks.sh` (110 tugas, `--decimals 1`,
+  ekspektasi awk terpisah) → 110/110; `scripts/benchmark_rb2_crosssource_v6.sh` → **997/997 tugas
+  dari 10 sumber data nyata**; laporan `reports/RB2_CROSSSOURCE_BENCH_V6.md` dan
+  `reports/BENCHMARK_WORLDBANK_FEMALE_LABOR_V1.md`.
+- `scripts/audit_validation.sh` memakai v6 (`RB2_AUDIT_OK cross=997/997 sources=10`); ukuran
+  artefak menghitung 9 dataset World Bank (775.428 B / 2,24%); T82/T84 diperbarui.
+- `tests/accept/T96.sh` → `T96 OK`.
+
+## 186. Rilis v0.50.0 "Cross-Source Benchmark v6 (RB2 B2)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.50.0, `docs/research/RB1_OPENAPI.yaml` 0.50.0, `scripts/report.sh` header 0.50.0.
+- Isi: T96 (dataset angkatan kerja perempuan + benchmark v6 997/997 dari 10 sumber), audit v6,
+  ukuran artefak 9 dataset; model card `Benchmark Version` = T07–T96.
+- Aset `releases/v0.50.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.49.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.50.0: 482.064 B, 0 peringatan kompilasi; artefak B4 775.428 B (2,24%), sisa 33.827.580 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T96` (81 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=997/997 sources=10 artifact=775428/34603008
+  checksums=50 openapi=ok ctest=ok`.
