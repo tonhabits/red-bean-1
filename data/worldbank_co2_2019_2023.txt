@@ -1,0 +1,53 @@
+# Emisi CO2 per kapita (ton metrik per kapita, AR5) 2019-2023 — sumber: World Bank API, indikator EN.GHG.CO2.PC.CE.AR5.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/EN.GHG.CO2.PC.CE.AR5?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 1 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 2.3
+Brazil | 2020 | 2.1
+Brazil | 2021 | 2.4
+Brazil | 2022 | 2.3
+Brazil | 2023 | 2.3
+China | 2019 | 8.4
+China | 2020 | 8.5
+China | 2021 | 8.9
+China | 2022 | 8.9
+China | 2023 | 9.2
+Germany | 2019 | 8.4
+Germany | 2020 | 7.7
+Germany | 2021 | 8.1
+Germany | 2022 | 7.9
+Germany | 2023 | 7.1
+France | 2019 | 4.8
+France | 2020 | 4.2
+France | 2021 | 4.7
+France | 2022 | 4.5
+France | 2023 | 4.1
+United Kingdom | 2019 | 5.4
+United Kingdom | 2020 | 4.8
+United Kingdom | 2021 | 5.0
+United Kingdom | 2022 | 4.8
+United Kingdom | 2023 | 4.4
+Indonesia | 2019 | 2.3
+Indonesia | 2020 | 2.2
+Indonesia | 2021 | 2.2
+Indonesia | 2022 | 2.6
+Indonesia | 2023 | 2.7
+India | 2019 | 1.8
+India | 2020 | 1.7
+India | 2021 | 1.8
+India | 2022 | 2.0
+India | 2023 | 2.1
+Japan | 2019 | 8.9
+Japan | 2020 | 8.4
+Japan | 2021 | 8.6
+Japan | 2022 | 8.4
+Japan | 2023 | 8.1
+Nigeria | 2019 | 0.6
+Nigeria | 2020 | 0.6
+Nigeria | 2021 | 0.6
+Nigeria | 2022 | 0.6
+Nigeria | 2023 | 0.6
+United States | 2019 | 15.0
+United States | 2020 | 13.5
+United States | 2021 | 14.3
+United States | 2022 | 14.4
+United States | 2023 | 13.7

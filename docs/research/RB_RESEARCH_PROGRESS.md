@@ -854,3 +854,15 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   ulang dan di-commit (temuan HOME-4); tiga di antaranya diunggah ke aset rilis v0.53.0.
 - Artefak di `releases/v0.54.0/`; `CHANGELOG.md` entri 0.54.0; verifikasi: `verify.sh` LULUS
   (T07–T100), `check_release_checksums.sh` OK (54 direktori), OpenAPI 16 path.
+
+## 58. T101 + Rilis v0.55.0 (2026-12-30)
+
+- RB2 B2 gelombang 10: indikator World Bank baru `EN.GHG.CO2.PC.CE.AR5` (emisi CO2 per kapita
+  AR5, 1 desimal) + `benchmark_rb2_crosssource_v10.sh` — **1437/1437 tugas dari 14 sumber data
+  nyata**; laporan `reports/RB2_CROSSSOURCE_BENCH_V10.md` (T101).
+- `docs/INSIGHTS.md` siklus 1 (arahan owner): 7 sumber nyata + kebutuhan pengguna + 5 usulan;
+  P1 (`--expect` audit hasil) direncanakan untuk v0.56.0.
+- Audit validasi memakai v10 (`cross=1437/1437 sources=14`); artefak B4 781.685 B (2,25%) dari
+  33 MB (13 dataset World Bank); biner 482.064 B.
+- Artefak di `releases/v0.55.0/`; `CHANGELOG.md` entri 0.55.0; verifikasi: `verify.sh` LULUS
+  (T07–T101), `check_release_checksums.sh` OK (55 direktori), OpenAPI 16 path.
