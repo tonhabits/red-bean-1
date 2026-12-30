@@ -943,3 +943,16 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 504.704 B.
 - Artefak di `releases/v0.62.0/`; `CHANGELOG.md` entri 0.62.0; verifikasi: `verify.sh` LULUS
   (T07–T108), `check_release_checksums.sh` OK (62 direktori), OpenAPI 16 path.
+
+## 66. T109 + Rilis v0.63.0 (2026-12-30)
+
+- Kepatuhan LTC untuk klaster red-bean (arahan owner 30 Des 19:38 WIB): salinan LTC v0.2.1 di
+  `ltc/`, workflow `ltc-acceptance.yml` (`ci_acceptance.sh` standalone → PASS 9 langkah), gate
+  pre-commit `scripts/ltc_gate.py` (profile `red-bean`, freepi dilarang permanen), panduan
+  `docs/LTC_REDBEAN.md`, tes T109.
+- Status proprietary (pilot) dicatat di README; repo masih PUBLIC + LICENSE Apache-2.0 (keputusan
+  owner/Captain).
+- Benchmark lintas sumber tetap v11 (1547/1547 dari 15 sumber); artefak B4 825.388 B (2,39%);
+  biner 504.704 B (tidak berubah).
+- Artefak di `releases/v0.63.0/`; `CHANGELOG.md` entri 0.63.0; verifikasi: `verify.sh` LULUS
+  (T07–T109), `check_release_checksums.sh` OK (63 direktori), OpenAPI 16 path.

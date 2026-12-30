@@ -282,7 +282,7 @@ CMake 3.31.6).
   `rb1 parse <dataset.txt>`; `rb1 stream` memakai parser prompt yang sama.
 - Fuzz deterministik in-process `rb1 fuzz <file>`: truncation, bit-flip 8 bit per byte,
   insert/delete byte; input ≤ 4.096 byte.
-- Validasi `RBN3CORE`: header 64 B, metadata blok 84 B, trailer 48 B (`CRC64` + `block_hash` +
+- Validasi `RBN3CORE`: header 64 B, metadata bagian 84 B, trailer 48 B (`CRC64` + `block_hash` +
   `ENDBLOCK`), rantai `prev_block_hash`, SHA-256 payload, CRC-64/XZ payload, batas byte 32 MiB.
 
 ### 10.2 Hasil verifikasi
@@ -2688,3 +2688,39 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T108` (93 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=825388/34603008
   checksums=62 openapi=ok ctest=ok`.
+
+## 211. T109 — Gate & CI LTC untuk klaster red-bean (v0.63.0)
+
+- Salinan LTC v0.2.1 di `ltc/` + `.github/workflows/ltc-acceptance.yml` (`bash ltc/tests/ci_acceptance.sh`
+  standalone: unit test, server health + egress guard, acceptance (a)–(e) + rotasi token, load
+  test, demo thread, demo red-bean, tes red-bean, healthcheck, audit hash chain verify).
+- `scripts/ltc_gate.py`: gate pre-commit — memindai berkas staged/`--files` lewat
+  `process(zone="B", profile="red-bean")`; K3 dengan redaksi > 0 ditolak; policy freepi
+  K1/K2/K3 harus `false` (`REDBEAN_FREEPI_FORBIDDEN`); folder `ltc/` dilewati. Diuji pada
+  berkas repo (7 berkas → `LTC gate: OK`).
+- `docs/LTC_REDBEAN.md`: aturan keras (raw K3 hanya Zona A, turunan ke Zona B, freepi dilarang
+  permanen, audit log), cara pakai CI/gate/CLI, batas jujur, catatan status proprietary.
+- `tests/accept/T109.sh`: `ci_acceptance.sh` → `LTC CI ACCEPTANCE: PASS` (9 langkah PASS);
+  berkas integrasi + workflow ada; gate berkas bersih → exit 0 `LTC gate: OK (profile red-bean,
+  freepi dilarang, 1 berkas dipindai)`; gate berkas K3 sintetis → exit 1 dengan alasan
+  `pattern:email`, `pattern:github_token`, `pattern:password_assignment`; policy K3 mentah → B
+  exit 3 `K3_ONLY_ZONE_A`; turunan K3 → B exit 0 `K3_DERIVATIVE_ONLY`; freepi K1/K2/K3 exit 3
+  `REDBEAN_FREEPI_FORBIDDEN`; K3 → Zona A exit 0; `audit verify` `"ok": true`; `audit tail`
+  memuat `input_sha256` tanpa data mentah. Hasil: `T109 OK`.
+- Dua frasa publik dihaluskan ("peta arah" di README; "berjalan di browser" di INSIGHTS
+  siklus 1) menghindari false positive pola `address_street` LTC.
+
+## 212. Rilis v0.63.0 "Gate & CI LTC untuk klaster red-bean (profil `red-bean`) + status proprietary" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.63.0, `docs/research/RB1_OPENAPI.yaml` 0.63.0, `scripts/report.sh` header 0.63.0.
+- Isi: T109 (LTC gate + CI), `ltc/` vendored LTC v0.2.1, `.github/workflows/ltc-acceptance.yml`,
+  `scripts/ltc_gate.py`, `docs/LTC_REDBEAN.md`, catatan proprietary di README, `docs/INSIGHTS.md`
+  siklus 7 catatan implementasi; model card `Benchmark Version` = T07–T109.
+- Aset `releases/v0.63.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.62.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.63.0: 504.704 B (tidak berubah, 0 peringatan kompilasi); artefak B4 825.388 B
+  (2,39%), sisa 33.777.620 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T109` (94 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=825388/34603008
+  checksums=63 openapi=ok ctest=ok`; `LTC CI ACCEPTANCE: PASS`; `LTC gate: OK (profile red-bean,
+  freepi dilarang)`.

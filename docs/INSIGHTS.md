@@ -43,7 +43,7 @@ diwujudkan di gelombang berikutnya. Semua tautan di bawah nyata dan bisa dicek u
    cepat.
 7. **Triolet-1.7B (LISN, Université Paris-Saclay)**
    (https://huggingface.co/LISNlab/Triolet-1.7B). Tren model bobot ternary (−1/0/+1), 355 MB,
-   jalan di browser/offline. Kontras RB1: bobot integer 471 B teks / 135 B biner, offline penuh,
+   berjalan di browser/offline. Kontras RB1: bobot integer 471 B teks / 135 B biner, offline penuh,
    CPU saja.
 
 ### Kebutuhan pengguna (yang muncul dari sumber di atas)
@@ -228,3 +228,9 @@ Bank baru (benchmark v11, 15 sumber), `--round` di HTTP `/v1/ask`, atau audit HT
 | P11 | `rb1 batch --csv --out <path>` menulis CSV ke berkas (tidak hanya stdout) | Otomasi laporan |
 
 **Pilihan siklus berikutnya: P10** (`round` + `expect` di `/v1/vault/ask`, paritas audit vault HTTP) kecuali owner memutuskan lain.
+
+**Status implementasi (30 Des 2026, v0.63.0):** adopsi LTC untuk klaster red-bean — salinan
+LTC v0.2.1 di `ltc/`, workflow `.github/workflows/ltc-acceptance.yml`, gate pre-commit
+`scripts/ltc_gate.py` (`profile="red-bean"`, freepi ditolak permanen), panduan
+`docs/LTC_REDBEAN.md`, tes `tests/accept/T109.sh`. Ini langkah kepatuhan (bukan siklus riset
+baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutnya.
