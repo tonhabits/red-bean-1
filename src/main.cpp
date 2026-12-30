@@ -5934,6 +5934,61 @@ bool json_bool_field(
     return false;
 }
 
+bool json_raw_field(
+    const std::string& body,
+    const std::string& key,
+    std::string& value,
+    bool& present
+) {
+    present = false;
+
+    const std::string needle = "\"" + key + "\"";
+    const std::size_t at = body.find(needle);
+
+    if (at == std::string::npos) {
+        return false;
+    }
+
+    std::size_t pos = json_skip_ws(body, at + needle.size());
+
+    if (pos >= body.size() || body[pos] != ':') {
+        return false;
+    }
+
+    pos = json_skip_ws(body, pos + 1);
+    present = true;
+
+    if (pos >= body.size()) {
+        return false;
+    }
+
+    if (body[pos] == '"') {
+        return parse_json_string(body, pos, value);
+    }
+
+    std::size_t end = pos;
+
+    while (end < body.size()) {
+        const char c = body[end];
+
+        if (
+            c == ',' || c == '}' || c == ']' ||
+            c == ' ' || c == '\t' || c == '\r' || c == '\n'
+        ) {
+            break;
+        }
+
+        ++end;
+    }
+
+    if (end == pos) {
+        return false;
+    }
+
+    value = body.substr(pos, end - pos);
+    return true;
+}
+
 bool extract_last_user_content(
     const std::string& body,
     std::string& content
@@ -7194,13 +7249,26 @@ std::string answer_json(
     int decimals = 0,
     bool fuzzy = false,
     bool synonyms = false,
-    RoundMode mode = RoundMode::HalfUp
+    RoundMode mode = RoundMode::HalfUp,
+    bool has_expect = false,
+    const std::string& expect_raw = std::string(),
+    const std::string& expect_norm = std::string()
 ) {
     const auto decision =
         router.predict_opt_in(instruction, fuzzy, synonyms);
 
     if (!decision.known) {
-        return "{\"answer\":\"UNKNOWN\",\"sentence\":\"UNKNOWN\",\"expert\":\"\",\"result\":\"\",\"margin\":0,\"known\":false}";
+        std::string unknown_payload =
+            "{\"answer\":\"UNKNOWN\",\"sentence\":\"UNKNOWN\",\"expert\":\"\",\"result\":\"\",\"margin\":0,\"known\":false";
+
+        if (has_expect) {
+            unknown_payload +=
+                ",\"expect\":\"" + json_escape(expect_raw) +
+                "\",\"match\":false";
+        }
+
+        unknown_payload += "}";
+        return unknown_payload;
     }
 
     const Expert expert =
@@ -7235,7 +7303,16 @@ std::string answer_json(
         << "\",\"expert\":\"" << EXPERT_NAMES[decision.expert]
         << "\",\"result\":\"" << json_escape(result)
         << "\",\"margin\":" << decision.margin
-        << ",\"known\":true}";
+        << ",\"known\":true";
+
+    if (has_expect) {
+        const bool match = expect_matches(result, expect_norm);
+        out
+            << ",\"expect\":\"" << json_escape(expect_raw)
+            << "\",\"match\":" << (match ? "true" : "false");
+    }
+
+    out << "}";
 
     return out.str();
 }
@@ -7287,6 +7364,53 @@ std::string handle_ask(
         decimals = static_cast<int>(parsed_decimals);
     }
 
+    RoundMode round_mode = RoundMode::HalfUp;
+    {
+        std::string round_raw;
+        bool round_present = false;
+
+        if (json_raw_field(body, "round", round_raw, round_present)) {
+            try {
+                round_mode = parse_round_mode(round_raw);
+            } catch (const std::exception& error) {
+                return http_error(400, "Bad Request", error.what());
+            }
+        } else if (round_present) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid round mode (expected half-up|half-even|trunc)"
+            );
+        }
+    }
+
+    bool has_expect = false;
+    std::string expect_raw;
+    std::string expect_norm;
+    {
+        std::string expect_value;
+        bool expect_present = false;
+
+        if (json_raw_field(body, "expect", expect_value, expect_present)) {
+            if (!normalize_decimal_text(expect_value, expect_norm)) {
+                return http_error(
+                    400,
+                    "Bad Request",
+                    "Invalid expect value: " + expect_value
+                );
+            }
+
+            expect_raw = expect_value;
+            has_expect = true;
+        } else if (expect_present) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid expect value"
+            );
+        }
+    }
+
     std::string instruction;
     ParsedInput input;
 
@@ -7311,7 +7435,11 @@ std::string handle_ask(
             input,
             decimals,
             fuzzy,
-            synonyms
+            synonyms,
+            round_mode,
+            has_expect,
+            expect_raw,
+            expect_norm
         )
     );
 }

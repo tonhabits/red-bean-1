@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Red Bean 1 (RB1) HTTP API
-  version: 0.60.0
+  version: 0.61.0
   description: |
     Server HTTP OpenAI-compatible minimal dari `rb1 serve <model.rbn> [--port N] [--api-key K] [--decimals N] [--fuzzy] [--synonyms]`.
     Server bind ke 127.0.0.1 secara default, single-threaded, batas body 1 MiB.
@@ -509,9 +509,17 @@ paths:
                   type: integer
                   minimum: 0
                   maximum: 6
+                round:
+                  type: string
+                  enum: [half-up, half-even, trunc]
+                  default: half-up
+                  description: Mode pembulatan desimal (paritas rb1 ask --round)
+                expect:
+                  type: number
+                  description: Nilai harapan audit; respons menambah expect dan match
       responses:
         '200':
-          description: Jawaban atau UNKNOWN
+          description: Jawaban atau UNKNOWN (dengan expect/match bila expect dikirim)
           content:
             application/json:
               schema:
@@ -528,6 +536,10 @@ paths:
                   margin:
                     type: integer
                   known:
+                    type: boolean
+                  expect:
+                    type: string
+                  match:
                     type: boolean
         '400':
           $ref: '#/components/responses/BadRequest'
