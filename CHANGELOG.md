@@ -4,6 +4,27 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.61.0] — 2026-12-30 — Audit HTTP `POST /v1/ask` (`round` + `expect`) + INSIGHTS siklus 6
+
+### Added
+- `POST /v1/ask` menerima field opsional `round` (`half-up|half-even|trunc`, default `half-up`)
+  dan `expect` (angka): respons JSON menambah `expect` (string) dan `match` (boolean);
+  `UNKNOWN` + `expect` → `known:false`, `match:false`; angka harapan dibandingkan numerik
+  ter-normalisasi (`15.0` = `15`, `-1.20` = `-1.2`); nilai `round`/`expect` invalid → 400 (T107).
+- `docs/INSIGHTS.md` siklus 6: 3 sumber nyata (IEEE Std 754-2019; OpenAPI Specification v3.1.0;
+  RFC 9457 Problem Details for HTTP APIs), kebutuhan pengguna, status P6 selesai, kandidat
+  siklus 7 (P7 batch `--csv`, P8 ringkasan audit JSON, P9 benchmark v12, P10 `round`/`expect`
+  di `/v1/vault/ask`).
+- `tests/accept/T107.sh`: tes server (start/stop bersih) — default tanpa `expect`/`match`,
+  `round` half-up/half-even/trunc, `expect` cocok/beda (tetap HTTP 200), normalisasi angka,
+  `UNKNOWN` + `expect`, `round`/`expect` invalid → 400.
+
+### Changed
+- `docs/research/RB1_OPENAPI.yaml`: `/v1/ask` request properties `round` (enum + default) dan
+  `expect` (number), response properties `expect` + `match`; versi 0.61.0; path tetap 16.
+- Versi 0.61.0 di CMake/OpenAPI/report; biner Linux 495.976 B; model card `Benchmark Version` =
+  `verify.sh` T07–T107.
+
 ## [0.60.0] — 2026-12-30 — Cross-Source Benchmark v11 (RB2 B2) + INSIGHTS siklus 5
 
 ### Added

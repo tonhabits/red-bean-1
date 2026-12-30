@@ -2628,3 +2628,34 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T106` (91 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=808632/34603008
   checksums=60 openapi=ok ctest=ok`.
+
+## 207. T107 — `POST /v1/ask` dengan `round` + `expect` (INSIGHTS P6, v0.61.0)
+
+- `POST /v1/ask` menerima field opsional `round` (`half-up|half-even|trunc`, default `half-up`)
+  dan `expect` (angka JSON atau string numerik); respons JSON menambah `expect` (string) dan
+  `match` (boolean). `UNKNOWN` + `expect` → `known:false`, `match:false`. Angka harapan
+  dibandingkan numerik ter-normalisasi (`15.0` = `15`, `-1.20` = `-1.2`). Nilai `round`/`expect`
+  invalid (termasuk `null`, boolean, `1e2`) → **400**. Tanpa `expect`, respons tidak berubah
+  (tanpa field `expect`/`match`).
+- `tests/accept/T107.sh` (server start/stop bersih, `kill -0` di loop tunggu): 10 kelompok
+  skenario — default half-up 1.25 → 1.3; `round` half-up/half-even/trunc (1.25 → 1.3/1.2/1.2,
+  1.75 trunc → 1.7); `expect` cocok (half-even + 1.2 → `match:true`); `expect` beda (1.3 →
+  `match:false`, tetap HTTP 200); default half-up + expect 1.3; normalisasi `15.0` dan `-1.20`;
+  `UNKNOWN` + expect; `round` invalid (`half-away`, `5`, `null`) → 400; `expect` invalid
+  (`abc`, `true`, `null`, `"1e2"`) → 400; server tetap hidup. Hasil: `T107 OK`.
+- `docs/research/RB1_OPENAPI.yaml`: `/v1/ask` request properties `round` (enum + default) dan
+  `expect` (number), response properties `expect` + `match`; versi 0.61.0; path tetap 16
+  (`OPENAPI_OK paths=16 version=0.61.0`).
+
+## 208. Rilis v0.61.0 "Audit HTTP `POST /v1/ask` (`round` + `expect`) + INSIGHTS siklus 6" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.61.0, `docs/research/RB1_OPENAPI.yaml` 0.61.0, `scripts/report.sh` header 0.61.0.
+- Isi: T107 (P6 audit HTTP), `docs/INSIGHTS.md` siklus 6 (IEEE 754-2019, OpenAPI 3.1.0,
+  RFC 9457; P6 selesai; kandidat P7–P10), OpenAPI `/v1/ask` diperbarui; model card
+  `Benchmark Version` = T07–T107.
+- Aset `releases/v0.61.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.60.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.61.0: 495.976 B, 0 peringatan kompilasi; artefak B4 812.041 B (2,34%), sisa 33.790.967 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T107` (92 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=812041/34603008
+  checksums=61 openapi=ok ctest=ok`.

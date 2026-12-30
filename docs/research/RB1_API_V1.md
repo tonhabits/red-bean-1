@@ -113,7 +113,7 @@ batas diambil dari `src/main.cpp`. Spesifikasi OpenAPI 3.0 untuk HTTP ada di
 - `GET /v1/lut` mengembalikan `features`, `states`, `known`, `unknown`, `per_expert`, `table_bytes`, `lut6_table`, `equivalent` — sama dengan `rb1 lut --json` (T61).
 - `POST /v1/stats/reset` mengosongkan counter `GET /v1/stats` dan mengulang `uptime_seconds`, respons `{"reset":true}` (T62).
 - `rb1 train … [--json]` / `rb1 upgrade … [--json]` mengeluarkan `upgrading`, `epochs`, `discovered`, `evaluation`, `output`, `features`, `nonzero_weights` (ditambah `baseline` untuk upgrade) (T63).
-- `POST /v1/ask` (`{"prompt":"<instruksi> | <angka>", "fuzzy", "synonyms", "decimals"}`) mengembalikan objek yang sama dengan `rb1 ask --json` (T64).
+- `POST /v1/ask` (`{"prompt":"<instruksi> | <angka>", "fuzzy", "synonyms", "decimals"}`) mengembalikan objek yang sama dengan `rb1 ask --json` (T64); field opsional `round` (`half-up|half-even|trunc`, default `half-up`) dan `expect` (angka) — respons menambah `expect` (string) dan `match` (boolean), `UNKNOWN` + `expect` → `known:false`/`match:false`, nilai invalid → 400 (T107).
 - Alias CLI: `rb1 --version`/`-v` (baris versi) dan `rb1 --help`/`-h` (usage) untuk pemanggilan tanpa argumen tambahan (T66).
 - `rb1 pack`/`unpack` menerima `--force` untuk menimpa berkas keluaran yang sudah ada; tanpa `--force` perilaku lama (menolak menimpa) berlaku (T67).
 - `rb1 vault <vault.idx> [--json]` (RB2 slice B1) memvalidasi indeks vault relatif dan melaporkan `base`, `links`, `total_bytes` (T69).

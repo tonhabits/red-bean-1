@@ -136,3 +136,51 @@ Bank baru (benchmark v11, 15 sumber), `--round` di HTTP `/v1/ask`, atau audit HT
 | P9 | Benchmark v12 dengan indikator World Bank lain (mis. inflasi/luas hutan) | Bukti B2 lebih luas |
 
 **Pilihan siklus berikutnya: P6** (paritas audit HTTP) kecuali owner memutuskan lain.
+
+## Siklus 6 — 2026-12-30 (v0.61.0, INSIGHTS P6: paritas audit HTTP)
+
+### Sumber nyata
+
+1. **IEEE Std 754-2019 — IEEE Standard for Floating-Point Arithmetic**
+   (https://www-users.cse.umn.edu/~vinals/tspot_files/phys4041/2020/IEEE%20Standard%20754-2019.pdf;
+   ringkasan mode: https://developer.arm.com/documentation/dui0475/k/floating-point-support/ieee-754-arithmetic-and-rounding).
+   Mendefinisikan mode pembulatan `roundTiesToEven` (half-even), `roundTiesToAway` (half-up), dan
+   `roundTowardZero` (trunc) — dasar eksplisit untuk `--round`/`round` di RB1: setiap keluaran
+   desimal menyatakan mode yang dipakai, bukan default implisit.
+2. **OpenAPI Specification v3.1.0** (https://spec.openapis.org/oas/v3.1.0.html; JSON Schema
+   2026-11-05: https://spec.openapis.org/oas/3.1/schema/2026-11-05.html). Schema `requestBody`
+   dengan `enum` + `default` untuk field opsional (`round`) dan `number` untuk `expect`, serta
+   properti respons tambahan (`expect`, `match`) — kontrak HTTP yang bisa dibaca mesin.
+3. **RFC 9457 — Problem Details for HTTP APIs** (https://www.rfc-editor.org/rfc/rfc9457.html).
+   Standar pelaporan galat klien HTTP (400) untuk nilai field yang tidak valid — sejalan dengan
+   respons 400 RB1 untuk `round`/`expect` invalid.
+
+### Kebutuhan pengguna
+
+- **Audit lewat API, bukan hanya CLI**: klien HTTP (dashboard, CI, layanan lain) perlu mengirim
+  nilai harapan dan menerima `match` boolean — paritas dengan `rb1 ask --expect` / `rb1 batch --expect`.
+- **Pembulatan eksplisit di kontrak API**: mode `half-up` (default), `half-even`, `trunc` harus
+  bisa dipilih per request dan tercatat di OpenAPI.
+- **Galat klien yang jelas**: nilai `round`/`expect` invalid → 400 dengan pesan yang menyebut
+  nilai yang diharapkan, bukan 200 dengan hasil salah diam-diam.
+- **Normalisasi angka**: `expect` 15.0 cocok dengan hasil `15`, `-1.20` cocok dengan `-1.2`
+  (perbandingan numerik ter-normalisasi, sama seperti audit CLI).
+
+### Status usulan sebelumnya
+
+- P6 **diwujudkan (v0.61.0)**: `POST /v1/ask` menerima field opsional `round`
+  (`half-up|half-even|trunc`) dan `expect` (angka); respons menambah `expect` dan `match`
+  (boolean); `UNKNOWN` + `expect` → `known:false`, `match:false`; nilai invalid → 400;
+  OpenAPI `/v1/ask` diperbarui (path tetap 16); tes `tests/accept/T107.sh` (10 kelompok skenario).
+- P1–P4 selesai di v0.56.0–v0.59.0.
+
+### Usulan (kandidat siklus 7)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P7 | `rb1 batch --csv` (keluaran CSV `instruksi,angka,harapan,hasil,status`) | Konsumsi spreadsheet |
+| P8 | Ringkasan audit JSON (`BATCH_AUDIT_JSON`) di stderr untuk otomasi | Integrasi CI |
+| P9 | Benchmark v12 dengan indikator World Bank lain (mis. inflasi/luas hutan) | Bukti B2 lebih luas |
+| P10 | `round` + `expect` di `POST /v1/vault/ask` (paritas audit vault HTTP) | Audit lintas vault |
+
+**Pilihan siklus berikutnya: P7** (`rb1 batch --csv`) kecuali owner memutuskan lain.
