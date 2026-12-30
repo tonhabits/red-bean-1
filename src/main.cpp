@@ -7181,6 +7181,51 @@ bool expect_matches(const std::string& result, const std::string& expected_norma
     return normalized == expected_normalized;
 }
 
+std::string csv_field(const std::string& value) {
+    bool needs_quote = false;
+
+    for (const char c : value) {
+        if (c == ',' || c == '"' || c == '\r' || c == '\n') {
+            needs_quote = true;
+            break;
+        }
+    }
+
+    if (!needs_quote) {
+        return value;
+    }
+
+    std::string out = "\"";
+
+    for (const char c : value) {
+        if (c == '"') {
+            out += "\"\"";
+        } else {
+            out += c;
+        }
+    }
+
+    out += "\"";
+    return out;
+}
+
+void split_pipe_parts(
+    const std::string& line,
+    std::string& instruction,
+    std::string& numbers
+) {
+    const std::size_t bar = line.find('|');
+
+    if (bar == std::string::npos) {
+        instruction = trim(line);
+        numbers.clear();
+        return;
+    }
+
+    instruction = trim(line.substr(0, bar));
+    numbers = trim(line.substr(bar + 1));
+}
+
 std::string load_numbers_file(const std::string& path) {
     std::ifstream input(path);
 
@@ -8991,7 +9036,7 @@ void usage() {
 
         << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy] [--synonyms] [--sentence] [--json]\n"
 
-        << "  rb1 batch <model.rbn> [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--expect] [--expect-file <path>]\n"
+        << "  rb1 batch <model.rbn> [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--expect] [--expect-file <path>] [--csv]\n"
 
         << "  rb1 eval <model.rbn> <dataset.txt> [--fuzzy] [--synonyms] [--json]\n"
 
@@ -9660,6 +9705,7 @@ int main(int argc, char** argv) {
             bool fuzzy = false;
             bool synonyms = false;
             bool audit = false;
+            bool csv = false;
             std::string expect_file;
             RoundMode round_mode = RoundMode::HalfUp;
 
@@ -9672,6 +9718,8 @@ int main(int argc, char** argv) {
                     fuzzy = true;
                 } else if (flag == "--synonyms") {
                     synonyms = true;
+                } else if (flag == "--csv") {
+                    csv = true;
                 } else if (flag == "--expect") {
                     audit = true;
                 } else if (flag == "--expect-file") {
@@ -9720,7 +9768,16 @@ int main(int argc, char** argv) {
             long long audit_cocok = 0;
             long long audit_beda = 0;
 
+            if (csv) {
+                std::cout
+                    << "instruksi,angka,harapan,hasil,status\n";
+            }
+
             while (read_bounded_line(source, line)) {
+                std::string csv_instruction;
+                std::string csv_numbers;
+                std::string csv_expect;
+
                 try {
                     std::string expect_raw;
                     std::string expect_norm;
@@ -9734,6 +9791,14 @@ int main(int argc, char** argv) {
                             last_separator == std::string::npos ||
                             line.find('|') == last_separator
                         ) {
+                            if (csv) {
+                                split_pipe_parts(
+                                    line,
+                                    csv_instruction,
+                                    csv_numbers
+                                );
+                            }
+
                             throw std::runtime_error(
                                 "Missing expect value"
                             );
@@ -9742,6 +9807,16 @@ int main(int argc, char** argv) {
                         expect_raw = trim(
                             line.substr(last_separator + 1)
                         );
+                        prompt_line = line.substr(0, last_separator);
+
+                        if (csv) {
+                            split_pipe_parts(
+                                prompt_line,
+                                csv_instruction,
+                                csv_numbers
+                            );
+                            csv_expect = expect_raw;
+                        }
 
                         if (!normalize_decimal_text(expect_raw, expect_norm)) {
                             throw std::runtime_error(
@@ -9750,7 +9825,12 @@ int main(int argc, char** argv) {
                         }
 
                         has_expect = true;
-                        prompt_line = line.substr(0, last_separator);
+                    } else if (csv) {
+                        split_pipe_parts(
+                            line,
+                            csv_instruction,
+                            csv_numbers
+                        );
                     }
 
                     const auto prompt =
@@ -9758,6 +9838,57 @@ int main(int argc, char** argv) {
                     ParsedInput input;
                     input.values = prompt.values;
                     input.has_decimal = prompt.has_decimal;
+
+                    if (csv) {
+                        const auto decision =
+                            router.predict_opt_in(
+                                prompt.instruction,
+                                fuzzy,
+                                synonyms
+                            );
+                        std::string result;
+                        std::string status;
+
+                        if (!decision.known) {
+                            status = audit ? "BEDA" : "UNKNOWN";
+
+                            if (audit) {
+                                audit_total++;
+                                audit_beda++;
+                            }
+                        } else {
+                            result = format_input_result(
+                                static_cast<Expert>(decision.expert),
+                                input,
+                                decimals,
+                                round_mode
+                            );
+
+                            if (!audit) {
+                                status = "OK";
+                            } else {
+                                const bool match =
+                                    expect_matches(result, expect_norm);
+                                status = match ? "COCOK" : "BEDA";
+                                audit_total++;
+
+                                if (match) {
+                                    audit_cocok++;
+                                } else {
+                                    audit_beda++;
+                                }
+                            }
+                        }
+
+                        std::cout
+                            << csv_field(csv_instruction) << ','
+                            << csv_field(csv_numbers) << ','
+                            << csv_field(csv_expect) << ','
+                            << csv_field(result) << ','
+                            << csv_field(status) << '\n';
+                        std::cout.flush();
+                        continue;
+                    }
 
                     std::string payload = answer_json(
                         router,
@@ -9807,10 +9938,20 @@ int main(int argc, char** argv) {
                         }
                     }
                 } catch (const std::exception& error) {
-                    std::cout
-                        << "{\"error\":\""
-                        << json_escape(error.what())
-                        << "\"}\n";
+                    if (csv) {
+                        std::cout
+                            << csv_field(csv_instruction) << ','
+                            << csv_field(csv_numbers) << ','
+                            << csv_field(csv_expect) << ','
+                            << ',' << csv_field(
+                                std::string("ERROR: ") + error.what()
+                            ) << '\n';
+                    } else {
+                        std::cout
+                            << "{\"error\":\""
+                            << json_escape(error.what())
+                            << "\"}\n";
+                    }
 
                     if (audit) {
                         audit_total++;

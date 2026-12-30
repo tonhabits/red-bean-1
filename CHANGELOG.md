@@ -4,6 +4,24 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.62.0] — 2026-12-30 — `rb1 batch --csv` (INSIGHTS P7: keluaran CSV audit) + INSIGHTS siklus 7
+
+### Added
+- `rb1 batch <model> --csv`: keluaran CSV RFC 4180 berheader
+  `instruksi,angka,harapan,hasil,status` — status `OK`/`UNKNOWN` tanpa audit, `COCOK`/`BEDA`
+  dengan `--expect`/`--expect-file`, `ERROR: <pesan>` untuk baris invalid (tetap dihitung beda);
+  field dengan koma/kutip/baris baru dikutip dan kutip digandakan; `BATCH_AUDIT` di stderr dan
+  exit code 0/1 tetap sama; kompatibel `--decimals`, `--round`, `--fuzzy`, `--synonyms` (T108).
+- `docs/INSIGHTS.md` siklus 7: 2 sumber nyata (RFC 4180; OWASP CSV Injection), kebutuhan
+  pengguna, status P7 selesai, kandidat siklus 8 (P8 ringkasan audit JSON, P9 benchmark v12,
+  P10 `round`/`expect` di `/v1/vault/ask`, P11 `--csv --out`).
+- `tests/accept/T108.sh`: 9 kelompok skenario (CSV biasa, audit campuran, `--expect-file`,
+  normalisasi harapan, `--decimals`/`--round`, UNKNOWN, baris error, quoting RFC 4180, opsi asing).
+
+### Changed
+- Usage `rb1 --help` baris `batch` menambah `[--csv]`; versi 0.62.0 di CMake/OpenAPI/report;
+  biner Linux 504.704 B; model card `Benchmark Version` = `verify.sh` T07–T108.
+
 ## [0.61.0] — 2026-12-30 — Audit HTTP `POST /v1/ask` (`round` + `expect`) + INSIGHTS siklus 6
 
 ### Added
