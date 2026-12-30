@@ -2419,3 +2419,27 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T98` (83 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1107/1107 sources=11 artifact=777133/34603008
   checksums=52 openapi=ok ctest=ok`.
+
+## 191. T99 — Benchmark lintas sumber RB2 v8: partisipasi angkatan kerja laki-laki World Bank (2026-12-30)
+
+- Dataset baru `data/worldbank_male_labor_2019_2023.txt`: indikator `SL.TLF.CACT.MA.ZS`
+  (10 negara × 5 tahun 2019–2023, dibulatkan ke 1 desimal; World Bank API lastupdated 2026-12-16).
+- Skrip baru `scripts/benchmark_worldbank_male_labor_tasks.sh` (110 tugas, `--decimals 1`,
+  ekspektasi awk terpisah) → 110/110; `scripts/benchmark_rb2_crosssource_v8.sh` → **1217/1217 tugas
+  dari 12 sumber data nyata**; laporan `reports/RB2_CROSSSOURCE_BENCH_V8.md` dan
+  `reports/BENCHMARK_WORLDBANK_MALE_LABOR_V1.md`.
+- `scripts/audit_validation.sh` memakai v8 (`RB2_AUDIT_OK cross=1217/1217 sources=12`); ukuran
+  artefak menghitung 11 dataset World Bank (778.697 B / 2,25%); T82/T84 diperbarui.
+- `tests/accept/T99.sh` → `T99 OK`.
+
+## 192. Rilis v0.53.0 "Cross-Source Benchmark v8 (RB2 B2)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.53.0, `docs/research/RB1_OPENAPI.yaml` 0.53.0, `scripts/report.sh` header 0.53.0.
+- Isi: T99 (dataset angkatan kerja laki-laki + benchmark v8 1217/1217 dari 12 sumber), audit v8,
+  ukuran artefak 11 dataset; model card `Benchmark Version` = T07–T99.
+- Aset `releases/v0.53.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.52.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.53.0: 482.064 B, 0 peringatan kompilasi; artefak B4 778.697 B (2,25%), sisa 33.824.311 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T99` (84 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1217/1217 sources=12 artifact=778697/34603008
+  checksums=53 openapi=ok ctest=ok`.
