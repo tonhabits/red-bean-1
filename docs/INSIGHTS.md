@@ -74,6 +74,11 @@ sumber 6, dan bisa diuji tuntas tanpa mengubah format model/HTTP. Direncanakan u
 gelombang B2 ke-11 (v0.56.0, T102) dengan tes penerimaan baru dan pembaruan OpenAPI bila
 menyentuh HTTP.
 
+**Status implementasi (30 Des 2026, v0.56.0):** P1 **diwujudkan** — `rb1 ask … --expect <nilai>`
+(AUDIT=COCOK/BEDA + exit code 0/1, JSON `expect`/`match`, normalisasi numerik, desimal & negatif)
+dengan tes `tests/accept/T102.sh`; workflow rilis menambah smoke test dari arsip. Kandidat
+siklus 2: P2 (`--from-file`), P3 (`--round`), atau P4 (audit batch).
+
 ### Catatan
 
 - Tidak ada angka klaim baru di dokumen ini; semua angka berasal dari sumber tertaut.

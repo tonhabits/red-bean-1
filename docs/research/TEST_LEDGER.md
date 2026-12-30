@@ -2499,3 +2499,30 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T101` (86 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=781685/34603008
   checksums=55 openapi=ok ctest=ok`.
+
+## 197. T102 — Audit hasil `rb1 ask --expect` (INSIGHTS P1) + smoke test arsip (2026-12-30)
+
+- Fitur baru `rb1 ask <model> <instruksi> <angka> --expect <nilai>`: baris `EXPERT=… RESULT=…`
+  tetap dicetak, ditambah `AUDIT=COCOK` / `AUDIT=BEDA`, exit code 0/1. Perbandingan numerik
+  ter-normalisasi (`15` = `15.0` = `+015` = ` 15 `), mendukung negatif dan `--decimals N`;
+  instruksi `UNKNOWN` → `AUDIT=BEDA` exit 1; `--expect` tanpa nilai / bukan angka ditolak;
+  `--sentence` tetap kompatibel; tanpa `--expect` perilaku lama tidak berubah.
+- Mode `--json` dengan `--expect` menambah field `expect` dan `match` (boolean) di samping field
+  lama (`answer`, `sentence`, `expert`, `result`, `margin`, `known`).
+- `tests/accept/T102.sh` → `T102 OK` (11 skenario).
+- Workflow `release-binaries.yml`: langkah **Smoke test arsip** mengekstrak arsip rilis
+  (`.tar.gz` / `.zip`), menjalankan `version`, `--help`, `train`, `ask … --expect 15` (COCOK,
+  exit 0) dan `--expect 16` (BEDA, exit 1) — rilis diuji dari arsip (arahan owner 30 Des 11:57 WIB).
+
+## 198. Rilis v0.56.0 "Audit hasil rb1 ask --expect (INSIGHTS P1) + smoke test rilis dari arsip" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.56.0, `docs/research/RB1_OPENAPI.yaml` 0.56.0, `scripts/report.sh` header 0.56.0.
+- Isi: T102 (`rb1 ask --expect`), smoke test arsip di `release-binaries.yml`, status P1 di
+  `docs/INSIGHTS.md`; model card `Benchmark Version` = T07–T102.
+- Aset `releases/v0.56.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.55.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.56.0: 486.664 B, 0 peringatan kompilasi; artefak B4 789.882 B (2,28%),
+  sisa 33.813.126 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T102` (87 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=781685/34603008
+  checksums=56 openapi=ok ctest=ok`.

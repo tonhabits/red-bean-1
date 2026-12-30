@@ -866,3 +866,14 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   33 MB (13 dataset World Bank); biner 482.064 B.
 - Artefak di `releases/v0.55.0/`; `CHANGELOG.md` entri 0.55.0; verifikasi: `verify.sh` LULUS
   (T07–T101), `check_release_checksums.sh` OK (55 direktori), OpenAPI 16 path.
+
+## 59. T102 + Rilis v0.56.0 (2026-12-30)
+
+- INSIGHTS P1 diwujudkan: `rb1 ask … --expect <nilai>` — audit hasil klaim (AUDIT=COCOK/BEDA,
+  exit 0/1; JSON `expect`/`match`; normalisasi numerik; desimal & negatif); T102.
+- Workflow rilis menambah **Smoke test arsip** (ekstrak arsip Linux/Windows → version, --help,
+  train, ask --expect 15/16) sesuai arahan owner 30 Des 11:57 WIB.
+- Benchmark lintas sumber tetap v10 (1437/1437 dari 14 sumber); artefak B4 781.685 B (2,25%);
+  biner 482.064 B.
+- Artefak di `releases/v0.56.0/`; `CHANGELOG.md` entri 0.56.0; verifikasi: `verify.sh` LULUS
+  (T07–T102), `check_release_checksums.sh` OK (56 direktori), OpenAPI 16 path.

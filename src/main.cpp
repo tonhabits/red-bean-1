@@ -7052,6 +7052,45 @@ void infer_input_sentence(
         << '\n';
 }
 
+bool normalize_decimal_text(const std::string& raw, std::string& out) {
+    std::size_t begin = 0;
+    std::size_t end = raw.size();
+    while (begin < end && std::isspace(static_cast<unsigned char>(raw[begin]))) ++begin;
+    while (end > begin && std::isspace(static_cast<unsigned char>(raw[end - 1]))) --end;
+    if (begin == end) return false;
+    bool negative = false;
+    if (raw[begin] == '+' || raw[begin] == '-') {
+        negative = raw[begin] == '-';
+        ++begin;
+    }
+    std::string integer_part;
+    std::string fraction_part;
+    bool seen_dot = false;
+    for (std::size_t i = begin; i < end; ++i) {
+        const char c = raw[i];
+        if (c == '.') {
+            if (seen_dot) return false;
+            seen_dot = true;
+            continue;
+        }
+        if (c < '0' || c > '9') return false;
+        (seen_dot ? fraction_part : integer_part).push_back(c);
+    }
+    if (integer_part.empty() && fraction_part.empty()) return false;
+    const std::size_t nonzero = integer_part.find_first_not_of('0');
+    integer_part = (nonzero == std::string::npos) ? "0" : integer_part.substr(nonzero);
+    while (!fraction_part.empty() && fraction_part.back() == '0') fraction_part.pop_back();
+    if (integer_part == "0" && fraction_part.empty()) negative = false;
+    out = (negative ? "-" : "") + integer_part + (fraction_part.empty() ? "" : "." + fraction_part);
+    return true;
+}
+
+bool expect_matches(const std::string& result, const std::string& expected_normalized) {
+    std::string normalized;
+    if (!normalize_decimal_text(result, normalized)) return false;
+    return normalized == expected_normalized;
+}
+
 std::string answer_json(
     const Router& router,
     const std::string& instruction,
@@ -8715,7 +8754,7 @@ void usage() {
         << "<candidate.rbn> [--json]\n"
 
         << "  rb1 ask <model.rbn> "
-        << "<instruction> <numbers> [--sentence] [--decimals N] [--fuzzy] [--synonyms] [--json]\n"
+        << "<instruction> <numbers> [--sentence] [--decimals N] [--fuzzy] [--synonyms] [--json] [--expect <nilai>]\n"
 
         << "  rb1 explain <model.rbn> "
         << "<instruction> [--fuzzy] [--synonyms] [--json]\n"
@@ -8985,6 +9024,9 @@ int main(int argc, char** argv) {
             bool synonyms = false;
             bool json = false;
             int decimals = 0;
+            bool has_expect = false;
+            std::string expect_raw;
+            std::string expect_norm;
 
             for (int i = 5; i < argc; ++i) {
                 const std::string_view flag = argv[i];
@@ -9005,6 +9047,22 @@ int main(int argc, char** argv) {
                     }
 
                     decimals = parse_decimals_value(argv[++i]);
+                } else if (flag == "--expect") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing expect value"
+                        );
+                    }
+
+                    expect_raw = argv[++i];
+
+                    if (!normalize_decimal_text(expect_raw, expect_norm)) {
+                        throw std::runtime_error(
+                            "Invalid expect value: " + expect_raw
+                        );
+                    }
+
+                    has_expect = true;
                 } else {
                     throw std::runtime_error(
                         "Unknown ask option: " +
@@ -9017,17 +9075,40 @@ int main(int argc, char** argv) {
                 parse_input_numbers(argv[4], decimals);
 
             if (json) {
-                std::cout
-                    << answer_json(
-                        router,
-                        instruction,
-                        input,
-                        decimals,
-                        fuzzy,
-                        synonyms
-                    )
-                    << '\n';
-                return 0;
+                std::string payload = answer_json(
+                    router,
+                    instruction,
+                    input,
+                    decimals,
+                    fuzzy,
+                    synonyms
+                );
+
+                if (!has_expect) {
+                    std::cout << payload << '\n';
+                    return 0;
+                }
+
+                const auto audit_decision =
+                    router.predict_opt_in(instruction, fuzzy, synonyms);
+                bool match = false;
+
+                if (audit_decision.known) {
+                    const std::string audit_result =
+                        format_input_result(
+                            static_cast<Expert>(audit_decision.expert),
+                            input,
+                            decimals
+                        );
+                    match = expect_matches(audit_result, expect_norm);
+                }
+
+                payload.pop_back();
+                payload +=
+                    ",\"expect\":\"" + json_escape(expect_raw) +
+                    "\",\"match\":" + (match ? "true" : "false") + "}";
+                std::cout << payload << '\n';
+                return match ? 0 : 1;
             }
 
             const auto decision =
@@ -9035,6 +9116,12 @@ int main(int argc, char** argv) {
 
             if (!decision.known) {
                 std::cout << "UNKNOWN\n";
+
+                if (has_expect) {
+                    std::cout << "AUDIT=BEDA\n";
+                    return 1;
+                }
+
                 return 0;
             }
 
@@ -9060,6 +9147,13 @@ int main(int argc, char** argv) {
             }
 
             std::cout << '\n';
+
+            if (has_expect) {
+                const bool match = expect_matches(result, expect_norm);
+                std::cout
+                    << (match ? "AUDIT=COCOK\n" : "AUDIT=BEDA\n");
+                return match ? 0 : 1;
+            }
 
             return 0;
         }
