@@ -2549,3 +2549,26 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T103` (88 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=796609/34603008
   checksums=57 openapi=ok ctest=ok`.
+
+## 201. T104 — `rb1 ask --round half-up|half-even|trunc` (INSIGHTS P3: mode pembulatan desimal) (2026-12-30)
+
+- Fitur baru `rb1 ask … --round half-up|half-even|trunc`: `half-up` = default lama (setengah
+  menjauh dari nol), `half-even` = banker's rounding (seri ke genap), `trunc` = potong ke nol.
+  Berlaku di MEAN/MEDIAN (integer & masukan desimal), PRODUCT/SQUARE_SUM (masukan desimal),
+  PERCENT (pembulatan integer), konsisten di `--expect` (AUDIT=COCOK/BEDA), `--json` (field
+  `result`), `--sentence`, `--from-file`.
+- Galat: `Invalid round mode: <x> (expected half-up|half-even|trunc)`, `Missing round mode`.
+- `tests/accept/T104.sh` → `T104 OK` (12 kelompok skenario: default=half-up, tie 1.25/1.75,
+  negatif -1.25, masukan desimal 1.245, median desimal, PERCENT 12.5/66.67, --expect, --json,
+  --from-file+--sentence, invalid, bantuan). Regresi cepat: T24, T25, T102, T103 tetap OK.
+
+## 202. Rilis v0.58.0 "`rb1 ask --round half-up|half-even|trunc` (INSIGHTS P3: mode pembulatan desimal)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.58.0, `docs/research/RB1_OPENAPI.yaml` 0.58.0, `scripts/report.sh` header 0.58.0.
+- Isi: T104 (`--round`), status P3 di `docs/INSIGHTS.md`; model card `Benchmark Version` = T07–T104.
+- Aset `releases/v0.58.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.57.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.58.0: 491.424 B, 0 peringatan kompilasi; artefak B4 798.251 B (2,31%), sisa 33.804.757 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T104` (89 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=798251/34603008
+  checksums=58 openapi=ok ctest=ok`.

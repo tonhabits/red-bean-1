@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.57.0)
+# Red Bean 1: Fifteen Experts (v0.58.0)
 
 Prototipe riset C++20: router perceptron kecil yang belajar memetakan instruksi ke
 lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
@@ -45,6 +45,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 📋 **[Dossier keputusan clear RB1](reports/RB1_CLEAR_DOSSIER_V1.md)** — ringkasan bukti per komponen, hal yang belum proven, dan perintah reproduksi sebelum owner memutuskan clear tahap RB1
 - 🧭 **[INSIGHTS — riset trend & kebutuhan nyata](docs/INSIGHTS.md)** — siklus 1 (30 Des 2026): 7 sumber nyata, kebutuhan pengguna, 5 usulan fitur (P1 `--expect` direncanakan untuk v0.56.0)
 - 🧭 **[Arsitektur RB1 v1](docs/research/RB1_ARCHITECTURE_V1.md)** — peta komponen: router + 15 expert, format model, 21 perintah CLI, 11 path HTTP, dan tabel bukti per komponen
+- 📦 **[Rilis v0.58.0](releases/v0.58.0/README.md)** — `rb1 ask --round half-up|half-even|trunc` (INSIGHTS P3: mode pembulatan desimal) (T104)
 - 📦 **[Rilis v0.57.0](releases/v0.57.0/README.md)** — `rb1 ask --from-file` (INSIGHTS P2: angka dari berkas teks/CSV) (T103)
 - 📦 **[Rilis v0.56.0](releases/v0.56.0/README.md)** — Audit hasil `rb1 ask --expect` (INSIGHTS P1) + smoke test rilis dari arsip (T102)
 - 📦 **[Rilis v0.55.0](releases/v0.55.0/README.md)** — RB2 B2 gelombang 10: benchmark lintas sumber v10 1437/1437 dari 14 sumber + `docs/INSIGHTS.md` siklus 1 (T101)
@@ -123,6 +124,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Ask JSON | `rb1 ask ... --json` mengeluarkan satu objek JSON: `answer`, `sentence`, `expert`, `result`, `margin`, `known`; identik dengan baris `rb1 batch` (T35) |
 | Audit hasil (INSIGHTS P1) | `rb1 ask <model> <instruksi> <angka> --expect <nilai>` — baris biasa + `AUDIT=COCOK`/`AUDIT=BEDA`, exit 0/1; JSON menambah `expect` + `match`; normalisasi numerik (`15` = `15.0` = `+015`), desimal & negatif; `UNKNOWN` → BEDA exit 1 (T102) |
 | Angka dari berkas (INSIGHTS P2) | `rb1 ask <model> <instruksi> --from-file <path>` — baca deretan angka dari berkas teks/CSV (pemisah spasi/koma/titik koma/baris, komentar `#`, baris kosong diabaikan); kompatibel `--decimals`, `--expect`, `--json`; galat jelas untuk berkas hilang/kosong/token invalid (T103) |
+| Mode pembulatan (INSIGHTS P3) | `rb1 ask … --round half-up\|half-even\|trunc` — `half-up` default (perilaku lama), `half-even` (banker's), `trunc` (ke nol); berlaku di MEAN/MEDIAN, PRODUCT/SQUARE_SUM (desimal), PERCENT; konsisten di `--expect`, `--json`, `--sentence`, `--from-file` (T104) |
 | Batch JSONL | `rb1 batch` membaca `instruksi \| nilai` dari stdin dan menulis JSONL; mendukung `--decimals`, `--fuzzy`, `--synonyms` (T29) |
 | HTTP explain | `POST /v1/explain` mengembalikan `tokens`, `features`, `scores` 15 expert, `expert`, `margin`, `known`; mendukung `fuzzy`/`synonyms` per request (T30) |
 | HTTP version | `GET /v1/version` mengembalikan `version`, `profiles`, `experts`, `runtime`; mengikuti aturan `--api-key` (T37) |
@@ -198,7 +200,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 490.984 B (Linux, v0.57.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 491.424 B (Linux, v0.58.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
@@ -241,6 +243,7 @@ Bukan Capy automation; berjalan sebagai systemd user timer di Instabox.
 
 - [v0.13.0](releases/v0.13.0/README.md) — Image JSON (research artifact): `rb1-v0.13.0-experts15.rbn`, `rb1-v0.13.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.14.0](releases/v0.14.0/README.md) — Stream JSON + HTTP Version (research artifact): `rb1-v0.14.0-experts15.rbn`, `rb1-v0.14.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
+- [v0.58.0](releases/v0.58.0/README.md) — `rb1 ask --round half-up|half-even|trunc` (INSIGHTS P3: mode pembulatan desimal) (research artifact): `rb1-v0.58.0-experts15.rbn`, `rb1-v0.58.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.57.0](releases/v0.57.0/README.md) — `rb1 ask --from-file` (INSIGHTS P2: angka dari berkas teks/CSV) (research artifact): `rb1-v0.57.0-experts15.rbn`, `rb1-v0.57.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.56.0](releases/v0.56.0/README.md) — Audit hasil `rb1 ask --expect` (INSIGHTS P1) + smoke test rilis dari arsip (research artifact): `rb1-v0.56.0-experts15.rbn`, `rb1-v0.56.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.55.0](releases/v0.55.0/README.md) — Cross-Source Benchmark v10 (RB2 B2) + INSIGHTS siklus 1 (research artifact): `rb1-v0.55.0-experts15.rbn`, `rb1-v0.55.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.

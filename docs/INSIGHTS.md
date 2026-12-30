@@ -81,7 +81,12 @@ dengan tes `tests/accept/T102.sh`; workflow rilis menambah smoke test dari arsip
 **Status implementasi (30 Des 2026, v0.57.0):** P2 **diwujudkan** — `rb1 ask … --from-file <path>`
 membaca deretan angka dari berkas teks/CSV (pemisah spasi/koma/titik koma/baris, komentar `#`),
 kompatibel `--decimals`, `--expect`, `--json`; tes `tests/accept/T103.sh` (16 skenario).
-Kandidat siklus 3: P3 (`--round`), P4 (audit batch `--expect-file`), atau indikator World Bank baru.
+
+**Status implementasi (30 Des 2026, v0.58.0):** P3 **diwujudkan** — `rb1 ask … --round
+half-up|half-even|trunc` untuk keluaran desimal (MEAN/MEDIAN, PRODUCT/SQUARE_SUM desimal,
+PERCENT; konsisten di `--expect`, `--json`, `--sentence`, `--from-file`; default `half-up` =
+perilaku lama); tes `tests/accept/T104.sh` (12 kelompok skenario). Kandidat siklus 4: P4 (audit
+batch `--expect-file`), indikator World Bank baru, atau meneruskan `--round` ke HTTP/batch.
 
 ### Catatan
 
