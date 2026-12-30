@@ -2765,3 +2765,34 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   dihapus dari repo, `.gitignore` menambah `__pycache__/`, `*.pyc`, `reports/local/`; gate
   `scripts/ltc_gate.py` kini memindai baris baru diff staged + berkas baru penuh (menghindari
   false positive `api_key_assignment` pada kode lama di `src/main.cpp`).
+
+## 215. T111 — `rb1 vault ask --round/--expect` (INSIGHTS P12, v0.65.0)
+
+- `rb1 vault ask <vault.idx> <instruction> <numbers>` menerima `--round`
+  (`half-up|half-even|trunc`, default `half-up`) dan `--expect <nilai>`: teks tetap
+  `EXPERT=… RESULT=… ROUTER_MARGIN=… SOURCE=…` lalu `AUDIT=COCOK`/`AUDIT=BEDA` dengan exit
+  0/1; `--json` menambah `expect`/`match` dan tetap memuat `source`; `UNKNOWN` + `--expect` →
+  `UNKNOWN` + `AUDIT=BEDA` exit 1 (JSON `known:false`, `match:false`, `source:""`);
+  normalisasi numerik (`15.0` = `15`, `-1.20` = `-1.2`); `--record` + `--expect` tetap merekam
+  fakta integer; galat `Invalid round mode: …`, `Missing round mode`, `Invalid expect value: …`,
+  `Missing expect value`.
+- `tests/accept/T111.sh`: 10 kelompok skenario — default half-up 1.25 → 1.3; `--round`
+  half-up/half-even/trunc (1.25 → 1.3/1.2/1.2; 1.75 trunc → 1.7); `--expect` cocok (half-even
+  + 1.2 → `AUDIT=COCOK` exit 0); `--expect` beda (1.3 → `AUDIT=BEDA` exit 1); `--json` cocok/beda
+  (match true/false, exit 0/1, `source` base.rbn); JSON tanpa `--expect` tidak berubah;
+  normalisasi `15.0` dan `-1.20`; `UNKNOWN` + `--expect` (teks + JSON); galat opsi; `--record`
+  + `--expect` (fakta `jumlahkan | 7 8 | 15` tertulis, `AUDIT=COCOK`). Hasil: `T111 OK`.
+
+## 216. Rilis v0.65.0 "`rb1 vault ask --round/--expect` (INSIGHTS P12) + INSIGHTS siklus 9" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.65.0, `docs/research/RB1_OPENAPI.yaml` 0.65.0, `scripts/report.sh` header 0.65.0.
+- Isi: T111 (P12 paritas CLI ↔ HTTP vault), `docs/INSIGHTS.md` siklus 9 (The Twelve-Factor App
+  X Dev/prod parity; POSIX.1-2024 Utility Conventions Exit Status; P12 selesai; kandidat P8,
+  P9, P11, P13), usage `rb1 --help` vault ask, `docs/research/RB1_API_V1.md`; model card
+  `Benchmark Version` = T07–T111.
+- Aset `releases/v0.65.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.64.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.65.0: 508.952 B, 0 peringatan kompilasi; artefak B4 834.077 B (2,41%), sisa 33.768.931 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T111` (96 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=834077/34603008
+  checksums=65 openapi=ok ctest=ok`.

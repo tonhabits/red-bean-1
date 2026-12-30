@@ -9156,7 +9156,7 @@ void usage() {
 
         << "  rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]\n"
 
-        << "  rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms] [--record <facts.txt>]\n"
+        << "  rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--record <facts.txt>] [--expect <nilai>]\n"
 
         << "  rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]\n"
 
@@ -10603,7 +10603,7 @@ int main(int argc, char** argv) {
         ) {
             if (argc < 6) {
                 throw std::runtime_error(
-                    "Usage: rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--fuzzy] [--synonyms] [--record <facts.txt>]"
+                    "Usage: rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--record <facts.txt>] [--expect <nilai>]"
                 );
             }
 
@@ -10613,6 +10613,10 @@ int main(int argc, char** argv) {
             bool synonyms = false;
             int decimals = 0;
             std::string record_path;
+            bool has_expect = false;
+            std::string expect_raw;
+            std::string expect_norm;
+            RoundMode round_mode = RoundMode::HalfUp;
 
             for (int i = 6; i < argc; ++i) {
                 const std::string_view flag = argv[i];
@@ -10631,6 +10635,30 @@ int main(int argc, char** argv) {
                     }
 
                     decimals = parse_decimals_value(argv[++i]);
+                } else if (flag == "--round") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing round mode"
+                        );
+                    }
+
+                    round_mode = parse_round_mode(argv[++i]);
+                } else if (flag == "--expect") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing expect value"
+                        );
+                    }
+
+                    expect_raw = argv[++i];
+
+                    if (!normalize_decimal_text(expect_raw, expect_norm)) {
+                        throw std::runtime_error(
+                            "Invalid expect value: " + expect_raw
+                        );
+                    }
+
+                    has_expect = true;
                 } else if (flag == "--record") {
                     if (i + 1 >= argc) {
                         throw std::runtime_error(
@@ -10667,7 +10695,8 @@ int main(int argc, char** argv) {
                 input,
                 decimals,
                 fuzzy,
-                synonyms
+                synonyms,
+                round_mode
             );
 
             if (!record_path.empty() && answer.known) {
@@ -10679,12 +10708,33 @@ int main(int argc, char** argv) {
             }
 
             if (vault_json) {
-                std::cout << vault_answer_json(answer) << '\n';
-                return 0;
+                std::cout
+                    << vault_answer_json(
+                        answer,
+                        has_expect,
+                        expect_raw,
+                        expect_norm
+                    )
+                    << '\n';
+
+                if (!has_expect) {
+                    return 0;
+                }
+
+                const bool match =
+                    answer.known &&
+                    expect_matches(answer.result, expect_norm);
+                return match ? 0 : 1;
             }
 
             if (!answer.known) {
                 std::cout << "UNKNOWN\n";
+
+                if (has_expect) {
+                    std::cout << "AUDIT=BEDA\n";
+                    return 1;
+                }
+
                 return 0;
             }
 
@@ -10694,6 +10744,15 @@ int main(int argc, char** argv) {
                 << " ROUTER_MARGIN=" << answer.margin
                 << " SOURCE=" << answer.source
                 << '\n';
+
+            if (has_expect) {
+                const bool match =
+                    expect_matches(answer.result, expect_norm);
+                std::cout
+                    << (match ? "AUDIT=COCOK\n" : "AUDIT=BEDA\n");
+                return match ? 0 : 1;
+            }
+
             return 0;
         }
 

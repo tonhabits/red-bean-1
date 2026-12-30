@@ -279,3 +279,45 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P12 | `rb1 vault ask --round/--expect` di CLI (paritas penuh CLI ↔ HTTP vault) | Audit vault dari CLI |
 
 **Pilihan siklus berikutnya: P12** (`rb1 vault ask --round/--expect` CLI, paritas penuh vault) kecuali owner memutuskan lain.
+
+## Siklus 9 — 2026-12-31 (v0.65.0, INSIGHTS P12: paritas penuh CLI ↔ HTTP vault)
+
+### Sumber nyata
+
+1. **The Twelve-Factor App — X. Dev/prod parity** (https://12factor.net/dev-prod-parity).
+   Prinsip paritas antar antarmuka/aplikasi: celah antara lingkungan yang dipakai pengembang
+   dan jalur produksi (di sini: CLI dan HTTP) menimbulkan perilaku yang tidak konsisten —
+   dasar P12: `rb1 vault ask` CLI harus menerima `--round`/`--expect` yang sama dengan
+   `POST /v1/vault/ask`.
+2. **POSIX.1-2024 (IEEE Std 1003.1-2024) — Utility Conventions, Exit Status**
+   (https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html). Konvensi status
+   keluar: 0 = berhasil, >0 = gagal — dipakai RB1 untuk audit: `AUDIT=COCOK` exit 0,
+   `AUDIT=BEDA`/`UNKNOWN` exit 1, sehingga skrip CI bisa bercabang tanpa parsing teks.
+
+### Kebutuhan pengguna
+
+- **Audit vault dari CLI**: pengguna skrip/CI ingin menjalankan `rb1 vault ask` dengan
+  `--round` dan `--expect` tanpa berpindah ke HTTP; keluaran `AUDIT=COCOK`/`AUDIT=BEDA` dan
+  exit 0/1 konsisten dengan `rb1 ask --expect`.
+- **JSON yang sama**: `--json` menambah `expect`/`match` dan mempertahankan `source` berkas
+  vault pemenang — paritas dengan `POST /v1/vault/ask` (v0.64.0).
+- **Normalisasi harapan**: `15.0` cocok dengan `15`, `-1.20` cocok dengan `-1.2`.
+- **Kombinasi aman**: `--record` + `--expect` tetap merekam fakta integer dan menjalankan audit.
+
+### Status usulan sebelumnya
+
+- P12 **diwujudkan (v0.65.0)**: `rb1 vault ask … --round half-up|half-even|trunc --expect <nilai>`
+  — teks `AUDIT=COCOK`/`AUDIT=BEDA` + exit 0/1, JSON `expect`/`match`, `UNKNOWN` + `expect` →
+  `AUDIT=BEDA` exit 1; tes `tests/accept/T111.sh` (10 kelompok skenario).
+- P1–P4, P6, P7, P10 selesai (v0.56.0–v0.64.0).
+
+### Usulan (kandidat siklus 10)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P8 | Ringkasan audit JSON (`BATCH_AUDIT_JSON`) di stderr untuk otomasi | Integrasi CI |
+| P9 | Benchmark v12 dengan indikator World Bank lain (mis. inflasi/luas hutan) | Bukti B2 lebih luas |
+| P11 | `rb1 batch --csv --out <path>` menulis CSV ke berkas (tidak hanya stdout) | Otomasi laporan |
+| P13 | `rb1 vault ask --from-file <path>` (angka dari berkas untuk jawaban vault) | Paritas input berkas |
+
+**Pilihan siklus berikutnya: P8 + P11** (ringkasan audit JSON + `--csv --out`) kecuali owner memutuskan lain.
