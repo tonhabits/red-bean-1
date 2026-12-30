@@ -1,15 +1,15 @@
 # Evaluasi Ukuran Artefak RB2 (B4)
 
-- Waktu (UTC): 2026-12-30T01:16:50Z
-- Commit: 583a6d9
+- Waktu (UTC): 2026-12-30T01:39:10Z
+- Commit: 5d453ad
 - Sistem: Linux x86_64
 - Sumber angka: `scripts/benchmark_artifact_size.sh` (diukur dari berkas)
 - Batas: 33 MB = 34603008 byte (33 × 1024 × 1024)
 
 ## Ringkasan
 
-Total artefak: 773864 byte dari batas 34603008 byte (2.24%).
-Sisa ruang: 33829144 byte.
+Total artefak: 775428 byte dari batas 34603008 byte (2.24%).
+Sisa ruang: 33827580 byte.
 
 ## Rincian komponen
 
@@ -17,7 +17,7 @@ Sisa ruang: 33829144 byte.
 |---|---:|---:|
 | Biner Linux `rb1` | 482064 | 1.39% |
 | Model 15 expert (.rbn + .rbn1) | 606 | 0.00% |
-| Data (alias, sinonim, 8 dataset World Bank) | 13953 | 0.04% |
+| Data (alias, sinonim, 9 dataset World Bank) | 15517 | 0.04% |
 | Source (src/main.cpp + CMakeLists.txt) | 275603 | 0.80% |
 | Vault contoh (BASE + turunan + LINK + fakta) | 1638 | 0.00% |
 
