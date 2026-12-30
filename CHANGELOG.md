@@ -4,6 +4,29 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.56.0] — 2026-12-30 — Audit hasil `rb1 ask --expect` (INSIGHTS P1) + smoke test rilis dari arsip
+
+### Added
+- `rb1 ask <model> <instruksi> <angka> --expect <nilai>` (P1 dari `docs/INSIGHTS.md`): mode audit
+  hasil klaim — baris biasa tetap dicetak lalu `AUDIT=COCOK` / `AUDIT=BEDA`, exit code 0/1;
+  perbandingan numerik ter-normalisasi (`15`, `15.0`, `+015`, ` 15 ` setara; negatif dan desimal
+  `--decimals` didukung); instruksi `UNKNOWN` → `AUDIT=BEDA` exit 1; `--expect` tanpa nilai atau
+  bukan angka ditolak (`Missing expect value` / `Invalid expect value: …`); `--sentence` tetap
+  kompatibel.
+- Mode `--json` dengan `--expect` menambah field `expect` dan `match` (boolean) tanpa mengubah
+  field lama; exit code 0 bila cocok, 1 bila beda. Tanpa `--expect`, keluaran tidak berubah.
+- `tests/accept/T102.sh` (T102) menguji 11 skenario `--expect`.
+- Workflow `release-binaries.yml`: langkah **Smoke test arsip** — mengekstrak arsip rilis
+  (Linux `.tar.gz` / Windows `.zip`), menjalankan `version`, `--help`, `train`, lalu
+  `ask … --expect 15` (COCOK, exit 0) dan `--expect 16` (BEDA, exit 1) dari biner di dalam arsip
+  (arahan owner 30 Des 11:57 WIB: rilis diuji dari arsip, bukan hanya build lokal).
+
+### Changed
+- `docs/INSIGHTS.md`: status implementasi P1 (diwujudkan di v0.56.0) dan jadwal siklus 2.
+- `rb1 --help` mencantumkan `[--expect <nilai>]`; README menambah baris kapabilitas audit hasil.
+- Versi 0.56.0 di CMake/OpenAPI/report; biner Linux 486.664 B (+4.600 B untuk `--expect`);
+  artefak B4 789.882 B (2,28%); model card `Benchmark Version` = `verify.sh` T07–T102.
+
 ## [0.55.0] — 2026-12-30 — Cross-Source Benchmark v10 (RB2 B2) + INSIGHTS siklus 1
 
 ### Added

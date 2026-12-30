@@ -94,6 +94,66 @@ jobs:
           print(f"PACKAGED {archive} sha256={digest}")
           PY
 
+      - name: Smoke test arsip
+        shell: bash
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          PLATFORM: ${{ matrix.platform }}
+          BINARY: ${{ matrix.binary }}
+          PYTHON: ${{ matrix.python }}
+          ARCHIVE_EXT: ${{ matrix.archive_ext }}
+        run: |
+          set -euo pipefail
+          export TAG PLATFORM BINARY PYTHON ARCHIVE_EXT
+          "$PYTHON" - <<'PY'
+          import os
+          import subprocess
+          import tarfile
+          import tempfile
+          import zipfile
+
+          tag = os.environ["TAG"]
+          platform = os.environ["PLATFORM"]
+          binary = os.environ["BINARY"]
+          ext = os.environ["ARCHIVE_EXT"]
+          archive = f"dist/rb1-{tag}-{platform}.{ext}"
+          work = tempfile.mkdtemp(prefix="rb1-smoke-")
+
+          if ext == "zip":
+              with zipfile.ZipFile(archive) as zf:
+                  zf.extractall(work)
+          else:
+              with tarfile.open(archive, "r:gz") as tf:
+                  tf.extractall(work)
+
+          exe = None
+          for root, _dirs, files in os.walk(work):
+              if binary in files:
+                  exe = os.path.join(root, binary)
+                  break
+          assert exe, f"{binary} tidak ada di arsip {archive}"
+
+          def run(args, expect_rc=0):
+              res = subprocess.run([exe] + args, capture_output=True, text=True)
+              out = (res.stdout + res.stderr).strip()
+              assert res.returncode == expect_rc, f"{args}: rc={res.returncode} (harap {expect_rc}) -> {out}"
+              return out
+
+          version = run(["version"])
+          assert f"Red Bean 1 v{tag.lstrip('v')}" in version, version
+          help_out = run(["--help"])
+
+          if "--expect" in help_out:
+              model = os.path.join(work, "smoke.rbn")
+              run(["train", "data/experts_v3_train.txt", "data/experts_v3_validation.txt", model])
+              ok = run(["ask", model, "jumlahkan", "7 8", "--expect", "15"])
+              assert "AUDIT=COCOK" in ok, ok
+              bad = run(["ask", model, "jumlahkan", "7 8", "--expect", "16"], expect_rc=1)
+              assert "AUDIT=BEDA" in bad, bad
+
+          print(f"SMOKE_OK {platform} {version.splitlines()[0]}")
+          PY
+
       - name: Upload to release
         shell: bash
         env:
