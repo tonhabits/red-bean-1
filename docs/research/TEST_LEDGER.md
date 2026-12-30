@@ -2796,3 +2796,31 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T111` (96 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=834077/34603008
   checksums=65 openapi=ok ctest=ok`.
+
+## 217. T112 — `BATCH_AUDIT_JSON` (P8) + `rb1 batch --csv --out` (P11), v0.66.0
+
+- P8: setiap audit `rb1 batch` (`--expect`/`--expect-file`, JSONL maupun `--csv`) mencetak
+  `BATCH_AUDIT_JSON {"total":N,"cocok":X,"beda":Y}` di stderr bersama baris lama
+  `BATCH_AUDIT total=N cocok=X beda=Y`; tanpa audit stderr tetap kosong.
+- P11: `rb1 batch <model> --csv --out <path>` menulis CSV RFC 4180 ke berkas (stdout kosong,
+  berkas lama ditimpa); `--out` tanpa `--csv` ditolak (`--out requires --csv`); path hilang →
+  `Missing out path`; gagal buka → `Cannot open out file: <path>`; exit code dan ringkasan
+  audit tetap sama; `--out` hanya untuk `--csv`.
+- `tests/accept/T112.sh`: 9 kelompok skenario — JSON audit campuran (3,2,1) + baris teks,
+  semua cocok (3,3,0), baris error/UNKNOWN ikut dihitung (2,0,2), CSV + JSON, tanpa audit
+  stderr kosong, `--out` isi sama dengan mode stdout + stdout kosong, `--out` + audit
+  (COCOK/BEDA di berkas, ringkasan + JSON di stderr, exit 1), overwrite/truncate, galat
+  `--out` tanpa `--csv` / missing path / cannot open. Hasil: `T112 OK`.
+
+## 218. Rilis v0.66.0 "Ringkasan audit JSON `BATCH_AUDIT_JSON` (P8) + `rb1 batch --csv --out` (P11) + INSIGHTS siklus 10" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.66.0, `docs/research/RB1_OPENAPI.yaml` 0.66.0, `scripts/report.sh` header 0.66.0.
+- Isi: T112 (P8 + P11), `docs/INSIGHTS.md` siklus 10 (The Twelve-Factor App XI Logs; JSON
+  Lines; P8 + P11 selesai; kandidat P9, P13, P14), usage `rb1 --help` batch, `docs/research/RB1_API_V1.md`;
+  model card `Benchmark Version` = T07–T112.
+- Aset `releases/v0.66.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.65.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.66.0: 509.208 B, 0 peringatan kompilasi; artefak B4 835.741 B (2,42%), sisa 33.767.267 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T112` (97 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=835741/34603008
+  checksums=66 openapi=ok ctest=ok`.

@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.65.0)
+# Red Bean 1: Fifteen Experts (v0.66.0)
 
 > **Status proprietary (pilot):** arahan owner 30 Des 2026 — klaster red-bean menjadi
 > proprietary (pilot mulai sekarang, proprietary penuh awal Februari 2027); standar Local
@@ -50,6 +50,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 📋 **[Dossier keputusan clear RB1](reports/RB1_CLEAR_DOSSIER_V1.md)** — ringkasan bukti per komponen, hal yang belum proven, dan perintah reproduksi sebelum owner memutuskan clear tahap RB1
 - 🧭 **[INSIGHTS — riset trend & kebutuhan nyata](docs/INSIGHTS.md)** — siklus 1 (30 Des 2026): 7 sumber nyata, kebutuhan pengguna, 5 usulan fitur (P1 `--expect` direncanakan untuk v0.56.0)
 - 🧭 **[Arsitektur RB1 v1](docs/research/RB1_ARCHITECTURE_V1.md)** — peta komponen: router + 15 expert, format model, 21 perintah CLI, 11 path HTTP, dan tabel bukti per komponen
+- 📦 **[Rilis v0.66.0](releases/v0.66.0/README.md)** — ringkasan audit JSON `BATCH_AUDIT_JSON` (P8) + `rb1 batch --csv --out` (P11) + `docs/INSIGHTS.md` siklus 10 (T112)
 - 📦 **[Rilis v0.65.0](releases/v0.65.0/README.md)** — `rb1 vault ask --round/--expect` (INSIGHTS P12: paritas penuh CLI ↔ HTTP vault) + `docs/INSIGHTS.md` siklus 9 (T111)
 - 📦 **[Rilis v0.64.0](releases/v0.64.0/README.md)** — Audit HTTP `POST /v1/vault/ask` (`round` + `expect`) + `docs/INSIGHTS.md` siklus 8 (T110)
 - 📦 **[Rilis v0.63.0](releases/v0.63.0/README.md)** — gate & CI LTC untuk klaster red-bean (profil `red-bean`, freepi dilarang permanen) + status proprietary (T109)
@@ -207,6 +208,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Gate & CI LTC (klaster red-bean) | Salinan LTC v0.2.1 di `ltc/` + `.github/workflows/ltc-acceptance.yml` (`bash ltc/tests/ci_acceptance.sh`, standalone tanpa sudo) + gate pre-commit `scripts/ltc_gate.py` (`process(zone="B", profile="red-bean")`, K3 berpola ditolak, freepi selalu ditolak `REDBEAN_FREEPI_FORBIDDEN`); panduan `docs/LTC_REDBEAN.md` (T109) |
 | Audit vault HTTP (INSIGHTS P10) | `POST /v1/vault/ask` menerima field opsional `round` (`half-up\|half-even\|trunc`, default `half-up`) dan `expect` (angka); respons menambah `expect` dan `match`; `UNKNOWN` + `expect` → `known:false`/`match:false`; nilai invalid → 400; `source` berkas vault tetap dikembalikan; OpenAPI `/v1/vault/ask` diperbarui (T110) |
 | Audit vault CLI (INSIGHTS P12) | `rb1 vault ask … --round half-up\|half-even\|trunc --expect <nilai>` — teks `AUDIT=COCOK`/`AUDIT=BEDA` + exit 0/1, `--json` menambah `expect`/`match` dengan `source` tetap; `UNKNOWN` + `--expect` → `AUDIT=BEDA` exit 1; `--record` + `--expect` tetap merekam fakta (T111) |
+| Ringkasan audit JSON + CSV ke berkas (INSIGHTS P8/P11) | `BATCH_AUDIT_JSON {"total":N,"cocok":X,"beda":Y}` di stderr setiap audit `rb1 batch`; `rb1 batch --csv --out <path>` menulis CSV RFC 4180 ke berkas (stdout kosong, overwrite, `--out` tanpa `--csv` ditolak, galat path jelas) (T112) |
 | Endpoint LUT | `GET /v1/lut` mengembalikan objek yang sama dengan `rb1 lut --json`; mengikuti aturan `--api-key` (T61) |
 | Endpoint stats | `GET /v1/stats` mengembalikan `uptime_seconds`, `requests_total`, `requests_by_status`, `bytes_sent_total`, `keep_alive_connections` (T53) |
 | Rotasi log | `serve --log-max-bytes N` (default 0 = mati) memutar berkas log ke `PATH.1..PATH.N`; `--log-keep N` (default 3) mengatur jumlah arsip (T52) |
@@ -219,7 +221,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 508.952 B (Linux, v0.65.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 509.208 B (Linux, v0.66.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji

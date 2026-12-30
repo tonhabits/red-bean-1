@@ -9126,7 +9126,7 @@ void usage() {
 
         << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy] [--synonyms] [--sentence] [--json]\n"
 
-        << "  rb1 batch <model.rbn> [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--expect] [--expect-file <path>] [--csv]\n"
+        << "  rb1 batch <model.rbn> [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--expect] [--expect-file <path>] [--csv] [--out <path>]\n"
 
         << "  rb1 eval <model.rbn> <dataset.txt> [--fuzzy] [--synonyms] [--json]\n"
 
@@ -9796,6 +9796,7 @@ int main(int argc, char** argv) {
             bool synonyms = false;
             bool audit = false;
             bool csv = false;
+            std::string out_path;
             std::string expect_file;
             RoundMode round_mode = RoundMode::HalfUp;
 
@@ -9810,6 +9811,20 @@ int main(int argc, char** argv) {
                     synonyms = true;
                 } else if (flag == "--csv") {
                     csv = true;
+                } else if (flag == "--out") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing out path"
+                        );
+                    }
+
+                    out_path = argv[++i];
+
+                    if (out_path.empty()) {
+                        throw std::runtime_error(
+                            "Missing out path"
+                        );
+                    }
                 } else if (flag == "--expect") {
                     audit = true;
                 } else if (flag == "--expect-file") {
@@ -9837,6 +9852,12 @@ int main(int argc, char** argv) {
                 }
             }
 
+            if (!out_path.empty() && !csv) {
+                throw std::runtime_error(
+                    "--out requires --csv"
+                );
+            }
+
             std::ifstream audit_input;
 
             if (!expect_file.empty()) {
@@ -9849,6 +9870,23 @@ int main(int argc, char** argv) {
                 }
             }
 
+            std::ofstream csv_out;
+
+            if (!out_path.empty()) {
+                csv_out.open(out_path, std::ios::out | std::ios::trunc);
+
+                if (!csv_out) {
+                    throw std::runtime_error(
+                        "Cannot open out file: " + out_path
+                    );
+                }
+            }
+
+            std::ostream& csv_stream =
+                out_path.empty()
+                    ? std::cout
+                    : csv_out;
+
             std::istream& source =
                 expect_file.empty()
                     ? std::cin
@@ -9859,7 +9897,7 @@ int main(int argc, char** argv) {
             long long audit_beda = 0;
 
             if (csv) {
-                std::cout
+                csv_stream
                     << "instruksi,angka,harapan,hasil,status\n";
             }
 
@@ -9970,13 +10008,13 @@ int main(int argc, char** argv) {
                             }
                         }
 
-                        std::cout
+                        csv_stream
                             << csv_field(csv_instruction) << ','
                             << csv_field(csv_numbers) << ','
                             << csv_field(csv_expect) << ','
                             << csv_field(result) << ','
                             << csv_field(status) << '\n';
-                        std::cout.flush();
+                        csv_stream.flush();
                         continue;
                     }
 
@@ -10029,7 +10067,7 @@ int main(int argc, char** argv) {
                     }
                 } catch (const std::exception& error) {
                     if (csv) {
-                        std::cout
+                        csv_stream
                             << csv_field(csv_instruction) << ','
                             << csv_field(csv_numbers) << ','
                             << csv_field(csv_expect) << ','
@@ -10058,6 +10096,12 @@ int main(int argc, char** argv) {
                     << " cocok=" << audit_cocok
                     << " beda=" << audit_beda
                     << '\n';
+                std::cerr
+                    << "BATCH_AUDIT_JSON {\"total\":"
+                    << audit_total
+                    << ",\"cocok\":" << audit_cocok
+                    << ",\"beda\":" << audit_beda
+                    << "}\n";
 
                 return audit_beda == 0 ? 0 : 1;
             }

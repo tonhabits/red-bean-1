@@ -983,3 +983,15 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 508.952 B.
 - Artefak di `releases/v0.65.0/`; `CHANGELOG.md` entri 0.65.0; verifikasi: `verify.sh` LULUS
   (T07–T111), `check_release_checksums.sh` OK (65 direktori), OpenAPI 16 path.
+
+## 69. T112 + Rilis v0.66.0 (2026-12-31)
+
+- INSIGHTS P8 + P11 diwujudkan: `BATCH_AUDIT_JSON {"total":…,"cocok":…,"beda":…}` di stderr
+  setiap audit `rb1 batch`; `rb1 batch --csv --out <path>` menulis CSV ke berkas (stdout
+  kosong, overwrite, galat path jelas); T112.
+- `docs/INSIGHTS.md` siklus 10: The Twelve-Factor App XI Logs + JSON Lines; P8 + P11 selesai;
+  kandidat siklus 11 (P9 benchmark v12, P13 `vault ask --from-file`, P14 `--allow-beda N`).
+- Benchmark lintas sumber tetap v11 (1547/1547 dari 15 sumber); artefak B4 835.741 B (2,42%);
+  biner 509.208 B.
+- Artefak di `releases/v0.66.0/`; `CHANGELOG.md` entri 0.66.0; verifikasi: `verify.sh` LULUS
+  (T07–T112), `check_release_checksums.sh` OK (66 direktori), OpenAPI 16 path.
