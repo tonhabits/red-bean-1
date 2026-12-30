@@ -3,6 +3,47 @@
 Catatan verifikasi silang independen (HOME-4) atas `origin/main`. Perubahan hanya ditulis ke
 branch `verify/home-4-*` (aturan satu arah: HOME-4 tidak pernah push ke `main`).
 
+## 2026-12-30 03:30 UTC — @ f7e84ee (v0.53.0, PR #190)
+
+**PR merged baru sejak verifikasi HOME-4 terakhir (`e680dbf`, PR #189, 02:48:19 UTC):**
+
+| PR | Merge | Waktu (UTC) | Isi |
+|----|-------|-------------|-----|
+| #190 | `f7e84ee` | 03:21:58 | docs(verify) — log verifikasi silang HOME-4 @ e680dbf (hanya `CHANGELOG.md` + `reports/VERIFICATION_HOME4.md`) |
+
+Tidak ada PR open (`gh pr list --state open` → kosong). `git fetch origin --prune --tags` tidak
+membawa commit/tag lain. Worktree disinkronkan ke `f7e84ee` (branch `verify/home-4-20261230-0325`),
+`build/` dibangun ulang dari nol. Diff `e680dbf..f7e84ee`: 2 berkas, +86/−0 — **nol perubahan
+`src/`, `tests/`, `scripts/`, `CMakeLists.txt`** (biner tetap 482.064 B, versi tetap v0.53.0).
+
+**Verifikasi:**
+
+- `bash scripts/verify.sh` → **VERIFIKASI LULUS T07–T99** (84 baris `LULUS T…`, rc=0,
+  **0 peringatan kompilasi**, lulus pada run pertama — tanpa flake T75/T80).
+- `ctest --test-dir build -C Release` → 1/1 Passed (100% tests passed, 0 failed).
+- `./build/rb1 version` → Red Bean 1 **v0.53.0** (4 profil, 15 expert); biner **482.064 B**.
+- `python3 scripts/check_openapi.py` → `OPENAPI_OK paths=16 version=0.53.0`.
+- `bash scripts/check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=53`.
+- `bash scripts/audit_validation.sh` → `RB2_AUDIT_OK cross=1217/1217 sources=12 artifact=778697/34603008 checksums=53 openapi=ok ctest=ok`.
+- `releases/v0.53.0/` → `sha256sum -c SHA256SUMS` **7/7 OK** (`.rbn`, `.rbn1`, data alias/sinonim,
+  model card, report, README).
+- GitHub Release **v0.53.0 = 130 aset** (terbit 02:48:45 UTC), tidak ada rilis baru.
+- 0 proses `rb1 serve` bocor setelah run; lock `/tmp/rb1-verify.lock` bebas.
+
+**Status temuan:**
+
+- **Tidak ada temuan kode baru.** Tidak ada berkas kode berubah antar commit, dan seluruh
+  pemeriksaan cocok dengan klaim v0.53.0.
+- Tidak ada issue berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142,
+  label `owner-decision`).
+- **Temuan dokumentasi berulang (non-blocker, belum diperbaiki):** `CHANGELOG.md` masih menyebut
+  tiga laporan benchmark yang tidak ada di repo maupun aset rilis —
+  `reports/BENCHMARK_WORLDBANK_FEMALE_LABOR_V1.md` (`[0.50.0]` T96, baris 73),
+  `reports/BENCHMARK_WORLDBANK_YOUTH_V1.md` (`[0.52.0]` T98, baris 39),
+  `reports/BENCHMARK_WORLDBANK_MALE_LABOR_V1.md` (`[0.53.0]` T99, baris 13) — divalidasi ulang
+  pada commit ini (`[ -f reports/… ]` → hilang). Sudah dikomentari di PR #189.
+- Tidak butuh keputusan owner.
+
 ## 2026-12-30 03:10 UTC — @ e680dbf (v0.53.0, PR #188–#189)
 
 **PR merged baru sejak verifikasi HOME-4 terakhir (`3d82c93`, PR #187, 02:07:34 UTC):**

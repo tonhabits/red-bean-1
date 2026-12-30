@@ -29,6 +29,14 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   v8 1217/1217 cocok, GitHub Release v0.53.0 130 aset, `sha256sum -c` 7/7 OK. Temuan dokumentasi
   (non-blocker): CHANGELOG menyebut `reports/BENCHMARK_WORLDBANK_FEMALE_LABOR_V1.md`,
   `…_YOUTH_V1.md`, `…_MALE_LABOR_V1.md` yang tidak ada di repo/aset. Log: `reports/VERIFICATION_HOME4.md`.
+- 2026-12-30 03:30 UTC (HOME-4, verifikasi silang @ f7e84ee, v0.53.0): satu-satunya PR merged baru
+  adalah #190 (log verifikasi docs-only) — **nol perubahan kode**. `verify.sh` **LULUS T07–T99**
+  (84 baris LULUS, rc=0, 0 peringatan kompilasi, run pertama tanpa flake), `ctest` 1/1,
+  `OPENAPI_OK paths=16 version=0.53.0`, `RELEASE_CHECKSUMS_OK dirs=53`,
+  `RB2_AUDIT_OK cross=1217/1217 sources=12 artifact=778697/34603008`, biner 482.064 B,
+  GitHub Release v0.53.0 130 aset, `sha256sum -c` 7/7 OK, 0 proses `rb1 serve` bocor.
+  Temuan dokumentasi non-blocker belum berubah (3 laporan benchmark disebut CHANGELOG tapi tidak
+  ada di repo/aset). Log: `reports/VERIFICATION_HOME4.md`.
 
 ## [0.52.0] — 2026-12-30 — Cross-Source Benchmark v7 (RB2 B2)
 
