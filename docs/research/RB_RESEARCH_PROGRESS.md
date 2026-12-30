@@ -782,3 +782,12 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (7 dataset World Bank); biner 482.064 B.
 - Artefak di `releases/v0.47.0/`; `CHANGELOG.md` entri 0.47.0; verifikasi: `verify.sh` LULUS
   (T07–T94), `check_release_checksums.sh` OK (47 direktori), OpenAPI 16 path.
+
+## 51. Laporan kesiapan RB1/RB2 v2 + Rilis v0.48.0 (2026-12-30)
+
+- Laporan `reports/RB1_READINESS_V2.md`: bukti terkini (T07–T94, 777/777 dari 8 sumber, artefak
+  772.326 B / 2,23%, 48 rilis terchecksum, OpenAPI 16 path, biner Linux+Windows terverifikasi),
+  klaim vs bukti, kesenjangan, rekomendasi menutup RB1/RB2 lalu membuka Red Bean 2.
+- Tanpa perubahan kode C++ (biner tetap 482.064 B); artefak di `releases/v0.48.0/`;
+  `CHANGELOG.md` entri 0.48.0; verifikasi: `verify.sh` LULUS (T07–T94),
+  `check_release_checksums.sh` OK (48 direktori), OpenAPI 16 path.

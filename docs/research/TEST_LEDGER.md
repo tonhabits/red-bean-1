@@ -2307,3 +2307,23 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.47.0: 482.064 B, 0 peringatan kompilasi; artefak B4 772.326 B (2,23%), sisa 33.830.682 B.
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T94`, `VERIFIKASI LULUS`; `audit_validation.sh` →
   `RB2_AUDIT_OK cross=777/777 sources=8 artifact=772326/34603008 checksums=47 openapi=ok ctest=ok`.
+
+## 181. Laporan kesiapan RB1/RB2 v2 (2026-12-30)
+
+- `reports/RB1_READINESS_V2.md`: bukti terkini dari `origin/main` 6b8d16f + rilis v0.48.0 —
+  `verify.sh` T07–T94 LULUS (79 baris), ctest 1/1, 0 warning; benchmark lintas sumber v4
+  777/777 dari 8 sumber; artefak B4 772.326 B / 34.603.008 B (2,23%), sisa 33.830.682 B; biner
+  Linux 482.064 B; checksum 48 direktori rilis OK; `OPENAPI_OK paths=16 version=0.48.0`;
+  aset GitHub v0.47.0 (123 aset) terverifikasi; verifikasi silang HOME-4 v0.46.0 tanpa temuan.
+- Memuat klaim vs bukti (didukung / terbatas / tidak diklaim), kesenjangan, dan rekomendasi
+  menutup RB1/RB2 lalu membuka seri Red Bean 2 (keputusan tetap milik owner).
+
+## 182. Rilis v0.48.0 "RB1/RB2 Readiness v2" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.48.0, `docs/research/RB1_OPENAPI.yaml` 0.48.0, `scripts/report.sh` header 0.48.0.
+- Isi: laporan kesiapan RB1/RB2 v2; tanpa perubahan kode C++ (biner tetap 482.064 B).
+- Aset `releases/v0.48.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.47.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.48.0: 482.064 B, 0 peringatan kompilasi; artefak B4 772.326 B (2,23%), sisa 33.830.682 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T94`, `VERIFIKASI LULUS`; `audit_validation.sh` →
+  `RB2_AUDIT_OK cross=777/777 sources=8 artifact=772326/34603008 checksums=48 openapi=ok ctest=ok`.
