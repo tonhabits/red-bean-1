@@ -97,3 +97,42 @@ Bank baru (benchmark v11, 15 sumber), `--round` di HTTP `/v1/ask`, atau audit HT
 
 - Tidak ada angka klaim baru di dokumen ini; semua angka berasal dari sumber tertaut.
 - Siklus berikutnya dijadwalkan paling lambat 5–8 turn lagi atau setelah gelombang B2 ke-11.
+
+## Siklus 5 — 2026-12-30 (gelombang B2 ke-11, v0.60.0)
+
+### Sumber nyata
+
+1. **Tracking SDG7: The Energy Progress Report 2026** (IEA/IRENA/UNSD/World Bank/WHO, ESMAP)
+   (https://trackingsdg7.esmap.org/downloads; PDF
+   https://trackingsdg7.esmap.org/sites/default/files/download-documents/SDG7-Report2026-0623-V4-4Web.pdf).
+   Laporan tahunan resmi kemajuan SDG7 — akses listrik, memasak bersih, energi terbarukan,
+   efisiensi; data akses listrik berasal dari World Bank.
+2. **World Bank Data — Access to electricity (% of population) `EG.ELC.ACCS.ZS`**
+   (https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS; metadata
+   https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.ELC.ACCS.ZS).
+   Definisi: persentase populasi dengan akses listrik (SDG 7.1.1 Electrification Dataset).
+   Indikator yang sama dipakai untuk dataset baru `data/worldbank_electricity_2019_2023.txt`
+   (T106, v0.60.0).
+
+### Kebutuhan pengguna
+
+- Menghitung ulang indikator pembangunan resmi (akses listrik per negara/tahun) secara
+  deterministik dan bisa diaudit — melengkapi kebutuhan reproducibility dari siklus 1 (WDR 2026).
+- Pelaporan SDG/ESG: tren 2019–2023 per negara (selisih, persen perubahan, peringkat) dengan
+  pembulatan eksplisit (`--round`) dan hasil yang bisa dicek ulang (`--expect`, audit batch).
+
+### Status usulan sebelumnya
+
+- P1 `--expect` (v0.56.0), P2 `--from-file` (v0.57.0), P3 `--round` (v0.58.0), P4 audit batch
+  `--expect`/`--expect-file` (v0.59.0) — semuanya sudah terwujud dan teruji (T102–T105).
+
+### Usulan (kandidat siklus 6)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P6 | `--round` + `expect` di HTTP `POST /v1/ask` (field `round`, `expect`; respons `expect`/`match`) | Paritas audit CLI ↔ HTTP |
+| P7 | `rb1 batch --csv` (keluaran CSV `instruksi,angka,harapan,hasil,status`) | Konsumsi spreadsheet |
+| P8 | Ringkasan audit JSON (`BATCH_AUDIT_JSON`) di stderr untuk otomasi | Integrasi CI |
+| P9 | Benchmark v12 dengan indikator World Bank lain (mis. inflasi/luas hutan) | Bukti B2 lebih luas |
+
+**Pilihan siklus berikutnya: P6** (paritas audit HTTP) kecuali owner memutuskan lain.

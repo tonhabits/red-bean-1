@@ -906,3 +906,15 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 495.736 B.
 - Artefak di `releases/v0.59.0/`; `CHANGELOG.md` entri 0.59.0; verifikasi: `verify.sh` LULUS
   (T07–T105), `check_release_checksums.sh` OK (59 direktori), OpenAPI 16 path.
+
+## 63. T106 + Rilis v0.60.0 (2026-12-30)
+
+- RB2 B2 gelombang 11: indikator World Bank baru `EG.ELC.ACCS.ZS` (akses listrik % populasi,
+  1 desimal) + `benchmark_rb2_crosssource_v11.sh` — **1547/1547 tugas dari 15 sumber data
+  nyata**; laporan `reports/RB2_CROSSSOURCE_BENCH_V11.md` (T106).
+- `docs/INSIGHTS.md` siklus 5: Tracking SDG7 2026 + World Bank Data `EG.ELC.ACCS.ZS`; P1–P4
+  selesai; kandidat siklus 6 (P6 HTTP round/expect, P7 batch CSV, P8 ringkasan JSON, P9 v12).
+- Audit validasi memakai v11 (`cross=1547/1547 sources=15`); artefak B4 808.632 B (2,34%) dari
+  33 MB (14 dataset World Bank); biner 495.736 B.
+- Artefak di `releases/v0.60.0/`; `CHANGELOG.md` entri 0.60.0; verifikasi: `verify.sh` LULUS
+  (T07–T106), `check_release_checksums.sh` OK (60 direktori), OpenAPI 16 path.

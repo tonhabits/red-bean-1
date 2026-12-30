@@ -1,0 +1,53 @@
+# Akses listrik (% populasi) 2019-2023 — sumber: World Bank API, indikator EG.ELC.ACCS.ZS.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/EG.ELC.ACCS.ZS?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 1 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 99.8
+Brazil | 2020 | 99.7
+Brazil | 2021 | 99.5
+Brazil | 2022 | 100.0
+Brazil | 2023 | 99.8
+China | 2019 | 100.0
+China | 2020 | 100.0
+China | 2021 | 100.0
+China | 2022 | 100.0
+China | 2023 | 100.0
+Germany | 2019 | 100.0
+Germany | 2020 | 100.0
+Germany | 2021 | 100.0
+Germany | 2022 | 100.0
+Germany | 2023 | 100.0
+France | 2019 | 100.0
+France | 2020 | 100.0
+France | 2021 | 100.0
+France | 2022 | 100.0
+France | 2023 | 100.0
+United Kingdom | 2019 | 100.0
+United Kingdom | 2020 | 100.0
+United Kingdom | 2021 | 100.0
+United Kingdom | 2022 | 100.0
+United Kingdom | 2023 | 100.0
+Indonesia | 2019 | 98.8
+Indonesia | 2020 | 97.0
+Indonesia | 2021 | 99.2
+Indonesia | 2022 | 100.0
+Indonesia | 2023 | 99.4
+India | 2019 | 95.9
+India | 2020 | 96.5
+India | 2021 | 99.6
+India | 2022 | 99.2
+India | 2023 | 99.5
+Japan | 2019 | 100.0
+Japan | 2020 | 100.0
+Japan | 2021 | 100.0
+Japan | 2022 | 100.0
+Japan | 2023 | 100.0
+Nigeria | 2019 | 55.4
+Nigeria | 2020 | 55.4
+Nigeria | 2021 | 59.5
+Nigeria | 2022 | 60.5
+Nigeria | 2023 | 61.2
+United States | 2019 | 100.0
+United States | 2020 | 100.0
+United States | 2021 | 100.0
+United States | 2022 | 100.0
+United States | 2023 | 100.0
