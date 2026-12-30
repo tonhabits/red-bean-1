@@ -4,6 +4,23 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.51.0] — 2026-12-30 — Vault Record Relative Path + Test Race Fix (RB2 B3)
+
+### Fixed
+- `record_vault_facts` menormalkan path relatif terhadap direktori vault (`base_dir / requested`),
+  sehingga `rb1 vault ask … --record rekam.txt` dan `rb1 vault record … rekam.txt …` bekerja dengan
+  cwd = direktori vault; path di luar vault tetap ditolak (T97, menutup temuan minor HOME-4).
+- Flake tes server OPE-8: semua `start_server()` (T53/T61/T62/T64/T75/T79/T80/T86/T90/T92/T93)
+  mengosongkan `server.out`/`server.err` sebelum start dan memeriksa `kill -0 $SERVER_PID` di loop
+  tunggu port/health.
+
+### Added
+- `tests/accept/T97.sh` + laporan `reports/RB2_VAULT_RECORD_RELATIVE_V1.md`.
+
+### Changed
+- Versi 0.51.0 di CMake/OpenAPI/report; model card `Benchmark Version` = `verify.sh` T07–T97;
+  model byte-identik v0.2.0–v0.50.0; biner 482.064 B; artefak B4 775.546 B (2,24%).
+
 ## [0.50.0] — 2026-12-30 — Cross-Source Benchmark v6 (RB2 B2)
 
 ### Added

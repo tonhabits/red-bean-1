@@ -2375,3 +2375,23 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T96` (81 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=997/997 sources=10 artifact=775428/34603008
   checksums=50 openapi=ok ctest=ok`.
+
+## 187. T97 — Path relatif berkas fakta vault + hardening flake tes server OPE-8 (2026-12-30)
+
+- `record_vault_facts` menormalkan `facts_path` relatif ke `base_dir / requested` (paritas
+  `vault_facts`/`compact_vault_facts`); menutup temuan minor HOME-4 (`rb1 vault ask vault.idx …
+  --record rekam.txt` dengan cwd = direktori vault). Path luar vault tetap ditolak; HTTP tidak berubah.
+- Hardening OPE-8: `start_server()` di T53/T61/T62/T64/T75/T79/T80/T86/T90/T92/T93 truncate
+  `server.out`/`server.err` sebelum start + cek `kill -0 "$SERVER_PID"` di loop port/health.
+- `tests/accept/T97.sh` → `T97 OK`; laporan `reports/RB2_VAULT_RECORD_RELATIVE_V1.md`.
+
+## 188. Rilis v0.51.0 "Vault Record Relative Path + Test Race Fix (RB2 B3)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.51.0, `docs/research/RB1_OPENAPI.yaml` 0.51.0, `scripts/report.sh` header 0.51.0.
+- Isi: T97 (path relatif record vault + hardening flake OPE-8); model card `Benchmark Version` = T07–T97.
+- Aset `releases/v0.51.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.50.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.51.0: 482.064 B, 0 peringatan kompilasi; artefak B4 775.546 B (2,24%), sisa 33.827.462 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T97` (82 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=997/997 sources=10 artifact=775546/34603008
+  checksums=51 openapi=ok ctest=ok`.
