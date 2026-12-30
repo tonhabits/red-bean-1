@@ -4,6 +4,23 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.53.0] — 2026-12-30 — Cross-Source Benchmark v8 (RB2 B2)
+
+### Added
+- Dataset World Bank baru `data/worldbank_male_labor_2019_2023.txt` (indikator `SL.TLF.CACT.MA.ZS`,
+  partisipasi angkatan kerja laki-laki, 10 negara × 5 tahun, 1 desimal) +
+  `scripts/benchmark_worldbank_male_labor_tasks.sh` (110 tugas, `--decimals 1`) +
+  `reports/BENCHMARK_WORLDBANK_MALE_LABOR_V1.md` (T99).
+- `scripts/benchmark_rb2_crosssource_v8.sh` + `reports/RB2_CROSSSOURCE_BENCH_V8.md`:
+  **1217/1217 tugas dari 12 sumber data nyata**; `tests/accept/T99.sh`.
+
+### Changed
+- `scripts/audit_validation.sh` memakai benchmark v8 (`RB2_AUDIT_OK cross=1217/1217 sources=12`);
+  `scripts/benchmark_artifact_size.sh` menghitung 11 dataset World Bank (778.697 B / 2,25%).
+- `tests/accept/T82.sh` (label 11 dataset) dan `tests/accept/T84.sh` (audit v8) diperbarui.
+- Versi 0.53.0 di CMake/OpenAPI/report; model card `Benchmark Version` = `verify.sh` T07–T99;
+  model byte-identik v0.2.0–v0.52.0; biner 482.064 B.
+
 ## [0.52.0] — 2026-12-30 — Cross-Source Benchmark v7 (RB2 B2)
 
 ### Added
