@@ -2600,3 +2600,31 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Catatan flake lingkungan: verify pertama untuk v0.59.0 berhenti di `GAGAL T72: VAULT_BASE salah`
   saat dua verifikasi thread lain berjalan bersamaan (load ~12, /tmp 91% penuh). `T72.sh`
   standalone 3/3 `T72 OK`, lalu `verify.sh` ulang → `LULUS T07–T105` (90 baris, 0 GAGAL).
+
+## 205. T106 — Benchmark lintas sumber RB2 v11: akses listrik World Bank + INSIGHTS siklus 5 (2026-12-30)
+
+- Dataset baru `data/worldbank_electricity_2019_2023.txt`: indikator `EG.ELC.ACCS.ZS`
+  (akses listrik % populasi, 10 negara × 5 tahun 2019–2023, dibulatkan ke 1 desimal; World Bank
+  API lastupdated 2026-12-16; rentang 55,4–100,0, tanpa nol/negatif).
+- Skrip baru `scripts/benchmark_worldbank_electricity_tasks.sh` (110 tugas, `--decimals 1`,
+  ekspektasi awk terpisah) → 110/110; `scripts/benchmark_rb2_crosssource_v11.sh` → **1547/1547
+  tugas dari 15 sumber data nyata**; laporan `reports/RB2_CROSSSOURCE_BENCH_V11.md` dan
+  `reports/BENCHMARK_WORLDBANK_ELECTRICITY_V1.md`.
+- `docs/INSIGHTS.md` siklus 5: Tracking SDG7 Energy Progress Report 2026 + World Bank Data
+  `EG.ELC.ACCS.ZS`; status P1–P4 selesai; kandidat siklus 6 (P6 HTTP round/expect, P7 batch
+  `--csv`, P8 ringkasan audit JSON, P9 benchmark v12).
+- `scripts/audit_validation.sh` memakai v11 (`RB2_AUDIT_OK cross=1547/1547 sources=15`); ukuran
+  artefak menghitung 14 dataset World Bank (808.632 B / 2,34%); T82/T84 diperbarui.
+- `tests/accept/T106.sh` → `T106 OK`.
+
+## 206. Rilis v0.60.0 "Cross-Source Benchmark v11 (RB2 B2) + INSIGHTS siklus 5" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.60.0, `docs/research/RB1_OPENAPI.yaml` 0.60.0, `scripts/report.sh` header 0.60.0.
+- Isi: T106 (dataset akses listrik + benchmark v11 1547/1547 dari 15 sumber), `docs/INSIGHTS.md`
+  siklus 5, audit v11, ukuran artefak 14 dataset; model card `Benchmark Version` = T07–T106.
+- Aset `releases/v0.60.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.59.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.60.0: 495.736 B, 0 peringatan kompilasi; artefak B4 808.632 B (2,34%), sisa 33.794.376 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T106` (91 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=808632/34603008
+  checksums=60 openapi=ok ctest=ok`.

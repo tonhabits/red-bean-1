@@ -4,6 +4,27 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.60.0] — 2026-12-30 — Cross-Source Benchmark v11 (RB2 B2) + INSIGHTS siklus 5
+
+### Added
+- Dataset World Bank baru `data/worldbank_electricity_2019_2023.txt` (indikator `EG.ELC.ACCS.ZS`,
+  akses listrik % populasi, 10 negara × 5 tahun, 1 desimal; rentang 55,4–100,0) +
+  `scripts/benchmark_worldbank_electricity_tasks.sh` (110 tugas, `--decimals 1`) +
+  `reports/BENCHMARK_WORLDBANK_ELECTRICITY_V1.md` (T106).
+- `scripts/benchmark_rb2_crosssource_v11.sh` + `reports/RB2_CROSSSOURCE_BENCH_V11.md`:
+  **1547/1547 tugas dari 15 sumber data nyata**; `tests/accept/T106.sh`.
+- `docs/INSIGHTS.md` siklus 5: 2 sumber nyata (Tracking SDG7 Energy Progress Report 2026;
+  World Bank Data/metadata `EG.ELC.ACCS.ZS`), kebutuhan pengguna, status P1–P4 selesai, dan
+  kandidat siklus 6 (P6 `--round`/`expect` di HTTP `/v1/ask`, P7 batch `--csv`, P8 ringkasan
+  audit JSON, P9 benchmark v12).
+
+### Changed
+- `scripts/audit_validation.sh` memakai benchmark v11 (`RB2_AUDIT_OK cross=1547/1547 sources=15`);
+  `scripts/benchmark_artifact_size.sh` menghitung 14 dataset World Bank (808.632 B / 2,34%).
+- `tests/accept/T82.sh` (label 14 dataset) dan `tests/accept/T84.sh` (audit v11) diperbarui.
+- Versi 0.60.0 di CMake/OpenAPI/report; biner Linux 495.736 B; model card `Benchmark Version` =
+  `verify.sh` T07–T106.
+
 ## [0.59.0] — 2026-12-30 — `rb1 batch --expect` / `--expect-file` (INSIGHTS P4: audit batch) + `--round` di batch
 
 ### Added

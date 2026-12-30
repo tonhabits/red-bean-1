@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.59.0)
+# Red Bean 1: Fifteen Experts (v0.60.0)
 
 Prototipe riset C++20: router perceptron kecil yang belajar memetakan instruksi ke
 lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
@@ -45,6 +45,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 📋 **[Dossier keputusan clear RB1](reports/RB1_CLEAR_DOSSIER_V1.md)** — ringkasan bukti per komponen, hal yang belum proven, dan perintah reproduksi sebelum owner memutuskan clear tahap RB1
 - 🧭 **[INSIGHTS — riset trend & kebutuhan nyata](docs/INSIGHTS.md)** — siklus 1 (30 Des 2026): 7 sumber nyata, kebutuhan pengguna, 5 usulan fitur (P1 `--expect` direncanakan untuk v0.56.0)
 - 🧭 **[Arsitektur RB1 v1](docs/research/RB1_ARCHITECTURE_V1.md)** — peta komponen: router + 15 expert, format model, 21 perintah CLI, 11 path HTTP, dan tabel bukti per komponen
+- 📦 **[Rilis v0.60.0](releases/v0.60.0/README.md)** — RB2 B2 gelombang 11: benchmark lintas sumber v11 1547/1547 dari 15 sumber + `docs/INSIGHTS.md` siklus 5 (T106)
 - 📦 **[Rilis v0.59.0](releases/v0.59.0/README.md)** — `rb1 batch --expect` / `--expect-file` (INSIGHTS P4: audit batch) + `--round` di batch (T105)
 - 📦 **[Rilis v0.58.0](releases/v0.58.0/README.md)** — `rb1 ask --round half-up|half-even|trunc` (INSIGHTS P3: mode pembulatan desimal) (T104)
 - 📦 **[Rilis v0.57.0](releases/v0.57.0/README.md)** — `rb1 ask --from-file` (INSIGHTS P2: angka dari berkas teks/CSV) (T103)
@@ -156,6 +157,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark lintas sumber v2 (RB2 B2) | Dataset baru World Bank `SP.RUR.TOTL` (`data/worldbank_rural_population_2019_2023.txt`, 10 negara × 5 tahun) + `scripts/benchmark_worldbank_rural_tasks.sh` (110 tugas) + `scripts/benchmark_rb2_crosssource_v2.sh` → **557/557** tugas dari 6 sumber data nyata (T81) |
 | Benchmark harapan hidup & lintas sumber v3 (RB2 B2) | Dataset World Bank `SP.DYN.LE00.IN` 1 desimal (`data/worldbank_life_expectancy_2019_2023.txt`, 10 negara × 5 tahun) + `scripts/benchmark_worldbank_life_decimal_tasks.sh` (110 tugas, `--decimals 1`) + `scripts/benchmark_rb2_crosssource_v3.sh` → **667/667** tugas dari 7 sumber data nyata (T83) |
 | Audit validasi RB2 | `scripts/audit_validation.sh` menjalankan ctest + benchmark lintas sumber v3 + ukuran artefak B4 + checksum rilis + drift OpenAPI → `RB2_AUDIT_OK` dan laporan `reports/RB2_AUDIT_V1.md`; T79/T80 membersihkan proses server di trap (T84) |
+| Benchmark lintas sumber v11 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v11.sh` — 15 sumber data nyata (repo + 14 indikator World Bank termasuk `EG.ELC.ACCS.ZS` 1 desimal), **1547/1547 tugas**; audit validasi memakai v11 (T106) |
 | Benchmark lintas sumber v10 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v10.sh` — 14 sumber data nyata (repo + 13 indikator World Bank termasuk `EN.GHG.CO2.PC.CE.AR5` 1 desimal), **1437/1437 tugas**; audit validasi memakai v10 (T101) |
 | Benchmark lintas sumber v9 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v9.sh` — 13 sumber data nyata (repo + 12 indikator World Bank termasuk `IT.NET.USER.ZS` 1 desimal), **1327/1327 tugas**; audit validasi memakai v9 (T100) |
 | Benchmark lintas sumber v8 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v8.sh` — 12 sumber data nyata (repo + 11 indikator World Bank termasuk `SL.TLF.CACT.MA.ZS` 1 desimal), **1217/1217 tugas**; audit validasi memakai v8 (T99) |
@@ -202,7 +204,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 495.736 B (Linux, v0.59.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 495.736 B (Linux, v0.60.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
@@ -245,6 +247,7 @@ Bukan Capy automation; berjalan sebagai systemd user timer di Instabox.
 
 - [v0.13.0](releases/v0.13.0/README.md) — Image JSON (research artifact): `rb1-v0.13.0-experts15.rbn`, `rb1-v0.13.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.14.0](releases/v0.14.0/README.md) — Stream JSON + HTTP Version (research artifact): `rb1-v0.14.0-experts15.rbn`, `rb1-v0.14.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
+- [v0.60.0](releases/v0.60.0/README.md) — Cross-Source Benchmark v11 (RB2 B2) + INSIGHTS siklus 5 (research artifact): `rb1-v0.60.0-experts15.rbn`, `rb1-v0.60.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.59.0](releases/v0.59.0/README.md) — `rb1 batch --expect` / `--expect-file` (INSIGHTS P4: audit batch) + `--round` di batch (research artifact): `rb1-v0.59.0-experts15.rbn`, `rb1-v0.59.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.58.0](releases/v0.58.0/README.md) — `rb1 ask --round half-up|half-even|trunc` (INSIGHTS P3: mode pembulatan desimal) (research artifact): `rb1-v0.58.0-experts15.rbn`, `rb1-v0.58.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.57.0](releases/v0.57.0/README.md) — `rb1 ask --from-file` (INSIGHTS P2: angka dari berkas teks/CSV) (research artifact): `rb1-v0.57.0-experts15.rbn`, `rb1-v0.57.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
