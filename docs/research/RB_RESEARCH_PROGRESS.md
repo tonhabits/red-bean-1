@@ -970,3 +970,16 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (T07–T110), `check_release_checksums.sh` OK (64 direktori), OpenAPI 16 path.
 - v0.64.0 juga memperbaiki temuan minor HOME-4 v0.63.0: `__pycache__/*.pyc` dihapus dari repo
   + `.gitignore`; gate LTC memindai baris baru diff staged + berkas baru penuh.
+
+## 68. T111 + Rilis v0.65.0 (2026-12-31)
+
+- INSIGHTS P12 diwujudkan: `rb1 vault ask --round half-up|half-even|trunc` + `--expect <nilai>`
+  — teks `AUDIT=COCOK`/`AUDIT=BEDA` + exit 0/1, JSON `expect`/`match` dengan `source` tetap,
+  `UNKNOWN` + `--expect` → exit 1, `--record` + `--expect` tetap merekam fakta; T111.
+- `docs/INSIGHTS.md` siklus 9: The Twelve-Factor App X (Dev/prod parity) + POSIX.1-2024 Exit
+  Status; P12 selesai; kandidat siklus 10 (P8 ringkasan audit JSON, P9 benchmark v12, P11
+  `--csv --out`, P13 `vault ask --from-file`).
+- Benchmark lintas sumber tetap v11 (1547/1547 dari 15 sumber); artefak B4 834.077 B (2,41%);
+  biner 508.952 B.
+- Artefak di `releases/v0.65.0/`; `CHANGELOG.md` entri 0.65.0; verifikasi: `verify.sh` LULUS
+  (T07–T111), `check_release_checksums.sh` OK (65 direktori), OpenAPI 16 path.

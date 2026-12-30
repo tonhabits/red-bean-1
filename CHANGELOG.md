@@ -4,6 +4,29 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.65.0] — 2026-12-31 — `rb1 vault ask --round/--expect` (INSIGHTS P12: paritas penuh CLI ↔ HTTP vault) + INSIGHTS siklus 9
+
+### Added
+- `rb1 vault ask <vault.idx> <instruction> <numbers>` menerima `--round half-up|half-even|trunc`
+  (default `half-up`) dan `--expect <nilai>`: teks `AUDIT=COCOK`/`AUDIT=BEDA` + exit 0/1
+  (seperti `rb1 ask --expect`), `--json` menambah `expect`/`match` dan tetap memuat `source`;
+  `UNKNOWN` + `--expect` → `UNKNOWN` + `AUDIT=BEDA` exit 1 (JSON `known:false`, `match:false`);
+  normalisasi numerik (`15.0` = `15`, `-1.20` = `-1.2`); `--record` + `--expect` tetap merekam
+  fakta integer; galat `Invalid round mode: …`, `Missing round mode`, `Invalid expect value: …`,
+  `Missing expect value` (T111).
+- `docs/INSIGHTS.md` siklus 9: 2 sumber nyata (The Twelve-Factor App X Dev/prod parity;
+  POSIX.1-2024 Utility Conventions Exit Status), kebutuhan pengguna, status P12 selesai,
+  kandidat siklus 10 (P8 ringkasan audit JSON, P9 benchmark v12, P11 `--csv --out`,
+  P13 `rb1 vault ask --from-file`).
+- `tests/accept/T111.sh`: 10 kelompok skenario CLI vault (default, `--round`, `--expect`
+  cocok/beda, `--json`, normalisasi, UNKNOWN, galat opsi, `--record` + `--expect`).
+
+### Changed
+- Usage `rb1 --help` baris `vault ask` menambah `[--round …]` dan `[--expect <nilai>]`;
+  `docs/research/RB1_API_V1.md` baris `vault ask` diperbarui.
+- Versi 0.65.0 di CMake/OpenAPI/report; biner Linux 508.952 B; artefak B4 834.077 B (2,41%);
+  model card `Benchmark Version` = `verify.sh` T07–T111.
+
 ## [0.64.0] — 2026-12-31 — Audit HTTP `POST /v1/vault/ask` (`round` + `expect`) + INSIGHTS siklus 8
 
 ### Added
