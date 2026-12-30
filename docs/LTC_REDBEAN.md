@@ -47,7 +47,8 @@ yang sama dari `scripts/verify.sh` dan menguji gate pre-commit.
 
 ## Gate pre-commit
 
-`scripts/ltc_gate.py` memindai berkas staged (atau `--files`) lewat service LTC di
+`scripts/ltc_gate.py` memindai perubahan staged — baris yang ditambahkan pada berkas yang
+diubah + seluruh isi berkas baru — atau daftar `--files` (isi penuh) lewat service LTC di
 `127.0.0.1:8795` (`LTC_URL`/`LTC_TOKEN` bisa menimpa) dengan
 `process(zone="B", profile="red-bean")`:
 

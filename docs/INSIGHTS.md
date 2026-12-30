@@ -234,3 +234,48 @@ LTC v0.2.1 di `ltc/`, workflow `.github/workflows/ltc-acceptance.yml`, gate pre-
 `scripts/ltc_gate.py` (`profile="red-bean"`, freepi ditolak permanen), panduan
 `docs/LTC_REDBEAN.md`, tes `tests/accept/T109.sh`. Ini langkah kepatuhan (bukan siklus riset
 baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutnya.
+
+## Siklus 8 — 2026-12-31 (v0.64.0, INSIGHTS P10: paritas audit vault HTTP)
+
+### Sumber nyata
+
+1. **RFC 9110 — HTTP Semantics** (https://www.rfc-editor.org/rfc/rfc9110.html, IETF 2022).
+   Mendefinisikan semantik status 200 (permintaan berhasil diproses) vs 400 (galat klien,
+   mis. isi permintaan tidak valid) — dasar perilaku RB1: nilai `round`/`expect` invalid → 400,
+   sedangkan `expect` yang tidak cocok tetap 200 dengan `match:false` (jawaban valid, hasil
+   audit disampaikan di payload).
+2. **W3C PROV-O: The PROV Ontology** (https://www.w3.org/TR/prov-o/, rekomendasi W3C).
+   Model provenance standar (entitas, aktivitas, agen, turunan) untuk mencatat asal data dan
+   hasil turunan — sejalan dengan kebutuhan jejak audit: `source` berkas vault, `expert`,
+   `result`, `expect`, `match` dapat direkam sebagai turunan yang bisa dicek ulang.
+
+### Kebutuhan pengguna
+
+- **Audit jawaban lintas vault lewat API**: klien `POST /v1/vault/ask` (gabungan `BASE` +
+  `LINK`) perlu mengirim `round` dan `expect` serta menerima `match` boolean — paritas dengan
+  `POST /v1/ask` (v0.61.0) dan CLI `rb1 ask --round/--expect`.
+- **Pembulatan eksplisit per request**: `half-up` (default), `half-even`, `trunc` untuk hasil
+  desimal vault (MEAN/MEDIAN/PRODUCT/SQUARE_SUM/PERCENT).
+- **Galat klien jelas**: `round`/`expect` invalid → 400; `UNKNOWN` + `expect` → `known:false`,
+  `match:false` (tetap 200).
+- **Jejak asal**: respons tetap memuat `source` berkas model pemenang sehingga hasil audit bisa
+  dilacak ke berkas vault-nya.
+
+### Status usulan sebelumnya
+
+- P10 **diwujudkan (v0.64.0)**: `POST /v1/vault/ask` menerima field opsional `round`
+  (`half-up|half-even|trunc`) dan `expect` (angka); respons menambah `expect`/`match`;
+  OpenAPI `/v1/vault/ask` diperbarui (path tetap 16); tes `tests/accept/T110.sh` (10 kelompok
+  skenario).
+- P1–P4, P6, P7 selesai (v0.56.0–v0.62.0).
+
+### Usulan (kandidat siklus 9)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P8 | Ringkasan audit JSON (`BATCH_AUDIT_JSON`) di stderr untuk otomasi | Integrasi CI |
+| P9 | Benchmark v12 dengan indikator World Bank lain (mis. inflasi/luas hutan) | Bukti B2 lebih luas |
+| P11 | `rb1 batch --csv --out <path>` menulis CSV ke berkas (tidak hanya stdout) | Otomasi laporan |
+| P12 | `rb1 vault ask --round/--expect` di CLI (paritas penuh CLI ↔ HTTP vault) | Audit vault dari CLI |
+
+**Pilihan siklus berikutnya: P12** (`rb1 vault ask --round/--expect` CLI, paritas penuh vault) kecuali owner memutuskan lain.
