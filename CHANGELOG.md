@@ -4,6 +4,28 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.66.0] — 2026-12-31 — Ringkasan audit JSON `BATCH_AUDIT_JSON` (P8) + `rb1 batch --csv --out` (P11) + INSIGHTS siklus 10
+
+### Added
+- `BATCH_AUDIT_JSON {"total":N,"cocok":X,"beda":Y}` di stderr setiap audit `rb1 batch`
+  (`--expect`/`--expect-file`, JSONL maupun `--csv`), bersama baris lama
+  `BATCH_AUDIT total=N cocok=X beda=Y`; tanpa audit stderr tetap kosong (T112).
+- `rb1 batch <model> --csv --out <path>` menulis CSV RFC 4180 ke berkas (stdout kosong, berkas
+  lama ditimpa); `--out` tanpa `--csv` ditolak (`--out requires --csv`), path hilang →
+  `Missing out path`, gagal buka → `Cannot open out file: <path>`; exit code dan ringkasan
+  audit tetap sama (T112).
+- `docs/INSIGHTS.md` siklus 10: 2 sumber nyata (The Twelve-Factor App XI Logs; JSON Lines),
+  kebutuhan pengguna, status P8 + P11 selesai, kandidat siklus 11 (P9 benchmark v12,
+  P13 `vault ask --from-file`, P14 `--allow-beda N`).
+- `tests/accept/T112.sh`: 9 kelompok skenario (JSON audit campuran/cocok/error, CSV + JSON,
+  tanpa audit, `--out` isi sama dengan stdout, `--out` + audit, overwrite, galat opsi/path).
+
+### Changed
+- Usage `rb1 --help` baris `batch` menambah `[--out <path>]`; `docs/research/RB1_API_V1.md`
+  baris `batch` mencatat `BATCH_AUDIT_JSON` dan `--out`.
+- Versi 0.66.0 di CMake/OpenAPI/report; biner Linux 509.208 B; artefak B4 835.741 B (2,42%);
+  model card `Benchmark Version` = `verify.sh` T07–T112.
+
 ## [0.65.0] — 2026-12-31 — `rb1 vault ask --round/--expect` (INSIGHTS P12: paritas penuh CLI ↔ HTTP vault) + INSIGHTS siklus 9
 
 ### Added

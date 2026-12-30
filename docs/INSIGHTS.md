@@ -321,3 +321,43 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P13 | `rb1 vault ask --from-file <path>` (angka dari berkas untuk jawaban vault) | Paritas input berkas |
 
 **Pilihan siklus berikutnya: P8 + P11** (ringkasan audit JSON + `--csv --out`) kecuali owner memutuskan lain.
+
+## Siklus 10 — 2026-12-31 (v0.66.0, INSIGHTS P8 + P11: ringkasan audit JSON + CSV ke berkas)
+
+### Sumber nyata
+
+1. **The Twelve-Factor App — XI. Logs** (https://12factor.net/logs). Aplikasi menulis log
+   sebagai aliran event ke stdout/stderr tanpa buffering dan tanpa mengurus rotasi; pemisahan
+   data (stdout) vs ringkasan/diagnostik (stderr) adalah kontrak yang dipakai RB1: CSV/JSONL
+   jawaban di stdout, `BATCH_AUDIT`/`BATCH_AUDIT_JSON` di stderr.
+2. **JSON Lines** (https://jsonlines.org/). Format satu objek JSON per baris (UTF-8, newline
+   `\n`) yang mudah di-parse streaming dan dibaca mesin — dasar `BATCH_AUDIT_JSON {"total":…,
+   "cocok":…,"beda":…}` satu baris di stderr untuk otomasi CI.
+
+### Kebutuhan pengguna
+
+- **Integrasi CI tanpa parsing teks**: ringkasan audit terstruktur (`BATCH_AUDIT_JSON`) agar
+  pipeline bisa membaca `total`/`cocok`/`beda` langsung sebagai JSON; baris teks lama tetap ada.
+- **Laporan ke berkas**: `rb1 batch --csv --out <path>` menulis CSV RFC 4180 langsung ke berkas
+  (stdout tetap bersih) — cocok untuk cron/otomasi laporan; exit code dan ringkasan audit tetap.
+- **Kompatibel**: `--expect`, `--expect-file`, `--decimals`, `--round`, `--fuzzy`, `--synonyms`
+  berlaku sama; `--out` hanya untuk `--csv`; berkas lama ditimpa; galat path jelas.
+
+### Status usulan sebelumnya
+
+- P8 **diwujudkan (v0.66.0)**: `BATCH_AUDIT_JSON {"total":N,"cocok":X,"beda":Y}` di stderr
+  setiap audit aktif (JSONL maupun `--csv`), bersama baris `BATCH_AUDIT total=… cocok=… beda=…`.
+- P11 **diwujudkan (v0.66.0)**: `rb1 batch <model> --csv --out <path>` menulis CSV ke berkas;
+  `--out` tanpa `--csv` ditolak (`--out requires --csv`); path hilang → `Missing out path`;
+  gagal buka → `Cannot open out file: <path>`.
+- P1–P4, P6, P7, P10, P12 selesai (v0.56.0–v0.65.0).
+
+### Usulan (kandidat siklus 11)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P9 | Benchmark v12 dengan indikator World Bank lain (mis. luas hutan `AG.LND.FRST.K2`) | Bukti B2 lebih luas (16 sumber) |
+| P13 | `rb1 vault ask --from-file <path>` (angka dari berkas untuk jawaban vault) | Paritas input berkas |
+| P14 | `rb1 batch --allow-beda N` (toleransi beda untuk CI) | Ambang audit fleksibel |
+
+**Pilihan siklus berikutnya: P9** (B2 gelombang 12 — benchmark lintas sumber v12, 16 sumber) kecuali owner memutuskan lain.
