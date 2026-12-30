@@ -1,0 +1,80 @@
+# INSIGHTS — Riset trend & kebutuhan nyata untuk Red Bean 1
+
+Dokumen hidup (arahan owner 30 Des 2026): setiap gelombang B2 atau tiap 5–8 turn, catat
+sumber nyata (web/paper/industri) + kebutuhan pengguna + usulan fitur; satu peningkatan nyata
+diwujudkan di gelombang berikutnya. Semua tautan di bawah nyata dan bisa dicek ulang.
+
+## Siklus 1 — 2026-12-30 (gelombang B2 ke-10, v0.55.0)
+
+### Sumber nyata
+
+1. **World Bank, WDR 2026 "The Promise of Artificial Intelligence" — reproducibility package**
+   (https://reproducibility.worldbank.org/catalog/624). Paket reproduksi memakai indikator
+   *Individuals using the Internet, % of population* (`IT.NET.USER.ZS`) — indikator yang sama
+   dengan dataset `data/worldbank_internet_2019_2023.txt` (v0.54.0, T100). Indikasi: kebutuhan
+   nyata menghitung ulang indikator resmi secara deterministik dan bisa diaudit.
+2. **World Bank Indicators API documentation**
+   (https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation)
+   — "nearly 16,000 time series indicators". Sumber data eksternal yang luas, terstruktur,
+   dan punya tanggal `lastupdated` yang bisa dicatat per dataset (dipakai di header
+   `data/worldbank_*_2019_2023.txt`).
+3. **Sketchpad: certified exact arithmetic with a small vision-language model**
+   (https://arxiv.org/html/2611.04434v1, Nov 2026). Model kecil menjalankan prosedur aritmetika
+   di atas runtime tetap; ketepatan menjadi sifat yang bisa dicek terbatas (finite) dan
+   dibuktikan di Lean. Sejalan dengan tesis RB1: model memilih operasi, mesin deterministik
+   yang menghitung.
+4. **Lilavati technical report — Udgam Labs** (https://udgamlabs.com/research/lilavati, Okt 2026).
+   Model 94,7M menulis fungsi Python pendek; *"the model does the reasoning and Python does the
+   arithmetic"* — sandbox menjalankan fungsi, checker memperkirakan probabilitas benar.
+   Kontras RB1: 471 B bobot + biner 482 KB, tanpa sandbox dan tanpa sampling.
+5. **Towards a Deterministic Math Solver for Clinical Language Models**
+   (https://arxiv.org/abs/2609.10728, Sep 2026). *"the model does not calculate. Instead, it
+   writes case-specific Python that a restricted local executor runs as a deterministic
+   solver"*. Trend yang sama: pemisahan tegas antara pemahaman instruksi dan eksekusi eksak,
+   termasuk di domain berisiko tinggi (klinis).
+6. **Panko, "What We Don't Know About Spreadsheet Errors Today"**
+   (https://arxiv.org/pdf/1602.02601) dan ringkasan studi (https://formulaudit.com/blog/spreadsheet-error-rates/;
+   review Poon, Lau, Yu & Tang 2024, Frontiers of Computer Science,
+   https://doi.org/10.1007/s11704-023-2384-6). Enam audit (85 spreadsheet) menemukan error di
+   94% spreadsheet; laju error sel 1–5% (intensif: 1,2–2,5%). Survey industri 2026
+   (https://www.doss.com/resources/research/spreadsheet-error-costs-operations-thousands):
+   22% profesional operasi menghadapi error spreadsheet setiap hari, rata-rata kerugian satu
+   error signifikan $4.315. Kebutuhan: alat hitung yang bisa diverifikasi ulang, bukan sekadar
+   cepat.
+7. **Triolet-1.7B (LISN, Université Paris-Saclay)**
+   (https://huggingface.co/LISNlab/Triolet-1.7B). Tren model bobot ternary (−1/0/+1), 355 MB,
+   jalan di browser/offline. Kontras RB1: bobot integer 471 B teks / 135 B biner, offline penuh,
+   CPU saja.
+
+### Kebutuhan pengguna (yang muncul dari sumber di atas)
+
+- **Audit ulang hasil hitung**: pengguna spreadsheet/laporan butuh cara cepat mengecek apakah
+  hasil yang tertulis di dokumen benar — bukan hanya menghitung dari awal.
+- **Input dari berkas, bukan tempel manual**: data nyata ada di CSV/berkas teks; menyalin angka
+  ke argumen CLI rawan salah ketik (59% error survey = kesalahan input manual).
+- **Pembulatan eksplisit**: laporan keuangan/publik memakai pembulatan setengah ke atas
+  (half-up), sedangkan sebagian alat memakai half-even; pengguna perlu memilih mode.
+- **Jejak yang bisa dibaca mesin**: `explain --json` sudah ada; untuk audit batch perlu keluaran
+  yang menyatakan cocok/tidak cocok dengan nilai yang diklaim.
+- **Reproduksibilitas dataset**: setiap dataset eksternal mencatat indikator + `lastupdated`
+  (sudah dilakukan di 13 dataset World Bank).
+
+### Usulan fitur (kandidat gelombang berikutnya)
+
+| # | Usulan | Nilai | Ukuran perubahan |
+|---|---|---|---|
+| P1 | `rb1 ask <model> <instruksi> <angka> --expect <nilai>` (atau `rb1 check`): mencetak `COCOK`/`BEDA` dan exit code 0/1 untuk audit hasil klaim | Menutup kebutuhan audit ulang; deterministik, mudah diuji | Kecil–sedang (CLI + tes T102) |
+| P2 | `rb1 ask ... --from-file <path>`: membaca deretan angka dari berkas teks/CSV (kolom pertama numerik) | Mengurangi salah ketik input manual | Sedang (parser + validasi batas) |
+| P3 | `--round half-up\|half-even\|trunc` untuk keluaran desimal | Cocok dengan konvensi laporan berbeda | Sedang (menyentuh semua expert desimal) |
+| P4 | `rb1 batch --expect-file <path>`: batch audit jawaban klaim per baris | Audit massal spreadsheet | Sedang (format baru) |
+| P5 | `rb1 ask --decimals 1` untuk `PERCENT` dengan basis eksplisit (`--base <nilai>`) | Menghindari ambiguitas "persen dari" | Kecil |
+
+**Pilihan siklus ini: P1** — paling kecil, paling langsung menjawab kebutuhan audit dari
+sumber 6, dan bisa diuji tuntas tanpa mengubah format model/HTTP. Direncanakan untuk
+gelombang B2 ke-11 (v0.56.0, T102) dengan tes penerimaan baru dan pembaruan OpenAPI bila
+menyentuh HTTP.
+
+### Catatan
+
+- Tidak ada angka klaim baru di dokumen ini; semua angka berasal dari sumber tertaut.
+- Siklus berikutnya dijadwalkan paling lambat 5–8 turn lagi atau setelah gelombang B2 ke-11.

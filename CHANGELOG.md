@@ -4,6 +4,29 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.55.0] — 2026-12-30 — Cross-Source Benchmark v10 (RB2 B2) + INSIGHTS siklus 1
+
+### Added
+- Dataset World Bank baru `data/worldbank_co2_2019_2023.txt` (indikator `EN.GHG.CO2.PC.CE.AR5`,
+  emisi CO2 per kapita ton metrik AR5, 10 negara × 5 tahun, 1 desimal) +
+  `scripts/benchmark_worldbank_co2_tasks.sh` (110 tugas, `--decimals 1`) +
+  `reports/BENCHMARK_WORLDBANK_CO2_V1.md` (T101).
+- `scripts/benchmark_rb2_crosssource_v10.sh` + `reports/RB2_CROSSSOURCE_BENCH_V10.md`:
+  **1437/1437 tugas dari 14 sumber data nyata**; `tests/accept/T101.sh`.
+- `docs/INSIGHTS.md` — siklus riset trend & kebutuhan nyata 1 (arahan owner 30 Des 2026):
+  7 sumber nyata (World Bank WDR 2026 reproducibility, Indicators API, Sketchpad arXiv, Lilavati,
+  deterministic clinical math solver, riset error spreadsheet Panko/Poon, Triolet-1.7B),
+  kebutuhan pengguna, dan 5 usulan fitur; P1 (`--expect` untuk audit hasil) direncanakan
+  untuk gelombang berikutnya (v0.56.0).
+
+### Changed
+- `scripts/audit_validation.sh` memakai benchmark v10 (`RB2_AUDIT_OK cross=1437/1437 sources=14`);
+  `scripts/benchmark_artifact_size.sh` menghitung 13 dataset World Bank (781.685 B / 2,25%).
+- `tests/accept/T82.sh` (label 13 dataset) dan `tests/accept/T84.sh` (audit v10) diperbarui.
+
+### Fixed
+- Komentar pemakaian `scripts/benchmark_worldbank_internet_tasks.sh` menunjuk skrip yang benar.
+
 ## [0.54.0] — 2026-12-30 — Cross-Source Benchmark v9 (RB2 B2)
 
 ### Added

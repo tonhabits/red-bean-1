@@ -2472,3 +2472,30 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T100` (85 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1327/1327 sources=13 artifact=780198/34603008
   checksums=54 openapi=ok ctest=ok`.
+
+## 195. T101 — Benchmark lintas sumber RB2 v10: emisi CO2 per kapita World Bank + INSIGHTS siklus 1 (2026-12-30)
+
+- Dataset baru `data/worldbank_co2_2019_2023.txt`: indikator `EN.GHG.CO2.PC.CE.AR5`
+  (emisi CO2 per kapita ton metrik AR5, 10 negara × 5 tahun 2019–2023, dibulatkan ke 1 desimal;
+  World Bank API lastupdated 2026-12-16; rentang 0,6–15,0, tanpa nol).
+- Skrip baru `scripts/benchmark_worldbank_co2_tasks.sh` (110 tugas, `--decimals 1`,
+  ekspektasi awk terpisah) → 110/110; `scripts/benchmark_rb2_crosssource_v10.sh` → **1437/1437 tugas
+  dari 14 sumber data nyata**; laporan `reports/RB2_CROSSSOURCE_BENCH_V10.md` dan
+  `reports/BENCHMARK_WORLDBANK_CO2_V1.md`.
+- `docs/INSIGHTS.md` siklus 1 (arahan owner 30 Des 2026): 7 sumber nyata, kebutuhan pengguna,
+  5 usulan fitur; P1 (`--expect` audit hasil) untuk gelombang berikutnya.
+- `scripts/audit_validation.sh` memakai v10 (`RB2_AUDIT_OK cross=1437/1437 sources=14`); ukuran
+  artefak menghitung 13 dataset World Bank (781.685 B / 2,25%); T82/T84 diperbarui.
+- `tests/accept/T101.sh` → `T101 OK`.
+
+## 196. Rilis v0.55.0 "Cross-Source Benchmark v10 (RB2 B2) + INSIGHTS siklus 1" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.55.0, `docs/research/RB1_OPENAPI.yaml` 0.55.0, `scripts/report.sh` header 0.55.0.
+- Isi: T101 (dataset CO2 + benchmark v10 1437/1437 dari 14 sumber), `docs/INSIGHTS.md` siklus 1,
+  audit v10, ukuran artefak 13 dataset; model card `Benchmark Version` = T07–T101.
+- Aset `releases/v0.55.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.54.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.55.0: 482.064 B, 0 peringatan kompilasi; artefak B4 781.685 B (2,25%), sisa 33.821.323 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T101` (86 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=781685/34603008
+  checksums=55 openapi=ok ctest=ok`.

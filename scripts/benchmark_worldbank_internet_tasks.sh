@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Benchmark tugas data nyata — 110 tugas pengguna internet 1 desimal (World Bank 2019-2023),
 # memakai parsing masukan desimal fixed-point (--decimals 1).
-# Pemakaian: bash scripts/benchmark_worldbank_male_labor_tasks.sh
+# Pemakaian: bash scripts/benchmark_worldbank_internet_tasks.sh
 # Env opsional: RB1=<path biner> OUT=<path laporan> WORK=<folder kerja>
 set -euo pipefail
 cd "$(dirname "$0")/.."
