@@ -927,7 +927,7 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - `docs/INSIGHTS.md` siklus 6: IEEE Std 754-2019, OpenAPI Specification v3.1.0, RFC 9457;
   P6 selesai; kandidat siklus 7 (P7 batch CSV, P8 ringkasan audit JSON, P9 benchmark v12,
   P10 round/expect di `/v1/vault/ask`).
-- Benchmark lintas sumber tetap v11 (1547/1547 dari 15 sumber); artefak B4 812.041 B (2,34%);
+- Benchmark lintas sumber tetap v11 (1547/1547 dari 15 sumber); artefak B4 812.041 B (2,35%);
   biner 495.976 B.
 - Artefak di `releases/v0.61.0/`; `CHANGELOG.md` entri 0.61.0; verifikasi: `verify.sh` LULUS
   (T07–T107), `check_release_checksums.sh` OK (61 direktori), OpenAPI 16 path.

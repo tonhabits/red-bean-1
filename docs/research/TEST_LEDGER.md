@@ -2655,7 +2655,7 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `Benchmark Version` = T07–T107.
 - Aset `releases/v0.61.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.60.0),
   `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
-- Biner Linux v0.61.0: 495.976 B, 0 peringatan kompilasi; artefak B4 812.041 B (2,34%), sisa 33.790.967 B.
+- Biner Linux v0.61.0: 495.976 B, 0 peringatan kompilasi; artefak B4 812.041 B (2,35%), sisa 33.790.967 B.
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T107` (92 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=812041/34603008
   checksums=61 openapi=ok ctest=ok`.

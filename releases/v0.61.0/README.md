@@ -69,7 +69,7 @@ bash scripts/audit_validation.sh
 - Format model: `.rbn` (teks) dan `.rbn1` (`RB1W2`) tetap kompatibel dengan v0.2.0–v0.60.0.
 - Bobot: 471 B teks / 135 B `RB1W2`, byte-identik dengan semua rilis sebelumnya.
 - Biner Linux v0.61.0: **495.976 B** (0 peringatan kompilasi).
-- Ukuran artefak B4: 812.041 B (2,34%) dari plafon 33 MB, sisa 33.790.967 B.
+- Ukuran artefak B4: 812.041 B (2,35%) dari plafon 33 MB, sisa 33.790.967 B.
 
 ## Batasan
 
