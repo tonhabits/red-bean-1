@@ -4,6 +4,27 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.57.0] — 2026-12-30 — `rb1 ask --from-file` (INSIGHTS P2: angka dari berkas teks/CSV)
+
+### Added
+- `rb1 ask <model> <instruksi> --from-file <path>` (P2 dari `docs/INSIGHTS.md`): membaca deretan
+  angka dari berkas teks/CSV — pemisah spasi, koma, titik koma, atau baris baru; baris kosong
+  diabaikan; baris berawalan `#` adalah komentar; pemisah berulang diabaikan. Kompatibel dengan
+  `--decimals N`, `--expect` (AUDIT=COCOK/BEDA), `--json` (`expect`/`match`), `--sentence`,
+  `--fuzzy`, `--synonyms`.
+- Galat jelas: `Cannot open numbers file: <path>`, `Empty numbers file: <path>`,
+  `Cannot combine numbers argument with --from-file`, `Missing from-file path`,
+  `Missing numbers (or --from-file)`; token bukan angka dan desimal tanpa `--decimals` memakai
+  pesan parser yang sudah ada (`Invalid integer: …` / `Decimal input requires --decimals N`).
+- `tests/accept/T103.sh` (T103) menguji 16 skenario `--from-file`.
+
+### Changed
+- `rb1 --help` mencantumkan `[<numbers> | --from-file <path>]`; README menambah baris kapabilitas.
+- `docs/INSIGHTS.md`: status implementasi P2 (diwujudkan di v0.57.0); kandidat siklus 3: P3
+  (`--round`), P4 (audit batch), atau indikator World Bank baru.
+- Versi 0.57.0 di CMake/OpenAPI/report; biner Linux 490.984 B (+4.320 B); artefak B4 796.609 B
+  (2,30%); model card `Benchmark Version` = `verify.sh` T07–T103.
+
 ## [0.56.0] — 2026-12-30 — Audit hasil `rb1 ask --expect` (INSIGHTS P1) + smoke test rilis dari arsip
 
 ### Added

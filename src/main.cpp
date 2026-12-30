@@ -7091,6 +7091,67 @@ bool expect_matches(const std::string& result, const std::string& expected_norma
     return normalized == expected_normalized;
 }
 
+std::string load_numbers_file(const std::string& path) {
+    std::ifstream input(path);
+
+    if (!input) {
+        throw std::runtime_error(
+            "Cannot open numbers file: " + path
+        );
+    }
+
+    std::string joined;
+    bool any = false;
+    std::string line;
+
+    while (std::getline(input, line)) {
+        const std::size_t first =
+            line.find_first_not_of(" \t\r\n");
+
+        if (first == std::string::npos) {
+            continue;
+        }
+
+        if (line[first] == '#') {
+            continue;
+        }
+
+        std::string token;
+
+        const auto flush = [&]() {
+            if (token.empty()) {
+                return;
+            }
+
+            if (any) {
+                joined.push_back(' ');
+            }
+
+            joined += token;
+            token.clear();
+            any = true;
+        };
+
+        for (const char c : line) {
+            if (c == ' ' || c == '\t' || c == '\r' || c == ',' || c == ';') {
+                flush();
+            } else {
+                token.push_back(c);
+            }
+        }
+
+        flush();
+    }
+
+    if (!any) {
+        throw std::runtime_error(
+            "Empty numbers file: " + path
+        );
+    }
+
+    return joined;
+}
+
 std::string answer_json(
     const Router& router,
     const std::string& instruction,
@@ -8754,7 +8815,7 @@ void usage() {
         << "<candidate.rbn> [--json]\n"
 
         << "  rb1 ask <model.rbn> "
-        << "<instruction> <numbers> [--sentence] [--decimals N] [--fuzzy] [--synonyms] [--json] [--expect <nilai>]\n"
+        << "<instruction> [<numbers> | --from-file <path>] [--sentence] [--decimals N] [--fuzzy] [--synonyms] [--json] [--expect <nilai>]\n"
 
         << "  rb1 explain <model.rbn> "
         << "<instruction> [--fuzzy] [--synonyms] [--json]\n"
@@ -9016,7 +9077,7 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        if (command == "ask" && argc >= 5) {
+        if (command == "ask" && argc >= 4) {
             const auto router = Router::load(argv[2]);
             const std::string instruction = argv[3];
             bool sentence = false;
@@ -9027,8 +9088,19 @@ int main(int argc, char** argv) {
             bool has_expect = false;
             std::string expect_raw;
             std::string expect_norm;
+            std::string numbers_arg;
+            std::string from_file;
+            int first_flag = 4;
 
-            for (int i = 5; i < argc; ++i) {
+            if (
+                argc > 4 &&
+                std::string_view(argv[4]).rfind("--", 0) != 0
+            ) {
+                numbers_arg = argv[4];
+                first_flag = 5;
+            }
+
+            for (int i = first_flag; i < argc; ++i) {
                 const std::string_view flag = argv[i];
 
                 if (flag == "--sentence") {
@@ -9063,6 +9135,14 @@ int main(int argc, char** argv) {
                     }
 
                     has_expect = true;
+                } else if (flag == "--from-file") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing from-file path"
+                        );
+                    }
+
+                    from_file = argv[++i];
                 } else {
                     throw std::runtime_error(
                         "Unknown ask option: " +
@@ -9071,8 +9151,26 @@ int main(int argc, char** argv) {
                 }
             }
 
+            if (!from_file.empty() && !numbers_arg.empty()) {
+                throw std::runtime_error(
+                    "Cannot combine numbers argument with --from-file"
+                );
+            }
+
+            std::string numbers_text = numbers_arg;
+
+            if (!from_file.empty()) {
+                numbers_text = load_numbers_file(from_file);
+            }
+
+            if (numbers_text.empty()) {
+                throw std::runtime_error(
+                    "Missing numbers (or --from-file)"
+                );
+            }
+
             const ParsedInput input =
-                parse_input_numbers(argv[4], decimals);
+                parse_input_numbers(numbers_text, decimals);
 
             if (json) {
                 std::string payload = answer_json(

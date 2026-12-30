@@ -76,8 +76,12 @@ menyentuh HTTP.
 
 **Status implementasi (30 Des 2026, v0.56.0):** P1 **diwujudkan** — `rb1 ask … --expect <nilai>`
 (AUDIT=COCOK/BEDA + exit code 0/1, JSON `expect`/`match`, normalisasi numerik, desimal & negatif)
-dengan tes `tests/accept/T102.sh`; workflow rilis menambah smoke test dari arsip. Kandidat
-siklus 2: P2 (`--from-file`), P3 (`--round`), atau P4 (audit batch).
+dengan tes `tests/accept/T102.sh`; workflow rilis menambah smoke test dari arsip.
+
+**Status implementasi (30 Des 2026, v0.57.0):** P2 **diwujudkan** — `rb1 ask … --from-file <path>`
+membaca deretan angka dari berkas teks/CSV (pemisah spasi/koma/titik koma/baris, komentar `#`),
+kompatibel `--decimals`, `--expect`, `--json`; tes `tests/accept/T103.sh` (16 skenario).
+Kandidat siklus 3: P3 (`--round`), P4 (audit batch `--expect-file`), atau indikator World Bank baru.
 
 ### Catatan
 
