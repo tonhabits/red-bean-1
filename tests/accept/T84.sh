@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tes penerimaan T84: audit validasi menyeluruh RB2 (ctest + benchmark v3 + ukuran + checksum + OpenAPI).
+# Tes penerimaan T84: audit validasi menyeluruh RB2 (ctest + benchmark v4 + ukuran + checksum + OpenAPI).
 set -uo pipefail
 
 RB1="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
@@ -11,7 +11,7 @@ fail_msg() { echo "GAGAL T84: $*"; fail=1; }
 
 # 1) Audit pada build yang ada -> LULUS + ringkasan terbaca.
 out=$(RB1="$RB1" BUILD="$(dirname "$RB1")" OUT="$TMP/audit.md" WORK="$TMP/work" bash scripts/audit_validation.sh 2>&1) || { fail_msg "audit gagal -> $out"; exit 1; }
-echo "$out" | grep -qE '^RB2_AUDIT_OK cross=667/667 sources=7 artifact=[0-9]+/34603008 checksums=[0-9]+ openapi=ok ctest=ok$' || fail_msg "ringkasan audit salah: $out"
+echo "$out" | grep -qE '^RB2_AUDIT_OK cross=777/777 sources=8 artifact=[0-9]+/34603008 checksums=[0-9]+ openapi=ok ctest=ok$' || fail_msg "ringkasan audit salah: $out"
 
 python3 - "$TMP/audit.md" <<'PY' || fail_msg "laporan audit tidak lengkap"
 import sys
@@ -22,7 +22,7 @@ assert "Status: **LULUS**" in text, text
 import re
 
 assert re.search(r"^\| ctest \| .+ \| OK \|$", text, re.M), text
-assert "| Benchmark lintas sumber v3 | 667/667 sources=7 | OK |" in text, text
+assert "| Benchmark lintas sumber v4 | 777/777 sources=8 | OK |" in text, text
 assert re.search(r"^\| Ukuran artefak B4 \(total/batas\) \| [0-9]+/34603008 \| OK \|$", text, re.M), text
 assert re.search(r"^\| Checksum rilis \(direktori\) \| [0-9]+ \| OK \|$", text, re.M), text
 assert re.search(r"^\| Drift OpenAPI \| OPENAPI_OK paths=[0-9]+ version=", text, re.M), text
