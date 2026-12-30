@@ -20,12 +20,15 @@ printf 'VERSION 1\nBASE base.rbn\n' > "$V/vault.idx"
 
 SERVER_PID=""
 start_server() {
+    : > "$TMP/server.out"
+    : > "$TMP/server.err"
     "$RB1" serve "$V/base.rbn" --port 0 "$@" >"$TMP/server.out" 2>"$TMP/server.err" &
     SERVER_PID=$!
     PORT=""
     for _ in $(seq 1 300); do
         PORT=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$TMP/server.out" | head -n 1)
         [[ -n "$PORT" ]] && break
+        kill -0 "$SERVER_PID" 2>/dev/null || { fail_msg "server berhenti sebelum siap"; return 1; }
         sleep 0.1
     done
     [[ -n "$PORT" ]] || { fail_msg "server gagal start"; return 1; }
@@ -33,6 +36,7 @@ start_server() {
         if [[ "$(curl -sS -m 1 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/health" 2>/dev/null)" == "200" ]]; then
             return 0
         fi
+        kill -0 "$SERVER_PID" 2>/dev/null || { fail_msg "server berhenti sebelum siap"; return 1; }
         sleep 0.1
     done
     fail_msg "server tidak siap"

@@ -17,12 +17,15 @@ trap cleanup EXIT
 fail=0
 fail_msg() { echo "GAGAL T61: $*"; fail=1; }
 
+: > "$TMP/server.out"
+: > "$TMP/server.err"
 "$RB1" serve "$MODEL" --port 0 >"$TMP/server.out" 2>"$TMP/server.err" &
 SERVER_PID=$!
 PORT=""
 for _ in $(seq 1 300); do
     PORT=$(sed -nE 's/^LISTENING port=([0-9]+)$/\1/p' "$TMP/server.out" | head -n 1)
     [[ -n "$PORT" ]] && break
+    kill -0 "$SERVER_PID" 2>/dev/null || { fail_msg "server berhenti sebelum siap"; exit 1; }
     sleep 0.1
 done
 [[ -n "$PORT" ]] || { fail_msg "server gagal start"; exit 1; }

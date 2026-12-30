@@ -811,3 +811,14 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (9 dataset World Bank); biner 482.064 B.
 - Artefak di `releases/v0.50.0/`; `CHANGELOG.md` entri 0.50.0; verifikasi: `verify.sh` LULUS
   (T07–T96), `check_release_checksums.sh` OK (50 direktori), OpenAPI 16 path.
+
+## 54. T97 + Rilis v0.51.0 (2026-12-30)
+
+- RB2 slice B3: `record_vault_facts` menormalkan path relatif terhadap direktori vault
+  (`base_dir / requested`) — `vault ask --record` dan `vault record` relatif bekerja dengan cwd =
+  direktori vault; menutup temuan minor HOME-4.
+- Hardening flake OPE-8: semua `start_server()` truncate `server.out`/`server.err` + cek
+  `kill -0 $SERVER_PID`; laporan `reports/RB2_VAULT_RECORD_RELATIVE_V1.md` (T97).
+- Audit validasi: `cross=997/997 sources=10`; artefak B4 775.546 B (2,24%); biner 482.064 B.
+- Artefak di `releases/v0.51.0/`; `CHANGELOG.md` entri 0.51.0; verifikasi: `verify.sh` LULUS
+  (T07–T97), `check_release_checksums.sh` OK (51 direktori), OpenAPI 16 path.

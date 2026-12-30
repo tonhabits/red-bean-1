@@ -6326,10 +6326,14 @@ std::vector<VaultRecordResult> record_vault_facts(
             : index_file.parent_path();
     const std::filesystem::path canonical_base =
         std::filesystem::weakly_canonical(base_dir);
+    std::filesystem::path requested_facts(facts_path);
+
+    if (requested_facts.is_relative()) {
+        requested_facts = base_dir / requested_facts;
+    }
+
     const std::filesystem::path canonical_facts =
-        std::filesystem::weakly_canonical(
-            std::filesystem::path(facts_path)
-        );
+        std::filesystem::weakly_canonical(requested_facts);
     const std::filesystem::path relative =
         canonical_facts.lexically_relative(canonical_base);
 
