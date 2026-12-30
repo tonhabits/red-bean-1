@@ -896,3 +896,13 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 491.424 B.
 - Artefak di `releases/v0.58.0/`; `CHANGELOG.md` entri 0.58.0; verifikasi: `verify.sh` LULUS
   (T07–T104), `check_release_checksums.sh` OK (58 direktori), OpenAPI 16 path.
+
+## 62. T105 + Rilis v0.59.0 (2026-12-30)
+
+- INSIGHTS P4 diwujudkan: `rb1 batch --expect` / `--expect-file` (audit batch `instruksi | angka |
+  harapan`; JSONL + `expect`/`match`; ringkasan `BATCH_AUDIT`; exit 0/1) dan `--round` di batch;
+  T105.
+- Benchmark lintas sumber tetap v10 (1437/1437 dari 14 sumber); artefak B4 807.103 B (2,33%);
+  biner 495.736 B.
+- Artefak di `releases/v0.59.0/`; `CHANGELOG.md` entri 0.59.0; verifikasi: `verify.sh` LULUS
+  (T07–T105), `check_release_checksums.sh` OK (59 direktori), OpenAPI 16 path.

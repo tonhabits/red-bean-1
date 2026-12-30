@@ -2572,3 +2572,31 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T104` (89 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=798251/34603008
   checksums=58 openapi=ok ctest=ok`.
+
+## 203. T105 — `rb1 batch --expect` / `--expect-file` (INSIGHTS P4: audit batch) + `--round` di batch (2026-12-30)
+
+- Fitur baru `rb1 batch <model> --expect`: baris stdin `instruksi | angka | harapan` diaudit;
+  JSONL per baris sama seperti batch biasa + field `expect` dan `match`; ringkasan stderr
+  `BATCH_AUDIT total=N cocok=X beda=Y`; exit 0 bila semua cocok, 1 bila ada beda/error.
+  `--expect-file <path>` membaca baris audit dari berkas (implisit `--expect`).
+- Mendukung `--decimals N`, `--round half-up|half-even|trunc` (baru di batch), `--fuzzy`,
+  `--synonyms`. Harapan dibandingkan numerik ter-normalisasi; `UNKNOWN` → `known:false`,
+  `match:false`, dihitung beda. Galat: `Missing expect value`, `Invalid expect value: <x>`,
+  `Cannot open expect file: <path>`, `Missing expect-file path`.
+- `tests/accept/T105.sh` → `T105 OK` (11 kelompok skenario). Regresi cepat: T29 (batch lama),
+  T102, T103, T104 tetap OK.
+
+## 204. Rilis v0.59.0 "`rb1 batch --expect` / `--expect-file` (INSIGHTS P4: audit batch) + `--round` di batch" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.59.0, `docs/research/RB1_OPENAPI.yaml` 0.59.0, `scripts/report.sh` header 0.59.0.
+- Isi: T105 (audit batch + `--round` di batch), status P4 di `docs/INSIGHTS.md`; model card
+  `Benchmark Version` = T07–T105.
+- Aset `releases/v0.59.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.58.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.59.0: 495.736 B, 0 peringatan kompilasi; artefak B4 807.103 B (2,33%), sisa 33.795.905 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T105` (90 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=807103/34603008
+  checksums=59 openapi=ok ctest=ok`.
+- Catatan flake lingkungan: verify pertama untuk v0.59.0 berhenti di `GAGAL T72: VAULT_BASE salah`
+  saat dua verifikasi thread lain berjalan bersamaan (load ~12, /tmp 91% penuh). `T72.sh`
+  standalone 3/3 `T72 OK`, lalu `verify.sh` ulang → `LULUS T07–T105` (90 baris, 0 GAGAL).

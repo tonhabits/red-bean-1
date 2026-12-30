@@ -8863,7 +8863,7 @@ void usage() {
 
         << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy] [--synonyms] [--sentence] [--json]\n"
 
-        << "  rb1 batch <model.rbn> [--decimals N] [--fuzzy] [--synonyms]\n"
+        << "  rb1 batch <model.rbn> [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--expect] [--expect-file <path>]\n"
 
         << "  rb1 eval <model.rbn> <dataset.txt> [--fuzzy] [--synonyms] [--json]\n"
 
@@ -9531,6 +9531,9 @@ int main(int argc, char** argv) {
             int decimals = 0;
             bool fuzzy = false;
             bool synonyms = false;
+            bool audit = false;
+            std::string expect_file;
+            RoundMode round_mode = RoundMode::HalfUp;
 
             for (int i = 3; i < argc; ++i) {
                 const std::string_view flag = argv[i];
@@ -9541,6 +9544,25 @@ int main(int argc, char** argv) {
                     fuzzy = true;
                 } else if (flag == "--synonyms") {
                     synonyms = true;
+                } else if (flag == "--expect") {
+                    audit = true;
+                } else if (flag == "--expect-file") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing expect-file path"
+                        );
+                    }
+
+                    expect_file = argv[++i];
+                    audit = true;
+                } else if (flag == "--round") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing round mode"
+                        );
+                    }
+
+                    round_mode = parse_round_mode(argv[++i]);
                 } else {
                     throw std::runtime_error(
                         "Unknown batch option: " +
@@ -9549,34 +9571,136 @@ int main(int argc, char** argv) {
                 }
             }
 
-            std::string line;
+            std::ifstream audit_input;
 
-            while (read_bounded_line(std::cin, line)) {
+            if (!expect_file.empty()) {
+                audit_input.open(expect_file);
+
+                if (!audit_input) {
+                    throw std::runtime_error(
+                        "Cannot open expect file: " + expect_file
+                    );
+                }
+            }
+
+            std::istream& source =
+                expect_file.empty()
+                    ? std::cin
+                    : audit_input;
+            std::string line;
+            long long audit_total = 0;
+            long long audit_cocok = 0;
+            long long audit_beda = 0;
+
+            while (read_bounded_line(source, line)) {
                 try {
+                    std::string expect_raw;
+                    std::string expect_norm;
+                    bool has_expect = false;
+                    std::string prompt_line = line;
+
+                    if (audit) {
+                        const auto last_separator = line.rfind('|');
+
+                        if (
+                            last_separator == std::string::npos ||
+                            line.find('|') == last_separator
+                        ) {
+                            throw std::runtime_error(
+                                "Missing expect value"
+                            );
+                        }
+
+                        expect_raw = trim(
+                            line.substr(last_separator + 1)
+                        );
+
+                        if (!normalize_decimal_text(expect_raw, expect_norm)) {
+                            throw std::runtime_error(
+                                "Invalid expect value: " + expect_raw
+                            );
+                        }
+
+                        has_expect = true;
+                        prompt_line = line.substr(0, last_separator);
+                    }
+
                     const auto prompt =
-                        parse_prompt_line(line, decimals);
+                        parse_prompt_line(prompt_line, decimals);
                     ParsedInput input;
                     input.values = prompt.values;
                     input.has_decimal = prompt.has_decimal;
 
-                    std::cout
-                        << answer_json(
-                            router,
-                            prompt.instruction,
-                            input,
-                            decimals,
-                            fuzzy,
-                            synonyms
-                        )
-                        << '\n';
+                    std::string payload = answer_json(
+                        router,
+                        prompt.instruction,
+                        input,
+                        decimals,
+                        fuzzy,
+                        synonyms,
+                        round_mode
+                    );
+
+                    if (!has_expect) {
+                        std::cout << payload << '\n';
+                    } else {
+                        const auto decision =
+                            router.predict_opt_in(
+                                prompt.instruction,
+                                fuzzy,
+                                synonyms
+                            );
+                        bool match = false;
+
+                        if (decision.known) {
+                            const std::string result =
+                                format_input_result(
+                                    static_cast<Expert>(decision.expert),
+                                    input,
+                                    decimals,
+                                    round_mode
+                                );
+                            match = expect_matches(result, expect_norm);
+                        }
+
+                        payload.pop_back();
+                        payload +=
+                            ",\"expect\":\"" + json_escape(expect_raw) +
+                            "\",\"match\":" +
+                            (match ? "true" : "false") + "}";
+                        std::cout << payload << '\n';
+
+                        audit_total++;
+
+                        if (match) {
+                            audit_cocok++;
+                        } else {
+                            audit_beda++;
+                        }
+                    }
                 } catch (const std::exception& error) {
                     std::cout
                         << "{\"error\":\""
                         << json_escape(error.what())
                         << "\"}\n";
+
+                    if (audit) {
+                        audit_total++;
+                        audit_beda++;
+                    }
                 }
 
                 std::cout.flush();
+            }
+
+            if (audit) {
+                std::cerr
+                    << "BATCH_AUDIT total=" << audit_total
+                    << " cocok=" << audit_cocok
+                    << " beda=" << audit_beda
+                    << '\n';
+
+                return audit_beda == 0 ? 0 : 1;
             }
 
             return 0;

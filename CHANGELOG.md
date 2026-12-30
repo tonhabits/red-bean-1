@@ -4,6 +4,30 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.59.0] — 2026-12-30 — `rb1 batch --expect` / `--expect-file` (INSIGHTS P4: audit batch) + `--round` di batch
+
+### Added
+- `rb1 batch <model> --expect` (P4 dari `docs/INSIGHTS.md`): setiap baris stdin berbentuk
+  `instruksi | angka | harapan` diaudit — JSONL per baris sama seperti batch biasa ditambah field
+  `expect` dan `match` (boolean); ringkasan di stderr `BATCH_AUDIT total=N cocok=X beda=Y`; exit
+  code 0 bila semua cocok, 1 bila ada yang beda/error. `--expect-file <path>` membaca baris audit
+  dari berkas (implisit `--expect`). Mendukung `--decimals N`, `--round half-up|half-even|trunc`,
+  `--fuzzy`, `--synonyms`. Harapan dibandingkan numerik ter-normalisasi (`15` = `15.0` = `+015`);
+  `UNKNOWN` → `known:false`, `match:false`, dihitung beda.
+- Galat baris audit: `Missing expect value` (baris tanpa kolom ke-3), `Invalid expect value: <x>`,
+  `Cannot open expect file: <path>`, `Missing expect-file path`; baris error tetap JSON
+  `{"error":…}` dan dihitung beda.
+- `--round half-up|half-even|trunc` kini juga berlaku di `rb1 batch` (mode biasa maupun audit).
+- `tests/accept/T105.sh` (T105) menguji 11 kelompok skenario audit batch.
+
+### Changed
+- `rb1 --help` mencantumkan `[--round …] [--expect] [--expect-file <path>]` untuk `batch`; README
+  menambah baris kapabilitas.
+- `docs/INSIGHTS.md`: status implementasi P4 (diwujudkan di v0.59.0); kandidat siklus 5:
+  indikator World Bank baru (benchmark v11), `--round` di HTTP `/v1/ask`, atau audit HTTP.
+- Versi 0.59.0 di CMake/OpenAPI/report; biner Linux 495.736 B (+4.312 B); artefak B4 807.103 B
+  (2,33%); model card `Benchmark Version` = `verify.sh` T07–T105.
+
 ## [0.58.0] — 2026-12-30 — `rb1 ask --round half-up|half-even|trunc` (INSIGHTS P3: mode pembulatan desimal)
 
 ### Added
