@@ -1,0 +1,53 @@
+# Luas hutan (km persegi) 2019-2023 — sumber: World Bank API, indikator AG.LND.FRST.K2.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/AG.LND.FRST.K2?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 1 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 5049952.9
+Brazil | 2020 | 5023668.8
+Brazil | 2021 | 4991108.3
+Brazil | 2022 | 4958547.8
+Brazil | 2023 | 4925987.4
+China | 2019 | 2173372.5
+China | 2020 | 2190980.0
+China | 2021 | 2207090.0
+China | 2022 | 2223200.0
+China | 2023 | 2239310.0
+Germany | 2019 | 114526.0
+Germany | 2020 | 114574.0
+Germany | 2021 | 114622.0
+Germany | 2022 | 114670.0
+Germany | 2023 | 114718.0
+France | 2019 | 172456.0
+France | 2020 | 173480.0
+France | 2021 | 174374.0
+France | 2022 | 175268.0
+France | 2023 | 176162.0
+United Kingdom | 2019 | 32030.0
+United Kingdom | 2020 | 32150.0
+United Kingdom | 2021 | 32276.0
+United Kingdom | 2022 | 32402.0
+United Kingdom | 2023 | 32528.0
+Indonesia | 2019 | 954551.0
+Indonesia | 2020 | 955619.0
+Indonesia | 2021 | 956433.8
+Indonesia | 2022 | 957248.6
+Indonesia | 2023 | 958063.4
+India | 2019 | 720128.0
+India | 2020 | 723090.0
+India | 2021 | 723950.0
+India | 2022 | 724810.0
+India | 2023 | 725670.0
+Japan | 2019 | 249240.0
+Japan | 2020 | 249190.0
+Japan | 2021 | 249168.0
+Japan | 2022 | 249146.0
+Japan | 2023 | 249124.0
+Nigeria | 2019 | 178912.5
+Nigeria | 2020 | 177643.7
+Nigeria | 2021 | 176374.9
+Nigeria | 2022 | 175106.1
+Nigeria | 2023 | 173837.2
+United States | 2019 | 3094230.0
+United States | 2020 | 3092550.0
+United States | 2021 | 3091830.0
+United States | 2022 | 3091110.0
+United States | 2023 | 3090390.0

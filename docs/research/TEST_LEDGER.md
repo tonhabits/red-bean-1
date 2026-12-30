@@ -2824,3 +2824,31 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T112` (97 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=835741/34603008
   checksums=66 openapi=ok ctest=ok`.
+
+## 219. T113 — dataset luas hutan World Bank + benchmark lintas sumber v12 (16 sumber, 1657 tugas)
+
+- `data/worldbank_forest_2019_2023.txt`: indikator `AG.LND.FRST.K2` (luas hutan, km persegi),
+  10 negara × 5 tahun = 50 baris data, semua 1 desimal, header indikator + URL + lastupdated
+  2026-12-16; nilai API dibulatkan ROUND_HALF_UP ke 1 desimal (min 32.030,0; maks 5.049.952,9).
+- `scripts/benchmark_worldbank_forest_tasks.sh`: 110 tugas (7 agregat + DIFF/PERCENT/MODE/RANK)
+  dengan `--decimals 1`, ekspektasi awk terpisah → `Lulus: 110/110`; laporan
+  `reports/BENCHMARK_WORLDBANK_FOREST_V1.md`.
+- `scripts/benchmark_rb2_crosssource_v12.sh`: 16 sumber (agregat repo + 15 indikator World
+  Bank) → `RB2_CROSSSOURCE_BENCH_V12_OK total=1657/1657 sources=16`; laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V12.md`.
+- `tests/accept/T113.sh`: dataset 50 baris 1 desimal + indikator, benchmark luas hutan
+  110/110 (baris Indonesia SUM/RANK), benchmark v12 1657/1657 dari 16 sumber. Hasil: `T113 OK`.
+
+## 220. Rilis v0.67.0 "Benchmark lintas sumber v12 (P9: luas hutan World Bank) + INSIGHTS siklus 11" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.67.0, `docs/research/RB1_OPENAPI.yaml` 0.67.0, `scripts/report.sh` header 0.67.0.
+- Isi: dataset + benchmark luas hutan (T113), benchmark lintas sumber v12 (16 sumber,
+  1657/1657), `docs/INSIGHTS.md` siklus 11 (World Bank `AG.LND.FRST.K2`; FAO FRA 2025; P9
+  selesai; kandidat P13, P14), audit v12, artefak B4 15 dataset World Bank, model card
+  `Benchmark Version` = T07–T113.
+- Aset `releases/v0.67.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.66.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.67.0: 509.208 B, 0 peringatan kompilasi; artefak B4 837.445 B (2,42%), sisa 33.765.563 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T113` (98 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1657/1657 sources=16 artifact=837445/34603008
+  checksums=67 openapi=ok ctest=ok`.

@@ -995,3 +995,16 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 509.208 B.
 - Artefak di `releases/v0.66.0/`; `CHANGELOG.md` entri 0.66.0; verifikasi: `verify.sh` LULUS
   (T07–T112), `check_release_checksums.sh` OK (66 direktori), OpenAPI 16 path.
+
+## 70. T113 + Rilis v0.67.0 (2026-12-31)
+
+- B2 gelombang 12 / INSIGHTS P9 diwujudkan: dataset World Bank baru `AG.LND.FRST.K2` (luas
+  hutan, 10 negara × 5 tahun, 50 baris 1 desimal) + benchmark 110/110 +
+  `benchmark_rb2_crosssource_v12.sh` 16 sumber, **1657/1657 tugas**; T113.
+- `docs/INSIGHTS.md` siklus 11: World Bank `AG.LND.FRST.K2` (FAOSTAT, CC BY-4.0) + FAO Global
+  Forest Resources Assessment 2025 (data nasional resmi, SDG 15.1.1/15.2.1); P9 selesai;
+  kandidat siklus 12 (P13 `vault ask --from-file`, P14 `batch --allow-beda N`).
+- Audit validasi memakai v12 (`RB2_AUDIT_OK cross=1657/1657 sources=16`); artefak B4 837.445 B
+  (2,42%, 15 dataset World Bank); biner 509.208 B.
+- Artefak di `releases/v0.67.0/`; `CHANGELOG.md` entri 0.67.0; verifikasi: `verify.sh` LULUS
+  (T07–T113), `check_release_checksums.sh` OK (67 direktori), OpenAPI 16 path.

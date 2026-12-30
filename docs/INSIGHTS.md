@@ -361,3 +361,44 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P14 | `rb1 batch --allow-beda N` (toleransi beda untuk CI) | Ambang audit fleksibel |
 
 **Pilihan siklus berikutnya: P9** (B2 gelombang 12 — benchmark lintas sumber v12, 16 sumber) kecuali owner memutuskan lain.
+
+## Siklus 11 — 2026-12-31 (v0.67.0, B2 gelombang 12 / INSIGHTS P9: benchmark lintas sumber v12 — luas hutan World Bank)
+
+### Sumber nyata
+
+1. **World Bank — Forest area (sq. km), indikator `AG.LND.FRST.K2`**
+   (https://data.worldbank.org/indicator/AG.LND.FRST.K2). Seri luas hutan (km persegi) bersumber
+   dari FAOSTAT (FAO), lisensi CC BY-4.0, cakupan 1990–2025; nilai 2019–2023 untuk 10 negara
+   diambil lewat API (`lastupdated` 2026-12-16) dan disimpan di
+   `data/worldbank_forest_2019_2023.txt`.
+2. **FAO — Global Forest Resources Assessment 2025**
+   (https://www.fao.org/forest-resources-assessment/en/). Penilaian hutan sedunia berbasis data
+   nasional resmi dari 194 negara dan wilayah (dipublikasikan Okt 2025); mekanisme pelaporan
+   SDG 15.1.1 (proporsi luas hutan terhadap luas daratan) dan 15.2.1 (kemajuan pengelolaan hutan
+   lestari) — sumber resmi di balik seri luas hutan yang dipakai World Bank.
+
+### Kebutuhan pengguna
+
+- **Hitung ulang indikator resmi kehutanan secara deterministik**: luas hutan per negara
+  2019–2023 (termasuk selisih, persen perubahan, median, dan peringkat 2023) dengan masukan
+  fixed-point 1 desimal — tanpa spreadsheet dan tanpa pembulatan ke integer.
+- **Bukti B2 lebih luas di domain berbeda**: satu indikator lingkungan/kehutanan resmi
+  menambah keragaman sumber nyata menjadi 16 sumber dan 1657 tugas lintas sumber.
+- **Audit & reproduksi**: dataset disimpan apa adanya dengan header indikator + URL + tanggal
+  `lastupdated`; ekspektasi dihitung terpisah dengan awk (skala 10).
+
+### Status usulan sebelumnya
+
+- P9 **diwujudkan (v0.67.0)**: dataset `data/worldbank_forest_2019_2023.txt` (50 baris, 10
+  negara × 5 tahun, 1 desimal) + `scripts/benchmark_worldbank_forest_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v12.sh` (16 sumber, 1657/1657) + `tests/accept/T113.sh`.
+- P1–P4, P6–P8, P10–P12 selesai (v0.56.0–v0.66.0).
+
+### Usulan (kandidat siklus 12)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P13 | `rb1 vault ask --from-file <path>` (angka dari berkas untuk jawaban vault) | Paritas input berkas |
+| P14 | `rb1 batch --allow-beda N` (toleransi beda untuk CI) | Ambang audit fleksibel |
+
+**Pilihan siklus berikutnya: P13** (`rb1 vault ask --from-file`) kecuali owner memutuskan lain.
