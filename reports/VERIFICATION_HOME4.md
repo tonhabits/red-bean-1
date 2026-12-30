@@ -3,6 +3,53 @@
 Catatan verifikasi silang independen (HOME-4) atas `origin/main`. Perubahan hanya ditulis ke
 branch `verify/home-4-*` (aturan satu arah: HOME-4 tidak pernah push ke `main`).
 
+## 2026-12-30 07:50 UTC — @ 126a9a1 (v0.58.0, PR #195)
+
+**PR merged baru sejak verifikasi HOME-4 terakhir (`126a9a1`, PR #195, 06:59:16 UTC):** tidak ada.
+`gh pr list --state merged` terbaru tetap **#195** (`feat(rb1): rb1 ask --round half-up|half-even|trunc
+(INSIGHTS P3, T104); rilis v0.58.0`), `gh pr list --state open` → kosong, `git fetch origin --prune
+--tags` tidak membawa commit/tag baru. origin/main tetap **126a9a1**.
+
+**Verifikasi:**
+
+- `bash scripts/verify.sh` → **VERIFIKASI LULUS T07–T104** (89 baris `LULUS T…`, 0 `GAGAL`, rc=0,
+  **0 peringatan kompilasi**, ~10,5 menit: menunggu flock verify worktree lain ~3 menit + host load
+  ~4,8 / 4 inti; tanpa flake T75/T80).
+- `ctest --test-dir build -C Release` → 1/1 Passed (100%, 0 failed).
+- `./build/rb1 --version` → Red Bean 1 **v0.58.0**; biner lokal **491.424 B**
+  (cocok model card `Binary Size: 491,424 bytes`).
+- `python3 scripts/check_openapi.py` → `OPENAPI_OK paths=16 version=0.58.0`.
+- `bash scripts/check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=58`.
+- `bash scripts/audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=798251/34603008 checksums=58 openapi=ok ctest=ok`.
+- `releases/v0.58.0/` `sha256sum -c SHA256SUMS` → **7/7 OK**; GitHub Release **v0.58.0 = 140 aset**
+  (terbit 07:00:52 UTC).
+- Model card: `Version: 0.58.0`, `Benchmark Version` = `` `verify.sh` T07–T104 `` (bersih);
+  `CHANGELOG.md` memuat `[0.58.0]`.
+- 0 proses `rb1 serve` bocor setelah run; lock `/tmp/rb1-verify.lock` bebas kembali.
+
+**Smoke dari arsip rilis GitHub v0.58.0 (aturan owner 30 Des 11:57 WIB):**
+
+- `rb1-v0.58.0-linux-x86_64.tar.gz` + `.sha256` → **OK**; arsip `rb1` **601.880 B** →
+  `rb1 --version` = Red Bean 1 v0.58.0; `rb1 selftest` → `SELFTEST PASS`.
+- `rb1-v0.58.0-windows-x86_64.zip` + `.sha256` → **OK**; isi 5 berkas, `rb1.exe` 402.432 B,
+  `data/aliases.txt`, `data/synonyms.txt`, README, LICENSE.
+- Model dilatih dari data repo (`rb1 train experts_v3_train.txt experts_v3_validation.txt m.rbn`)
+  karena arsip hanya memuat data alias/sinonim.
+
+**Probe manual T104 di luar `T104.sh` (biner dari arsip rilis):**
+
+- `mean "1 1 1 2" --decimals 1` → `EXPERT=MEAN RESULT=1.3` (half-up default);
+  `--round half-even` → `RESULT=1.2`.
+- `mean "1 1 1 4" --decimals 1 --round trunc --expect 1.7` → `AUDIT=COCOK` exit **0**.
+- `persen "1 8" --round half-even --expect 12` → `AUDIT=COCOK` exit **0**.
+- `--round half-even --json` → `result:"1.2"` (field lama utuh);
+  `--round bogus` → `RB1 ERROR: Invalid round mode: bogus (expected half-up|half-even|trunc)` exit 1;
+  `--round` tanpa nilai → `RB1 ERROR: Missing round mode` exit 1;
+  `rb1 --help` mencantumkan `[--round half-up|half-even|trunc]`.
+
+**Status temuan:** tidak ada temuan kode baru. Tidak ada issue berlabel `verification-finding`
+terbuka (yang terbuka hanya #151 dan #142, label `owner-decision`). Tidak butuh keputusan owner.
+
 ## 2026-12-30 03:10 UTC — @ e680dbf (v0.53.0, PR #188–#189)
 
 **PR merged baru sejak verifikasi HOME-4 terakhir (`3d82c93`, PR #187, 02:07:34 UTC):**

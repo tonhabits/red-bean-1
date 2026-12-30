@@ -23,6 +23,15 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - Versi 0.58.0 di CMake/OpenAPI/report; biner Linux 491.424 B (+440 B); artefak B4 798.251 B
   (2,31%); model card `Benchmark Version` = `verify.sh` T07–T104.
 
+### Verified
+- 2026-12-30 07:50 UTC (HOME-4, verifikasi silang @ 126a9a1, v0.58.0): tanpa PR merged baru sejak
+  #195; `verify.sh` **LULUS T07–T104** (89 baris LULUS, 0 GAGAL, rc=0, 0 peringatan kompilasi),
+  `ctest` 1/1, `OPENAPI_OK paths=16 version=0.58.0`, `RELEASE_CHECKSUMS_OK dirs=58`,
+  `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=798251/34603008 checksums=58`, GitHub Release
+  v0.58.0 140 aset, `sha256sum -c` 7/7 OK, smoke arsip Linux/Windows OK, probe `--round`
+  (half-up/half-even/trunc, galat mode) cocok. Tidak ada temuan baru.
+  Log: `reports/VERIFICATION_HOME4.md`.
+
 ## [0.57.0] — 2026-12-30 — `rb1 ask --from-file` (INSIGHTS P2: angka dari berkas teks/CSV)
 
 ### Added
