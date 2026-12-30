@@ -151,6 +151,12 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   model byte-identik v0.2.0–v0.52.0; biner 482.064 B.
 
 ### Verified
+- 2026-12-30 08:45 UTC (HOME-4, verifikasi silang @ 776f3db, v0.59.0): `verify.sh`
+  **LULUS T07–T105** (90 baris LULUS, rc=0, 0 peringatan kompilasi, run pertama tanpa flake),
+  `ctest` 1/1, `OPENAPI_OK paths=16 version=0.59.0`, `RELEASE_CHECKSUMS_OK dirs=59`,
+  `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=807103/34603008`, biner 495.736 B, model
+  byte-identik v0.58.0, GitHub Release v0.59.0 140 aset, `sha256sum -c` 7/7 OK, smoke arsip Linux
+  OK (`selftest` PASS, `batch --expect` COCOK/BEDA). Tanpa temuan. Log: `reports/VERIFICATION_HOME4.md`.
 - 2026-12-30 03:10 UTC (HOME-4, verifikasi silang @ e680dbf, v0.53.0): `verify.sh`
   **LULUS T07–T99** (84 baris LULUS, rc=0, 0 peringatan kompilasi, run pertama tanpa flake),
   `ctest` 1/1, `OPENAPI_OK paths=16 version=0.53.0`, `RELEASE_CHECKSUMS_OK dirs=53`,
