@@ -87,6 +87,15 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   model byte-identik v0.2.0–v0.52.0; biner 482.064 B.
 
 ### Verified
+- 2026-12-30 06:12 UTC (HOME-4, verifikasi silang @ 86796a0, v0.56.0, PR #193): `verify.sh`
+  **LULUS T07–T102** (87 baris LULUS, rc=0, 0 peringatan kompilasi, run pertama tanpa flake),
+  `ctest` 1/1, `OPENAPI_OK paths=16 version=0.56.0`, `RELEASE_CHECKSUMS_OK dirs=56`,
+  `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=789882/34603008 checksums=56 openapi=ok ctest=ok`,
+  GitHub Release v0.56.0 140 aset, `sha256sum -c` 7/7 OK, run CI 52688185840 success (kedua job,
+  langkah Smoke test arsip ikut sukses), smoke arsip Linux dari aset → `AUDIT=COCOK` exit 0 /
+  `AUDIT=BEDA` exit 1. Probe manual `rb1 ask --expect`: normalisasi `15.0`/`+015`/` 15 `/`4.00`
+  COCOK, negatif OK, `UNKNOWN` → `AUDIT=BEDA` exit 1, `--expect` tanpa nilai / `abc` ditolak
+  exit 1, `--json` menambah `expect`+`match`. Tidak ada temuan baru. Log: `reports/VERIFICATION_HOME4.md`.
 - 2026-12-30 03:10 UTC (HOME-4, verifikasi silang @ e680dbf, v0.53.0): `verify.sh`
   **LULUS T07–T99** (84 baris LULUS, rc=0, 0 peringatan kompilasi, run pertama tanpa flake),
   `ctest` 1/1, `OPENAPI_OK paths=16 version=0.53.0`, `RELEASE_CHECKSUMS_OK dirs=53`,

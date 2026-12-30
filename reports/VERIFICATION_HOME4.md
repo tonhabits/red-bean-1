@@ -3,6 +3,71 @@
 Catatan verifikasi silang independen (HOME-4) atas `origin/main`. Perubahan hanya ditulis ke
 branch `verify/home-4-*` (aturan satu arah: HOME-4 tidak pernah push ke `main`).
 
+## 2026-12-30 06:12 UTC — @ 86796a0 (v0.56.0, PR #193)
+
+**PR merged baru sejak verifikasi HOME-4 terakhir (`0caffa0`, PR #192, 04:49:29 UTC):**
+
+| PR | Merge | Waktu (UTC) | Isi |
+|----|-------|-------------|-----|
+| #193 | `86796a0` | 05:33:41 | T102 + v0.56.0 — audit hasil `rb1 ask --expect` (INSIGHTS P1) + smoke test rilis dari arsip |
+
+Tidak ada PR open (`gh pr list --state open` → kosong). `git fetch origin --prune --tags` tidak
+membawa commit/tag lain (tag terbaru tetap `v0.56.0`). Worktree disinkronkan ke `86796a0`
+(branch `verify/home-4-20261230-0600`), `build/` dibangun ulang dari nol (verify.sh menghapus
+`build/` + `reports/local/`). Diff `0caffa0..86796a0`: 22 berkas, +830/−29 — `src/main.cpp` +118
+(`--expect`, `normalize_decimal_text`/`expect_matches`), `tests/accept/T102.sh` (baru, 123 baris),
+`.github/workflows/release-binaries.yml` +60 (langkah **Smoke test arsip**), `releases/v0.56.0/**`,
+dokumen + `CHANGELOG.md` 0.56.0, versi di CMake/OpenAPI/`scripts/report.sh`.
+
+**Verifikasi:**
+
+- `bash scripts/verify.sh` → **VERIFIKASI LULUS T07–T102** (87 baris `LULUS T…`, rc=0, 8m59s,
+  **0 peringatan kompilasi**, lulus pada run pertama — tanpa flake T75/T80 walau host load
+  ~9,8 / 4 inti).
+- `ctest --test-dir build -C Release` → 1/1 Passed (100%, 0 failed).
+- `./build/rb1 version` → Red Bean 1 **v0.56.0**, 4 profil / 15 expert; biner **486.664 B**
+  (cocok model card `Binary Size: 486,664 bytes`).
+- `python3 scripts/check_openapi.py` → `OPENAPI_OK paths=16 version=0.56.0`.
+- `bash scripts/check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=56`.
+- `bash scripts/audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=789882/34603008 checksums=56 openapi=ok ctest=ok`.
+- `releases/v0.56.0/` `sha256sum -c SHA256SUMS` → **7/7 OK**; GitHub Release **v0.56.0 = 140 aset**
+  (terbit 05:37:37 UTC); run CI `52688185840` → **success** untuk job Linux + Windows
+  (langkah Smoke test arsip ikut sukses).
+- Model card: `Version: 0.56.0`, `Benchmark Version` = `` `verify.sh` T07–T102 `` (bersih).
+- 0 proses `rb1 serve` bocor; lock `/tmp/rb1-verify.lock` dipegang verify lain (worktree
+  `deterministic/`) — konkurensi normal, bukan kebocoran.
+
+**Probe manual T102 di luar `T102.sh`** (model v3 dari
+`rb1 train data/experts_v3_train.txt data/experts_v3_validation.txt`):
+
+- `ask v3.rbn jumlahkan "7 8" --expect 15` → `EXPERT=SUM RESULT=15` + `AUDIT=COCOK`, exit **0**;
+  `--expect 16` → `AUDIT=BEDA`, exit **1**.
+- Normalisasi numerik: `--expect 15.0`, `+015`, `" 15 "`, dan `4.00` untuk `RESULT=4.0` → semuanya
+  `AUDIT=COCOK`; negatif `jumlahkan "-5 2" --expect -3` → `AUDIT=COCOK`, `--expect 3` → `AUDIT=BEDA`.
+- `--decimals 1` + `--expect 4.0` → `AUDIT=COCOK`; `--sentence --expect 15` → baris `SENTENCE=…` +
+  `AUDIT=COCOK` exit 0.
+- `UNKNOWN` (`"halo |"`) + `--expect 3` → `AUDIT=BEDA` exit **1**;
+  `--expect` tanpa nilai → `RB1 ERROR: Missing expect value` exit **1**;
+  `--expect abc` → `RB1 ERROR: Invalid expect value: abc` exit **1**.
+- `--json --expect 15` → `{…,"expect":"15","match":true}` (field lama tidak berubah).
+- `rb1 --help` mencantumkan `[--expect <nilai>]`.
+
+**Smoke test arsip rilis (aset GitHub v0.56.0):** `gh release download` arsip
+`rb1-v0.56.0-linux-x86_64.tar.gz` + `.sha256` → `sha256sum -c` **OK**; diekstrak → `rb1` **601.224 B**
+(build CI, beda dari biner lokal 486.664 B sesuai catatan rilis), `rb1 version` = Red Bean 1 v0.56.0,
+`train` + `ask … --expect 15` → `AUDIT=COCOK` exit **0**, `--expect 16` → `AUDIT=BEDA` exit **1**.
+
+**Status temuan:**
+
+- **Tidak ada temuan kode baru.** `verify.sh`, `ctest`, `audit_validation.sh`, smoke arsip, dan
+  probe `--expect` cocok dengan klaim `CHANGELOG.md` 0.56.0.
+- Temuan dokumentasi HOME-4 sebelumnya (tiga laporan benchmark yang hanya dirujuk CHANGELOG)
+  sudah ditutup v0.54.0 (laporan ada di repo) dan tidak berulang di v0.56.0.
+- Tidak ada issue berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142,
+  label `owner-decision`). Tidak butuh keputusan owner.
+- Catatan lingkungan: /tmp tmpfs 2 GB terisi 84%, host load ~9,8 / 4 inti — verify tetap lulus run
+  pertama (8m59s, jauh lebih lambat dari ~30 dtk saat host lowong).
+
 ## 2026-12-30 03:10 UTC — @ e680dbf (v0.53.0, PR #188–#189)
 
 **PR merged baru sejak verifikasi HOME-4 terakhir (`3d82c93`, PR #187, 02:07:34 UTC):**
