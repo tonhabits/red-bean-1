@@ -27,6 +27,15 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 ### Fixed
 - Komentar pemakaian `scripts/benchmark_worldbank_internet_tasks.sh` menunjuk skrip yang benar.
 
+### Verified
+- 2026-12-30 05:20 UTC (HOME-4, verifikasi silang @ 0caffa0, v0.55.0): `verify.sh`
+  **LULUS T07–T101** (86 baris LULUS, rc=0, 0 peringatan kompilasi, tanpa flake), `ctest` 1/1,
+  `OPENAPI_OK paths=16 version=0.55.0`, `RELEASE_CHECKSUMS_OK dirs=55`,
+  `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=781685/34603008`, benchmark emisi CO2 110/110 dan
+  lintas sumber v10 1437/1437 cocok, GitHub Release v0.55.0 140 aset `sha256sum -c` 7/7 OK,
+  biner 482.064 B. Tanpa temuan kode baru; semua 96 path yang dirujuk CHANGELOG ada.
+  Log: `reports/VERIFICATION_HOME4.md`.
+
 ## [0.54.0] — 2026-12-30 — Cross-Source Benchmark v9 (RB2 B2)
 
 ### Added
