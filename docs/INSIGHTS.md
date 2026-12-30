@@ -85,8 +85,13 @@ kompatibel `--decimals`, `--expect`, `--json`; tes `tests/accept/T103.sh` (16 sk
 **Status implementasi (30 Des 2026, v0.58.0):** P3 **diwujudkan** — `rb1 ask … --round
 half-up|half-even|trunc` untuk keluaran desimal (MEAN/MEDIAN, PRODUCT/SQUARE_SUM desimal,
 PERCENT; konsisten di `--expect`, `--json`, `--sentence`, `--from-file`; default `half-up` =
-perilaku lama); tes `tests/accept/T104.sh` (12 kelompok skenario). Kandidat siklus 4: P4 (audit
-batch `--expect-file`), indikator World Bank baru, atau meneruskan `--round` ke HTTP/batch.
+perilaku lama); tes `tests/accept/T104.sh` (12 kelompok skenario).
+
+**Status implementasi (30 Des 2026, v0.59.0):** P4 **diwujudkan** — `rb1 batch <model> --expect`
+(baris `instruksi | angka | harapan`) / `--expect-file <path>`: JSONL per baris + field `expect`
+dan `match`, ringkasan stderr `BATCH_AUDIT total=N cocok=X beda=Y`, exit 0/1; `--round` kini juga
+di batch; tes `tests/accept/T105.sh` (11 kelompok skenario). Kandidat siklus 5: indikator World
+Bank baru (benchmark v11, 15 sumber), `--round` di HTTP `/v1/ask`, atau audit HTTP.
 
 ### Catatan
 
