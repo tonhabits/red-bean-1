@@ -75,3 +75,42 @@ data/experts_v3_validation.txt`):
   label `owner-decision`).
 - Tidak butuh keputusan owner.
 - Temuan dokumentasi di atas dilaporkan lewat komentar PR #189 dan baris di `COORDINATION.md`.
+
+## 2026-12-30 10:57 UTC — @ 41d0b16 (v0.60.0, PR #197) — verifikasi ulang
+
+**PR merged baru sejak verifikasi HOME-4 terakhir (`41d0b16`, PR #197, 09:28:54 UTC, v0.60.0):**
+**tidak ada.** `gh pr list --state merged --limit 5` terbaru tetap **#197**; `gh pr list --state
+open` → kosong; `git fetch origin --prune --tags` tidak membawa commit/tag lain (tag terbaru tetap
+`v0.60.0`); `origin/main` tetap **41d0b16**. Karena tidak ada perubahan kode, run ini =
+verifikasi ulang independen atas commit yang sama (diff `41d0b16..41d0b16` kosong).
+
+Worktree disinkronkan ke `41d0b16` (branch `verify/home-4-20261230-1057`, bersih), `build/`
+dibangun ulang dari nol.
+
+**Verifikasi:**
+
+| Cek | Hasil |
+|-----|-------|
+| `bash scripts/verify.sh` | **VERIFIKASI LULUS T07–T106** — 91 baris `LULUS T…`, 0 `GAGAL`, rc=0, 6m37s, **0 peringatan kompilasi**, tanpa flake T72/T75/T80 |
+| `ctest --test-dir build -C Release` | 1/1 Passed (100%, 0 failed, 0.11 s) |
+| `./build/rb1 version` | Red Bean 1 **v0.60.0** (4 profil: RB1_ROUTER_LAB_V1, RB1W1, RB1W2, RBN3CORE; 15 expert) |
+| Ukuran biner | **495.736 B** (`stat`) = model card `Binary Size: 495,736 bytes` |
+| `python3 scripts/check_openapi.py` | `OPENAPI_OK paths=16 version=0.60.0` |
+| `bash scripts/check_release_checksums.sh` | `RELEASE_CHECKSUMS_OK dirs=60` |
+| `bash scripts/audit_validation.sh` | `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=808632/34603008 checksums=60 openapi=ok ctest=ok` |
+| `bash scripts/benchmark_worldbank_electricity_tasks.sh` | `Lulus: 110/110` |
+| `bash scripts/benchmark_rb2_crosssource_v11.sh` | `RB2_CROSSSOURCE_BENCH_V11_OK total=1547/1547 sources=15` |
+| `(cd releases/v0.60.0 && sha256sum -c SHA256SUMS)` | 7/7 OK (0 FAILED) |
+| GitHub Release v0.60.0 | **142 aset** (tidak ada rilis baru; terbit 09:39:29 UTC) |
+| Model card | `Version: 0.60.0`, `Benchmark Version` = `` `verify.sh` T07–T106 ``, `Binary Size: 495,736 bytes` |
+| `CHANGELOG.md` | memuat `[0.60.0]` (baris 7) |
+| Proses `rb1 serve` bocor | 0 |
+
+**Status temuan:**
+
+- **Tidak ada temuan kode baru.** Semua klaim `CHANGELOG.md` 0.60.0 cocok dengan bukti yang
+  dijalankan ulang; smoke arsip rilis Linux/Windows dan probe `--round`/`--expect`/`batch --expect`
+  dari run 10:10 UTC atas commit yang sama tetap berlaku.
+- Tidak ada issue berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142,
+  label `owner-decision`).
+- Tidak butuh keputusan owner.

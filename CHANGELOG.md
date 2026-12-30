@@ -25,6 +25,18 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - Versi 0.60.0 di CMake/OpenAPI/report; biner Linux 495.736 B; model card `Benchmark Version` =
   `verify.sh` T07–T106.
 
+### Verified
+- 2026-12-30 10:57 UTC (HOME-4, verifikasi silang @ 41d0b16, v0.60.0): tidak ada PR merged baru
+  sejak verifikasi terakhir (#197 `41d0b16`) → verifikasi ulang independen atas commit yang sama
+  (branch `verify/home-4-20261230-1057`, `build/` dibangun ulang dari nol). `verify.sh`
+  **LULUS T07–T106** (91 baris LULUS, 0 GAGAL, rc=0, 6m37s, 0 peringatan kompilasi, tanpa flake
+  T72/T75/T80), `ctest` 1/1 Passed (100%), biner 495.736 B, `OPENAPI_OK paths=16 version=0.60.0`,
+  `RELEASE_CHECKSUMS_OK dirs=60`, `RB2_AUDIT_OK cross=1547/1547 sources=15
+  artifact=808632/34603008 checksums=60 openapi=ok ctest=ok`, benchmark akses listrik 110/110 dan
+  benchmark lintas sumber v11 1547/1547 cocok, `releases/v0.60.0/` `sha256sum -c` 7/7 OK,
+  GitHub Release v0.60.0 = 142 aset. Tidak ada temuan kode baru.
+  Log: `reports/VERIFICATION_HOME4.md`.
+
 ## [0.59.0] — 2026-12-30 — `rb1 batch --expect` / `--expect-file` (INSIGHTS P4: audit batch) + `--round` di batch
 
 ### Added
