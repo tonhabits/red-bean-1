@@ -4,6 +4,34 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.63.0] — 2026-12-30 — Gate & CI LTC untuk klaster red-bean (profil `red-bean`) + status proprietary
+
+### Added
+- Salinan LTC v0.2.1 di `ltc/` (`ltc_core.py`, `ltc_client.py`, `ltc_server.py`, `ltc_cli.py`,
+  `VERSION`, `tests/ci_acceptance.sh`, `tests/test_unit.py`, `tests/test_acceptance.py`,
+  `tests/load_test.py`, `tests/test_redbean_flow.py`, `examples/thread_flow_demo.py`,
+  `examples/redbean_flow_demo.py`, `scripts/healthcheck.sh`) untuk CI standalone dan gate.
+- `.github/workflows/ltc-acceptance.yml`: menjalankan `bash ltc/tests/ci_acceptance.sh` di
+  setiap push/PR (tanpa sudo/systemd; server standalone + `LTC_HOME` terisolasi 0700/0600).
+- `scripts/ltc_gate.py`: gate pre-commit — memindai berkas staged (atau `--files`) lewat
+  `process(zone="B", profile="red-bean")`; K3 dengan redaksi > 0 ditolak; policy freepi untuk
+  K1/K2/K3 harus `false` (`REDBEAN_FREEPI_FORBIDDEN`); folder `ltc/` dilewati.
+- `docs/LTC_REDBEAN.md`: aturan keras LTC untuk klaster red-bean (raw K3 hanya Zona A, turunan
+  teredaksi/hash ke Zona B, freepi dilarang permanen, audit log), cara menjalankan CI/gate/CLI,
+  dan batas jujur; catatan status proprietary (pilot 30 Des 2026, penuh awal Februari 2027).
+- `tests/accept/T109.sh`: menjalankan `ci_acceptance.sh` (9 langkah PASS), memeriksa berkas
+  integrasi + workflow, menguji gate pada berkas bersih (OK) dan berkas K3 sintetis (tolak),
+  policy K3 mentah → B (exit 3 `K3_ONLY_ZONE_A`), turunan K3 → B (exit 0 `K3_DERIVATIVE_ONLY`),
+  freepi K1/K2/K3 ditolak (`REDBEAN_FREEPI_FORBIDDEN`), K3 → Zona A boleh, audit hash chain
+  valid dan audit tail tanpa data mentah.
+
+### Changed
+- `README.md`: baris rilis v0.63.0 + baris fitur gate & CI LTC; dua frasa publik dihaluskan menjadi "peta arah" dan "berjalan di browser"
+  (menghindari false positive pola `address_street` LTC pada dokumen publik).
+- `docs/INSIGHTS.md` siklus 7: catatan implementasi v0.63.0 (adopsi LTC, bukan siklus riset baru).
+- Versi 0.63.0 di CMake/OpenAPI/report; biner Linux tetap 504.704 B; model card `Benchmark Version`
+  = `verify.sh` T07–T109.
+
 ## [0.62.0] — 2026-12-30 — `rb1 batch --csv` (INSIGHTS P7: keluaran CSV audit) + INSIGHTS siklus 7
 
 ### Added

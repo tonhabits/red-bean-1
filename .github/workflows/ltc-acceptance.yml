@@ -1,0 +1,34 @@
+# Template workflow CI untuk LTC — salin ke repo Februari (mis. .github/workflows/ltc-acceptance.yml).
+# Jalankan tanpa sudo: ci_acceptance.sh menyalakan ltc_server.py standalone di port localhost bebas
+# dengan LTC_HOME terisolasi (0700/0600), lalu menjalankan unit test, acceptance (a)-(e) + rotasi
+# token, load test, demo alur thread, healthcheck, dan audit verify.
+#
+# Asumsi layout: folder LTC ada di `ltc/` dalam repo (mis. `ltc/tests/ci_acceptance.sh`).
+# Bila LTC ditaruh di path lain, ubah langkah "Run LTC acceptance" di bawah.
+name: ltc-acceptance
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ltc-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run LTC acceptance (standalone, no sudo)
+        run: |
+          if [ -f ltc/tests/ci_acceptance.sh ]; then
+            bash ltc/tests/ci_acceptance.sh
+          else
+            bash tests/ci_acceptance.sh
+          fi

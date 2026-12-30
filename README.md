@@ -1,4 +1,9 @@
-# Red Bean 1: Fifteen Experts (v0.62.0)
+# Red Bean 1: Fifteen Experts (v0.63.0)
+
+> **Status proprietary (pilot):** arahan owner 30 Des 2026 — klaster red-bean menjadi
+> proprietary (pilot mulai sekarang, proprietary penuh awal Februari 2027); standar Local
+> Trusted Core (LTC) wajib dan freepi dilarang permanen. Lihat [docs/LTC_REDBEAN.md](docs/LTC_REDBEAN.md).
+
 
 Prototipe riset C++20: router perceptron kecil yang belajar memetakan instruksi ke
 lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
@@ -9,9 +14,9 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🧭 **[Tabel Progres Riset RB1 → RB6+](docs/research/RB_RESEARCH_PROGRESS.md)** — status tiap generasi, temuan `RB-FIND-*`, kontrak handover
 - 📚 **[Referensi & Daftar Pustaka](docs/research/REFERENCES.md)** — prior art, paper, standar
 - 🧠 **[Catatan Pasti LLM MoE Terkini (Des 2026)](docs/research/MOE_LLM_LANDSCAPE_2026.md)** — arsitektur, pelatihan, lisensi, Artificial Analysis Intelligence Index v5.1
-- 🎯 **[Kebutuhan Riset Red Bean](docs/research/RB_RESEARCH_NEEDS.md)** — peta jalan kapabilitas, perkiraan tahap multitasking/multimodal
+- 🎯 **[Kebutuhan Riset Red Bean](docs/research/RB_RESEARCH_NEEDS.md)** — peta arah kapabilitas, perkiraan tahap multitasking/multimodal
 - 🧩 **[Engine–Substrate Decoupling](docs/research/ENGINE_SUBSTRATE_DECOUPLING.md)** — hipotesis mesin logika tipis vs substrat RBN tebal, terminologi & referensi
-- 🦾 **[GPT-Ada Covering & Peta Jalan RB1–RB5](docs/research/GPT_ADA_COVERING_AND_RB_ROADMAP.md)** — Hullian/Ataris/Ofcomosin, benchmark baku, 3 fase transisi, JEPA
+- 🦾 **[GPT-Ada Covering & Peta Arah RB1–RB5](docs/research/GPT_ADA_COVERING_AND_RB_ROADMAP.md)** — Hullian/Ataris/Ofcomosin, benchmark baku, 3 fase transisi, JEPA
 - ⚡ **[Bobot Sub-Ternary & Parser RBN](docs/research/ULTRALIGHT_WEIGHTS_AND_RBN_PARSER.md)** — packing 1-bit (`RB1W1`), logic gate, bare-metal ASM
 - 📚 **[Referensi Induksi Bobot Sub-Ternary](docs/research/SUB_TERNARY_WEIGHT_INDUCTION.md)** — BITCOS, BTC-LLM, NanoQuant, Boolean threshold, DLGN, LUT6, Tsetlin
 - 📈 **[Substrate Scaling v0](reports/SUBSTRATE_SCALING_V0.md)** · **[Ultralight Weights v0](reports/ULTRALIGHT_WEIGHTS_V0.md)** · **[Ultralight Weights v1](reports/ULTRALIGHT_WEIGHTS_V1.md)** · **[Popcount Bench v0](reports/POPCOUNT_BENCH_V0.md)** — hasil eksperimen 2026-12-25
@@ -45,6 +50,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 📋 **[Dossier keputusan clear RB1](reports/RB1_CLEAR_DOSSIER_V1.md)** — ringkasan bukti per komponen, hal yang belum proven, dan perintah reproduksi sebelum owner memutuskan clear tahap RB1
 - 🧭 **[INSIGHTS — riset trend & kebutuhan nyata](docs/INSIGHTS.md)** — siklus 1 (30 Des 2026): 7 sumber nyata, kebutuhan pengguna, 5 usulan fitur (P1 `--expect` direncanakan untuk v0.56.0)
 - 🧭 **[Arsitektur RB1 v1](docs/research/RB1_ARCHITECTURE_V1.md)** — peta komponen: router + 15 expert, format model, 21 perintah CLI, 11 path HTTP, dan tabel bukti per komponen
+- 📦 **[Rilis v0.63.0](releases/v0.63.0/README.md)** — gate & CI LTC untuk klaster red-bean (profil `red-bean`, freepi dilarang permanen) + status proprietary (T109)
 - 📦 **[Rilis v0.62.0](releases/v0.62.0/README.md)** — `rb1 batch --csv` (INSIGHTS P7: keluaran CSV audit RFC 4180) + `docs/INSIGHTS.md` siklus 7 (T108)
 - 📦 **[Rilis v0.61.0](releases/v0.61.0/README.md)** — Audit HTTP `POST /v1/ask` (`round` + `expect`) + `docs/INSIGHTS.md` siklus 6 (T107)
 - 📦 **[Rilis v0.60.0](releases/v0.60.0/README.md)** — RB2 B2 gelombang 11: benchmark lintas sumber v11 1547/1547 dari 15 sumber + `docs/INSIGHTS.md` siklus 5 (T106)
@@ -196,6 +202,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Endpoint ask | `POST /v1/ask` dengan `{"prompt":"instruksi | angka"}` mengembalikan objek yang sama dengan `rb1 ask --json`; `fuzzy`/`synonyms`/`decimals` bisa ditimpa per request (T64) |
 | Audit ask HTTP (INSIGHTS P6) | `POST /v1/ask` menerima field opsional `round` (`half-up\|half-even\|trunc`, default `half-up`) dan `expect` (angka); respons menambah `expect` dan `match`; `UNKNOWN` + `expect` → `match:false`; nilai invalid → 400; OpenAPI `/v1/ask` diperbarui (T107) |
 | Audit batch CSV (INSIGHTS P7) | `rb1 batch <model> --csv` — header `instruksi,angka,harapan,hasil,status`; `OK`/`UNKNOWN` tanpa audit, `COCOK`/`BEDA` dengan `--expect`/`--expect-file`, `ERROR: <pesan>` untuk baris invalid; quoting RFC 4180; `BATCH_AUDIT` + exit 0/1 tetap (T108) |
+| Gate & CI LTC (klaster red-bean) | Salinan LTC v0.2.1 di `ltc/` + `.github/workflows/ltc-acceptance.yml` (`bash ltc/tests/ci_acceptance.sh`, standalone tanpa sudo) + gate pre-commit `scripts/ltc_gate.py` (`process(zone="B", profile="red-bean")`, K3 berpola ditolak, freepi selalu ditolak `REDBEAN_FREEPI_FORBIDDEN`); panduan `docs/LTC_REDBEAN.md` (T109) |
 | Endpoint LUT | `GET /v1/lut` mengembalikan objek yang sama dengan `rb1 lut --json`; mengikuti aturan `--api-key` (T61) |
 | Endpoint stats | `GET /v1/stats` mengembalikan `uptime_seconds`, `requests_total`, `requests_by_status`, `bytes_sent_total`, `keep_alive_connections` (T53) |
 | Rotasi log | `serve --log-max-bytes N` (default 0 = mati) memutar berkas log ke `PATH.1..PATH.N`; `--log-keep N` (default 3) mengatur jumlah arsip (T52) |
@@ -208,7 +215,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 504.704 B (Linux, v0.62.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 504.704 B (Linux, v0.63.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
