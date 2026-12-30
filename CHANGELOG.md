@@ -4,6 +4,18 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.48.0] — 2026-12-30 — RB1/RB2 Readiness v2
+
+### Added
+- Laporan `reports/RB1_READINESS_V2.md`: pemeriksaan kesiapan RB1/RB2 (v2) — bukti terkini
+  (T07–T94 LULUS, ctest 1/1, 777/777 dari 8 sumber, artefak 772.326 B / 2,23%, 48 rilis
+  terchecksum, OpenAPI 16 path, biner Linux+Windows terverifikasi, verifikasi silang HOME-4),
+  klaim vs bukti, kesenjangan, dan rekomendasi menutup RB1/RB2 lalu membuka Red Bean 2.
+
+### Changed
+- Versi 0.48.0 di CMake/OpenAPI/report; tanpa perubahan kode C++ (biner tetap 482.064 B); model
+  byte-identik v0.2.0–v0.47.0; artefak B4 772.326 B (2,23%).
+
 ## [0.47.0] — 2026-12-30 — Cross-Source Benchmark v4 (RB2 B2)
 
 ### Added
