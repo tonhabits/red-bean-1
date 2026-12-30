@@ -1,0 +1,53 @@
+# Tingkat pengangguran usia muda 15-24 tahun (% angkatan kerja usia 15-24, model ILO) 2019-2023 — sumber: World Bank API, indikator SL.UEM.1524.ZS.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SL.UEM.1524.ZS?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 2 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 27.10
+Brazil | 2020 | 30.27
+Brazil | 2021 | 28.31
+Brazil | 2022 | 20.73
+Brazil | 2023 | 17.94
+China | 2019 | 10.68
+China | 2020 | 12.65
+China | 2021 | 12.40
+China | 2022 | 14.67
+China | 2023 | 15.56
+Germany | 2019 | 5.86
+Germany | 2020 | 7.86
+Germany | 2021 | 6.67
+Germany | 2022 | 6.05
+Germany | 2023 | 6.02
+France | 2019 | 19.93
+France | 2020 | 20.40
+France | 2021 | 19.25
+France | 2022 | 17.86
+France | 2023 | 17.42
+United Kingdom | 2019 | 10.69
+United Kingdom | 2020 | 13.37
+United Kingdom | 2021 | 12.89
+United Kingdom | 2022 | 10.59
+United Kingdom | 2023 | 11.94
+Indonesia | 2019 | 13.58
+Indonesia | 2020 | 14.77
+Indonesia | 2021 | 13.80
+Indonesia | 2022 | 14.05
+Indonesia | 2023 | 13.02
+India | 2019 | 22.95
+India | 2020 | 24.67
+India | 2021 | 20.82
+India | 2022 | 17.73
+India | 2023 | 15.60
+Japan | 2019 | 3.94
+Japan | 2020 | 4.68
+Japan | 2021 | 4.71
+Japan | 2022 | 4.43
+Japan | 2023 | 4.12
+Nigeria | 2019 | 10.42
+Nigeria | 2020 | 10.84
+Nigeria | 2021 | 8.99
+Nigeria | 2022 | 6.02
+Nigeria | 2023 | 5.13
+United States | 2019 | 8.38
+United States | 2020 | 14.89
+United States | 2021 | 9.70
+United States | 2022 | 8.11
+United States | 2023 | 7.95

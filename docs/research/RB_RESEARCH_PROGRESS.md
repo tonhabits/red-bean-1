@@ -822,3 +822,13 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Audit validasi: `cross=997/997 sources=10`; artefak B4 775.546 B (2,24%); biner 482.064 B.
 - Artefak di `releases/v0.51.0/`; `CHANGELOG.md` entri 0.51.0; verifikasi: `verify.sh` LULUS
   (T07–T97), `check_release_checksums.sh` OK (51 direktori), OpenAPI 16 path.
+
+## 55. T98 + Rilis v0.52.0 (2026-12-30)
+
+- RB2 B2 gelombang 7: indikator World Bank baru `SL.UEM.1524.ZS` (pengangguran usia muda,
+  2 desimal) + `benchmark_rb2_crosssource_v7.sh` — **1107/1107 tugas dari 11 sumber data nyata**;
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V7.md` (T98).
+- Audit validasi memakai v7 (`cross=1107/1107 sources=11`); artefak B4 777.133 B (2,25%) dari 33 MB
+  (10 dataset World Bank); biner 482.064 B.
+- Artefak di `releases/v0.52.0/`; `CHANGELOG.md` entri 0.52.0; verifikasi: `verify.sh` LULUS
+  (T07–T98), `check_release_checksums.sh` OK (52 direktori), OpenAPI 16 path.
