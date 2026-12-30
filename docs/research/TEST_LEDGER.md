@@ -2659,3 +2659,32 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T107` (92 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=812041/34603008
   checksums=61 openapi=ok ctest=ok`.
+
+## 209. T108 — `rb1 batch --csv` (INSIGHTS P7, v0.62.0)
+
+- `rb1 batch <model> --csv` mengeluarkan CSV RFC 4180 berheader
+  `instruksi,angka,harapan,hasil,status`: tanpa audit status `OK`/`UNKNOWN`; dengan `--expect`/
+  `--expect-file` status `COCOK`/`BEDA` (UNKNOWN dihitung beda, hasil kosong); baris invalid →
+  status `ERROR: <pesan>` dan tetap dihitung beda; field dengan koma/kutip/baris baru dikutip
+  dan kutip digandakan (`""`); `BATCH_AUDIT total=… cocok=… beda=…` tetap di stderr dan exit
+  code 0/1 sama seperti JSONL; `--decimals`, `--round`, `--fuzzy`, `--synonyms` berlaku sama.
+- `tests/accept/T108.sh`: 9 kelompok skenario — CSV biasa (header, OK/UNKNOWN, stderr kosong,
+  exit 0), audit campuran via stdin (COCOK/BEDA, ringkasan, exit 1), `--expect-file` (header
+  sekali, 3 COCOK, exit 0), normalisasi harapan (`15.0`, `+015`, `15` cocok; harapan mentah
+  dipertahankan), `--decimals 1 --round half-even` vs default half-up, UNKNOWN + expect,
+  baris error (`Missing expect value`, `Invalid expect value: abc`), quoting RFC 4180 (koma dan
+  kutip ganda, diparse ulang dengan modul `csv` Python), opsi asing ditolak. Hasil: `T108 OK`.
+- Usage `rb1 --help` baris `batch` menambah `[--csv]`.
+
+## 210. Rilis v0.62.0 "`rb1 batch --csv` (INSIGHTS P7) + INSIGHTS siklus 7" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.62.0, `docs/research/RB1_OPENAPI.yaml` 0.62.0, `scripts/report.sh` header 0.62.0.
+- Isi: T108 (`rb1 batch --csv`), `docs/INSIGHTS.md` siklus 7 (RFC 4180, OWASP CSV Injection;
+  P7 selesai; kandidat P8–P11), `docs/research/RB1_API_V1.md`; model card `Benchmark Version` =
+  T07–T108.
+- Aset `releases/v0.62.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.61.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.62.0: 504.704 B, 0 peringatan kompilasi; artefak B4 825.388 B (2,39%), sisa 33.777.620 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T108` (93 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=825388/34603008
+  checksums=62 openapi=ok ctest=ok`.

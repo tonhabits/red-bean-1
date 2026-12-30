@@ -184,3 +184,47 @@ Bank baru (benchmark v11, 15 sumber), `--round` di HTTP `/v1/ask`, atau audit HT
 | P10 | `round` + `expect` di `POST /v1/vault/ask` (paritas audit vault HTTP) | Audit lintas vault |
 
 **Pilihan siklus berikutnya: P7** (`rb1 batch --csv`) kecuali owner memutuskan lain.
+
+## Siklus 7 — 2026-12-30 (v0.62.0, INSIGHTS P7: `rb1 batch --csv`)
+
+### Sumber nyata
+
+1. **RFC 4180 — Common Format and MIME Type for Comma-Separated Values (CSV) Files**
+   (https://www.rfc-editor.org/rfc/rfc4180.html). Format CSV yang bisa dibaca spreadsheet dan
+   alat lain: header opsional, field yang memuat koma/kutip/baris baru wajib dikutip dan kutip
+   di dalamnya digandakan (`""`) — dasar implementasi `--csv`.
+2. **OWASP — CSV Injection** (https://owasp.org/www-community/attacks/CSV_Injection). Sel yang
+   dibuka spreadsheet dan dimulai `=`, `+`, `-`, `@` bisa dieksekusi sebagai formula; rekomendasi
+   OWASP: kutip field dan/atau awali dengan tanda kutip tunggal. Konteks RB1: semua angka
+   (termasuk negatif `-5`) adalah bilangan, instruksi berasal dari baris yang diketik pemanggil
+   sendiri, dan tidak ada data pihak ketiga yang masuk ke CSV — risiko formula injection tetap
+   dicatat sebagai batasan (buka dengan fitur impor teks spreadsheet).
+
+### Kebutuhan pengguna
+
+- **Hasil audit masuk langsung ke spreadsheet**: pengguna laporan/keuangan ingin membuka hasil
+  `rb1 batch --expect` di Excel/Google Sheets tanpa mengubah JSONL — CSV berheader
+  `instruksi,angka,harapan,hasil,status` dengan status `COCOK`/`BEDA`/`OK`/`UNKNOWN`/`ERROR: …`.
+- **Format yang bisa dibaca mesin**: quoting RFC 4180 untuk koma/kutip di instruksi; header satu
+  kali; ringkasan `BATCH_AUDIT` tetap di stderr dan exit code 0/1 tetap sama seperti mode JSONL.
+- **Konsisten dengan fitur audit**: `--expect`, `--expect-file`, `--decimals`, `--round`,
+  `--fuzzy`, `--synonyms` berlaku sama di mode `--csv`.
+
+### Status usulan sebelumnya
+
+- P7 **diwujudkan (v0.62.0)**: `rb1 batch <model> --csv` — header
+  `instruksi,angka,harapan,hasil,status`; baris `OK`/`UNKNOWN` tanpa audit, `COCOK`/`BEDA` dengan
+  `--expect`/`--expect-file`, `ERROR: <pesan>` untuk baris invalid (tetap dihitung beda);
+  quoting RFC 4180; `BATCH_AUDIT` + exit 0/1 tetap; tes `tests/accept/T108.sh`.
+- P1–P4, P6 selesai (v0.56.0–v0.61.0).
+
+### Usulan (kandidat siklus 8)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P8 | Ringkasan audit JSON (`BATCH_AUDIT_JSON`) di stderr untuk otomasi | Integrasi CI |
+| P9 | Benchmark v12 dengan indikator World Bank lain (mis. inflasi/luas hutan) | Bukti B2 lebih luas |
+| P10 | `round` + `expect` di `POST /v1/vault/ask` (paritas audit vault HTTP) | Audit lintas vault |
+| P11 | `rb1 batch --csv --out <path>` menulis CSV ke berkas (tidak hanya stdout) | Otomasi laporan |
+
+**Pilihan siklus berikutnya: P10** (`round` + `expect` di `/v1/vault/ask`, paritas audit vault HTTP) kecuali owner memutuskan lain.

@@ -931,3 +931,15 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 495.976 B.
 - Artefak di `releases/v0.61.0/`; `CHANGELOG.md` entri 0.61.0; verifikasi: `verify.sh` LULUS
   (T07–T107), `check_release_checksums.sh` OK (61 direktori), OpenAPI 16 path.
+
+## 65. T108 + Rilis v0.62.0 (2026-12-30)
+
+- INSIGHTS P7 diwujudkan: `rb1 batch --csv` — CSV RFC 4180 berheader
+  `instruksi,angka,harapan,hasil,status` (OK/UNKNOWN, COCOK/BEDA, ERROR: <pesan>), quoting koma/
+  kutip, `BATCH_AUDIT` + exit 0/1 tetap; T108.
+- `docs/INSIGHTS.md` siklus 7: RFC 4180 + OWASP CSV Injection; P7 selesai; kandidat siklus 8
+  (P8 ringkasan audit JSON, P9 benchmark v12, P10 round/expect di `/v1/vault/ask`, P11 `--csv --out`).
+- Benchmark lintas sumber tetap v11 (1547/1547 dari 15 sumber); artefak B4 825.388 B (2,39%);
+  biner 504.704 B.
+- Artefak di `releases/v0.62.0/`; `CHANGELOG.md` entri 0.62.0; verifikasi: `verify.sh` LULUS
+  (T07–T108), `check_release_checksums.sh` OK (62 direktori), OpenAPI 16 path.
