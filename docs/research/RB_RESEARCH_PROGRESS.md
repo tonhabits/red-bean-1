@@ -842,3 +842,15 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (11 dataset World Bank); biner 482.064 B.
 - Artefak di `releases/v0.53.0/`; `CHANGELOG.md` entri 0.53.0; verifikasi: `verify.sh` LULUS
   (T07–T99), `check_release_checksums.sh` OK (53 direktori), OpenAPI 16 path.
+
+## 57. T100 + Rilis v0.54.0 (2026-12-30)
+
+- RB2 B2 gelombang 9: indikator World Bank baru `IT.NET.USER.ZS` (pengguna internet % populasi,
+  1 desimal) + `benchmark_rb2_crosssource_v9.sh` — **1327/1327 tugas dari 13 sumber data nyata**;
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V9.md` (T100).
+- Audit validasi memakai v9 (`cross=1327/1327 sources=13`); artefak B4 780.198 B (2,25%) dari 33 MB
+  (12 dataset World Bank); biner 482.064 B.
+- Laporan benchmark World Bank yang hilang (perempuan, usia muda, laki-laki, urban) dihasilkan
+  ulang dan di-commit (temuan HOME-4); tiga di antaranya diunggah ke aset rilis v0.53.0.
+- Artefak di `releases/v0.54.0/`; `CHANGELOG.md` entri 0.54.0; verifikasi: `verify.sh` LULUS
+  (T07–T100), `check_release_checksums.sh` OK (54 direktori), OpenAPI 16 path.

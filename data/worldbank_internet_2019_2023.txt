@@ -1,0 +1,53 @@
+# Pengguna internet (% populasi) 2019-2023 — sumber: World Bank API, indikator IT.NET.USER.ZS.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/IT.NET.USER.ZS?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 1 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 73.9
+Brazil | 2020 | 81.3
+Brazil | 2021 | 80.7
+Brazil | 2022 | 80.5
+Brazil | 2023 | 84.2
+China | 2019 | 64.1
+China | 2020 | 70.1
+China | 2021 | 73.1
+China | 2022 | 75.6
+China | 2023 | 77.5
+Germany | 2019 | 88.1
+Germany | 2020 | 89.8
+Germany | 2021 | 91.4
+Germany | 2022 | 91.6
+Germany | 2023 | 92.5
+France | 2019 | 83.3
+France | 2020 | 84.7
+France | 2021 | 86.1
+France | 2022 | 85.3
+France | 2023 | 86.8
+United Kingdom | 2019 | 92.5
+United Kingdom | 2020 | 94.8
+United Kingdom | 2021 | 96.2
+United Kingdom | 2022 | 95.5
+United Kingdom | 2023 | 95.4
+Indonesia | 2019 | 47.7
+Indonesia | 2020 | 53.7
+Indonesia | 2021 | 62.1
+Indonesia | 2022 | 66.5
+Indonesia | 2023 | 69.2
+India | 2019 | 29.5
+India | 2020 | 43.4
+India | 2021 | 49.3
+India | 2022 | 55.9
+India | 2023 | 60.3
+Japan | 2019 | 92.7
+Japan | 2020 | 90.2
+Japan | 2021 | 82.9
+Japan | 2022 | 84.9
+Japan | 2023 | 85.0
+Nigeria | 2019 | 29.7
+Nigeria | 2020 | 31.9
+Nigeria | 2021 | 35.5
+Nigeria | 2022 | 39.1
+Nigeria | 2023 | 40.1
+United States | 2019 | 89.4
+United States | 2020 | 90.3
+United States | 2021 | 91.3
+United States | 2022 | 92.7
+United States | 2023 | 93.5
