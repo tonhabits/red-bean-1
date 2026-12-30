@@ -886,3 +886,13 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 490.984 B.
 - Artefak di `releases/v0.57.0/`; `CHANGELOG.md` entri 0.57.0; verifikasi: `verify.sh` LULUS
   (T07–T103), `check_release_checksums.sh` OK (57 direktori), OpenAPI 16 path.
+
+## 61. T104 + Rilis v0.58.0 (2026-12-30)
+
+- INSIGHTS P3 diwujudkan: `rb1 ask … --round half-up|half-even|trunc` untuk keluaran desimal
+  (MEAN/MEDIAN, PRODUCT/SQUARE_SUM desimal, PERCENT; konsisten di `--expect`/`--json`/
+  `--sentence`/`--from-file`; default half-up = perilaku lama); T104.
+- Benchmark lintas sumber tetap v10 (1437/1437 dari 14 sumber); artefak B4 798.251 B (2,31%);
+  biner 491.424 B.
+- Artefak di `releases/v0.58.0/`; `CHANGELOG.md` entri 0.58.0; verifikasi: `verify.sh` LULUS
+  (T07–T104), `check_release_checksums.sh` OK (58 direktori), OpenAPI 16 path.

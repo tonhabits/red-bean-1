@@ -1117,9 +1117,41 @@ ParsedPayload parse_payload_typed(
 // = 65,536,000,000,000,000
 // < INT64_MAX.
 
+enum class RoundMode {
+    HalfUp,
+    HalfEven,
+    Trunc
+};
+
+RoundMode parse_round_mode(const std::string& value) {
+    if (value == "half-up") {
+        return RoundMode::HalfUp;
+    }
+
+    if (value == "half-even") {
+        return RoundMode::HalfEven;
+    }
+
+    if (value == "trunc") {
+        return RoundMode::Trunc;
+    }
+
+    throw std::runtime_error(
+        "Invalid round mode: " + value +
+        " (expected half-up|half-even|trunc)"
+    );
+}
+
+Integer round_div_integer(
+    Integer numerator,
+    Integer denominator,
+    RoundMode mode = RoundMode::HalfUp
+);
+
 Integer execute(
     Expert expert,
-    const Values& values
+    const Values& values,
+    RoundMode mode = RoundMode::HalfUp
 ) {
     validate_values(values);
 
@@ -1341,24 +1373,8 @@ Integer execute(
 
             const Integer numerator = values[0] * 100;
             const Integer denominator = values[1];
-            Integer quotient = numerator / denominator;
-            const Integer remainder = numerator % denominator;
 
-            if (remainder != 0) {
-                const Integer abs_remainder =
-                    remainder < 0 ? -remainder : remainder;
-                const Integer abs_denominator =
-                    denominator < 0 ? -denominator : denominator;
-
-                if (abs_remainder * 2 >= abs_denominator) {
-                    const bool negative =
-                        (numerator < 0) != (denominator < 0);
-
-                    quotient += negative ? -1 : 1;
-                }
-            }
-
-            return quotient;
+            return round_div_integer(numerator, denominator, mode);
         }
 
         case Expert::Rank: {
@@ -1379,7 +1395,8 @@ Integer execute(
 
 Integer round_div_integer(
     Integer numerator,
-    Integer denominator
+    Integer denominator,
+    RoundMode mode
 ) {
     if (denominator == 0) {
         throw std::runtime_error("Division by zero");
@@ -1388,18 +1405,27 @@ Integer round_div_integer(
     Integer quotient = numerator / denominator;
     const Integer remainder = numerator % denominator;
 
-    if (remainder != 0) {
-        const Integer abs_remainder =
-            remainder < 0 ? -remainder : remainder;
-        const Integer abs_denominator =
-            denominator < 0 ? -denominator : denominator;
+    if (remainder == 0 || mode == RoundMode::Trunc) {
+        return quotient;
+    }
 
-        if (abs_remainder * 2 >= abs_denominator) {
-            const bool negative =
-                (numerator < 0) != (denominator < 0);
+    const Integer abs_remainder =
+        remainder < 0 ? -remainder : remainder;
+    const Integer abs_denominator =
+        denominator < 0 ? -denominator : denominator;
+    const Integer twice = abs_remainder * 2;
+    bool round_away = twice > abs_denominator;
 
-            quotient += negative ? -1 : 1;
-        }
+    if (!round_away && twice == abs_denominator) {
+        round_away =
+            mode == RoundMode::HalfUp || (quotient % 2 != 0);
+    }
+
+    if (round_away) {
+        const bool negative =
+            (numerator < 0) != (denominator < 0);
+
+        quotient += negative ? -1 : 1;
     }
 
     return quotient;
@@ -1408,7 +1434,8 @@ Integer round_div_integer(
 Integer execute_scaled(
     Expert expert,
     const Values& values,
-    int decimals
+    int decimals,
+    RoundMode mode = RoundMode::HalfUp
 ) {
     if (decimals < 0 || decimals > MAX_DECIMALS) {
         throw std::runtime_error(
@@ -1417,7 +1444,7 @@ Integer execute_scaled(
     }
 
     if (decimals == 0) {
-        return execute(expert, values);
+        return execute(expert, values, mode);
     }
 
     validate_values(values);
@@ -1446,7 +1473,7 @@ Integer execute_scaled(
         }
 
         return quotient * scale +
-            round_div_integer(remainder * scale, count);
+            round_div_integer(remainder * scale, count, mode);
     }
 
     if (expert == Expert::Median) {
@@ -1486,10 +1513,10 @@ Integer execute_scaled(
         }
 
         return quotient * scale +
-            round_div_integer(remainder * scale, 2);
+            round_div_integer(remainder * scale, 2, mode);
     }
 
-    const Integer result = execute(expert, values);
+    const Integer result = execute(expert, values, mode);
 
     if (
         result > INT64_MAX / scale ||
@@ -1550,7 +1577,8 @@ std::string format_result(
 Integer execute_decimal_input(
     Expert expert,
     const Values& scaled_values,
-    int decimals
+    int decimals,
+    RoundMode mode = RoundMode::HalfUp
 ) {
     if (decimals < 1 || decimals > MAX_DECIMALS) {
         throw std::runtime_error(
@@ -1567,7 +1595,7 @@ Integer execute_decimal_input(
         case Expert::Percent:
         case Expert::Rank: {
             const Integer result =
-                execute(expert, scaled_values);
+                execute(expert, scaled_values, mode);
 
             if (
                 result > INT64_MAX / scale ||
@@ -1584,9 +1612,9 @@ Integer execute_decimal_input(
         case Expert::Product:
         case Expert::SquareSum: {
             const Integer result =
-                execute(expert, scaled_values);
+                execute(expert, scaled_values, mode);
 
-            return round_div_integer(result, scale);
+            return round_div_integer(result, scale, mode);
         }
 
         case Expert::Mean: {
@@ -1598,7 +1626,8 @@ Integer execute_decimal_input(
 
             return round_div_integer(
                 sum,
-                static_cast<Integer>(scaled_values.size())
+                static_cast<Integer>(scaled_values.size()),
+                mode
             );
         }
 
@@ -1615,38 +1644,42 @@ Integer execute_decimal_input(
 
             return round_div_integer(
                 sorted[middle - 1] + sorted[middle],
-                2
+                2,
+                mode
             );
         }
 
         default:
-            return execute(expert, scaled_values);
+            return execute(expert, scaled_values, mode);
     }
 }
 
 Integer execute_input(
     Expert expert,
     const ParsedInput& input,
-    int decimals
+    int decimals,
+    RoundMode mode = RoundMode::HalfUp
 ) {
     if (!input.has_decimal) {
-        return execute_scaled(expert, input.values, decimals);
+        return execute_scaled(expert, input.values, decimals, mode);
     }
 
     return execute_decimal_input(
         expert,
         input.values,
-        decimals
+        decimals,
+        mode
     );
 }
 
 std::string format_input_result(
     Expert expert,
     const ParsedInput& input,
-    int decimals
+    int decimals,
+    RoundMode mode = RoundMode::HalfUp
 ) {
     return format_scaled_result(
-        execute_input(expert, input, decimals),
+        execute_input(expert, input, decimals, mode),
         decimals
     );
 }
@@ -6172,7 +6205,8 @@ std::string format_sentence_field(
     const ParsedInput& input,
     int decimals = 0,
     bool fuzzy = false,
-    bool synonyms = false
+    bool synonyms = false,
+    RoundMode mode = RoundMode::HalfUp
 ) {
     const auto decision =
         router.predict_opt_in(instruction, fuzzy, synonyms);
@@ -6187,7 +6221,7 @@ std::string format_sentence_field(
     return format_sentence(
         expert,
         input.values,
-        format_input_result(expert, input, decimals),
+        format_input_result(expert, input, decimals, mode),
         input.has_decimal ? decimals : 0
     );
 }
@@ -6198,7 +6232,8 @@ std::string format_answer(
     const ParsedInput& input,
     int decimals = 0,
     bool fuzzy = false,
-    bool synonyms = false
+    bool synonyms = false,
+    RoundMode mode = RoundMode::HalfUp
 ) {
     const auto decision =
         router.predict_opt_in(instruction, fuzzy, synonyms);
@@ -6215,7 +6250,7 @@ std::string format_answer(
         << "EXPERT="
         << EXPERT_NAMES[decision.expert]
         << " RESULT="
-        << format_input_result(expert, input, decimals)
+        << format_input_result(expert, input, decimals, mode)
         << " ROUTER_MARGIN="
         << decision.margin;
 
@@ -7158,7 +7193,8 @@ std::string answer_json(
     const ParsedInput& input,
     int decimals = 0,
     bool fuzzy = false,
-    bool synonyms = false
+    bool synonyms = false,
+    RoundMode mode = RoundMode::HalfUp
 ) {
     const auto decision =
         router.predict_opt_in(instruction, fuzzy, synonyms);
@@ -7170,7 +7206,7 @@ std::string answer_json(
     const Expert expert =
         static_cast<Expert>(decision.expert);
     const std::string result =
-        format_input_result(expert, input, decimals);
+        format_input_result(expert, input, decimals, mode);
     const std::string answer =
         format_answer(
             router,
@@ -7178,7 +7214,8 @@ std::string answer_json(
             input,
             decimals,
             fuzzy,
-            synonyms
+            synonyms,
+            mode
         );
     const std::string sentence =
         format_sentence_field(
@@ -7187,7 +7224,8 @@ std::string answer_json(
             input,
             decimals,
             fuzzy,
-            synonyms
+            synonyms,
+            mode
         );
 
     std::ostringstream out;
@@ -8815,7 +8853,7 @@ void usage() {
         << "<candidate.rbn> [--json]\n"
 
         << "  rb1 ask <model.rbn> "
-        << "<instruction> [<numbers> | --from-file <path>] [--sentence] [--decimals N] [--fuzzy] [--synonyms] [--json] [--expect <nilai>]\n"
+        << "<instruction> [<numbers> | --from-file <path>] [--sentence] [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--json] [--expect <nilai>]\n"
 
         << "  rb1 explain <model.rbn> "
         << "<instruction> [--fuzzy] [--synonyms] [--json]\n"
@@ -9090,6 +9128,7 @@ int main(int argc, char** argv) {
             std::string expect_norm;
             std::string numbers_arg;
             std::string from_file;
+            RoundMode round_mode = RoundMode::HalfUp;
             int first_flag = 4;
 
             if (
@@ -9143,6 +9182,14 @@ int main(int argc, char** argv) {
                     }
 
                     from_file = argv[++i];
+                } else if (flag == "--round") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing round mode"
+                        );
+                    }
+
+                    round_mode = parse_round_mode(argv[++i]);
                 } else {
                     throw std::runtime_error(
                         "Unknown ask option: " +
@@ -9179,7 +9226,8 @@ int main(int argc, char** argv) {
                     input,
                     decimals,
                     fuzzy,
-                    synonyms
+                    synonyms,
+                    round_mode
                 );
 
                 if (!has_expect) {
@@ -9196,7 +9244,8 @@ int main(int argc, char** argv) {
                         format_input_result(
                             static_cast<Expert>(audit_decision.expert),
                             input,
-                            decimals
+                            decimals,
+                            round_mode
                         );
                     match = expect_matches(audit_result, expect_norm);
                 }
@@ -9226,7 +9275,7 @@ int main(int argc, char** argv) {
             const Expert expert =
                 static_cast<Expert>(decision.expert);
             const std::string result =
-                format_input_result(expert, input, decimals);
+                format_input_result(expert, input, decimals, round_mode);
 
             std::cout
                 << "EXPERT=" << EXPERT_NAMES[decision.expert]

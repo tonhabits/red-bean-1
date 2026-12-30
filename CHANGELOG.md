@@ -4,6 +4,25 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.58.0] — 2026-12-30 — `rb1 ask --round half-up|half-even|trunc` (INSIGHTS P3: mode pembulatan desimal)
+
+### Added
+- `rb1 ask … --round half-up|half-even|trunc` (P3 dari `docs/INSIGHTS.md`): memilih mode
+  pembulatan untuk keluaran desimal — `half-up` (default, perilaku lama: setengah menjauh dari
+  nol), `half-even` (banker's rounding: seri ke genap), `trunc` (pemotongan ke nol). Berlaku di
+  MEAN/MEDIAN (integer & masukan desimal), PRODUCT/SQUARE_SUM (masukan desimal), PERCENT
+  (pembulatan integer), serta konsisten di `--expect` (AUDIT=COCOK/BEDA), `--json` (field
+  `result`), `--sentence`, `--from-file`.
+- Galat jelas: `Invalid round mode: <x> (expected half-up|half-even|trunc)`, `Missing round mode`.
+- `tests/accept/T104.sh` (T104) menguji 12 kelompok skenario `--round`.
+
+### Changed
+- `rb1 --help` mencantumkan `[--round half-up|half-even|trunc]`; README menambah baris kapabilitas.
+- `docs/INSIGHTS.md`: status implementasi P3 (diwujudkan di v0.58.0); kandidat siklus 4: P4
+  (audit batch `--expect-file`), indikator World Bank baru, atau `--round` di HTTP/batch.
+- Versi 0.58.0 di CMake/OpenAPI/report; biner Linux 491.424 B (+440 B); artefak B4 798.251 B
+  (2,31%); model card `Benchmark Version` = `verify.sh` T07–T104.
+
 ## [0.57.0] — 2026-12-30 — `rb1 ask --from-file` (INSIGHTS P2: angka dari berkas teks/CSV)
 
 ### Added

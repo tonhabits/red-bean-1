@@ -1,7 +1,7 @@
 # Audit Validasi Menyeluruh RB2
 
-- Waktu (UTC): 2026-12-30T06:09:59Z
-- Commit: 9d7315c
+- Waktu (UTC): 2026-12-30T06:57:08Z
+- Commit: 2ec1cc4
 - Sistem: Linux x86_64
 - Sumber angka: `scripts/audit_validation.sh` (tanpa angka manual)
 
@@ -15,9 +15,9 @@ Status: **LULUS** — seluruh pemeriksaan di bawah OK.
 |---|---|---|
 | ctest | 100% tests passed, 0 tests failed out of 1 | OK |
 | Benchmark lintas sumber v10 | 1437/1437 sources=14 | OK |
-| Ukuran artefak B4 (total/batas) | 796609/34603008 | OK |
-| Checksum rilis (direktori) | 57 | OK |
-| Drift OpenAPI | OPENAPI_OK paths=16 version=0.57.0 | OK |
+| Ukuran artefak B4 (total/batas) | 798251/34603008 | OK |
+| Checksum rilis (direktori) | 58 | OK |
+| Drift OpenAPI | OPENAPI_OK paths=16 version=0.58.0 | OK |
 
 ## Catatan
 
