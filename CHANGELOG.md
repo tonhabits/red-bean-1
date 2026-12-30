@@ -4,6 +4,25 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.54.0] — 2026-12-30 — Cross-Source Benchmark v9 (RB2 B2)
+
+### Added
+- Dataset World Bank baru `data/worldbank_internet_2019_2023.txt` (indikator `IT.NET.USER.ZS`,
+  pengguna internet % populasi, 10 negara × 5 tahun, 1 desimal) +
+  `scripts/benchmark_worldbank_internet_tasks.sh` (110 tugas, `--decimals 1`) +
+  `reports/BENCHMARK_WORLDBANK_INTERNET_V1.md` (T100).
+- `scripts/benchmark_rb2_crosssource_v9.sh` + `reports/RB2_CROSSSOURCE_BENCH_V9.md`:
+  **1327/1327 tugas dari 13 sumber data nyata**; `tests/accept/T100.sh`.
+- Laporan benchmark yang sebelumnya dirujuk CHANGELOG tetapi belum ada di repo:
+  `reports/BENCHMARK_WORLDBANK_FEMALE_LABOR_V1.md`, `reports/BENCHMARK_WORLDBANK_YOUTH_V1.md`,
+  `reports/BENCHMARK_WORLDBANK_MALE_LABOR_V1.md`, `reports/BENCHMARK_WORLDBANK_URBAN_V1.md`
+  (temuan verifikasi silang HOME-4 pada PR #190).
+
+### Changed
+- `scripts/audit_validation.sh` memakai benchmark v9 (`RB2_AUDIT_OK cross=1327/1327 sources=13`);
+  `scripts/benchmark_artifact_size.sh` menghitung 12 dataset World Bank (780.198 B / 2,25%).
+- `tests/accept/T82.sh` (label 12 dataset) dan `tests/accept/T84.sh` (audit v9) diperbarui.
+
 ## [0.53.0] — 2026-12-30 — Cross-Source Benchmark v8 (RB2 B2)
 
 ### Added

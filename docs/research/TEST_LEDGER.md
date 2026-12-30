@@ -2443,3 +2443,32 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T99` (84 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1217/1217 sources=12 artifact=778697/34603008
   checksums=53 openapi=ok ctest=ok`.
+
+## 193. T100 — Benchmark lintas sumber RB2 v9: pengguna internet World Bank (2026-12-30)
+
+- Dataset baru `data/worldbank_internet_2019_2023.txt`: indikator `IT.NET.USER.ZS`
+  (pengguna internet % populasi, 10 negara × 5 tahun 2019–2023, dibulatkan ke 1 desimal;
+  World Bank API lastupdated 2026-12-16).
+- Skrip baru `scripts/benchmark_worldbank_internet_tasks.sh` (110 tugas, `--decimals 1`,
+  ekspektasi awk terpisah) → 110/110; `scripts/benchmark_rb2_crosssource_v9.sh` → **1327/1327 tugas
+  dari 13 sumber data nyata**; laporan `reports/RB2_CROSSSOURCE_BENCH_V9.md` dan
+  `reports/BENCHMARK_WORLDBANK_INTERNET_V1.md`.
+- `scripts/audit_validation.sh` memakai v9 (`RB2_AUDIT_OK cross=1327/1327 sources=13`); ukuran
+  artefak menghitung 12 dataset World Bank (780.198 B / 2,25%); T82/T84 diperbarui.
+- Temuan HOME-4 (PR #190): laporan `reports/BENCHMARK_WORLDBANK_FEMALE_LABOR_V1.md` (T96),
+  `reports/BENCHMARK_WORLDBANK_YOUTH_V1.md` (T98), `reports/BENCHMARK_WORLDBANK_MALE_LABOR_V1.md`
+  (T99), dan `reports/BENCHMARK_WORLDBANK_URBAN_V1.md` dihasilkan ulang dari skripnya dan
+  di-commit; ketiganya juga diunggah ke aset rilis v0.53.0.
+- `tests/accept/T100.sh` → `T100 OK`.
+
+## 194. Rilis v0.54.0 "Cross-Source Benchmark v9 (RB2 B2)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.54.0, `docs/research/RB1_OPENAPI.yaml` 0.54.0, `scripts/report.sh` header 0.54.0.
+- Isi: T100 (dataset pengguna internet + benchmark v9 1327/1327 dari 13 sumber), audit v9,
+  ukuran artefak 12 dataset; model card `Benchmark Version` = T07–T100.
+- Aset `releases/v0.54.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.53.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.54.0: 482.064 B, 0 peringatan kompilasi; artefak B4 780.198 B (2,25%), sisa 33.822.810 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T100` (85 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1327/1327 sources=13 artifact=780198/34603008
+  checksums=54 openapi=ok ctest=ok`.
