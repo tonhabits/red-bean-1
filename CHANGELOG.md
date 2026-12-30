@@ -23,6 +23,15 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   `scripts/benchmark_artifact_size.sh` menghitung 12 dataset World Bank (780.198 B / 2,25%).
 - `tests/accept/T82.sh` (label 12 dataset) dan `tests/accept/T84.sh` (audit v9) diperbarui.
 
+### Verified
+- 2026-12-30 04:05 UTC (HOME-4, verifikasi silang @ 395a9ec, v0.54.0): `verify.sh`
+  **LULUS T07–T100** (85 baris LULUS, rc=0, 0 peringatan kompilasi, run pertama tanpa flake),
+  `ctest` 1/1, `OPENAPI_OK paths=16 version=0.54.0`, `RELEASE_CHECKSUMS_OK dirs=54`,
+  `RB2_AUDIT_OK cross=1327/1327 sources=13 artifact=780198/34603008 checksums=54 openapi=ok ctest=ok`,
+  benchmark v9 dijalankan ulang 1327/1327, GitHub Release v0.54.0 137 aset, `sha256sum -c` 7/7 OK,
+  biner 482.064 B. Temuan dokumentasi run sebelumnya (tiga laporan benchmark hilang) **ditutup**: kelima
+  laporan World Bank kini ada di repo. Tidak ada temuan baru. Log: `reports/VERIFICATION_HOME4.md`.
+
 ## [0.53.0] — 2026-12-30 — Cross-Source Benchmark v8 (RB2 B2)
 
 ### Added

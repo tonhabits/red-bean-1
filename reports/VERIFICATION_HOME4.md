@@ -3,6 +3,63 @@
 Catatan verifikasi silang independen (HOME-4) atas `origin/main`. Perubahan hanya ditulis ke
 branch `verify/home-4-*` (aturan satu arah: HOME-4 tidak pernah push ke `main`).
 
+## 2026-12-30 04:05 UTC — @ 395a9ec (v0.54.0, PR #191)
+
+**PR merged baru sejak verifikasi HOME-4 terakhir (`f7e84ee`, PR #190, 03:21:58 UTC):**
+
+| PR | Merge | Waktu (UTC) | Isi |
+|----|-------|-------------|-----|
+| #191 | `395a9ec` | 04:05:03 | T100 + v0.54.0 — benchmark lintas sumber v9 1327/1327 (pengguna internet `IT.NET.USER.ZS`), 13 sumber |
+
+Tidak ada PR open (`gh pr list --state open` → kosong). `git fetch origin --prune --tags` tidak
+membawa commit/tag lain. Worktree disinkronkan ke `395a9ec` (branch
+`verify/home-4-20261230-0405`, bersih), `build/` dibangun ulang dari nol. Diff `f7e84ee..395a9ec`:
+32 berkas, +1576/−28.
+
+**Verifikasi:**
+
+- `bash scripts/verify.sh` → **VERIFIKASI LULUS T07–T100** pada run pertama (85 baris `LULUS T…`,
+  rc=0, **0 peringatan kompilasi**, tanpa flake T75/T80; T100 masuk).
+- `ctest --test-dir build -C Release` → 1/1 Passed (100%, 0 failed).
+- `rb1 version` → Red Bean 1 **v0.54.0** (4 profil, 15 expert); biner **482.064 B**
+  (cocok `stat` dan model card `Binary Size: 482,064 bytes`).
+- `scripts/check_openapi.py` → `OPENAPI_OK paths=16 version=0.54.0`.
+- `scripts/check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=54`.
+- `scripts/audit_validation.sh` →
+  `RB2_AUDIT_OK cross=1327/1327 sources=13 artifact=780198/34603008 checksums=54 openapi=ok ctest=ok`.
+- `scripts/benchmark_rb2_crosssource_v9.sh` dijalankan ulang →
+  `RB2_CROSSSOURCE_BENCH_V9_OK total=1327/1327 sources=13`.
+- `releases/v0.54.0/` `sha256sum -c SHA256SUMS` → **7/7 OK**.
+- GitHub Release **v0.54.0 = 137 aset**.
+- Model card: judul/`Version: 0.54.0`/`Release Date: 2026-12-30`/bobot v0.2.0–v0.53.0,
+  `Benchmark Version` = `` `verify.sh` T07–T100 `` — bersih; `CHANGELOG.md` memuat `[0.54.0]`.
+- 0 proses `rb1 serve` bocor; lock `/tmp/rb1-verify.lock` dipakai bergantian dengan verify thread lain
+  (konkurensi normal: satu verify lain sempat `rm -rf build` di worktree yang sama pada 04:14 UTC,
+  run HOME-4 sendiri sudah selesai rc=0 sebelum itu).
+
+**Probe manual T100 (di luar `T100.sh`, model v3 dari `rb1 train data/experts_v3_train.txt
+ data/experts_v3_validation.txt`):** `ask v3.rbn jumlahkan "47.7 53.7 62.1 66.5 69.2" --decimals 1`
+→ `EXPERT=SUM RESULT=299.2` (cocok jumlah independen awk atas baris Indonesia 2019–2023 =
+299,2); `ask v3.rbn peringkat "69.2 69.2 77.5 84.2 85.0 86.8 92.5 93.5 95.4 60.3 40.1" --decimals 1`
+→ `EXPERT=RANK RESULT=2.0` (peringkat 0-based Indonesia di antara 10 negara = 2: hanya India 60,3
+& Nigeria 40,1 yang lebih rendah — cocok); `ask v3.rbn terbesar "95.4 … 40.1" --decimals 1` →
+`EXPERT=MAX RESULT=95.4` (United Kingdom); `ask v3.rbn "halo |" "1 2 3" --decimals 1` →
+`UNKNOWN`. Dataset: 50 baris data, semua 1 desimal, indikator `IT.NET.USER.ZS` di header,
+`# Respons API: lastupdated 2026-12-16`.
+
+**Temuan dokumentasi run sebelumnya DITUTUP:** kelima laporan benchmark World Bank kini ada di repo —
+`reports/BENCHMARK_WORLDBANK_FEMALE_LABOR_V1.md`, `…_YOUTH_V1.md`, `…_MALE_LABOR_V1.md`,
+`…_URBAN_V1.md`, `…_INTERNET_V1.md` (yang tiga pertama dulu hanya dirujuk CHANGELOG, lihat entri
+03:10 UTC di bawah). CHANGELOG `[0.54.0]` bahkan mencatatnya sebagai perbaikan atas temuan HOME-4.
+
+**Status temuan:**
+
+- **Tidak ada temuan kode baru** — `verify.sh`, `ctest`, `audit_validation.sh`, dan benchmark v9
+  cocok dengan klaim CHANGELOG.
+- Tidak ada issue berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142,
+  label `owner-decision`).
+- Tidak butuh keputusan owner.
+
 ## 2026-12-30 03:10 UTC — @ e680dbf (v0.53.0, PR #188–#189)
 
 **PR merged baru sejak verifikasi HOME-4 terakhir (`3d82c93`, PR #187, 02:07:34 UTC):**
