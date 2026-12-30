@@ -172,6 +172,14 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   model byte-identik v0.2.0–v0.52.0; biner 482.064 B.
 
 ### Verified
+- 2026-12-30 10:35 UTC (HOME-4, verifikasi silang @ 41d0b16, v0.60.0): **tidak ada PR/commit baru**
+  sejak run 10:10 UTC (`origin/main` tetap `41d0b16`, tag terbaru `v0.60.0`, 0 PR open) → verifikasi
+  ulang independen atas commit yang sama. `verify.sh` **LULUS T07–T106** (91 baris LULUS, 0 GAGAL,
+  rc=0, 5m04s, 0 peringatan kompilasi, run pertama tanpa flake), `ctest` 1/1,
+  `OPENAPI_OK paths=16 version=0.60.0`, `RELEASE_CHECKSUMS_OK dirs=60`,
+  `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=808632/34603008 checksums=60 openapi=ok ctest=ok`,
+  `releases/v0.60.0` `sha256sum -c` 7/7 OK, GitHub Release v0.60.0 142 aset, biner 495.736 B
+  (cocok model card). Tanpa temuan kode baru. Log: `reports/VERIFICATION_HOME4.md`.
 - 2026-12-30 03:10 UTC (HOME-4, verifikasi silang @ e680dbf, v0.53.0): `verify.sh`
   **LULUS T07–T99** (84 baris LULUS, rc=0, 0 peringatan kompilasi, run pertama tanpa flake),
   `ctest` 1/1, `OPENAPI_OK paths=16 version=0.53.0`, `RELEASE_CHECKSUMS_OK dirs=53`,
