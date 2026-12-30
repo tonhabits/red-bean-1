@@ -4,6 +4,34 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.67.0] — 2026-12-31 — Benchmark lintas sumber v12 (P9: luas hutan World Bank) + INSIGHTS siklus 11
+
+### Added
+- Dataset World Bank baru `data/worldbank_forest_2019_2023.txt`: indikator `AG.LND.FRST.K2`
+  (luas hutan, km persegi), 10 negara × 5 tahun (2019–2023) = 50 baris, 1 angka desimal,
+  lastupdated API 2026-12-16 (T113).
+- `scripts/benchmark_worldbank_forest_tasks.sh`: 110 tugas luas hutan 1 desimal
+  (`--decimals 1`, 7 agregat + DIFF/PERCENT/MODE/RANK, ekspektasi awk terpisah) → 110/110,
+  laporan `reports/BENCHMARK_WORLDBANK_FOREST_V1.md` (T113).
+- `scripts/benchmark_rb2_crosssource_v12.sh`: benchmark lintas sumber v12 — 16 sumber data
+  nyata (agregat repo + 15 indikator World Bank) → **1657/1657 tugas**,
+  `RB2_CROSSSOURCE_BENCH_V12_OK total=1657/1657 sources=16`, laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V12.md` (T113).
+- `tests/accept/T113.sh`: dataset luas hutan 50 baris 1 desimal + header indikator, benchmark
+  luas hutan 110/110, benchmark lintas sumber v12 1657/1657 dari 16 sumber.
+- `docs/INSIGHTS.md` siklus 11: 2 sumber nyata (World Bank `AG.LND.FRST.K2` — data FAOSTAT
+  CC BY-4.0 1990–2025; FAO Global Forest Resources Assessment 2025 — data nasional resmi 194
+  negara, SDG 15.1.1/15.2.1), kebutuhan pengguna, status P9 selesai, kandidat siklus 12
+  (P13 `rb1 vault ask --from-file`, P14 `rb1 batch --allow-beda N`).
+
+### Changed
+- `scripts/audit_validation.sh` memakai benchmark lintas sumber v12 → `RB2_AUDIT_OK
+  cross=1657/1657 sources=16`; `tests/accept/T84.sh` diperbarui.
+- `scripts/benchmark_artifact_size.sh` menghitung 15 dataset World Bank (label
+  `Data (alias, sinonim, 15 dataset World Bank)`); `tests/accept/T82.sh` diperbarui.
+- Versi 0.67.0 di CMake/OpenAPI/report; biner Linux 509.208 B; artefak B4 837.445 B (2,42%);
+  model card `Benchmark Version` = `verify.sh` T07–T113.
+
 ## [0.66.0] — 2026-12-31 — Ringkasan audit JSON `BATCH_AUDIT_JSON` (P8) + `rb1 batch --csv --out` (P11) + INSIGHTS siklus 10
 
 ### Added
