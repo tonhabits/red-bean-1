@@ -791,3 +791,13 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Tanpa perubahan kode C++ (biner tetap 482.064 B); artefak di `releases/v0.48.0/`;
   `CHANGELOG.md` entri 0.48.0; verifikasi: `verify.sh` LULUS (T07–T94),
   `check_release_checksums.sh` OK (48 direktori), OpenAPI 16 path.
+
+## 52. T95 + Rilis v0.49.0 (2026-12-30)
+
+- RB2 B2 gelombang 5: indikator World Bank baru `SL.TLF.CACT.ZS` (partisipasi angkatan kerja,
+  1 desimal) + `benchmark_rb2_crosssource_v5.sh` — **887/887 tugas dari 9 sumber data nyata**;
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V5.md` (T95).
+- Audit validasi memakai v5 (`cross=887/887 sources=9`); artefak B4 773.864 B (2,24%) dari 33 MB
+  (8 dataset World Bank); biner 482.064 B.
+- Artefak di `releases/v0.49.0/`; `CHANGELOG.md` entri 0.49.0; verifikasi: `verify.sh` LULUS
+  (T07–T95), `check_release_checksums.sh` OK (49 direktori), OpenAPI 16 path.

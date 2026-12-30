@@ -4,6 +4,23 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.49.0] — 2026-12-30 — Cross-Source Benchmark v5 (RB2 B2)
+
+### Added
+- Dataset World Bank baru `data/worldbank_labor_force_2019_2023.txt` (indikator `SL.TLF.CACT.ZS`,
+  partisipasi angkatan kerja, 10 negara × 5 tahun, 1 desimal) +
+  `scripts/benchmark_worldbank_labor_tasks.sh` (110 tugas, `--decimals 1`) +
+  `reports/BENCHMARK_WORLDBANK_LABOR_V1.md` (T95).
+- `scripts/benchmark_rb2_crosssource_v5.sh` + `reports/RB2_CROSSSOURCE_BENCH_V5.md`:
+  **887/887 tugas dari 9 sumber data nyata**; `tests/accept/T95.sh`.
+
+### Changed
+- `scripts/audit_validation.sh` memakai benchmark v5 (`RB2_AUDIT_OK cross=887/887 sources=9`);
+  `scripts/benchmark_artifact_size.sh` menghitung 8 dataset World Bank (773.864 B / 2,24%).
+- `tests/accept/T82.sh` (label 8 dataset) dan `tests/accept/T84.sh` (audit v5) diperbarui.
+- Versi 0.49.0 di CMake/OpenAPI/report; model card `Benchmark Version` = `verify.sh` T07–T95;
+  model byte-identik v0.2.0–v0.48.0; biner 482.064 B.
+
 ## [0.48.0] — 2026-12-30 — RB1/RB2 Readiness v2
 
 ### Added

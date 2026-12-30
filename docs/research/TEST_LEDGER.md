@@ -2327,3 +2327,27 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.48.0: 482.064 B, 0 peringatan kompilasi; artefak B4 772.326 B (2,23%), sisa 33.830.682 B.
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T94`, `VERIFIKASI LULUS`; `audit_validation.sh` →
   `RB2_AUDIT_OK cross=777/777 sources=8 artifact=772326/34603008 checksums=48 openapi=ok ctest=ok`.
+
+## 183. T95 — Benchmark lintas sumber RB2 v5: partisipasi angkatan kerja World Bank (2026-12-30)
+
+- Dataset baru `data/worldbank_labor_force_2019_2023.txt`: indikator `SL.TLF.CACT.ZS`
+  (10 negara × 5 tahun 2019–2023, dibulatkan ke 1 desimal; World Bank API lastupdated 2026-12-16).
+- Skrip baru `scripts/benchmark_worldbank_labor_tasks.sh` (110 tugas, `--decimals 1`, ekspektasi
+  awk terpisah) → 110/110; `scripts/benchmark_rb2_crosssource_v5.sh` → **887/887 tugas dari 9
+  sumber data nyata**; laporan `reports/RB2_CROSSSOURCE_BENCH_V5.md` dan
+  `reports/BENCHMARK_WORLDBANK_LABOR_V1.md`.
+- `scripts/audit_validation.sh` memakai v5 (`RB2_AUDIT_OK cross=887/887 sources=9`); ukuran
+  artefak menghitung 8 dataset World Bank (773.864 B / 2,24%); T82/T84 diperbarui.
+- `tests/accept/T95.sh` → `T95 OK`.
+
+## 184. Rilis v0.49.0 "Cross-Source Benchmark v5 (RB2 B2)" (2026-12-30)
+
+- Versi: `CMakeLists.txt` 0.49.0, `docs/research/RB1_OPENAPI.yaml` 0.49.0, `scripts/report.sh` header 0.49.0.
+- Isi: T95 (dataset angkatan kerja + benchmark v5 887/887 dari 9 sumber), audit v5, ukuran
+  artefak 8 dataset; model card `Benchmark Version` = T07–T95.
+- Aset `releases/v0.49.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.48.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.49.0: 482.064 B, 0 peringatan kompilasi; artefak B4 773.864 B (2,24%), sisa 33.829.144 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T95` (80 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=887/887 sources=9 artifact=773864/34603008
+  checksums=49 openapi=ok ctest=ok`.
