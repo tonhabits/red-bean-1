@@ -3,6 +3,34 @@
 Catatan verifikasi silang independen (HOME-4) atas `origin/main`. Perubahan hanya ditulis ke
 branch `verify/home-4-*` (aturan satu arah: HOME-4 tidak pernah push ke `main`).
 
+## 2026-12-30 08:15 UTC — @ 126a9a1 (v0.58.0, PR #195)
+
+**PR merged baru sejak verifikasi HOME-4 terakhir (`126a9a1`, PR #195, 06:59:16 UTC):** tidak ada.
+`gh pr list --state merged` terbaru tetap **#195** (`feat(rb1): rb1 ask --round half-up|half-even|trunc
+(INSIGHTS P3, T104); rilis v0.58.0`), `gh pr list --state open` → kosong, `git fetch origin --prune
+--tags` tidak membawa commit/tag baru. origin/main tetap **126a9a1**.
+
+**Verifikasi:**
+
+- `bash scripts/verify.sh` → **VERIFIKASI LULUS T07–T104** (89 baris `LULUS T…`, 0 `GAGAL`, rc=0,
+  **0 peringatan kompilasi**, 6m45s pada host load ~4,4 / 4 inti; tanpa flake T75/T80).
+- `ctest --test-dir build -C Release` → 1/1 Passed (100%, 0 failed).
+- `./build/rb1 --version` → Red Bean 1 **v0.58.0**; biner lokal **491.424 B**
+  (cocok model card `Binary Size: 491,424 bytes`).
+- `python3 scripts/check_openapi.py` → `OPENAPI_OK paths=16 version=0.58.0`.
+- `bash scripts/check_release_checksums.sh` → `RELEASE_CHECKSUMS_OK dirs=58`.
+- `bash scripts/audit_validation.sh` → `RB2_AUDIT_OK cross=1437/1437 sources=14 artifact=798251/34603008 checksums=58 openapi=ok ctest=ok`.
+- `releases/v0.58.0/` `sha256sum -c SHA256SUMS` → **7/7 OK**; GitHub Release **v0.58.0 = 140 aset**
+  (terbit 07:00:52 UTC).
+- Model card: `Version: 0.58.0`, `Benchmark Version` = `` `verify.sh` T07–T104 `` (bersih);
+  `CHANGELOG.md` memuat `[0.58.0]`.
+- 0 proses `rb1` bocor setelah run; lock `/tmp/rb1-verify.lock` bebas kembali.
+
+**Status temuan:** tidak ada temuan kode baru. Tidak ada PR/commit baru sejak verifikasi 07:50 UTC,
+sehingga smoke arsip rilis v0.58.0 dan probe T104 pada run sebelumnya tetap berlaku. Tidak ada issue
+berlabel `verification-finding` terbuka (yang terbuka hanya #151 dan #142, label `owner-decision`).
+Tidak butuh keputusan owner.
+
 ## 2026-12-30 03:10 UTC — @ e680dbf (v0.53.0, PR #188–#189)
 
 **PR merged baru sejak verifikasi HOME-4 terakhir (`3d82c93`, PR #187, 02:07:34 UTC):**
