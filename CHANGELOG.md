@@ -4,6 +4,35 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.64.0] — 2026-12-31 — Audit HTTP `POST /v1/vault/ask` (`round` + `expect`) + INSIGHTS siklus 8
+
+### Added
+- `POST /v1/vault/ask` menerima field opsional `round` (`half-up|half-even|trunc`, default
+  `half-up`) dan `expect` (angka): respons JSON menambah `expect` (string) dan `match`
+  (boolean); `UNKNOWN` + `expect` → `known:false`, `match:false`, `source` kosong; angka
+  harapan dibandingkan numerik ter-normalisasi (`15.0` = `15`, `-1.20` = `-1.2`); nilai
+  `round`/`expect` invalid → 400; tanpa `expect` respons tidak berubah; `source` berkas vault
+  pemenang tetap dikembalikan (T110).
+- `docs/INSIGHTS.md` siklus 8: 2 sumber nyata (RFC 9110 HTTP Semantics; W3C PROV-O), kebutuhan
+  pengguna, status P10 selesai, kandidat siklus 9 (P8 ringkasan audit JSON, P9 benchmark v12,
+  P11 `--csv --out`, P12 `rb1 vault ask --round/--expect` CLI).
+- `tests/accept/T110.sh`: tes server vault (start/stop bersih) — default tanpa `expect`/`match`,
+  `round` half-up/half-even/trunc, `expect` cocok/beda (tetap HTTP 200), normalisasi angka,
+  `UNKNOWN` + `expect`, `round`/`expect` invalid → 400.
+
+### Changed
+- `scripts/ltc_gate.py`: memindai baris baru pada diff staged + seluruh isi berkas baru
+  (atau `--files` penuh) sehingga kode lama di berkas yang diubah tidak memicu false positive
+  `api_key_assignment`; `.gitignore` menambah `__pycache__/`, `*.pyc`, `reports/local/` dan
+  berkas `__pycache__` yang sempat ikut ter-commit di v0.63.0 dihapus dari repo (temuan minor
+  HOME-4).
+- `docs/LTC_REDBEAN.md`: bagian gate diperbarui sesuai perilaku baru.
+- `docs/research/RB1_OPENAPI.yaml`: `/v1/vault/ask` request properties `round` (enum + default)
+  dan `expect` (number), response properties `expect` + `match`; versi 0.64.0; path tetap 16.
+- `docs/research/RB1_API_V1.md`: baris `/v1/vault/ask` mencatat `round`/`expect` (T110).
+- Versi 0.64.0 di CMake/OpenAPI/report; biner Linux 508.952 B; model card `Benchmark Version` =
+  `verify.sh` T07–T110.
+
 ## [0.63.0] — 2026-12-30 — Gate & CI LTC untuk klaster red-bean (profil `red-bean`) + status proprietary
 
 ### Added

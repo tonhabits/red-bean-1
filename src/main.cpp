@@ -6328,7 +6328,8 @@ VaultAnswer vault_ask(
     const ParsedInput& input,
     int decimals,
     bool fuzzy,
-    bool synonyms
+    bool synonyms,
+    RoundMode round_mode = RoundMode::HalfUp
 ) {
     const VaultSummary summary = load_vault(index_path);
     const std::filesystem::path index_file(index_path);
@@ -6369,7 +6370,12 @@ VaultAnswer vault_ask(
         best.known = true;
         best.source = source;
         best.expert = EXPERT_NAMES[decision.expert];
-        best.result = format_input_result(expert, input, decimals);
+        best.result = format_input_result(
+            expert,
+            input,
+            decimals,
+            round_mode
+        );
         best.margin = decision.margin;
         best.answer = format_answer(
             router,
@@ -6377,7 +6383,8 @@ VaultAnswer vault_ask(
             input,
             decimals,
             fuzzy,
-            synonyms
+            synonyms,
+            round_mode
         );
         best.sentence = format_sentence_field(
             router,
@@ -6385,7 +6392,8 @@ VaultAnswer vault_ask(
             input,
             decimals,
             fuzzy,
-            synonyms
+            synonyms,
+            round_mode
         );
     }
 
@@ -7089,9 +7097,29 @@ std::string handle_vault_facts(
     }
 }
 
-std::string vault_answer_json(const VaultAnswer& answer) {
+bool expect_matches(
+    const std::string& result,
+    const std::string& expected_normalized
+);
+
+std::string vault_answer_json(
+    const VaultAnswer& answer,
+    bool has_expect = false,
+    const std::string& expect_raw = std::string(),
+    const std::string& expect_norm = std::string()
+) {
     if (!answer.known) {
-        return "{\"answer\":\"UNKNOWN\",\"sentence\":\"UNKNOWN\",\"expert\":\"\",\"result\":\"\",\"margin\":0,\"known\":false,\"source\":\"\"}";
+        std::string unknown_payload =
+            "{\"answer\":\"UNKNOWN\",\"sentence\":\"UNKNOWN\",\"expert\":\"\",\"result\":\"\",\"margin\":0,\"known\":false,\"source\":\"\"";
+
+        if (has_expect) {
+            unknown_payload +=
+                ",\"expect\":\"" + json_escape(expect_raw) +
+                "\",\"match\":false";
+        }
+
+        unknown_payload += "}";
+        return unknown_payload;
     }
 
     std::ostringstream out;
@@ -7102,7 +7130,16 @@ std::string vault_answer_json(const VaultAnswer& answer) {
         << "\",\"result\":\"" << json_escape(answer.result)
         << "\",\"margin\":" << answer.margin
         << ",\"known\":true,\"source\":\""
-        << json_escape(answer.source) << "\"}";
+        << json_escape(answer.source) << "\"";
+
+    if (has_expect) {
+        const bool match = expect_matches(answer.result, expect_norm);
+        out
+            << ",\"expect\":\"" << json_escape(expect_raw)
+            << "\",\"match\":" << (match ? "true" : "false");
+    }
+
+    out << "}";
 
     return out.str();
 }
@@ -7546,6 +7583,53 @@ std::string handle_vault_ask(
         decimals = static_cast<int>(parsed_decimals);
     }
 
+    RoundMode round_mode = RoundMode::HalfUp;
+    {
+        std::string round_raw;
+        bool round_present = false;
+
+        if (json_raw_field(body, "round", round_raw, round_present)) {
+            try {
+                round_mode = parse_round_mode(round_raw);
+            } catch (const std::exception& error) {
+                return http_error(400, "Bad Request", error.what());
+            }
+        } else if (round_present) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid round mode (expected half-up|half-even|trunc)"
+            );
+        }
+    }
+
+    bool has_expect = false;
+    std::string expect_raw;
+    std::string expect_norm;
+    {
+        std::string expect_value;
+        bool expect_present = false;
+
+        if (json_raw_field(body, "expect", expect_value, expect_present)) {
+            if (!normalize_decimal_text(expect_value, expect_norm)) {
+                return http_error(
+                    400,
+                    "Bad Request",
+                    "Invalid expect value: " + expect_value
+                );
+            }
+
+            expect_raw = expect_value;
+            has_expect = true;
+        } else if (expect_present) {
+            return http_error(
+                400,
+                "Bad Request",
+                "Invalid expect value"
+            );
+        }
+    }
+
     std::string record_facts_path = g_serve_record_facts;
     {
         std::string request_record_facts;
@@ -7587,7 +7671,8 @@ std::string handle_vault_ask(
             input,
             decimals,
             fuzzy,
-            synonyms
+            synonyms,
+            round_mode
         );
 
         if (!record_facts_path.empty() && answer.known) {
@@ -7675,7 +7760,12 @@ std::string handle_vault_ask(
         return http_response(
             200,
             "OK",
-            vault_answer_json(answer)
+            vault_answer_json(
+                answer,
+                has_expect,
+                expect_raw,
+                expect_norm
+            )
         );
     } catch (const std::exception& error) {
         return http_error(

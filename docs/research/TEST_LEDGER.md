@@ -2724,3 +2724,44 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=825388/34603008
   checksums=63 openapi=ok ctest=ok`; `LTC CI ACCEPTANCE: PASS`; `LTC gate: OK (profile red-bean,
   freepi dilarang)`.
+
+## 213. T110 — `POST /v1/vault/ask` dengan `round` + `expect` (INSIGHTS P10, v0.64.0)
+
+- `POST /v1/vault/ask` menerima field opsional `round` (`half-up|half-even|trunc`, default
+  `half-up`) dan `expect` (angka JSON atau string numerik); respons JSON menambah `expect`
+  (string) dan `match` (boolean); `UNKNOWN` + `expect` → `known:false`, `match:false`, `source`
+  kosong; angka harapan dibandingkan numerik ter-normalisasi (`15.0` = `15`, `-1.20` = `-1.2`);
+  nilai `round`/`expect` invalid (termasuk `null`, boolean, `1e2`) → **400**; tanpa `expect`
+  respons tidak berubah; `source` berkas vault pemenang tetap dikembalikan.
+- `vault_ask` menerima `RoundMode` (default `HalfUp`) dan meneruskannya ke `format_input_result`,
+  `format_answer`, `format_sentence_field`; `vault_answer_json` menerima `has_expect`/`expect_raw`/
+  `expect_norm` (default tidak mengubah pemanggil CLI `vault ask --json`).
+- `tests/accept/T110.sh` (server start/stop bersih, `kill -0` di loop tunggu): 10 kelompok
+  skenario — default half-up 1.25 → 1.3 (`source` base.rbn, tanpa expect/match); `round`
+  half-up/half-even/trunc (1.25 → 1.3/1.2/1.2, 1.75 trunc → 1.7); `expect` cocok (half-even +
+  1.2 → `match:true`, source base.rbn); `expect` beda (1.3 → `match:false`, HTTP 200); default
+  half-up + expect 1.3; normalisasi `15.0` dan `-1.20`; `UNKNOWN` + expect; `round` invalid
+  (`half-away`, `5`, `null`) → 400; `expect` invalid (`abc`, `true`, `null`, `"1e2"`) → 400;
+  server tetap hidup. Hasil: `T110 OK`.
+- `docs/research/RB1_OPENAPI.yaml`: `/v1/vault/ask` request properties `round` (enum + default)
+  dan `expect` (number), response properties `expect` + `match`; versi 0.64.0; path tetap 16
+  (`OPENAPI_OK paths=16 version=0.64.0`).
+
+## 214. Rilis v0.64.0 "Audit HTTP `POST /v1/vault/ask` (`round` + `expect`) + INSIGHTS siklus 8" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.64.0, `docs/research/RB1_OPENAPI.yaml` 0.64.0, `scripts/report.sh` header 0.64.0.
+- Isi: T110 (P10 audit vault HTTP), `docs/INSIGHTS.md` siklus 8 (RFC 9110 HTTP Semantics; W3C
+  PROV-O; P10 selesai; kandidat P8/P9/P11/P12), OpenAPI `/v1/vault/ask` diperbarui; model card
+  `Benchmark Version` = T07–T110.
+- Aset `releases/v0.64.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.63.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.64.0: 508.952 B, 0 peringatan kompilasi; artefak B4 832.076 B (2,40%), sisa 33.770.932 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T110` (95 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1547/1547 sources=15 artifact=832076/34603008
+  checksums=64 openapi=ok ctest=ok`.
+
+- Catatan v0.64.0: temuan minor HOME-4 atas v0.63.0 (`ltc/__pycache__/*.pyc` dan
+  `scripts/__pycache__/ltc_gate.cpython-313.pyc` ikut ter-commit) diperbaiki — berkas pyc
+  dihapus dari repo, `.gitignore` menambah `__pycache__/`, `*.pyc`, `reports/local/`; gate
+  `scripts/ltc_gate.py` kini memindai baris baru diff staged + berkas baru penuh (menghindari
+  false positive `api_key_assignment` pada kode lama di `src/main.cpp`).

@@ -956,3 +956,17 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 504.704 B (tidak berubah).
 - Artefak di `releases/v0.63.0/`; `CHANGELOG.md` entri 0.63.0; verifikasi: `verify.sh` LULUS
   (T07–T109), `check_release_checksums.sh` OK (63 direktori), OpenAPI 16 path.
+
+## 67. T110 + Rilis v0.64.0 (2026-12-31)
+
+- INSIGHTS P10 diwujudkan: `POST /v1/vault/ask` menerima `round` (`half-up|half-even|trunc`)
+  dan `expect` (angka) — respons `expect`/`match`, `UNKNOWN` → `match:false`, nilai invalid →
+  400, `source` tetap dikembalikan; OpenAPI `/v1/vault/ask` diperbarui (path tetap 16); T110.
+- `docs/INSIGHTS.md` siklus 8: RFC 9110 HTTP Semantics + W3C PROV-O; P10 selesai; kandidat
+  siklus 9 (P8 ringkasan audit JSON, P9 benchmark v12, P11 `--csv --out`, P12 `vault ask --round/--expect` CLI).
+- Benchmark lintas sumber tetap v11 (1547/1547 dari 15 sumber); artefak B4 832.076 B (2,40%);
+  biner 508.952 B.
+- Artefak di `releases/v0.64.0/`; `CHANGELOG.md` entri 0.64.0; verifikasi: `verify.sh` LULUS
+  (T07–T110), `check_release_checksums.sh` OK (64 direktori), OpenAPI 16 path.
+- v0.64.0 juga memperbaiki temuan minor HOME-4 v0.63.0: `__pycache__/*.pyc` dihapus dari repo
+  + `.gitignore`; gate LTC memindai baris baru diff staged + berkas baru penuh.
