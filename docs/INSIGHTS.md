@@ -569,3 +569,45 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P18 | B2 gelombang 14: indikator World Bank ke-17 + benchmark lintas sumber v14 (18 sumber) | Bukti B2 lebih luas |
 
 **Pilihan siklus berikutnya: P17** (`rb1 vault record --from-file <path>`) kecuali owner memutuskan lain.
+
+## Siklus 16 — 2026-12-31 (v0.72.0, INSIGHTS P17: `rb1 vault record --from-file <path>`)
+
+### Sumber nyata
+
+1. **PostgreSQL documentation — psql `-f filename, --file=filename`**
+   (https://www.postgresql.org/docs/current/app-psql.html). "Read commands from the file
+   filename, rather than standard input. ... When either -c or -f is specified, psql does not
+   read commands from standard input; instead it terminates after processing all the -c and -f
+   options in sequence." Pola yang sama dengan `vault record --from-file`: fakta dibaca dari
+   berkas dan stdin tidak disentuh.
+2. **SQLite CLI documentation — `.read FILE`** (https://sqlite.org/cli.html). "Read input from
+   FILE or command output" — perintah batch SQL dari berkas sebagai alternatif input
+   interaktif, sejalan dengan `vault record --from-file` sebagai alternatif `--batch` stdin.
+
+### Kebutuhan pengguna
+
+- **Rekam fakta vault dari berkas**: menjalankan `rb1 vault record` atas berkas berisi baris
+  `instruksi | angka` tanpa redirect stdin — paritas input berkas untuk vault record setelah
+  `rb1 ask --from-file` (P2), `rb1 vault ask --from-file` (P13), dan `rb1 batch --from-file`
+  (P15).
+- **Kompatibel penuh**: komentar `#` dan baris kosong dilewati, CRLF didukung, validasi
+  atomik tetap (satu baris invalid/instruksi asing → seluruh batch ditolak tanpa menulis
+  berkas), keluaran teks `RECORDED … APPENDED=0|1` dan JSONL sama dengan `--batch`, berkas
+  kosong → tanpa output exit 0, idempoten.
+- **Kontrak jelas**: `--from-file` + `--batch` ditolak dua arah (`Cannot combine --batch with
+  --from-file`); `Missing from-file path`; `Cannot open from-file: <path>`.
+
+### Status usulan sebelumnya
+
+- P17 **diwujudkan (v0.72.0)**: `rb1 vault record … --from-file <path>` +
+  `tests/accept/T118.sh` (13 kelompok skenario).
+- P1–P4, P6–P16 selesai (v0.56.0–v0.71.0).
+
+### Usulan (kandidat siklus 17)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P18 | B2 gelombang 14: indikator World Bank ke-17 + benchmark lintas sumber v14 (18 sumber) | Bukti B2 lebih luas |
+| P19 | Laporan validasi akhir bulan + dossier kesiapan RB1/RB2 (RB1_READINESS_V3) dengan bukti terkini | Bahan keputusan owner |
+
+**Pilihan siklus berikutnya: P18** (B2 gelombang 14 — indikator World Bank ke-17, benchmark lintas sumber v14) kecuali owner memutuskan lain.

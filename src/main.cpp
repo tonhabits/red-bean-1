@@ -9161,6 +9161,8 @@ void usage() {
         << "  rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]\n"
 
         << "  rb1 vault record <vault.idx> <facts.txt> --batch [--json]\n"
+
+        << "  rb1 vault record <vault.idx> <facts.txt> --from-file <path> [--json]\n"
         << "  rb1 vault facts <vault.idx> <facts.txt> [--json]\n"
         << "  rb1 vault compact <vault.idx> <facts.txt> [--json] [--check] [--out PATH]\n";
 }
@@ -11064,8 +11066,21 @@ int main(int argc, char** argv) {
             const bool batch_mode =
                 argc >= 6 &&
                 std::string_view(argv[5]) == "--batch";
+            const bool from_file_mode =
+                argc >= 6 &&
+                std::string_view(argv[5]) == "--from-file";
 
-            if (!batch_mode && argc != 7 && argc != 8) {
+            if (
+                batch_mode &&
+                argc >= 7 &&
+                std::string_view(argv[6]) == "--from-file"
+            ) {
+                throw std::runtime_error(
+                    "Cannot combine --batch with --from-file"
+                );
+            }
+
+            if (!batch_mode && !from_file_mode && argc != 7 && argc != 8) {
                 throw std::runtime_error(
                     "Usage: rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]"
                 );
@@ -11077,10 +11092,47 @@ int main(int argc, char** argv) {
                 );
             }
 
+            std::string from_file;
+
+            if (from_file_mode) {
+                if (argc < 7) {
+                    throw std::runtime_error(
+                        "Missing from-file path"
+                    );
+                }
+
+                from_file = argv[6];
+
+                if (from_file.empty()) {
+                    throw std::runtime_error(
+                        "Missing from-file path"
+                    );
+                }
+
+                if (argc > 8) {
+                    throw std::runtime_error(
+                        "Usage: rb1 vault record <vault.idx> <facts.txt> --from-file <path> [--json]"
+                    );
+                }
+            }
+
             bool vault_json = false;
 
-            if (
-                (!batch_mode && argc == 8) ||
+            if (from_file_mode && argc == 8) {
+                if (std::string_view(argv[7]) == "--json") {
+                    vault_json = true;
+                } else if (std::string_view(argv[7]) == "--batch") {
+                    throw std::runtime_error(
+                        "Cannot combine --batch with --from-file"
+                    );
+                } else {
+                    throw std::runtime_error(
+                        "Unknown vault option: " +
+                        std::string(argv[7])
+                    );
+                }
+            } else if (
+                (!batch_mode && !from_file_mode && argc == 8) ||
                 (batch_mode && argc == 7)
             ) {
                 const int flag_index = batch_mode ? 6 : 7;
@@ -11097,11 +11149,25 @@ int main(int argc, char** argv) {
 
             std::vector<VaultRecordResult> records;
 
-            if (batch_mode) {
+            if (batch_mode || from_file_mode) {
+                std::ifstream from_input;
+
+                if (from_file_mode) {
+                    from_input.open(from_file);
+
+                    if (!from_input) {
+                        throw std::runtime_error(
+                            "Cannot open from-file: " + from_file
+                        );
+                    }
+                }
+
+                std::istream& source =
+                    from_file_mode ? from_input : std::cin;
                 std::vector<std::pair<std::string, std::string>> queries;
                 std::string line;
 
-                while (std::getline(std::cin, line)) {
+                while (std::getline(source, line)) {
                     if (!line.empty() && line.back() == '\r') {
                         line.pop_back();
                     }
@@ -11170,7 +11236,7 @@ int main(int argc, char** argv) {
                         << "\",\"appended\":"
                         << (record.appended ? "true" : "false")
                         << '}' << '\n';
-                } else if (batch_mode) {
+                } else if (batch_mode || from_file_mode) {
                     std::cout
                         << "RECORDED " << record.instruction
                         << " | " << record.numbers

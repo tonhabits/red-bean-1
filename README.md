@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.71.0)
+# Red Bean 1: Fifteen Experts (v0.72.0)
 
 > **Status proprietary (pilot):** arahan owner 30 Des 2026 — klaster red-bean menjadi
 > proprietary (pilot mulai sekarang, proprietary penuh awal Februari 2027); standar Local
@@ -50,6 +50,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 📋 **[Dossier keputusan clear RB1](reports/RB1_CLEAR_DOSSIER_V1.md)** — ringkasan bukti per komponen, hal yang belum proven, dan perintah reproduksi sebelum owner memutuskan clear tahap RB1
 - 🧭 **[INSIGHTS — riset trend & kebutuhan nyata](docs/INSIGHTS.md)** — siklus 1 (30 Des 2026): 7 sumber nyata, kebutuhan pengguna, 5 usulan fitur (P1 `--expect` direncanakan untuk v0.56.0)
 - 🧭 **[Arsitektur RB1 v1](docs/research/RB1_ARCHITECTURE_V1.md)** — peta komponen: router + 15 expert, format model, 21 perintah CLI, 11 path HTTP, dan tabel bukti per komponen
+- 📦 **[Rilis v0.72.0](releases/v0.72.0/README.md)** — `rb1 vault record --from-file <path>` (INSIGHTS P17: fakta batch dari berkas) + `docs/INSIGHTS.md` siklus 16 (T118)
 - 📦 **[Rilis v0.71.0](releases/v0.71.0/README.md)** — RB2 B2 gelombang 13: benchmark lintas sumber v13 1767/1767 dari 17 sumber (dataset inflasi World Bank `FP.CPI.TOTL.ZG`) + `docs/INSIGHTS.md` siklus 15 (T117)
 - 📦 **[Rilis v0.70.0](releases/v0.70.0/README.md)** — `rb1 batch --from-file <path>` (INSIGHTS P15: baris input batch dari berkas) + `docs/INSIGHTS.md` siklus 14 (T116)
 - 📦 **[Rilis v0.69.0](releases/v0.69.0/README.md)** — `rb1 batch --allow-beda N` (INSIGHTS P14: toleransi beda untuk CI) + `docs/INSIGHTS.md` siklus 13 (T115)
@@ -143,6 +144,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Audit hasil (INSIGHTS P1) | `rb1 ask <model> <instruksi> <angka> --expect <nilai>` — baris biasa + `AUDIT=COCOK`/`AUDIT=BEDA`, exit 0/1; JSON menambah `expect` + `match`; normalisasi numerik (`15` = `15.0` = `+015`), desimal & negatif; `UNKNOWN` → BEDA exit 1 (T102) |
 | Angka dari berkas (INSIGHTS P2) | `rb1 ask <model> <instruksi> --from-file <path>` — baca deretan angka dari berkas teks/CSV (pemisah spasi/koma/titik koma/baris, komentar `#`, baris kosong diabaikan); kompatibel `--decimals`, `--expect`, `--json`; galat jelas untuk berkas hilang/kosong/token invalid (T103) |
 | Audit batch (INSIGHTS P4) | `rb1 batch <model> --expect` (baris `instruksi \| angka \| harapan`) atau `--expect-file <path>` — JSONL per baris + field `expect`/`match`, ringkasan stderr `BATCH_AUDIT total=N cocok=X beda=Y`, exit 0/1; mendukung `--decimals`, `--round`, `--fuzzy`, `--synonyms`; baris error dihitung beda (T105) |
+| Fakta vault dari berkas (INSIGHTS P17) | `rb1 vault record <vault.idx> <facts.txt> --from-file <path> [--json]` membaca fakta batch `instruksi \| angka` dari berkas (komentar `#` dan baris kosong dilewati, CRLF didukung); validasi atomik tetap; keluaran teks/JSONL sama dengan `--batch`; berkas kosong → exit 0; galat `Missing from-file path`, `Cannot open from-file: <path>`, `Cannot combine --batch with --from-file` (T118) |
 | Input batch dari berkas (INSIGHTS P15) | `rb1 batch <model> [--from-file <path>] …` membaca baris input (`instruksi \| angka`, atau `instruksi \| angka \| harapan` dengan `--expect`) dari berkas; stdin tidak dibaca; kompatibel `--allow-beda`, `--csv`, `--csv --out`, `--decimals`, `--round`, `--fuzzy`, `--synonyms`; berkas kosong → exit 0; galat `Missing from-file path`, `Cannot open from-file: <path>`, `Cannot combine --from-file with --expect-file` (T116) |
 | Toleransi beda batch (INSIGHTS P14) | `rb1 batch … --allow-beda N` (dengan `--expect`/`--expect-file`) — exit 0 bila `beda <= N`, exit 1 bila `beda > N` (default 0); ringkasan `BATCH_AUDIT`/`BATCH_AUDIT_JSON` tidak berubah; tanpa audit ditolak `--allow-beda requires --expect or --expect-file`; galat `Missing allow-beda value`, `Invalid allow-beda (0..1000000)` (T115) |
 | Mode pembulatan (INSIGHTS P3) | `rb1 ask … --round half-up\|half-even\|trunc` — `half-up` default (perilaku lama), `half-even` (banker's), `trunc` (ke nol); berlaku di MEAN/MEDIAN, PRODUCT/SQUARE_SUM (desimal), PERCENT; konsisten di `--expect`, `--json`, `--sentence`, `--from-file` (T104) |
@@ -200,7 +202,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Vault compact (RB2 B3) | `rb1 vault compact <vault.idx> <facts.txt> [--json]` memvalidasi lalu menghapus duplikat fakta (komentar dipertahankan, tulis atomik bila ada yang dihapus); `COMPACT … before=… after=… removed=…`; tolak dataset tidak valid tanpa mengubah berkas (T87) |
 | Vault compact --check (RB2 B3) | `rb1 vault compact … --check [--json]` melaporkan duplikat tanpa menulis berkas (`CHECK file=… before=… after=… removed=…` / JSON `"check":true`); dataset tidak valid tetap ditolak (T88) |
 | Vault compact --out (RB2 B3) | `rb1 vault compact … --out <keluaran.txt> [--json]` menulis hasil deduplikasi ke berkas lain di dalam vault tanpa mengubah sumber (selalu ditulis bila valid, termasuk `removed=0`); `--check`+`--out` ditolak; `COMPACT file=… source=… before=… after=… removed=…` (T89) |
-| Ukuran artefak B4 (RB2) | `scripts/benchmark_artifact_size.sh` mengukur total paket (biner + model + data + source + vault contoh) terhadap plafon 33 MB → **846.240 B (2,44%)**, sisa 33.756.768 B; gagal bila melewati plafon (T82) |
+| Ukuran artefak B4 (RB2) | `scripts/benchmark_artifact_size.sh` mengukur total paket (biner + model + data + source + vault contoh) terhadap plafon 33 MB → **848.526 B (2,45%)**, sisa 33.754.482 B; gagal bila melewati plafon (T82) |
 | Cek checksum rilis | `scripts/check_release_checksums.sh` memverifikasi `SHA256SUMS` di semua `releases/v*/` (36 direktori) dan dipanggil T82; rilis v0.1.0 diperbaiki (T82) |
 | Pemeriksa OpenAPI | `scripts/check_openapi.py` memastikan daftar path OpenAPI sama dengan rute di `src/main.cpp` dan versinya sinkron dengan `CMakeLists.txt` (T68) |
 | Alias CLI | `rb1 --version`/`-v` mencetak baris versi, `rb1 --help`/`-h` mencetak usage; alias hanya untuk tanpa argumen tambahan (T66) |
@@ -233,7 +235,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 513.232 B (Linux, v0.71.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 513.232 B (Linux, v0.72.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji

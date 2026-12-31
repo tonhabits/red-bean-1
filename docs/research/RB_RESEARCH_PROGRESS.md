@@ -1059,3 +1059,16 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (2,44%, 16 dataset World Bank); biner 513.232 B.
 - Artefak di `releases/v0.71.0/`; `CHANGELOG.md` entri 0.71.0; verifikasi: `verify.sh` LULUS
   (T07–T117), `check_release_checksums.sh` OK (71 direktori), OpenAPI 16 path.
+
+## 75. T118 + Rilis v0.72.0 (2026-12-31)
+
+- INSIGHTS P17 diwujudkan: `rb1 vault record --from-file <path>` — fakta batch dari berkas
+  (komentar `#`, baris kosong, CRLF), validasi atomik tetap, keluaran sama dengan `--batch`,
+  berkas kosong → exit 0; gabungan `--batch` ditolak; T118 (13 kelompok skenario).
+- `docs/INSIGHTS.md` siklus 16: PostgreSQL psql `-f/--file` + SQLite CLI `.read FILE`; P17
+  selesai; kandidat siklus 17 (P18 B2 gelombang 14, P19 validasi akhir bulan + dossier
+  kesiapan).
+- Benchmark lintas sumber tetap v13 (1767/1767 dari 17 sumber); artefak B4 848.526 B (2,45%);
+  biner 513.232 B.
+- Artefak di `releases/v0.72.0/`; `CHANGELOG.md` entri 0.72.0; verifikasi: `verify.sh` LULUS
+  (T07–T118), `check_release_checksums.sh` OK (72 direktori), OpenAPI 16 path.
