@@ -13,6 +13,13 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - `scripts/benchmark_worldbank_energy_use_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM, MAX,
   MIN, COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 1`; laporan
   `reports/BENCHMARK_WORLDBANK_ENERGY_USE_V1.md` (110/110 lulus).
+- `scripts/benchmark_rb2_crosssource_v17.sh`: benchmark lintas sumber v17 — 21 sumber data nyata
+  (agregat repo + 20 indikator World Bank), 2207/2207 tugas; laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V17.md`.
+- `tests/accept/T122.sh`: tes penerimaan dataset energi + benchmark 110/110 + lintas sumber v17
+  (21 sumber, 2207/2207) → `T122 OK`; T84 diperbarui ke audit v17; `scripts/audit_validation.sh`
+  memakai v17 dan rentang T07–T122; `scripts/benchmark_artifact_size.sh` menyertakan
+  `data/worldbank_energy_use_2019_2023.txt`.
 
 ## [0.77.0] — 2026-12-31 — P22: B2 gelombang 16 (indikator World Bank ke-19 — langganan seluler) + INSIGHTS siklus 21
 

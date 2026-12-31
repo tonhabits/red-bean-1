@@ -3110,3 +3110,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.77.0: 513.232 B; artefak B4 853.044 B (2,47%), 19 dataset World Bank.
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T121`, `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=2097/2097 sources=20`.
+
+## 239. T122 — Benchmark penggunaan energi World Bank + lintas sumber v17 (P24 gelombang 17, 2026-12-31)
+
+- Dataset: `data/worldbank_energy_use_2019_2023.txt` — indikator `EG.USE.PCAP.KG.OE` (penggunaan
+  energi per kapita, kg setara minyak; sumber IEA), 10 negara x 5 tahun 2019-2023 (50 baris,
+  1 desimal ROUND_HALF_UP, lastupdated 2026-12-16, nilai 320,9-6700,9).
+- Benchmark: `scripts/benchmark_worldbank_energy_use_tasks.sh` 110/110 tugas (`--decimals 1`);
+  laporan `reports/BENCHMARK_WORLDBANK_ENERGY_USE_V1.md`.
+- Integrasi: `scripts/benchmark_rb2_crosssource_v17.sh` — 21 sumber, 2207/2207 tugas;
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V17.md`; audit validasi memakai v17; T84 diperbarui;
+  artefak B4 menyertakan dataset energi.
+- Bukti: `bash tests/accept/T122.sh build/rb1` → `T122 OK`; `benchmark_rb2_crosssource_v17.sh`
+  → `RB2_CROSSSOURCE_BENCH_V17_OK total=2207/2207 sources=21`.
