@@ -4,6 +4,33 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.73.0] — 2026-12-31 — Benchmark lintas sumber v14 (P18: belanja kesehatan World Bank) + INSIGHTS siklus 17
+
+### Added
+- Dataset World Bank baru `data/worldbank_health_2019_2023.txt`: indikator `SH.XPD.CHEX.GD.ZS`
+  (current health expenditure % of GDP), 10 negara × 5 tahun = 50 baris, 1 angka desimal
+  (2.7–18.5), lastupdated 2026-12-16 (T119).
+- `scripts/benchmark_worldbank_health_tasks.sh`: 110 tugas (7 agregat + DIFF/PERCENT/MODE/RANK,
+  `--decimals 1`) dengan ekspektasi awk terpisah → 110/110; laporan
+  `reports/BENCHMARK_WORLDBANK_HEALTH_V1.md` (T119).
+- `scripts/benchmark_rb2_crosssource_v14.sh`: benchmark lintas sumber v14 — 18 sumber data
+  nyata (agregat repo + 17 indikator World Bank) → **1877/1877 tugas**,
+  `RB2_CROSSSOURCE_BENCH_V14_OK total=1877/1877 sources=18`, laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V14.md` (T119).
+- `tests/accept/T119.sh`: dataset belanja kesehatan 50 baris 1 desimal + indikator di header,
+  benchmark kesehatan 110/110, benchmark lintas sumber v14 1877/1877 dari 18 sumber.
+- `docs/INSIGHTS.md` siklus 17: 2 sumber nyata (World Bank API `SH.XPD.CHEX.GD.ZS`; WHO Global
+  Health Expenditure Database), kebutuhan pengguna, status P18 selesai, kandidat siklus 18
+  (P19 validasi akhir bulan + dossier kesiapan RB1/RB2, P20 B2 gelombang 15).
+
+### Changed
+- `scripts/audit_validation.sh` memakai benchmark lintas sumber v14 → `RB2_AUDIT_OK
+  cross=1877/1877 sources=18`; `tests/accept/T84.sh` diperbarui.
+- `scripts/benchmark_artifact_size.sh` menghitung 17 dataset World Bank (label
+  `Data (alias, sinonim, 17 dataset World Bank)`); `tests/accept/T82.sh` diperbarui.
+- Versi 0.73.0 di CMake/OpenAPI/report; biner Linux 513.232 B; artefak B4 850.026 B (2,46%);
+  model card `Benchmark Version` = `verify.sh` T07–T119.
+
 ## [0.72.0] — 2026-12-31 — `rb1 vault record --from-file <path>` (INSIGHTS P17) + INSIGHTS siklus 16
 
 ### Added

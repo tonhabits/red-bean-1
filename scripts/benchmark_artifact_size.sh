@@ -35,7 +35,7 @@ sum_files() {
 SIZE_BINARY=$(size_of "$RB1")
 MODEL_DIR=$(ls -d releases/v* | sort -V | tail -n 1)
 SIZE_MODEL=$(sum_files "$MODEL_DIR"/rb1-v*-experts15.rbn "$MODEL_DIR"/rb1-v*-experts15.rbn1)
-SIZE_DATA=$(sum_files data/aliases.txt data/synonyms.txt data/worldbank_population_2019_2023.txt data/worldbank_gdp_per_capita_2019_2023.txt data/worldbank_gdp_per_capita_2019_2023_2dp.txt data/worldbank_urban_population_2019_2023.txt data/worldbank_rural_population_2019_2023.txt data/worldbank_life_expectancy_2019_2023.txt data/worldbank_unemployment_2019_2023.txt data/worldbank_labor_force_2019_2023.txt data/worldbank_female_labor_2019_2023.txt data/worldbank_youth_unemployment_2019_2023.txt data/worldbank_male_labor_2019_2023.txt data/worldbank_internet_2019_2023.txt data/worldbank_co2_2019_2023.txt data/worldbank_electricity_2019_2023.txt data/worldbank_forest_2019_2023.txt data/worldbank_inflation_2019_2023.txt)
+SIZE_DATA=$(sum_files data/aliases.txt data/synonyms.txt data/worldbank_population_2019_2023.txt data/worldbank_gdp_per_capita_2019_2023.txt data/worldbank_gdp_per_capita_2019_2023_2dp.txt data/worldbank_urban_population_2019_2023.txt data/worldbank_rural_population_2019_2023.txt data/worldbank_life_expectancy_2019_2023.txt data/worldbank_unemployment_2019_2023.txt data/worldbank_labor_force_2019_2023.txt data/worldbank_female_labor_2019_2023.txt data/worldbank_youth_unemployment_2019_2023.txt data/worldbank_male_labor_2019_2023.txt data/worldbank_internet_2019_2023.txt data/worldbank_co2_2019_2023.txt data/worldbank_electricity_2019_2023.txt data/worldbank_forest_2019_2023.txt data/worldbank_inflation_2019_2023.txt data/worldbank_health_2019_2023.txt)
 SIZE_SOURCE=$(sum_files src/main.cpp CMakeLists.txt)
 SIZE_VAULT=$(sum_files "$WORK/base.rbn" "$WORK/upgrade.rbn" "$WORK/derived.rbn" "$WORK/vault.idx" "$WORK/facts.txt")
 
@@ -68,7 +68,7 @@ row() {
     echo "|---|---:|---:|"
     row "Biner Linux \`rb1\`" "$SIZE_BINARY"
     row "Model 15 expert (.rbn + .rbn1)" "$SIZE_MODEL"
-    row "Data (alias, sinonim, 16 dataset World Bank)" "$SIZE_DATA"
+    row "Data (alias, sinonim, 17 dataset World Bank)" "$SIZE_DATA"
     row "Source (src/main.cpp + CMakeLists.txt)" "$SIZE_SOURCE"
     row "Vault contoh (BASE + turunan + LINK + fakta)" "$SIZE_VAULT"
     echo

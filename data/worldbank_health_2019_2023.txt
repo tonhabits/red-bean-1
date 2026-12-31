@@ -1,0 +1,53 @@
+# Kesehatan: current health expenditure (% of GDP) 2019-2023 — sumber: World Bank API, indikator SH.XPD.CHEX.GD.ZS.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SH.XPD.CHEX.GD.ZS?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 1 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 9.6
+Brazil | 2020 | 9.6
+Brazil | 2021 | 9.6
+Brazil | 2022 | 9.4
+Brazil | 2023 | 9.7
+China | 2019 | 5.3
+China | 2020 | 5.5
+China | 2021 | 5.3
+China | 2022 | 5.9
+China | 2023 | 5.9
+Germany | 2019 | 11.4
+Germany | 2020 | 12.5
+Germany | 2021 | 12.7
+Germany | 2022 | 12.4
+Germany | 2023 | 11.7
+France | 2019 | 11.2
+France | 2020 | 12.1
+France | 2021 | 12.2
+France | 2022 | 11.8
+France | 2023 | 11.5
+United Kingdom | 2019 | 10.0
+United Kingdom | 2020 | 12.1
+United Kingdom | 2021 | 12.1
+United Kingdom | 2022 | 11.1
+United Kingdom | 2023 | 11.0
+Indonesia | 2019 | 2.9
+Indonesia | 2020 | 3.4
+Indonesia | 2021 | 3.7
+Indonesia | 2022 | 2.7
+Indonesia | 2023 | 2.7
+India | 2019 | 3.0
+India | 2020 | 3.3
+India | 2021 | 3.3
+India | 2022 | 3.4
+India | 2023 | 3.3
+Japan | 2019 | 11.0
+Japan | 2020 | 11.4
+Japan | 2021 | 12.1
+Japan | 2022 | 12.3
+Japan | 2023 | 10.7
+Nigeria | 2019 | 3.0
+Nigeria | 2020 | 3.4
+Nigeria | 2021 | 4.1
+Nigeria | 2022 | 4.2
+Nigeria | 2023 | 4.2
+United States | 2019 | 16.5
+United States | 2020 | 18.5
+United States | 2021 | 17.4
+United States | 2022 | 16.5
+United States | 2023 | 16.7
