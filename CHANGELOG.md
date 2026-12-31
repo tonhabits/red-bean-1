@@ -4,6 +4,13 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased]
+
+### Changed
+- `scripts/verify.sh`: bila `TMPDIR` kosong dan `/tmp` punya bebas < 1 GiB (tmpfs sempit), otomatis
+  memakai `.rb1-verify-tmp` di direktori induk repo dan membersihkannya lewat trap EXIT; log
+  mencetak `TMPDIR=... (bebas /tmp N KB < 1048576 KB)`.
+
 ## [0.78.0] — 2026-12-31 — P24: B2 gelombang 17 (indikator World Bank ke-20 — penggunaan energi) + INSIGHTS siklus 22
 
 ### Added

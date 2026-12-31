@@ -4,6 +4,19 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# /tmp di device bisa berupa tmpfs sempit; pakai disk kerja bila bebas < 1 GiB.
+if [[ -z "${TMPDIR:-}" ]]; then
+    avail_kb=$(df -Pk /tmp 2>/dev/null | awk 'NR == 2 { print $4 }' || true)
+    if [[ -n "$avail_kb" && "$avail_kb" -lt 1048576 ]]; then
+        tmp_base="$(cd .. && pwd)/.rb1-verify-tmp"
+        if mkdir -p "$tmp_base" 2>/dev/null; then
+            export TMPDIR="$tmp_base"
+            trap 'rm -rf "$TMPDIR"' EXIT
+            echo "TMPDIR=$TMPDIR (bebas /tmp ${avail_kb} KB < 1048576 KB)"
+        fi
+    fi
+fi
+
 # Serialisasi agar verify manual dan autoloop tidak menghapus build bersamaan.
 if command -v flock >/dev/null 2>&1; then
     exec 9>/tmp/rb1-verify.lock
