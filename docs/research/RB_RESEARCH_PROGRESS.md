@@ -1034,3 +1034,15 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 513.392 B.
 - Artefak di `releases/v0.69.0/`; `CHANGELOG.md` entri 0.69.0; verifikasi: `verify.sh` LULUS
   (T07–T115), `check_release_checksums.sh` OK (69 direktori), OpenAPI 16 path.
+
+## 73. T116 + Rilis v0.70.0 (2026-12-31)
+
+- INSIGHTS P15 diwujudkan: `rb1 batch --from-file <path>` — baris input batch dari berkas,
+  stdin tidak dibaca, kompatibel `--expect`/`--allow-beda`/`--csv`/`--out`/`--decimals`/
+  `--round`; gabungan `--expect-file` ditolak; T116 (12 kelompok skenario).
+- `docs/INSIGHTS.md` siklus 14: Python `fileinput` + xargs `-a/--arg-file`; P15 selesai;
+  kandidat siklus 15 (P16 B2 gelombang 13, P17 `vault record --from-file`).
+- Benchmark lintas sumber tetap v12 (1657/1657 dari 16 sumber); artefak B4 844.779 B (2,44%);
+  biner 513.232 B.
+- Artefak di `releases/v0.70.0/`; `CHANGELOG.md` entri 0.70.0; verifikasi: `verify.sh` LULUS
+  (T07–T116), `check_release_checksums.sh` OK (70 direktori), OpenAPI 16 path.

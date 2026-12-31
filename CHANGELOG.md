@@ -4,6 +4,29 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.70.0] — 2026-12-31 — `rb1 batch --from-file <path>` (INSIGHTS P15) + INSIGHTS siklus 14
+
+### Added
+- `rb1 batch <model> [--from-file <path>] ...` membaca baris input batch (`instruksi | angka`
+  atau `instruksi | angka | harapan` dengan `--expect`) dari berkas, bukan stdin; stdin tidak
+  dibaca saat `--from-file`; kompatibel `--expect`, `--allow-beda N`, `--csv`, `--csv --out`,
+  `--decimals`, `--round`, `--fuzzy`, `--synonyms`; flag terakhir menang; berkas kosong →
+  tanpa output exit 0 (audit `total=0 cocok=0 beda=0`) (T116).
+- Galat baru: `Missing from-file path`, `Cannot open from-file: <path>`,
+  `Cannot combine --from-file with --expect-file` (T116).
+- `tests/accept/T116.sh`: 12 kelompok skenario — JSONL/CSV/`--out`, audit `--expect` +
+  `--allow-beda`, stdin diabaikan, gabungan `--expect-file` ditolak, path hilang/kosong,
+  berkas kosong, desimal + round, flag terakhir menang, perilaku lama, usage.
+- `docs/INSIGHTS.md` siklus 14: 2 sumber nyata (Python `fileinput`; xargs `-a/--arg-file`),
+  kebutuhan pengguna, status P15 selesai, kandidat siklus 15 (P16 B2 gelombang 13 indikator
+  World Bank ke-16, P17 `rb1 vault record --from-file <path>`).
+
+### Changed
+- Usage `rb1 --help` baris `batch` dan `docs/research/RB1_API_V1.md` mencatat
+  `[--from-file <path>]`.
+- Versi 0.70.0 di CMake/OpenAPI/report; biner Linux 513.232 B; artefak B4 844.779 B (2,44%);
+  model card `Benchmark Version` = `verify.sh` T07–T116.
+
 ## [0.69.0] — 2026-12-31 — `rb1 batch --allow-beda N` (INSIGHTS P14) + INSIGHTS siklus 13
 
 ### Added

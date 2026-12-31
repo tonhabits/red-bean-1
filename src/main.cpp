@@ -9126,7 +9126,7 @@ void usage() {
 
         << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy] [--synonyms] [--sentence] [--json]\n"
 
-        << "  rb1 batch <model.rbn> [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--expect] [--expect-file <path>] [--allow-beda N] [--csv] [--out <path>]\n"
+        << "  rb1 batch <model.rbn> [--from-file <path>] [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--expect] [--expect-file <path>] [--allow-beda N] [--csv] [--out <path>]\n"
 
         << "  rb1 eval <model.rbn> <dataset.txt> [--fuzzy] [--synonyms] [--json]\n"
 
@@ -9798,6 +9798,7 @@ int main(int argc, char** argv) {
             bool csv = false;
             std::string out_path;
             std::string expect_file;
+            std::string from_file;
             long long allow_beda = 0;
             bool allow_beda_set = false;
             RoundMode round_mode = RoundMode::HalfUp;
@@ -9838,6 +9839,20 @@ int main(int argc, char** argv) {
 
                     expect_file = argv[++i];
                     audit = true;
+                } else if (flag == "--from-file") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing from-file path"
+                        );
+                    }
+
+                    from_file = argv[++i];
+
+                    if (from_file.empty()) {
+                        throw std::runtime_error(
+                            "Missing from-file path"
+                        );
+                    }
                 } else if (flag == "--allow-beda") {
                     if (i + 1 >= argc) {
                         throw std::runtime_error(
@@ -9883,6 +9898,24 @@ int main(int argc, char** argv) {
                 );
             }
 
+            if (!from_file.empty() && !expect_file.empty()) {
+                throw std::runtime_error(
+                    "Cannot combine --from-file with --expect-file"
+                );
+            }
+
+            std::ifstream from_input;
+
+            if (!from_file.empty()) {
+                from_input.open(from_file);
+
+                if (!from_input) {
+                    throw std::runtime_error(
+                        "Cannot open from-file: " + from_file
+                    );
+                }
+            }
+
             std::ifstream audit_input;
 
             if (!expect_file.empty()) {
@@ -9913,9 +9946,11 @@ int main(int argc, char** argv) {
                     : csv_out;
 
             std::istream& source =
-                expect_file.empty()
-                    ? std::cin
-                    : audit_input;
+                !from_file.empty()
+                    ? from_input
+                    : (expect_file.empty()
+                        ? std::cin
+                        : audit_input);
             std::string line;
             long long audit_total = 0;
             long long audit_cocok = 0;
