@@ -4,6 +4,18 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased] — 2026-12-31 — P20 increment 1: dataset pertumbuhan PDB World Bank + benchmark 110/110
+
+### Added
+- `data/worldbank_gdp_growth_2019_2023.txt`: indikator World Bank `NY.GDP.MKTP.KD.ZG` (GDP
+  growth annual %), 10 negara × 5 tahun = 50 baris, 1 desimal (termasuk 11 nilai negatif),
+  lastupdated 2026-12-16.
+- `scripts/benchmark_worldbank_gdp_growth_tasks.sh`: 110 tugas (7 agregat + DIFF/PERCENT/MODE/RANK,
+  `--decimals 1`, ekspektasi awk terpisah dengan pembulatan negatif simetris) → 110/110;
+  laporan `reports/BENCHMARK_WORLDBANK_GDP_GROWTH_V1.md`.
+- Increment berikut: integrasi lintas sumber v15 (19 sumber, 1987/1987), audit, T120, INSIGHTS
+  siklus 19, rilis v0.75.0.
+
 ## [0.74.0] — 2026-12-31 — Dossier kesiapan RB1/RB2 v3 (INSIGHTS P19) + INSIGHTS siklus 18
 
 ### Added
