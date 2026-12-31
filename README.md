@@ -50,6 +50,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 📋 **[Dossier keputusan clear RB1](reports/RB1_CLEAR_DOSSIER_V1.md)** — ringkasan bukti per komponen, hal yang belum proven, dan perintah reproduksi sebelum owner memutuskan clear tahap RB1
 - 🧭 **[INSIGHTS — riset trend & kebutuhan nyata](docs/INSIGHTS.md)** — siklus 1 (30 Des 2026): 7 sumber nyata, kebutuhan pengguna, 5 usulan fitur (P1 `--expect` direncanakan untuk v0.56.0)
 - 🧭 **[Arsitektur RB1 v1](docs/research/RB1_ARCHITECTURE_V1.md)** — peta komponen: router + 15 expert, format model, 21 perintah CLI, 11 path HTTP, dan tabel bukti per komponen
+- 📋 **[Dossier kesiapan RB1/RB2 v3](reports/RB1_READINESS_V3.md)** — ringkasan bukti terverifikasi v0.73.0 (T07–T119, 1877/1877 dari 18 sumber, artefak 850.026 B / 2,46%, 73 rilis terchecksum) sebagai bahan keputusan owner clear RB1/RB2 dan membuka Red Bean 2
 - 📦 **[Rilis v0.73.0](releases/v0.73.0/README.md)** — RB2 B2 gelombang 14: benchmark lintas sumber v14 1877/1877 dari 18 sumber (dataset belanja kesehatan World Bank `SH.XPD.CHEX.GD.ZS`) + `docs/INSIGHTS.md` siklus 17 (T119)
 - 📦 **[Rilis v0.72.0](releases/v0.72.0/README.md)** — `rb1 vault record --from-file <path>` (INSIGHTS P17: fakta batch dari berkas) + `docs/INSIGHTS.md` siklus 16 (T118)
 - 📦 **[Rilis v0.71.0](releases/v0.71.0/README.md)** — RB2 B2 gelombang 13: benchmark lintas sumber v13 1767/1767 dari 17 sumber (dataset inflasi World Bank `FP.CPI.TOTL.ZG`) + `docs/INSIGHTS.md` siklus 15 (T117)
