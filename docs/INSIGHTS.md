@@ -486,3 +486,44 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P16 | B2 gelombang 13: indikator World Bank ke-16 + benchmark lintas sumber v13 (17 sumber) | Bukti B2 lebih luas |
 
 **Pilihan siklus berikutnya: P15** (`rb1 batch --from-file <path>`) kecuali owner memutuskan lain.
+
+## Siklus 14 — 2026-12-31 (v0.70.0, INSIGHTS P15: `rb1 batch --from-file <path>`)
+
+### Sumber nyata
+
+1. **Python documentation — `fileinput`: "Iterate over lines from multiple input streams"**
+   (https://docs.python.org/3/library/fileinput.html). "This module implements a helper class
+   and functions to quickly write a loop over standard input or a list of files... This
+   iterates over the lines of all files listed in sys.argv[1:], defaulting to sys.stdin if the
+   list is empty." Pola mapan: loop baris yang sama untuk stdin maupun berkas.
+2. **xargs(1) manual page — `-a file, --arg-file=file`**
+   (https://man7.org/linux/man-pages/man1/xargs.1.html). "Read items from file instead of
+   standard input. If you use this option, standard input remains unchanged when commands are
+   run." Sejalan dengan `rb1 batch --from-file`: item dibaca dari berkas dan stdin tidak
+   disentuh.
+
+### Kebutuhan pengguna
+
+- **Batch dari berkas**: menjalankan `rb1 batch` atas berkas berisi baris `instruksi | angka`
+  (atau `instruksi | angka | harapan` dengan `--expect`) tanpa redirect stdin — paritas input
+  berkas untuk batch setelah `rb1 ask --from-file` (P2) dan `rb1 vault ask --from-file` (P13).
+- **Kompatibel penuh**: `--expect`, `--allow-beda N`, `--csv`, `--csv --out`, `--decimals`,
+  `--round`, `--fuzzy`, `--synonyms` bekerja sama; stdin diabaikan saat `--from-file`; flag
+  terakhir menang; berkas kosong → tanpa output exit 0 (audit `total=0 cocok=0 beda=0`).
+- **Kontrak jelas**: `--from-file` + `--expect-file` ditolak (`Cannot combine --from-file with
+  --expect-file`); `Missing from-file path`; `Cannot open from-file: <path>`.
+
+### Status usulan sebelumnya
+
+- P15 **diwujudkan (v0.70.0)**: `rb1 batch … --from-file <path>` + `tests/accept/T116.sh`
+  (12 kelompok skenario).
+- P1–P4, P6–P14 selesai (v0.56.0–v0.69.0).
+
+### Usulan (kandidat siklus 15)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P16 | B2 gelombang 13: indikator World Bank ke-16 + benchmark lintas sumber v13 (17 sumber) | Bukti B2 lebih luas |
+| P17 | `rb1 vault record --from-file <path>` (fakta batch dari berkas) | Paritas input berkas untuk vault record |
+
+**Pilihan siklus berikutnya: P16** (B2 gelombang 13 — indikator World Bank ke-16, benchmark lintas sumber v13) kecuali owner memutuskan lain.

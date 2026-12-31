@@ -2907,3 +2907,27 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T115` (100 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1657/1657 sources=16 artifact=843785/34603008
   checksums=69 openapi=ok ctest=ok`.
+
+## 225. T116 — `rb1 batch --from-file <path>` (INSIGHTS P15)
+
+- `rb1 batch <model> [--from-file <path>] ...` membaca baris input batch dari berkas
+  (bukan stdin); stdin tidak dibaca; kompatibel `--expect`, `--allow-beda N`, `--csv`,
+  `--csv --out`, `--decimals`, `--round`, `--fuzzy`, `--synonyms`; flag terakhir menang;
+  berkas kosong → tanpa output exit 0 (audit `total=0 cocok=0 beda=0`).
+- Galat: `Missing from-file path` (termasuk path kosong), `Cannot open from-file: <path>`,
+  `Cannot combine --from-file with --expect-file`.
+- Usage `rb1 --help` baris `batch` + `docs/research/RB1_API_V1.md` diperbarui.
+- `tests/accept/T116.sh`: 12 kelompok skenario. Hasil: `T116 OK`.
+
+## 226. Rilis v0.70.0 "`rb1 batch --from-file <path>` (INSIGHTS P15) + INSIGHTS siklus 14" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.70.0, `docs/research/RB1_OPENAPI.yaml` 0.70.0, `scripts/report.sh` header 0.70.0.
+- Isi: `rb1 batch --from-file <path>` (T116), `docs/INSIGHTS.md` siklus 14 (Python `fileinput`;
+  xargs `-a/--arg-file`; P15 selesai; kandidat P16 B2 gelombang 13, P17 `vault record
+  --from-file`), usage + `RB1_API_V1.md`, model card `Benchmark Version` = T07–T116.
+- Aset `releases/v0.70.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.69.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.70.0: 513.232 B, 0 peringatan kompilasi; artefak B4 844.779 B (2,44%), sisa 33.758.229 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T116` (101 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1657/1657 sources=16 artifact=844779/34603008
+  checksums=70 openapi=ok ctest=ok`.
