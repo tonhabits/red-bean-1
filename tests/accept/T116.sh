@@ -61,18 +61,18 @@ rc=0; out=$(printf 'sampah | bukan angka\n' | "$RB1" batch "$M" --from-file "$TM
 # 6) --from-file + --expect-file ditolak.
 rc=0; out=$("$RB1" batch "$M" --from-file "$TMP/plain.txt" --expect-file "$TMP/expect.txt" 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "gabungan from-file + expect-file tidak ditolak: $out"
-echo "$out" | grep -q 'Cannot combine --from-file with --expect-file' || fail_msg "pesan gabungan salah: $out"
+grep -q 'Cannot combine --from-file with --expect-file' <<<"$out" || fail_msg "pesan gabungan salah: $out"
 
 # 7) --from-file tanpa path / path kosong / berkas tidak ada ditolak jelas.
 rc=0; out=$("$RB1" batch "$M" --from-file 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "from-file tanpa path tidak ditolak: $out"
-echo "$out" | grep -q 'Missing from-file path' || fail_msg "pesan tanpa path salah: $out"
+grep -q 'Missing from-file path' <<<"$out" || fail_msg "pesan tanpa path salah: $out"
 rc=0; out=$("$RB1" batch "$M" --from-file "" 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "from-file path kosong tidak ditolak: $out"
-echo "$out" | grep -q 'Missing from-file path' || fail_msg "pesan path kosong salah: $out"
+grep -q 'Missing from-file path' <<<"$out" || fail_msg "pesan path kosong salah: $out"
 rc=0; out=$("$RB1" batch "$M" --from-file "$TMP/tidak-ada.txt" 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "berkas hilang tidak ditolak: $out"
-echo "$out" | grep -q 'Cannot open from-file:' || fail_msg "pesan berkas hilang salah: $out"
+grep -q 'Cannot open from-file:' <<<"$out" || fail_msg "pesan berkas hilang salah: $out"
 
 # 8) Berkas kosong: tanpa output exit 0; --csv hanya header; audit total=0 exit 0.
 rc=0; out=$("$RB1" batch "$M" --from-file "$TMP/empty.txt" 2>"$TMP/err.txt") || rc=$?
@@ -89,7 +89,7 @@ grep -q '^BATCH_AUDIT total=0 cocok=0 beda=0$' "$TMP/err.txt" || fail_msg "ringk
 # 9) --from-file + --allow-beda tanpa audit tetap ditolak.
 rc=0; out=$("$RB1" batch "$M" --from-file "$TMP/plain.txt" --allow-beda 1 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "allow-beda tanpa audit (from-file) tidak ditolak: $out"
-echo "$out" | grep -q -- '--allow-beda requires --expect or --expect-file' || fail_msg "pesan allow-beda tanpa audit salah: $out"
+grep -q -- '--allow-beda requires --expect or --expect-file' <<<"$out" || fail_msg "pesan allow-beda tanpa audit salah: $out"
 
 # 10) --from-file + --decimals + --round: mean 1 1 1 2 -> 1.2 half-even.
 rc=0; out=$("$RB1" batch "$M" --from-file "$TMP/dec.txt" --decimals 1 --round half-even 2>/dev/null) || rc=$?

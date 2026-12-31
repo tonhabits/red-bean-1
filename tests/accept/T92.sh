@@ -86,17 +86,17 @@ ask_http '{"prompt":"add | 21 31 41","record_facts":"facts.txt"}' >/dev/null || 
 
 # 4) Tanpa record_facts: tidak merekam berkas baru.
 out=$(ask_http '{"prompt":"jumlahkan | 7 8"}') || { fail_msg "ask biasa gagal -> $out"; out=""; }
-echo "$out" | grep -q '"result":"15"' || fail_msg "jawaban ask biasa salah: $out"
+grep -q '"result":"15"' <<<"$out" || fail_msg "jawaban ask biasa salah: $out"
 [[ ! -e "$V/none.txt" ]] || fail_msg "berkas tak diminta dibuat"
 
 # 5) UNKNOWN dengan record_facts: tidak merekam dan tidak membuat berkas.
 out=$(ask_http '{"prompt":"halo | 1 2","record_facts":"unknown.txt"}') || { fail_msg "ask unknown gagal -> $out"; out=""; }
-echo "$out" | grep -q '"known":false' || fail_msg "jawaban unknown salah: $out"
+grep -q '"known":false' <<<"$out" || fail_msg "jawaban unknown salah: $out"
 [[ ! -e "$V/unknown.txt" ]] || fail_msg "berkas dibuat untuk jawaban UNKNOWN"
 
 # 6) Path di luar vault: jawaban tetap 200 dan berkas luar tidak dibuat (paritas T80).
 out=$(ask_http '{"prompt":"add | 1 2","record_facts":"../luar.txt"}') || { fail_msg "ask path luar gagal -> $out"; out=""; }
-echo "$out" | grep -q '"result":"3"' || fail_msg "jawaban path luar salah: $out"
+grep -q '"result":"3"' <<<"$out" || fail_msg "jawaban path luar salah: $out"
 [[ ! -e "$TMP/luar.txt" ]] || fail_msg "berkas luar vault dibuat"
 
 # 7) Override: --record-facts global dipakai bila record_facts tidak ada, dan record_facts menang bila keduanya ada.

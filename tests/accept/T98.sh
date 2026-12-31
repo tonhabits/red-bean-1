@@ -19,13 +19,13 @@ grep -q 'SL.UEM.1524.ZS' data/worldbank_youth_unemployment_2019_2023.txt || fail
 
 # 2) Benchmark pengangguran usia muda 110/110.
 out=$(RB1="$RB1" OUT="$TMP/youth.md" WORK="$TMP/work_youth" bash scripts/benchmark_worldbank_youth_tasks.sh 2>&1) || { fail_msg "benchmark pengangguran usia muda gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^Lulus: 110/110$' || fail_msg "ringkasan pengangguran usia muda salah: $out"
+grep -q '^Lulus: 110/110$' <<<"$out" || fail_msg "ringkasan pengangguran usia muda salah: $out"
 grep -q '| Indonesia | SUM |' "$TMP/youth.md" || fail_msg "baris SUM Indonesia tidak ada"
 grep -q '| Indonesia | RANK |' "$TMP/youth.md" || fail_msg "baris RANK Indonesia tidak ada"
 
 # 3) Benchmark lintas sumber v7: 1107/1107 dari 11 sumber.
 out=$(RB1="$RB1" OUT="$TMP/cross.md" bash scripts/benchmark_rb2_crosssource_v7.sh 2>&1) || { fail_msg "benchmark v7 gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^RB2_CROSSSOURCE_BENCH_V7_OK total=1107/1107 sources=11$' || fail_msg "ringkasan v7 salah: $out"
+grep -q '^RB2_CROSSSOURCE_BENCH_V7_OK total=1107/1107 sources=11$' <<<"$out" || fail_msg "ringkasan v7 salah: $out"
 grep -q '^Lulus: 1107/1107 tugas dari 11 sumber data nyata\.$' "$TMP/cross.md" || fail_msg "ringkasan laporan v7 salah"
 grep -q '| World Bank `SL.UEM.1524.ZS` 2019-2023 (2 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris pengangguran usia muda tidak ada"
 grep -q '| World Bank `SL.TLF.CACT.FE.ZS` 2019-2023 (1 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris angkatan kerja perempuan tidak ada"

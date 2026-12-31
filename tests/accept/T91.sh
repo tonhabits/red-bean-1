@@ -17,8 +17,8 @@ printf 'VERSION 1\nBASE base.rbn\n' > "$V/vault.idx"
 
 # 1) ask --record: jawaban tetap dicetak, fakta terekam.
 out=$("$RB1" vault ask "$V/vault.idx" add "21 31 41" --record "$V/facts.txt" 2>&1) || { fail_msg "ask --record gagal -> $out"; out=""; }
-echo "$out" | grep -q '^EXPERT=SUM RESULT=93 ' || fail_msg "keluaran ask salah: $out"
-echo "$out" | grep -q 'SOURCE=derived.rbn' || fail_msg "SOURCE salah: $out"
+grep -q '^EXPERT=SUM RESULT=93 ' <<<"$out" || fail_msg "keluaran ask salah: $out"
+grep -q 'SOURCE=derived.rbn' <<<"$out" || fail_msg "SOURCE salah: $out"
 [[ "$(cat "$V/facts.txt")" == "add | 21 31 41 | 93" ]] || fail_msg "facts.txt salah: $(cat "$V/facts.txt" 2>/dev/null)"
 
 # 2) Idempoten: rekam ulang tidak menambah baris.
@@ -45,23 +45,23 @@ out=$("$RB1" vault ask "$V/vault.idx" halo "1 2" --record "$V/unknown.txt" 2>&1)
 
 # 5) --record + --decimals ditolak.
 out=$("$RB1" vault ask "$V/vault.idx" add "1.5 2" --decimals 2 --record "$V/facts.txt" 2>&1) && fail_msg "record+decimals tidak ditolak"
-echo "$out" | grep -q 'Cannot combine --record with --decimals' || fail_msg "pesan record+decimals salah: $out"
+grep -q 'Cannot combine --record with --decimals' <<<"$out" || fail_msg "pesan record+decimals salah: $out"
 
 # 6) --record di luar vault ditolak dan tidak menulis.
 out=$("$RB1" vault ask "$V/vault.idx" add "1 2" --record "$TMP/luar.txt" 2>&1) && fail_msg "record di luar vault tidak ditolak"
-echo "$out" | grep -q 'Facts file must be inside vault directory' || fail_msg "pesan luar vault salah: $out"
+grep -q 'Facts file must be inside vault directory' <<<"$out" || fail_msg "pesan luar vault salah: $out"
 [[ ! -e "$TMP/luar.txt" ]] || fail_msg "berkas luar vault dibuat"
 
 # 7) --record tanpa nilai ditolak.
 out=$("$RB1" vault ask "$V/vault.idx" add "1 2" --record 2>&1) && fail_msg "record tanpa nilai tidak ditolak"
-echo "$out" | grep -q 'Missing record facts file' || fail_msg "pesan record tanpa nilai salah: $out"
+grep -q 'Missing record facts file' <<<"$out" || fail_msg "pesan record tanpa nilai salah: $out"
 
 # 8) Konflik hasil ditolak dan berkas tidak berubah.
 cp "$V/facts.txt" "$V/conflict.txt"
 printf 'add | 21 31 41 | 999\n' >> "$V/conflict.txt"
 before=$(cat "$V/conflict.txt")
 out=$("$RB1" vault ask "$V/vault.idx" add "21 31 41" --record "$V/conflict.txt" 2>&1) && fail_msg "konflik tidak ditolak"
-echo "$out" | grep -q 'Conflicting fact' || fail_msg "pesan konflik salah: $out"
+grep -q 'Conflicting fact' <<<"$out" || fail_msg "pesan konflik salah: $out"
 [[ "$(cat "$V/conflict.txt")" == "$before" ]] || fail_msg "conflict.txt berubah"
 
 # 9) Dataset hasil --record (4 fakta) bisa dipakai vault derive.

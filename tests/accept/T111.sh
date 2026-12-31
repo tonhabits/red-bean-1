@@ -17,30 +17,30 @@ printf 'VERSION 1\nBASE base.rbn\n' > "$V/vault.idx"
 # 1) Default (tanpa --round): half-up 1.25 -> 1.3, baris tetap dengan SOURCE.
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" mean "1 1 1 2" --decimals 1 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "default exit $rc: $out"
-echo "$out" | grep -q '^EXPERT=MEAN RESULT=1.3 ROUTER_MARGIN=1 SOURCE=base.rbn$' || fail_msg "default salah: $out"
+grep -q '^EXPERT=MEAN RESULT=1.3 ROUTER_MARGIN=1 SOURCE=base.rbn$' <<<"$out" || fail_msg "default salah: $out"
 
 # 2) --round half-up / half-even / trunc: 1.25 -> 1.3 / 1.2 / 1.2; 1.75 trunc -> 1.7.
 for spec in 'half-up:1.3' 'half-even:1.2' 'trunc:1.2'; do
     mode="${spec%%:*}"; want="${spec##*:}"
     rc=0; out=$("$RB1" vault ask "$V/vault.idx" mean "1 1 1 2" --decimals 1 --round "$mode" 2>&1) || rc=$?
     [[ "$rc" == "0" ]] || fail_msg "round $mode exit $rc: $out"
-    echo "$out" | grep -q "RESULT=$want " || fail_msg "round $mode salah: $out"
+    grep -q "RESULT=$want " <<<"$out" || fail_msg "round $mode salah: $out"
 done
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" mean "1 1 1 4" --decimals 1 --round trunc 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "trunc 1.75 exit $rc: $out"
-echo "$out" | grep -q 'RESULT=1.7 ' || fail_msg "trunc 1.75 salah: $out"
+grep -q 'RESULT=1.7 ' <<<"$out" || fail_msg "trunc 1.75 salah: $out"
 
 # 3) --round + --expect cocok: half-even 1.25 -> 1.2, AUDIT=COCOK exit 0.
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" mean "1 1 1 2" --decimals 1 --round half-even --expect 1.2 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "expect cocok exit $rc: $out"
-echo "$out" | grep -q 'RESULT=1.2 ' || fail_msg "expect cocok hasil salah: $out"
-echo "$out" | grep -q '^AUDIT=COCOK$' || fail_msg "expect cocok tanpa AUDIT=COCOK: $out"
+grep -q 'RESULT=1.2 ' <<<"$out" || fail_msg "expect cocok hasil salah: $out"
+grep -q '^AUDIT=COCOK$' <<<"$out" || fail_msg "expect cocok tanpa AUDIT=COCOK: $out"
 
 # 4) --expect beda: half-even 1.25 -> 1.2, expect 1.3 -> AUDIT=BEDA exit 1.
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" mean "1 1 1 2" --decimals 1 --round half-even --expect 1.3 2>&1) || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "expect beda exit $rc (harus 1): $out"
-echo "$out" | grep -q 'RESULT=1.2 ' || fail_msg "expect beda hasil salah: $out"
-echo "$out" | grep -q '^AUDIT=BEDA$' || fail_msg "expect beda tanpa AUDIT=BEDA: $out"
+grep -q 'RESULT=1.2 ' <<<"$out" || fail_msg "expect beda hasil salah: $out"
+grep -q '^AUDIT=BEDA$' <<<"$out" || fail_msg "expect beda tanpa AUDIT=BEDA: $out"
 
 # 5) --json + --expect: cocok (match true, exit 0) dan beda (match false, exit 1), source tetap.
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" mean "1 1 1 2" --decimals 1 --round half-even --expect 1.2 --json 2>&1) || rc=$?
@@ -74,8 +74,8 @@ PY
 # 7) Normalisasi harapan: 15.0 cocok dengan 15; -1.20 cocok dengan -1.2.
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" jumlahkan "7 8" --expect 15.0 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "expect 15.0 exit $rc: $out"
-echo "$out" | grep -q 'RESULT=15 ' || fail_msg "expect 15.0 hasil salah: $out"
-echo "$out" | grep -q '^AUDIT=COCOK$' || fail_msg "expect 15.0 tanpa AUDIT=COCOK: $out"
+grep -q 'RESULT=15 ' <<<"$out" || fail_msg "expect 15.0 hasil salah: $out"
+grep -q '^AUDIT=COCOK$' <<<"$out" || fail_msg "expect 15.0 tanpa AUDIT=COCOK: $out"
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" mean "-1 -1 -1 -2" --decimals 1 --round half-even --expect -1.20 --json 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "expect -1.20 exit $rc: $out"
 python3 - "$out" <<'PY' || fail_msg "expect -1.20 salah: $out"
@@ -87,8 +87,8 @@ PY
 # 8) UNKNOWN + expect: AUDIT=BEDA exit 1 (teks) dan known/match false (JSON).
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" halo "1 2" --expect 1 2>&1) || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "unknown expect exit $rc (harus 1): $out"
-echo "$out" | grep -q '^UNKNOWN$' || fail_msg "unknown tidak mencetak UNKNOWN: $out"
-echo "$out" | grep -q '^AUDIT=BEDA$' || fail_msg "unknown tanpa AUDIT=BEDA: $out"
+grep -q '^UNKNOWN$' <<<"$out" || fail_msg "unknown tidak mencetak UNKNOWN: $out"
+grep -q '^AUDIT=BEDA$' <<<"$out" || fail_msg "unknown tanpa AUDIT=BEDA: $out"
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" halo "1 2" --expect 1 --json 2>&1) || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "unknown json expect exit $rc (harus 1): $out"
 python3 - "$out" <<'PY' || fail_msg "unknown json expect salah: $out"
@@ -101,21 +101,21 @@ PY
 # 9) Galat opsi: round/expect invalid atau nilai hilang ditolak.
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" jumlahkan "7 8" --round half-away 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "round invalid tidak ditolak: $out"
-echo "$out" | grep -q 'Invalid round mode: half-away' || fail_msg "pesan round invalid salah: $out"
+grep -q 'Invalid round mode: half-away' <<<"$out" || fail_msg "pesan round invalid salah: $out"
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" jumlahkan "7 8" --round 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "missing round tidak ditolak: $out"
-echo "$out" | grep -q 'Missing round mode' || fail_msg "pesan missing round salah: $out"
+grep -q 'Missing round mode' <<<"$out" || fail_msg "pesan missing round salah: $out"
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" jumlahkan "7 8" --expect abc 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "expect invalid tidak ditolak: $out"
-echo "$out" | grep -q 'Invalid expect value: abc' || fail_msg "pesan expect invalid salah: $out"
+grep -q 'Invalid expect value: abc' <<<"$out" || fail_msg "pesan expect invalid salah: $out"
 rc=0; out=$("$RB1" vault ask "$V/vault.idx" jumlahkan "7 8" --expect 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "missing expect tidak ditolak: $out"
-echo "$out" | grep -q 'Missing expect value' || fail_msg "pesan missing expect salah: $out"
+grep -q 'Missing expect value' <<<"$out" || fail_msg "pesan missing expect salah: $out"
 
 # 10) --record + --expect: fakta integer tetap terekam, audit tetap jalan.
 rc=0; out=$(cd "$V" && "$RB1" vault ask vault.idx jumlahkan "7 8" --expect 15 --record rekam.txt 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "record+expect exit $rc: $out"
-echo "$out" | grep -q '^AUDIT=COCOK$' || fail_msg "record+expect tanpa AUDIT=COCOK: $out"
+grep -q '^AUDIT=COCOK$' <<<"$out" || fail_msg "record+expect tanpa AUDIT=COCOK: $out"
 grep -q '^jumlahkan | 7 8 | 15$' "$V/rekam.txt" || fail_msg "fakta record+expect tidak tertulis: $(cat "$V/rekam.txt" 2>/dev/null)"
 
 if [[ "$fail" -eq 0 ]]; then echo "T111 OK"; else exit 1; fi

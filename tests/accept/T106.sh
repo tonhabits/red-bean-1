@@ -19,13 +19,13 @@ grep -q 'EG.ELC.ACCS.ZS' data/worldbank_electricity_2019_2023.txt || fail_msg "i
 
 # 2) Benchmark akses listrik 110/110.
 out=$(RB1="$RB1" OUT="$TMP/electricity.md" WORK="$TMP/work_electricity" bash scripts/benchmark_worldbank_electricity_tasks.sh 2>&1) || { fail_msg "benchmark akses listrik gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^Lulus: 110/110$' || fail_msg "ringkasan akses listrik salah: $out"
+grep -q '^Lulus: 110/110$' <<<"$out" || fail_msg "ringkasan akses listrik salah: $out"
 grep -q '| Indonesia | SUM |' "$TMP/electricity.md" || fail_msg "baris SUM Indonesia tidak ada"
 grep -q '| Indonesia | RANK |' "$TMP/electricity.md" || fail_msg "baris RANK Indonesia tidak ada"
 
 # 3) Benchmark lintas sumber v11: 1547/1547 dari 15 sumber.
 out=$(RB1="$RB1" OUT="$TMP/cross.md" bash scripts/benchmark_rb2_crosssource_v11.sh 2>&1) || { fail_msg "benchmark v11 gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^RB2_CROSSSOURCE_BENCH_V11_OK total=1547/1547 sources=15$' || fail_msg "ringkasan v11 salah: $out"
+grep -q '^RB2_CROSSSOURCE_BENCH_V11_OK total=1547/1547 sources=15$' <<<"$out" || fail_msg "ringkasan v11 salah: $out"
 grep -q '^Lulus: 1547/1547 tugas dari 15 sumber data nyata\.$' "$TMP/cross.md" || fail_msg "ringkasan laporan v11 salah"
 grep -q '| World Bank `EG.ELC.ACCS.ZS` 2019-2023 (1 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris akses listrik tidak ada"
 grep -q '| World Bank `SL.UEM.1524.ZS` 2019-2023 (2 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris pengangguran usia muda tidak ada"

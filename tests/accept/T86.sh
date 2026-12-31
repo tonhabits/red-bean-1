@@ -80,10 +80,10 @@ PY
 # 3) Konflik/UNKNOWN tetap 200 dengan status per baris.
 printf 'add | 21 31 41 | 999\nhalo | 1 2 | 3\ntanpa pemisah\n' > "$V/mixed.txt"
 out=$(curl -sS -m 5 "http://127.0.0.1:$PORT/v1/vault/facts?file=mixed.txt" 2>&1) || { fail_msg "GET mixed gagal -> $out"; out=""; }
-echo "$out" | grep -q '"status":"CONFLICT"' || fail_msg "CONFLICT tidak ada: $out"
-echo "$out" | grep -q '"status":"UNKNOWN"' || fail_msg "UNKNOWN tidak ada: $out"
-echo "$out" | grep -q '"status":"INVALID"' || fail_msg "INVALID tidak ada: $out"
-echo "$out" | grep -q '"invalid":3' || fail_msg "invalid bukan 3: $out"
+grep -q '"status":"CONFLICT"' <<<"$out" || fail_msg "CONFLICT tidak ada: $out"
+grep -q '"status":"UNKNOWN"' <<<"$out" || fail_msg "UNKNOWN tidak ada: $out"
+grep -q '"status":"INVALID"' <<<"$out" || fail_msg "INVALID tidak ada: $out"
+grep -q '"invalid":3' <<<"$out" || fail_msg "invalid bukan 3: $out"
 
 # 4) Parameter file hilang / berkas tidak ada / di luar vault -> 400/404/400.
 [[ "$(facts_code '')" == "400" ]] || fail_msg "tanpa parameter file bukan 400"

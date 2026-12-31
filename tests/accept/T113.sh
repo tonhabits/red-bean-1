@@ -19,13 +19,13 @@ grep -q 'AG.LND.FRST.K2' data/worldbank_forest_2019_2023.txt || fail_msg "indika
 
 # 2) Benchmark luas hutan 110/110.
 out=$(RB1="$RB1" OUT="$TMP/forest.md" WORK="$TMP/work_forest" bash scripts/benchmark_worldbank_forest_tasks.sh 2>&1) || { fail_msg "benchmark luas hutan gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^Lulus: 110/110$' || fail_msg "ringkasan luas hutan salah: $out"
+grep -q '^Lulus: 110/110$' <<<"$out" || fail_msg "ringkasan luas hutan salah: $out"
 grep -q '| Indonesia | SUM |' "$TMP/forest.md" || fail_msg "baris SUM Indonesia tidak ada"
 grep -q '| Indonesia | RANK |' "$TMP/forest.md" || fail_msg "baris RANK Indonesia tidak ada"
 
 # 3) Benchmark lintas sumber v12: 1657/1657 dari 16 sumber.
 out=$(RB1="$RB1" OUT="$TMP/cross.md" bash scripts/benchmark_rb2_crosssource_v12.sh 2>&1) || { fail_msg "benchmark v12 gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^RB2_CROSSSOURCE_BENCH_V12_OK total=1657/1657 sources=16$' || fail_msg "ringkasan v12 salah: $out"
+grep -q '^RB2_CROSSSOURCE_BENCH_V12_OK total=1657/1657 sources=16$' <<<"$out" || fail_msg "ringkasan v12 salah: $out"
 grep -q '^Lulus: 1657/1657 tugas dari 16 sumber data nyata\.$' "$TMP/cross.md" || fail_msg "ringkasan laporan v12 salah"
 grep -q '| World Bank `AG.LND.FRST.K2` 2019-2023 (1 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris luas hutan tidak ada"
 grep -q '| World Bank `SL.UEM.1524.ZS` 2019-2023 (2 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris pengangguran usia muda tidak ada"

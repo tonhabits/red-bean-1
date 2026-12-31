@@ -52,9 +52,9 @@ cmp "$V/derived.rbn" "$V/derived2.rbn" || fail_msg "derivasi tidak deterministik
 
 # 4) Keluaran teks.
 text=$("$RB1" vault derive "$V/vault.idx" data/train.txt data/validation.txt "$V/derived3.rbn" MIN 2>&1) || { fail_msg "derive teks gagal -> $text"; text=""; }
-echo "$text" | grep -q '^VAULT_BASE=base.rbn$' || fail_msg "VAULT_BASE salah"
-echo "$text" | grep -q '^VAULT_LINKS=4$' || fail_msg "VAULT_LINKS bukan 4"
-echo "$text" | grep -q '^VAULT_OK$' || fail_msg "VAULT_OK tidak ada"
+grep -q '^VAULT_BASE=base.rbn$' <<<"$text" || fail_msg "VAULT_BASE salah"
+grep -q '^VAULT_LINKS=4$' <<<"$text" || fail_msg "VAULT_LINKS bukan 4"
+grep -q '^VAULT_OK$' <<<"$text" || fail_msg "VAULT_OK tidak ada"
 
 # 5) Negatif: semua harus ditolak dan indeks tidak berubah.
 before=$(cat "$V/vault.idx")

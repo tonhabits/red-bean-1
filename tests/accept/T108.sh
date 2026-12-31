@@ -69,35 +69,35 @@ PY
 printf 'mean | 1 1 1 2 | 1.2\n' > "$TMP/round.txt"
 rc=0; out=$("$RB1" batch "$M" --csv --expect-file "$TMP/round.txt" --decimals 1 --round half-even 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "round half-even csv exit $rc: $out"
-echo "$out" | grep -q '^mean,1 1 1 2,1.2,1.2,COCOK$' || fail_msg "baris half-even salah: $out"
+grep -q '^mean,1 1 1 2,1.2,1.2,COCOK$' <<<"$out" || fail_msg "baris half-even salah: $out"
 rc=0; out=$("$RB1" batch "$M" --csv --expect-file "$TMP/round.txt" --decimals 1 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "default half-up harus beda (exit 1), dapat $rc: $out"
-echo "$out" | grep -q '^mean,1 1 1 2,1.2,1.3,BEDA$' || fail_msg "baris default salah: $out"
+grep -q '^mean,1 1 1 2,1.2,1.3,BEDA$' <<<"$out" || fail_msg "baris default salah: $out"
 
 # 6) UNKNOWN + expect: BEDA, hasil kosong, dihitung beda.
 printf 'halo | 1 2 | 1\n' > "$TMP/unknown.txt"
 rc=0; out=$("$RB1" batch "$M" --csv --expect-file "$TMP/unknown.txt" 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "unknown csv exit $rc (harus 1): $out"
-echo "$out" | grep -q '^halo,1 2,1,,BEDA$' || fail_msg "baris unknown salah: $out"
+grep -q '^halo,1 2,1,,BEDA$' <<<"$out" || fail_msg "baris unknown salah: $out"
 grep -q '^BATCH_AUDIT total=1 cocok=0 beda=1$' "$TMP/err.txt" || fail_msg "ringkasan unknown csv salah"
 
 # 7) Baris error: status ERROR: <pesan>, dihitung beda, exit 1.
 printf 'jumlahkan | 7 8\n' > "$TMP/missing.txt"
 rc=0; out=$("$RB1" batch "$M" --csv --expect-file "$TMP/missing.txt" 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "missing expect csv exit $rc: $out"
-echo "$out" | grep -q '^jumlahkan,7 8,,,ERROR: Missing expect value$' || fail_msg "baris missing salah: $out"
+grep -q '^jumlahkan,7 8,,,ERROR: Missing expect value$' <<<"$out" || fail_msg "baris missing salah: $out"
 printf 'jumlahkan | 7 8 | abc\n' > "$TMP/bad.txt"
 rc=0; out=$("$RB1" batch "$M" --csv --expect-file "$TMP/bad.txt" 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "expect invalid csv exit $rc: $out"
-echo "$out" | grep -q '^jumlahkan,7 8,abc,,ERROR: Invalid expect value: abc$' || fail_msg "baris expect invalid salah: $out"
+grep -q '^jumlahkan,7 8,abc,,ERROR: Invalid expect value: abc$' <<<"$out" || fail_msg "baris expect invalid salah: $out"
 grep -q '^BATCH_AUDIT total=1 cocok=0 beda=1$' "$TMP/err.txt" || fail_msg "ringkasan error csv salah"
 
 # 8) Quoting RFC 4180: koma dan kutip ganda di instruksi.
 printf '"jumlahkan, cepat" | 7 8\njum"lahkan | 7 8\n' > "$TMP/quote.txt"
 rc=0; out=$("$RB1" batch "$M" --csv < "$TMP/quote.txt" 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "csv quoting exit $rc: $out"
-echo "$out" | grep -q '^"""jumlahkan, cepat""",7 8,,15,OK$' || fail_msg "quoting koma salah: $out"
-echo "$out" | grep -q '^"jum""lahkan",7 8,,,UNKNOWN$' || fail_msg "quoting kutip salah: $out"
+grep -q '^"""jumlahkan, cepat""",7 8,,15,OK$' <<<"$out" || fail_msg "quoting koma salah: $out"
+grep -q '^"jum""lahkan",7 8,,,UNKNOWN$' <<<"$out" || fail_msg "quoting kutip salah: $out"
 python3 - "$out" <<'PY' || fail_msg "parse ulang csv quoting salah: $out"
 import csv, io, sys
 rows = list(csv.reader(io.StringIO(sys.argv[1])))
@@ -108,6 +108,6 @@ PY
 # 9) --csv dengan --json tidak ada; opsi asing tetap ditolak.
 rc=0; out=$("$RB1" batch "$M" --csv --bogus < "$TMP/plain.txt" 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "opsi asing tidak ditolak: $out"
-echo "$out" | grep -q 'Unknown batch option: --bogus' || fail_msg "pesan opsi asing salah: $out"
+grep -q 'Unknown batch option: --bogus' <<<"$out" || fail_msg "pesan opsi asing salah: $out"
 
 if [[ "$fail" -eq 0 ]]; then echo "T108 OK"; else exit 1; fi

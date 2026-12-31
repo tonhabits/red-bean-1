@@ -86,12 +86,12 @@ grep -q '^instruksi,angka,harapan,hasil,status$' "$TMP/over.csv" || fail_msg "he
 # 9) P11: --out tanpa --csv ditolak; path hilang ditolak; path tidak bisa dibuka ditolak.
 rc=0; out=$("$RB1" batch "$M" --out "$TMP/x.csv" < "$TMP/plain.txt" 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "--out tanpa --csv tidak ditolak: $out"
-echo "$out" | grep -q -- '--out requires --csv' || fail_msg "pesan --out tanpa --csv salah: $out"
+grep -q -- '--out requires --csv' <<<"$out" || fail_msg "pesan --out tanpa --csv salah: $out"
 rc=0; out=$("$RB1" batch "$M" --csv --out 2>&1 < "$TMP/plain.txt") || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "--out tanpa path tidak ditolak: $out"
-echo "$out" | grep -q 'Missing out path' || fail_msg "pesan missing out path salah: $out"
+grep -q 'Missing out path' <<<"$out" || fail_msg "pesan missing out path salah: $out"
 rc=0; out=$("$RB1" batch "$M" --csv --out "$TMP/tidak-ada-dir/x.csv" < "$TMP/plain.txt" 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "--out ke dir tidak ada tidak ditolak: $out"
-echo "$out" | grep -q 'Cannot open out file: ' || fail_msg "pesan cannot open out salah: $out"
+grep -q 'Cannot open out file: ' <<<"$out" || fail_msg "pesan cannot open out salah: $out"
 
 if [[ "$fail" -eq 0 ]]; then echo "T112 OK"; else exit 1; fi

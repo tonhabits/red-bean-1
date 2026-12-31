@@ -19,13 +19,13 @@ grep -q 'EN.GHG.CO2.PC.CE.AR5' data/worldbank_co2_2019_2023.txt || fail_msg "ind
 
 # 2) Benchmark emisi CO2 per kapita 110/110.
 out=$(RB1="$RB1" OUT="$TMP/co2.md" WORK="$TMP/work_co2" bash scripts/benchmark_worldbank_co2_tasks.sh 2>&1) || { fail_msg "benchmark emisi CO2 per kapita gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^Lulus: 110/110$' || fail_msg "ringkasan emisi CO2 per kapita salah: $out"
+grep -q '^Lulus: 110/110$' <<<"$out" || fail_msg "ringkasan emisi CO2 per kapita salah: $out"
 grep -q '| Indonesia | SUM |' "$TMP/co2.md" || fail_msg "baris SUM Indonesia tidak ada"
 grep -q '| Indonesia | RANK |' "$TMP/co2.md" || fail_msg "baris RANK Indonesia tidak ada"
 
 # 3) Benchmark lintas sumber v10: 1437/1437 dari 14 sumber.
 out=$(RB1="$RB1" OUT="$TMP/cross.md" bash scripts/benchmark_rb2_crosssource_v10.sh 2>&1) || { fail_msg "benchmark v10 gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^RB2_CROSSSOURCE_BENCH_V10_OK total=1437/1437 sources=14$' || fail_msg "ringkasan v10 salah: $out"
+grep -q '^RB2_CROSSSOURCE_BENCH_V10_OK total=1437/1437 sources=14$' <<<"$out" || fail_msg "ringkasan v10 salah: $out"
 grep -q '^Lulus: 1437/1437 tugas dari 14 sumber data nyata\.$' "$TMP/cross.md" || fail_msg "ringkasan laporan v10 salah"
 grep -q '| World Bank `EN.GHG.CO2.PC.CE.AR5` 2019-2023 (1 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris emisi CO2 per kapita tidak ada"
 grep -q '| World Bank `SL.UEM.1524.ZS` 2019-2023 (2 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris pengangguran usia muda tidak ada"

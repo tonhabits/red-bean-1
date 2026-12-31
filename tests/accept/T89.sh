@@ -20,7 +20,7 @@ before=$(cat "$V/facts.txt")
 
 # 1) --out menulis hasil ke berkas lain, sumber tidak berubah.
 out=$("$RB1" vault compact "$V/vault.idx" "$V/facts.txt" --out "$V/clean.txt" 2>&1) || { fail_msg "compact --out gagal -> $out"; out=""; }
-echo "$out" | grep -q '^COMPACT file=clean.txt source=facts.txt before=6 after=4 removed=2$' || fail_msg "keluaran --out salah: $out"
+grep -q '^COMPACT file=clean.txt source=facts.txt before=6 after=4 removed=2$' <<<"$out" || fail_msg "keluaran --out salah: $out"
 [[ "$(cat "$V/facts.txt")" == "$before" ]] || fail_msg "sumber facts.txt berubah"
 [[ -f "$V/clean.txt" ]] || fail_msg "clean.txt tidak dibuat"
 [[ $(grep -vc '^#' "$V/clean.txt") -eq 4 ]] || fail_msg "clean.txt bukan 4 baris fakta"
@@ -29,11 +29,11 @@ if [[ -e "$V/clean.txt.tmp" || -e "$V/facts.txt.tmp" ]]; then fail_msg "berkas s
 
 # 2) --out --json: field source ada.
 out=$("$RB1" vault compact "$V/vault.idx" "$V/facts.txt" --out "$V/clean2.txt" --json 2>&1) || { fail_msg "compact --out json gagal -> $out"; out=""; }
-echo "$out" | grep -q '^{"file":"clean2.txt","before":6,"after":4,"removed":2,"source":"facts.txt"}$' || fail_msg "JSON --out salah: $out"
+grep -q '^{"file":"clean2.txt","before":6,"after":4,"removed":2,"source":"facts.txt"}$' <<<"$out" || fail_msg "JSON --out salah: $out"
 
 # 3) Tanpa duplikat: --out tetap menulis salinan (removed=0), sumber tidak berubah.
 out=$("$RB1" vault compact "$V/vault.idx" "$V/clean.txt" --out "$V/copy.txt" --json 2>&1) || { fail_msg "compact --out tanpa duplikat gagal -> $out"; out=""; }
-echo "$out" | grep -q '"removed":0' || fail_msg "copy bukan removed=0: $out"
+grep -q '"removed":0' <<<"$out" || fail_msg "copy bukan removed=0: $out"
 [[ -f "$V/copy.txt" ]] || fail_msg "copy.txt tidak dibuat"
 [[ "$(cat "$V/copy.txt")" == "$(cat "$V/clean.txt")" ]] || fail_msg "salinan berbeda dari sumber"
 

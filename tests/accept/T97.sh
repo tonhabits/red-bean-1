@@ -17,7 +17,7 @@ printf 'VERSION 1\nBASE base.rbn\n' > "$V/vault.idx"
 
 # 1) vault ask --record dengan nama relatif saat cwd = direktori vault.
 out=$(cd "$V" && "$RB1" vault ask vault.idx add "21 31 41" --record rekam.txt 2>&1) || { fail_msg "ask --record relatif gagal -> $out"; out=""; }
-echo "$out" | grep -q '^EXPERT=SUM RESULT=93 ' || fail_msg "keluaran ask salah: $out"
+grep -q '^EXPERT=SUM RESULT=93 ' <<<"$out" || fail_msg "keluaran ask salah: $out"
 [[ "$(cat "$V/rekam.txt")" == "add | 21 31 41 | 93" ]] || fail_msg "rekam.txt salah: $(cat "$V/rekam.txt" 2>/dev/null)"
 
 # 2) Idempoten saat relatif diulang.
@@ -26,12 +26,12 @@ echo "$out" | grep -q '^EXPERT=SUM RESULT=93 ' || fail_msg "keluaran ask salah: 
 
 # 3) vault record dengan nama relatif saat cwd = direktori vault.
 out=$(cd "$V" && "$RB1" vault record vault.idx rekam.txt jumlahkan "7 8" 2>&1) || { fail_msg "record relatif gagal -> $out"; out=""; }
-echo "$out" | grep -q '^RECORD_APPENDED=1$' || fail_msg "RECORD_APPENDED salah: $out"
+grep -q '^RECORD_APPENDED=1$' <<<"$out" || fail_msg "RECORD_APPENDED salah: $out"
 grep -q '^jumlahkan | 7 8 | 15$' "$V/rekam.txt" || fail_msg "fakta record relatif tidak tertulis"
 
 # 4) Path dengan komponen direktori tetap ditolak bila keluar vault.
 out=$(cd "$V" && "$RB1" vault ask vault.idx add "1 2" --record ../luar.txt 2>&1) && fail_msg "path luar vault tidak ditolak"
-echo "$out" | grep -q 'Facts file must be inside vault directory' || fail_msg "pesan luar vault salah: $out"
+grep -q 'Facts file must be inside vault directory' <<<"$out" || fail_msg "pesan luar vault salah: $out"
 [[ ! -e "$TMP/luar.txt" ]] || fail_msg "berkas luar vault dibuat"
 
 # 5) HTTP record_facts relatif tetap bekerja (paritas).
@@ -61,7 +61,7 @@ for _ in $(seq 1 300); do
     sleep 0.1
 done
 out=$(curl -sS -m 5 -X POST -H 'Content-Type: application/json' --data-binary '{"prompt":"add | 15 16 17","record_facts":"http_rel.txt"}' "http://127.0.0.1:$PORT/v1/vault/ask" 2>&1) || { fail_msg "HTTP record_facts gagal -> $out"; out=""; }
-echo "$out" | grep -q '"result":"48"' || fail_msg "jawaban HTTP salah: $out"
+grep -q '"result":"48"' <<<"$out" || fail_msg "jawaban HTTP salah: $out"
 grep -q '^add | 15 16 17 | 48$' "$V/http_rel.txt" || fail_msg "http_rel.txt tidak tertulis"
 
 if [[ "$fail" -eq 0 ]]; then echo "T97 OK"; else exit 1; fi

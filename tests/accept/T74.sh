@@ -22,8 +22,8 @@ base_only=$("$RB1" ask "$V/base.rbn" add "21 31 41" 2>&1) || base_only=""
 
 # 2) Vault menjawab lewat LINK turunan.
 text=$("$RB1" vault ask "$V/vault.idx" add "21 31 41" 2>&1) || { fail_msg "vault ask gagal -> $text"; text=""; }
-echo "$text" | grep -q '^EXPERT=SUM RESULT=93 ROUTER_MARGIN=' || fail_msg "jawaban vault salah: $text"
-echo "$text" | grep -q ' SOURCE=derived.rbn$' || fail_msg "sumber bukan derived.rbn: $text"
+grep -q '^EXPERT=SUM RESULT=93 ROUTER_MARGIN=' <<<"$text" || fail_msg "jawaban vault salah: $text"
+grep -q ' SOURCE=derived.rbn$' <<<"$text" || fail_msg "sumber bukan derived.rbn: $text"
 
 # 3) JSON sejajar dengan ask --json + field source.
 json=$("$RB1" vault ask "$V/vault.idx" add "21 31 41" --json 2>&1) || { fail_msg "vault ask json gagal -> $json"; json=""; }
@@ -43,8 +43,8 @@ PY
 
 # 4) Instruksi dasar tetap benar (dari BASE atau LINK yang menang margin).
 base_text=$("$RB1" vault ask "$V/vault.idx" jumlahkan "2 3 4" 2>&1) || base_text=""
-echo "$base_text" | grep -q '^EXPERT=SUM RESULT=9 ROUTER_MARGIN=' || fail_msg "instruksi dasar salah: $base_text"
-echo "$base_text" | grep -qE ' SOURCE=(base|derived)\.rbn$' || fail_msg "sumber tidak dikenal: $base_text"
+grep -q '^EXPERT=SUM RESULT=9 ROUTER_MARGIN=' <<<"$base_text" || fail_msg "instruksi dasar salah: $base_text"
+grep -qE ' SOURCE=(base|derived)\.rbn$' <<<"$base_text" || fail_msg "sumber tidak dikenal: $base_text"
 
 # 5) Instruksi tak dikenal -> UNKNOWN di teks dan JSON.
 unknown_text=$("$RB1" vault ask "$V/vault.idx" halo "1 2" 2>&1) || unknown_text=""
@@ -62,7 +62,7 @@ PY
 
 # 6) Opsi --decimals diteruskan.
 dec=$("$RB1" vault ask "$V/vault.idx" mean "1 2" --decimals 2 2>&1) || dec=""
-echo "$dec" | grep -q '^EXPERT=MEAN RESULT=1\.50 ' || fail_msg "decimals salah: $dec"
+grep -q '^EXPERT=MEAN RESULT=1\.50 ' <<<"$dec" || fail_msg "decimals salah: $dec"
 
 # 7) Determinisme.
 again=$("$RB1" vault ask "$V/vault.idx" add "21 31 41" 2>&1) || again=""

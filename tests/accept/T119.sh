@@ -20,14 +20,14 @@ grep -q '^United States | 2023 | ' data/worldbank_health_2019_2023.txt || fail_m
 
 # 2) Benchmark kesehatan 110/110.
 out=$(RB1="$RB1" OUT="$TMP/health.md" WORK="$TMP/work_health" bash scripts/benchmark_worldbank_health_tasks.sh 2>&1) || { fail_msg "benchmark kesehatan gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^Lulus: 110/110$' || fail_msg "ringkasan kesehatan salah: $out"
+grep -q '^Lulus: 110/110$' <<<"$out" || fail_msg "ringkasan kesehatan salah: $out"
 grep -q '| Indonesia | SUM |' "$TMP/health.md" || fail_msg "baris SUM Indonesia tidak ada"
 grep -q '| Indonesia | RANK |' "$TMP/health.md" || fail_msg "baris RANK Indonesia tidak ada"
 grep -q 'SH.XPD.CHEX.GD.ZS' "$TMP/health.md" || fail_msg "indikator tidak disebut di laporan kesehatan"
 
 # 3) Benchmark lintas sumber v14: 1877/1877 dari 18 sumber.
 out=$(RB1="$RB1" OUT="$TMP/cross.md" bash scripts/benchmark_rb2_crosssource_v14.sh 2>&1) || { fail_msg "benchmark v14 gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^RB2_CROSSSOURCE_BENCH_V14_OK total=1877/1877 sources=18$' || fail_msg "ringkasan v14 salah: $out"
+grep -q '^RB2_CROSSSOURCE_BENCH_V14_OK total=1877/1877 sources=18$' <<<"$out" || fail_msg "ringkasan v14 salah: $out"
 grep -q '^Lulus: 1877/1877 tugas dari 18 sumber data nyata\.$' "$TMP/cross.md" || fail_msg "ringkasan laporan v14 salah"
 grep -q '| World Bank `SH.XPD.CHEX.GD.ZS` 2019-2023 (1 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris kesehatan tidak ada"
 grep -q '| World Bank `FP.CPI.TOTL.ZG` 2019-2023 (1 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris inflasi tidak ada"
