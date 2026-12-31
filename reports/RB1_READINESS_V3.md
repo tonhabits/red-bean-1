@@ -46,7 +46,7 @@ keputusan clear tetap milik owner.
 | Checksum rilis | 73 direktori `releases/v*/` OK | `scripts/check_release_checksums.sh` |
 | Drift OpenAPI | `OPENAPI_OK paths=16 version=0.73.0` | `scripts/check_openapi.py` |
 | Audit validasi | `RB2_AUDIT_OK cross=1877/1877 sources=18 artifact=850026/34603008 checksums=73 openapi=ok ctest=ok` | `scripts/audit_validation.sh`, `reports/RB2_AUDIT_V1.md` |
-| Verifikasi silang HOME-4/REDB-14 | v0.72.0 LULUS tanpa temuan; v0.73.0 menunggu verifikasi silang; audit 72 rilis 71/72 bersih (OPE-9 low historis v0.1.0) | `~/.capy/drive/project-red-bean-1/ops/COORDINATION.md` |
+| Verifikasi silang HOME-4/REDB-14 | v0.72.0 dan v0.73.0 LULUS tanpa temuan (v0.73.0 diverifikasi 06:54 UTC: verify T07–T119, v14 1877/1877, audit checksums=73, 149 aset, smoke arsip lengkap OK); audit 72 rilis 71/72 bersih (OPE-9 low historis v0.1.0) | `~/.capy/drive/project-red-bean-1/ops/COORDINATION.md` |
 | Biner Linux lokal | 513.232 B, `rb1 version` → Red Bean 1 v0.73.0 | `build/rb1` |
 | Model | 471 B teks / 135 B `RB1W2`, byte-identik v0.2.0–v0.72.0 | `releases/v*/rb1-v*-experts15.rbn*` |
 | Aset GitHub v0.73.0 | `sha256sum -c SHA256SUMS` 7/7 OK; arsip Linux & Windows + sidecar OK; smoke arsip Linux: biner CI 640.104 B, `--version` v0.73.0, `selftest` SELFTEST PASS, `tests/accept/T119.sh` → `T119 OK`; `rb1.exe` 417.280 B PE32+ x86-64 | aset GitHub Release v0.73.0 |
