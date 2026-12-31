@@ -1085,3 +1085,14 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (2,46%, 17 dataset World Bank); biner 513.232 B.
 - Artefak di `releases/v0.73.0/`; `CHANGELOG.md` entri 0.73.0; verifikasi: `verify.sh` LULUS
   (T07–T119), `check_release_checksums.sh` OK (73 direktori), OpenAPI 16 path.
+
+## 77. Rilis v0.74.0 — Dossier kesiapan RB1/RB2 v3 + INSIGHTS siklus 18 (2026-12-31)
+
+- INSIGHTS P19 diwujudkan: `reports/RB1_READINESS_V3.md` (bukti v0.73.0: T07–T119, 1877/1877
+  dari 18 sumber, artefak 850.026 B / 2,46%, 73 rilis terchecksum, OpenAPI 16 path, biner
+  Linux/Windows + smoke arsip, LTC gate/CI, verifikasi silang HOME-4) + `docs/INSIGHTS.md`
+  siklus 18 (SLSA v1.0 + NIST SP 800-218 SSDF v1.1).
+- Rilis docs-only: model byte-identik v0.2.0–v0.73.0; biner 513.232 B; audit v14
+  (`RB2_AUDIT_OK cross=1877/1877 sources=18 checksums=74`); OpenAPI 16 path versi 0.74.0.
+- Artefak di `releases/v0.74.0/`; `CHANGELOG.md` entri 0.74.0; kandidat siklus 19: P20 B2
+  gelombang 15, P21 OPE-9 + validasi berkala.

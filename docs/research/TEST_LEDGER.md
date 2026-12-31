@@ -3021,3 +3021,17 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T119` (104 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1877/1877 sources=18 artifact=850026/34603008
   checksums=73 openapi=ok ctest=ok`.
+
+## 233. Rilis v0.74.0 "Dossier kesiapan RB1/RB2 v3 (INSIGHTS P19) + INSIGHTS siklus 18" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.74.0, `docs/research/RB1_OPENAPI.yaml` 0.74.0, `scripts/report.sh` header 0.74.0.
+- Isi: `reports/RB1_READINESS_V3.md` (dossier kesiapan RB1/RB2 berbasis bukti v0.73.0),
+  `docs/INSIGHTS.md` siklus 18 (SLSA v1.0 + NIST SP 800-218 SSDF v1.1; P19 selesai; kandidat
+  P20 B2 gelombang 15, P21 OPE-9 + validasi berkala), model card `Benchmark Version` =
+  T07–T119.
+- Aset `releases/v0.74.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.73.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.74.0: 513.232 B, 0 peringatan kompilasi; artefak B4 850.026 B (2,46%), sisa 33.752.982 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T119` (104 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1877/1877 sources=18 artifact=850026/34603008
+  checksums=74 openapi=ok ctest=ok`.

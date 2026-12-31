@@ -658,3 +658,42 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P20 | B2 gelombang 15: indikator World Bank ke-18 + benchmark lintas sumber v15 (19 sumber) | Bukti B2 lebih luas |
 
 **Pilihan siklus berikutnya: P19** (validasi akhir bulan + dossier kesiapan RB1/RB2) kecuali owner memutuskan lain.
+
+## Siklus 18 — 2026-12-31 (v0.74.0, INSIGHTS P19: validasi akhir bulan + dossier kesiapan RB1/RB2)
+
+### Sumber nyata
+
+1. **SLSA v1.0 specification** (https://slsa.dev/spec/v1.0/). Spesifikasi supply-chain levels
+   untuk artefak perangkat lunak: menekankan provenance build, integritas artefak, dan bukti
+   yang dapat diverifikasi ulang — sejalan dengan dossier kesiapan yang merangkum checksum
+   rilis, audit validasi, dan smoke test arsip sebagai bukti yang dapat direproduksi.
+2. **NIST SP 800-218 — Secure Software Development Framework (SSDF) Version 1.1**
+   (https://csrc.nist.gov/pubs/sp/800/218/final). Rekomendasi mitigasi risiko kerentanan
+   perangkat lunak melalui praktik pengembangan aman dan kriteria rilis yang terdokumentasi —
+   sejalan dengan dossier kesiapan yang memisahkan klaim yang didukung bukti, keterbatasan,
+   dan hal yang tidak diklaim sebelum keputusan clear.
+
+### Kebutuhan pengguna
+
+- **Bahan keputusan owner**: sebelum menutup tahap RB1/RB2 dan membuka seri Red Bean 2, owner
+  membutuhkan satu dokumen ringkas berisi bukti terkini yang dapat diulang (tes, benchmark,
+  audit, checksum, rilis biner, verifikasi silang) tanpa harus membaca seluruh ledger.
+- **Pemisahan klaim vs bukti**: dossier v3 mencantumkan angka dari skrip (bukan manual), hal
+  yang terbatas/bersyarat, hal yang tidak diklaim, kesenjangan tersisa (termasuk OPE-9 low
+  historis), dan rekomendasi yang tetap menyerahkan keputusan clear kepada owner.
+- **Perubahan sejak v2**: ringkasan v0.48.0 → v0.73.0 (INSIGHTS P1–P18, 8 → 18 sumber benchmark,
+  73 rilis terchecksum, LTC gate/CI, CSTLR-CPM Sprint 0 sebagai repo paralel).
+
+### Status usulan sebelumnya
+
+- P19 **diwujudkan (v0.74.0)**: `reports/RB1_READINESS_V3.md` + `docs/INSIGHTS.md` siklus 18.
+- P1–P4, P6–P18 selesai (v0.56.0–v0.73.0).
+
+### Usulan (kandidat siklus 19)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P20 | B2 gelombang 15: indikator World Bank ke-18 + benchmark lintas sumber v15 (19 sumber) | Bukti B2 lebih luas |
+| P21 | Tindak lanjut OPE-9 (arsip historis v0.1.0) + laporan validasi berkala | Kebersihan arsip rilis |
+
+**Pilihan siklus berikutnya: P20** (B2 gelombang 15 — indikator World Bank ke-18, benchmark lintas sumber v15) kecuali owner memutuskan lain.
