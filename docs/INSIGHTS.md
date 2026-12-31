@@ -747,3 +747,45 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P22 | B2 gelombang 16: indikator World Bank ke-19 + benchmark lintas sumber v16 (20 sumber) | Bukti B2 lebih luas |
 
 **Pilihan siklus berikutnya: P21** (tindak lanjut OPE-9 + laporan validasi berkala) kecuali owner memutuskan lain.
+
+## Siklus 20 — 2026-12-31 (v0.76.0, INSIGHTS P21: perbaikan OPE-10 + OPE-9 + laporan validasi berkala)
+
+### Sumber nyata
+
+1. **GitHub Docs — About releases**
+   (https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
+   Dokumentasi resmi GitHub tentang rilis: rilis mengemas riwayat versi beserta aset yang
+   diunggah (selain arsip source otomatis), sehingga integritas aset rilis — nama berkas,
+   isi, dan checksum — menjadi bagian dari kontrak rilis. Menjadi dasar perbaikan OPE-9
+   (aset v0.1.0 harus cocok dengan tag) dan OPE-10 (stabilitas verifikasi rilis).
+2. **GNU Coreutils manual — sha2 utilities**
+   (https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html). Manual
+   resmi `sha256sum`: menghitung dan memverifikasi checksum SHA-2, termasuk mode `-c` untuk
+   memeriksa daftar checksum. Menjadi dasar verifikasi `sha256sum -c SHA256SUMS` 5/5 OK
+   pada aset v0.1.0 yang diselaraskan dan 7/7 OK pada rilis berjalan.
+
+### Kebutuhan pengguna
+
+- **Arsip rilis yang dapat diverifikasi ulang**: pengguna/verifikator yang mengunduh rilis
+  historis v0.1.0 harus mendapat aset yang cocok dengan tag dan lolos `sha256sum -c`; OPE-9
+  menutup ketidaksesuaian README/model card/SHA256SUMS lama.
+- **Verifikasi rilis yang bebas flake**: flake `echo | grep -q` dengan `pipefail` (OPE-10)
+  membuat `verify.sh` bisa gagal acak saat beban tinggi; 242 baris di 47 berkas tes kini
+  memakai here-string.
+- **Bukti berkala yang ringkas**: `reports/RB1_PERIODIC_VALIDATION_2026_12_31.md` merangkum
+  bukti terverifikasi v0.75.0 dan status temuan sebagai pelengkap dossier kesiapan.
+
+### Status usulan sebelumnya
+
+- P21 **diwujudkan (v0.76.0)**: OPE-10 (PR #218, 242 baris here-string di 47 berkas), OPE-9
+  (aset v0.1.0 selaras tag, `sha256sum -c` 5/5 OK), `reports/RB1_PERIODIC_VALIDATION_2026_12_31.md`.
+- P1–P4, P6–P20 selesai (v0.56.0–v0.75.0).
+
+### Usulan (kandidat siklus 21)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P22 | B2 gelombang 16: indikator World Bank ke-19 + benchmark lintas sumber v16 (20 sumber) | Bukti B2 lebih luas |
+| P23 | Sprint 1 CSTLR-CPM: evaluator Datalog semi-naive + negasi terstratifikasi di repo cstlr-cpm | Jalur arsitektur deterministik baru |
+
+**Pilihan siklus berikutnya: P22** (B2 gelombang 16 — indikator World Bank ke-19, benchmark lintas sumber v16) kecuali owner memutuskan lain.

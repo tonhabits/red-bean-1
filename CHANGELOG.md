@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased] — 2026-12-31 — P21: perbaikan OPE-10 (here-string tests/accept) + OPE-9 (aset v0.1.0) + validasi berkala
+## [0.76.0] — 2026-12-31 — P21: perbaikan OPE-10 (here-string tests/accept) + OPE-9 (aset v0.1.0) + validasi berkala + INSIGHTS siklus 20
 
 ### Changed
 - 242 baris `echo "$var" | grep -q ...` di 47 berkas `tests/accept/*.sh` diganti menjadi
@@ -18,7 +18,12 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   → 5/5 OK.
 - `reports/RB1_PERIODIC_VALIDATION_2026_12_31.md`: laporan validasi berkala (bukti v0.75.0 +
   status OPE-9/OPE-10 + kesenjangan/keputusan owner).
-- Increment berikut: dokumen rilis v0.76.0 (INSIGHTS siklus 20), verify penuh + rilis biner.
+- `docs/INSIGHTS.md` siklus 20: GitHub Docs "About releases" + GNU Coreutils manual "sha2
+  utilities" (`sha256sum -c`); P21 selesai; kandidat siklus 21 (P22 B2 gelombang 16, P23
+  Sprint 1 CSTLR-CPM Datalog).
+- Versi 0.76.0 di CMake/OpenAPI/report; biner Linux 513.232 B; artefak B4 851.492 B (2,46%);
+  model card `Benchmark Version` = `verify.sh` T07–T120; rilis docs/hygiene (model
+  byte-identik v0.2.0–v0.75.0).
 
 ## [0.75.0] — 2026-12-31 — Benchmark lintas sumber v15 (INSIGHTS P20: pertumbuhan PDB World Bank) + INSIGHTS siklus 19
 
