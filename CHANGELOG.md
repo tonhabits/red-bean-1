@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased] — P24: B2 gelombang 17 (indikator World Bank ke-20 — penggunaan energi)
+## [0.78.0] — 2026-12-31 — P24: B2 gelombang 17 (indikator World Bank ke-20 — penggunaan energi) + INSIGHTS siklus 22
 
 ### Added
 - Dataset `data/worldbank_energy_use_2019_2023.txt`: indikator `EG.USE.PCAP.KG.OE` (penggunaan
@@ -20,6 +20,15 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   (21 sumber, 2207/2207) → `T122 OK`; T84 diperbarui ke audit v17; `scripts/audit_validation.sh`
   memakai v17 dan rentang T07–T122; `scripts/benchmark_artifact_size.sh` menyertakan
   `data/worldbank_energy_use_2019_2023.txt`.
+
+- `docs/INSIGHTS.md` siklus 22: IEA "Energy Statistics Data Browser" (16 topik energi,
+  170+ negara/region, last updated 28 Sep 2026, CC BY 4.0) + IEA "World Energy Outlook 2026"
+  (19 Nov 2026, CC BY 4.0) + metadata World Bank API `EG.USE.PCAP.KG.OE` (IEA, definisi
+  energi primer sebelum transformasi); P24 selesai; kandidat siklus 23 (P25 hardening TMPDIR
+  verify.sh, P26 B2 gelombang 18, P27 Sprint 2 CSTLR-CPM CSP/CFG).
+- Versi 0.78.0 di CMake/OpenAPI/report; rilis docs/data `releases/v0.78.0/` (README, model
+  card, model `.rbn` 471 B + `.rbn1` 135 B byte-identik v0.2.0–v0.77.0, data alias/sinonim);
+  artefak B4 854.653 B (2,47%, 20 dataset World Bank).
 
 ## [0.77.0] — 2026-12-31 — P22: B2 gelombang 16 (indikator World Bank ke-19 — langganan seluler) + INSIGHTS siklus 21
 
