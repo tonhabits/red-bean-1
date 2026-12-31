@@ -4,6 +4,16 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased] — 2026-12-31 — Dossier kesiapan RB1/RB2 v3 (P19, increment 1/2)
+
+### Added
+- `reports/RB1_READINESS_V3.md`: dossier kesiapan RB1/RB2 berbasis bukti terverifikasi v0.73.0
+  (T07–T119, lintas sumber v14 1877/1877 dari 18 sumber, artefak 850.026 B / 2,46%, 73 rilis
+  terchecksum, OpenAPI 16 path v0.73.0, biner Linux/Windows + smoke arsip, LTC gate/CI,
+  verifikasi silang HOME-4, ringkasan perubahan sejak v2, klaim vs bukti, kesenjangan, rekomendasi).
+- Increment 1/2: versi/rilis v0.74.0 + `docs/INSIGHTS.md` siklus 18 menyusul di increment
+  berikutnya.
+
 ## [0.73.0] — 2026-12-31 — Benchmark lintas sumber v14 (P18: belanja kesehatan World Bank) + INSIGHTS siklus 17
 
 ### Added
