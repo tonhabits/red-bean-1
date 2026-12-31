@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased] — 2026-12-31 — P20 increment 1: dataset pertumbuhan PDB World Bank + benchmark 110/110
+## [Unreleased] — 2026-12-31 — P20: dataset pertumbuhan PDB World Bank + benchmark lintas sumber v15 + INSIGHTS siklus 19
 
 ### Added
 - `data/worldbank_gdp_growth_2019_2023.txt`: indikator World Bank `NY.GDP.MKTP.KD.ZG` (GDP
@@ -13,8 +13,19 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - `scripts/benchmark_worldbank_gdp_growth_tasks.sh`: 110 tugas (7 agregat + DIFF/PERCENT/MODE/RANK,
   `--decimals 1`, ekspektasi awk terpisah dengan pembulatan negatif simetris) → 110/110;
   laporan `reports/BENCHMARK_WORLDBANK_GDP_GROWTH_V1.md`.
-- Increment berikut: integrasi lintas sumber v15 (19 sumber, 1987/1987), audit, T120, INSIGHTS
-  siklus 19, rilis v0.75.0.
+- `scripts/benchmark_rb2_crosssource_v15.sh`: 19 sumber data nyata (repo + 18 indikator World
+  Bank) → **1987/1987 tugas**, `RB2_CROSSSOURCE_BENCH_V15_OK total=1987/1987 sources=19`,
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V15.md`.
+- `tests/accept/T120.sh`: dataset 50 baris 1 desimal (negatif diizinkan), benchmark pertumbuhan
+  PDB 110/110, lintas sumber v15 1987/1987 dari 19 sumber.
+- `docs/INSIGHTS.md` siklus 19: World Bank API `NY.GDP.MKTP.KD.ZG` + WDI Economy; P20 selesai;
+  kandidat siklus 20 (P21 OPE-9 + validasi berkala, P22 B2 gelombang 16).
+
+### Changed
+- `scripts/audit_validation.sh` memakai v15; `scripts/benchmark_artifact_size.sh` menghitung
+  18 dataset World Bank (label `Data (alias, sinonim, 18 dataset World Bank)`); `tests/accept/T84.sh`
+  dan `T82.sh` diperbarui.
+- Increment berikut: versi 0.75.0, verify.sh + audit, rilis v0.75.0 + biner Linux/Windows.
 
 ## [0.74.0] — 2026-12-31 — Dossier kesiapan RB1/RB2 v3 (INSIGHTS P19) + INSIGHTS siklus 18
 

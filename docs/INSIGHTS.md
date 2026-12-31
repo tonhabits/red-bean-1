@@ -697,3 +697,53 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P21 | Tindak lanjut OPE-9 (arsip historis v0.1.0) + laporan validasi berkala | Kebersihan arsip rilis |
 
 **Pilihan siklus berikutnya: P20** (B2 gelombang 15 — indikator World Bank ke-18, benchmark lintas sumber v15) kecuali owner memutuskan lain.
+
+## Siklus 19 — 2026-12-31 (v0.75.0, INSIGHTS P20: B2 gelombang 15 — indikator World Bank ke-18 `NY.GDP.MKTP.KD.ZG`)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `NY.GDP.MKTP.KD.ZG`**
+   (https://api.worldbank.org/v2/indicator/NY.GDP.MKTP.KD.ZG?format=json). Nama resmi
+   "GDP growth (annual %)"; `sourceNote`: "Gross domestic product is the total income earned
+   through the production of goods and services in an economic territory during an accounting
+   period. It can be measured in three different ways: using either the expenditure approach,
+   the income approach, or the production approach. This indicator denotes the percentage
+   change over each previous year of the constant price (base year 2015) series in U.S.
+   dollars."; `sourceOrganization`: "Country official statistics, National Statistical
+   Organizations and/or Central Banks; National Accounts data files, Organisation for Economic
+   Co-operation and Development (OECD); Staff estimates, World Bank (WB)". Respons data
+   2019–2023 untuk 10 negara (IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA) lengkap 50/50 nilai,
+   `lastupdated` 2026-12-16, 11 nilai negatif.
+2. **World Bank — WDI Economy** (https://datatopics.worldbank.org/world-development-indicators/themes/economy.html).
+   Halaman resmi tema Economy World Development Indicators (judul "WDI - Economy") yang memuat
+   indikator pertumbuhan PDB dan akun nasional; menjadi rujukan konteks indikator
+   `NY.GDP.MKTP.KD.ZG`.
+
+### Kebutuhan pengguna
+
+- **Bukti B2 di domain makroekonomi**: analis kebijakan dan riset pasar membandingkan laju
+  pertumbuhan PDB antar negara dan antar tahun (termasuk kontraksi 2020); melengkapi 17
+  indikator World Bank sebelumnya (populasi, PDB per kapita, urban/rural, harapan hidup,
+  ketenagakerjaan, internet, CO2, listrik, hutan, inflasi, belanja kesehatan).
+- **Nilai negatif**: 11 baris negatif (mis. Germany -1.0 pada 2023, Japan -0.3 pada 2019)
+  menguji SUM/DIFF/PERCENT/MODE/RANK dengan tanda negatif; `round_div` awk diperbaiki agar
+  pembulatan PERCENT simetris untuk pembilang/pembagi negatif (Germany -91.0, Japan -233.0).
+- **Benchmark deterministik**: 110 tugas per indikator (7 agregat + DIFF/PERCENT/MODE/RANK)
+  dengan ekspektasi awk terpisah, lalu diagregasi lintas sumber v15 (19 sumber, 1987/1987).
+
+### Status usulan sebelumnya
+
+- P20 **diwujudkan (v0.75.0)**: dataset `data/worldbank_gdp_growth_2019_2023.txt` (50 baris,
+  10 negara × 5 tahun, 1 desimal, 11 negatif) + `scripts/benchmark_worldbank_gdp_growth_tasks.sh`
+  (110/110) + `scripts/benchmark_rb2_crosssource_v15.sh` (19 sumber, 1987/1987) +
+  `tests/accept/T120.sh`.
+- P1–P4, P6–P19 selesai (v0.56.0–v0.74.0).
+
+### Usulan (kandidat siklus 20)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P21 | Tindak lanjut OPE-9 (arsip historis v0.1.0) + laporan validasi berkala | Kebersihan arsip rilis |
+| P22 | B2 gelombang 16: indikator World Bank ke-19 + benchmark lintas sumber v16 (20 sumber) | Bukti B2 lebih luas |
+
+**Pilihan siklus berikutnya: P21** (tindak lanjut OPE-9 + laporan validasi berkala) kecuali owner memutuskan lain.
