@@ -3069,3 +3069,18 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T120` (105 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1987/1987 sources=19 artifact=851492/34603008
   checksums=75 openapi=ok ctest=ok`.
+
+## 236. Rilis v0.76.0 "P21: perbaikan OPE-10 (here-string tests/accept) + OPE-9 (aset v0.1.0) + validasi berkala + INSIGHTS siklus 20" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.76.0, `docs/research/RB1_OPENAPI.yaml` 0.76.0, `scripts/report.sh` header 0.76.0.
+- Isi: OPE-10 — 242 baris `echo | grep -q` di 47 berkas `tests/accept/*.sh` menjadi here-string
+  (325 here-string di 79 berkas); OPE-9 — aset GitHub Release v0.1.0 diselaraskan dengan tag
+  (`sha256sum -c SHA256SUMS` 5/5 OK, 9 aset); `reports/RB1_PERIODIC_VALIDATION_2026_12_31.md`;
+  `docs/INSIGHTS.md` siklus 20 (GitHub Docs About releases + GNU Coreutils sha2 utilities;
+  P21 selesai; kandidat P22 B2 gelombang 16, P23 Sprint 1 CSTLR-CPM).
+- Aset `releases/v0.76.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.75.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.76.0: 513.232 B, 0 peringatan kompilasi; artefak B4 851.492 B (2,46%), sisa 33.751.516 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T120` (105 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1987/1987 sources=19 artifact=851492/34603008
+  checksums=76 openapi=ok ctest=ok`.

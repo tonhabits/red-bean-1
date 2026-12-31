@@ -1108,3 +1108,14 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (2,46%, 18 dataset World Bank); biner 513.232 B.
 - Artefak di `releases/v0.75.0/`; `CHANGELOG.md` entri 0.75.0; verifikasi: `verify.sh` LULUS
   (T07–T120), `check_release_checksums.sh` OK (75 direktori), OpenAPI 16 path.
+
+## 79. Rilis v0.76.0 — P21: OPE-10 + OPE-9 + validasi berkala + INSIGHTS siklus 20 (2026-12-31)
+
+- OPE-10 diperbaiki (PR #218): 242 baris `echo | grep -q` → here-string di 47 berkas tes.
+- OPE-9 selesai (PR #219): aset v0.1.0 selaras tag, `sha256sum -c` 5/5 OK; laporan
+  `reports/RB1_PERIODIC_VALIDATION_2026_12_31.md` ditambahkan.
+- `docs/INSIGHTS.md` siklus 20: GitHub Docs About releases + GNU Coreutils sha2 utilities;
+  P21 selesai; kandidat siklus 21 (P22 B2 gelombang 16, P23 Sprint 1 CSTLR-CPM).
+- Rilis docs/hygiene: model byte-identik v0.2.0–v0.75.0; biner 513.232 B; audit v15
+  (`RB2_AUDIT_OK cross=1987/1987 sources=19 checksums=76`); OpenAPI 16 path versi 0.76.0.
+- Artefak di `releases/v0.76.0/`; `CHANGELOG.md` entri 0.76.0.

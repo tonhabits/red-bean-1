@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.75.0)
+# Red Bean 1: Fifteen Experts (v0.76.0)
 
 > **Status proprietary (pilot):** arahan owner 30 Des 2026 — klaster red-bean menjadi
 > proprietary (pilot mulai sekarang, proprietary penuh awal Februari 2027); standar Local
@@ -51,6 +51,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🧭 **[INSIGHTS — riset trend & kebutuhan nyata](docs/INSIGHTS.md)** — siklus 1 (30 Des 2026): 7 sumber nyata, kebutuhan pengguna, 5 usulan fitur (P1 `--expect` direncanakan untuk v0.56.0)
 - 🧭 **[Arsitektur RB1 v1](docs/research/RB1_ARCHITECTURE_V1.md)** — peta komponen: router + 15 expert, format model, 21 perintah CLI, 11 path HTTP, dan tabel bukti per komponen
 - 📋 **[Dossier kesiapan RB1/RB2 v3](reports/RB1_READINESS_V3.md)** — ringkasan bukti terverifikasi v0.73.0 (T07–T119, 1877/1877 dari 18 sumber, artefak 850.026 B / 2,46%, 73 rilis terchecksum) sebagai bahan keputusan owner clear RB1/RB2 dan membuka Red Bean 2
+- 📦 **[Rilis v0.76.0](releases/v0.76.0/README.md)** — perbaikan OPE-10 (here-string di 47 berkas tes) + OPE-9 (aset v0.1.0 selaras tag) + laporan validasi berkala + `docs/INSIGHTS.md` siklus 20
 - 📦 **[Rilis v0.75.0](releases/v0.75.0/README.md)** — RB2 B2 gelombang 15: benchmark lintas sumber v15 1987/1987 dari 19 sumber (dataset pertumbuhan PDB World Bank `NY.GDP.MKTP.KD.ZG`) + `docs/INSIGHTS.md` siklus 19 (T120)
 - 📦 **[Rilis v0.74.0](releases/v0.74.0/README.md)** — dossier kesiapan RB1/RB2 v3 `reports/RB1_READINESS_V3.md` (INSIGHTS P19) + `docs/INSIGHTS.md` siklus 18
 - 📦 **[Rilis v0.73.0](releases/v0.73.0/README.md)** — RB2 B2 gelombang 14: benchmark lintas sumber v14 1877/1877 dari 18 sumber (dataset belanja kesehatan World Bank `SH.XPD.CHEX.GD.ZS`) + `docs/INSIGHTS.md` siklus 17 (T119)
@@ -243,7 +244,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 513.232 B (Linux, v0.75.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 513.232 B (Linux, v0.76.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
