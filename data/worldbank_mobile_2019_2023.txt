@@ -1,0 +1,53 @@
+# Seluler: langganan seluler per 100 penduduk 2019-2023 — sumber: World Bank API, indikator IT.CEL.SETS.P2.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/IT.CEL.SETS.P2?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 1 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 97.4
+Brazil | 2020 | 98.6
+Brazil | 2021 | 104.8
+Brazil | 2022 | 101.2
+Brazil | 2023 | 101.0
+China | 2019 | 122.7
+China | 2020 | 120.5
+China | 2021 | 121.5
+China | 2022 | 124.2
+China | 2023 | 128.2
+Germany | 2019 | 128.3
+Germany | 2020 | 128.4
+Germany | 2021 | 127.1
+Germany | 2022 | 124.2
+Germany | 2023 | 124.7
+France | 2019 | 109.6
+France | 2020 | 110.4
+France | 2021 | 114.0
+France | 2022 | 116.0
+France | 2023 | 114.9
+United Kingdom | 2019 | 120.3
+United Kingdom | 2020 | 117.3
+United Kingdom | 2021 | 117.9
+United Kingdom | 2022 | 119.8
+United Kingdom | 2023 | 122.8
+Indonesia | 2019 | 125.2
+Indonesia | 2020 | 129.4
+Indonesia | 2021 | 132.2
+Indonesia | 2022 | 122.9
+Indonesia | 2023 | 125.2
+India | 2019 | 82.9
+India | 2020 | 82.3
+India | 2021 | 81.6
+India | 2022 | 80.2
+India | 2023 | 80.6
+Japan | 2019 | 147.2
+Japan | 2020 | 154.4
+Japan | 2021 | 159.5
+Japan | 2022 | 168.6
+Japan | 2023 | 178.4
+Nigeria | 2019 | 88.1
+Nigeria | 2020 | 95.4
+Nigeria | 2021 | 89.3
+Nigeria | 2022 | 99.6
+Nigeria | 2023 | 98.5
+United States | 2019 | 105.3
+United States | 2020 | 103.9
+United States | 2021 | 106.3
+United States | 2022 | 108.8
+United States | 2023 | 112.4
