@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased] — P22: B2 gelombang 16 (indikator World Bank ke-19)
+## [0.77.0] — 2026-12-31 — P22: B2 gelombang 16 (indikator World Bank ke-19 — langganan seluler) + INSIGHTS siklus 21
 
 ### Added
 - Dataset `data/worldbank_mobile_2019_2023.txt`: indikator `IT.CEL.SETS.P2` (langganan seluler
@@ -20,6 +20,15 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   (20 sumber, 2097/2097) → `T121 OK`.
 - `scripts/audit_validation.sh` memakai v16 dan rentang T07–T121; `scripts/benchmark_artifact_size.sh`
   menyertakan `data/worldbank_mobile_2019_2023.txt`.
+
+- `docs/INSIGHTS.md` siklus 21: ITU "Measuring digital development: Facts and Figures 2026"
+  (6,3 miliar / 76% penduduk dunia online 2026; 2 miliar offline; kepemilikan ponsel lebih
+  tinggi dari penggunaan internet) + metadata World Bank API `IT.CEL.SETS.P2` + halaman WDI
+  (1.400 indikator, 217 ekonomi); P22 selesai; kandidat siklus 22 (P23 Sprint 1 CSTLR-CPM,
+  P24 B2 gelombang 17, P25 hardening TMPDIR verify.sh).
+- Versi 0.77.0 di CMake/OpenAPI/report; rilis docs/data `releases/v0.77.0/` (README, model
+  card, model `.rbn` 471 B + `.rbn1` 135 B byte-identik v0.2.0–v0.76.0, data alias/sinonim);
+  artefak B4 853.044 B (2,47%, 19 dataset World Bank).
 
 ## [0.76.0] — 2026-12-31 — P21: perbaikan OPE-10 (here-string tests/accept) + OPE-9 (aset v0.1.0) + validasi berkala + INSIGHTS siklus 20
 

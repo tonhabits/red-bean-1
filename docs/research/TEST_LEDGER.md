@@ -3097,3 +3097,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   menyertakan dataset seluler.
 - Bukti: `bash tests/accept/T121.sh build/rb1` → `T121 OK`; `benchmark_rb2_crosssource_v16.sh`
   → `RB2_CROSSSOURCE_BENCH_V16_OK total=2097/2097 sources=20`; `RB2_CROSSSOURCE_BENCH_V16_OK`.
+
+## 238. Rilis v0.77.0 "P22: B2 gelombang 16 (indikator World Bank ke-19 — langganan seluler) + INSIGHTS siklus 21" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.77.0, `docs/research/RB1_OPENAPI.yaml` 0.77.0, `scripts/report.sh` header 0.77.0.
+- Isi: dataset `IT.CEL.SETS.P2` (langganan seluler per 100 penduduk, 10 negara x 5 tahun,
+  1 desimal) + benchmark 110/110 + lintas sumber v16 2097/2097 dari 20 sumber + T121;
+  `docs/INSIGHTS.md` siklus 21 (ITU Facts and Figures 2026 + metadata World Bank API
+  `IT.CEL.SETS.P2` + WDI); model byte-identik v0.2.0–v0.76.0.
+- Aset `releases/v0.77.0/`: model `.rbn` 471 B + `.rbn1` 135 B, `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.77.0: 513.232 B; artefak B4 853.044 B (2,47%), 19 dataset World Bank.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T121`, `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=2097/2097 sources=20`.

@@ -1119,3 +1119,16 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Rilis docs/hygiene: model byte-identik v0.2.0–v0.75.0; biner 513.232 B; audit v15
   (`RB2_AUDIT_OK cross=1987/1987 sources=19 checksums=76`); OpenAPI 16 path versi 0.76.0.
 - Artefak di `releases/v0.76.0/`; `CHANGELOG.md` entri 0.76.0.
+
+## 80. Rilis v0.77.0 — P22: B2 gelombang 16 (langganan seluler World Bank) + INSIGHTS siklus 21 (2026-12-31)
+
+- INSIGHTS P22 diwujudkan: dataset `IT.CEL.SETS.P2` (langganan seluler per 100 penduduk, 50
+  baris, 1 desimal) + benchmark 110/110 + lintas sumber v16 (20 sumber, 2097/2097) + T121;
+  T84 diperbarui ke audit v16 (PR #223).
+- `docs/INSIGHTS.md` siklus 21: ITU Facts and Figures 2026 + metadata World Bank API
+  `IT.CEL.SETS.P2` + halaman WDI; P22 selesai; kandidat siklus 22 (P23 Sprint 1 CSTLR-CPM,
+  P24 B2 gelombang 17, P25 hardening TMPDIR verify.sh).
+- Rilis docs/data: model byte-identik v0.2.0–v0.76.0; biner 513.232 B; artefak B4 853.044 B
+  (2,47%, 19 dataset); audit v16 (`RB2_AUDIT_OK cross=2097/2097 sources=20 checksums=77`);
+  OpenAPI 16 path versi 0.77.0.
+- Artefak di `releases/v0.77.0/`; `CHANGELOG.md` entri 0.77.0.
