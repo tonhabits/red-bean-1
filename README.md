@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.74.0)
+# Red Bean 1: Fifteen Experts (v0.75.0)
 
 > **Status proprietary (pilot):** arahan owner 30 Des 2026 — klaster red-bean menjadi
 > proprietary (pilot mulai sekarang, proprietary penuh awal Februari 2027); standar Local
@@ -51,6 +51,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 🧭 **[INSIGHTS — riset trend & kebutuhan nyata](docs/INSIGHTS.md)** — siklus 1 (30 Des 2026): 7 sumber nyata, kebutuhan pengguna, 5 usulan fitur (P1 `--expect` direncanakan untuk v0.56.0)
 - 🧭 **[Arsitektur RB1 v1](docs/research/RB1_ARCHITECTURE_V1.md)** — peta komponen: router + 15 expert, format model, 21 perintah CLI, 11 path HTTP, dan tabel bukti per komponen
 - 📋 **[Dossier kesiapan RB1/RB2 v3](reports/RB1_READINESS_V3.md)** — ringkasan bukti terverifikasi v0.73.0 (T07–T119, 1877/1877 dari 18 sumber, artefak 850.026 B / 2,46%, 73 rilis terchecksum) sebagai bahan keputusan owner clear RB1/RB2 dan membuka Red Bean 2
+- 📦 **[Rilis v0.75.0](releases/v0.75.0/README.md)** — RB2 B2 gelombang 15: benchmark lintas sumber v15 1987/1987 dari 19 sumber (dataset pertumbuhan PDB World Bank `NY.GDP.MKTP.KD.ZG`) + `docs/INSIGHTS.md` siklus 19 (T120)
 - 📦 **[Rilis v0.74.0](releases/v0.74.0/README.md)** — dossier kesiapan RB1/RB2 v3 `reports/RB1_READINESS_V3.md` (INSIGHTS P19) + `docs/INSIGHTS.md` siklus 18
 - 📦 **[Rilis v0.73.0](releases/v0.73.0/README.md)** — RB2 B2 gelombang 14: benchmark lintas sumber v14 1877/1877 dari 18 sumber (dataset belanja kesehatan World Bank `SH.XPD.CHEX.GD.ZS`) + `docs/INSIGHTS.md` siklus 17 (T119)
 - 📦 **[Rilis v0.72.0](releases/v0.72.0/README.md)** — `rb1 vault record --from-file <path>` (INSIGHTS P17: fakta batch dari berkas) + `docs/INSIGHTS.md` siklus 16 (T118)
@@ -180,8 +181,10 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Vault serve record (RB2 B3) | `rb1 serve … --vault <vault.idx> --record-facts <facts.txt>` merekam otomatis setiap jawaban `POST /v1/vault/ask` yang `known=true` ke berkas fakta (validasi + tulis atomik sama); UNKNOWN/desimal tidak terekam; `--record-facts` tanpa `--vault` ditolak (T80) |
 | Benchmark lintas sumber v2 (RB2 B2) | Dataset baru World Bank `SP.RUR.TOTL` (`data/worldbank_rural_population_2019_2023.txt`, 10 negara × 5 tahun) + `scripts/benchmark_worldbank_rural_tasks.sh` (110 tugas) + `scripts/benchmark_rb2_crosssource_v2.sh` → **557/557** tugas dari 6 sumber data nyata (T81) |
 | Benchmark harapan hidup & lintas sumber v3 (RB2 B2) | Dataset World Bank `SP.DYN.LE00.IN` 1 desimal (`data/worldbank_life_expectancy_2019_2023.txt`, 10 negara × 5 tahun) + `scripts/benchmark_worldbank_life_decimal_tasks.sh` (110 tugas, `--decimals 1`) + `scripts/benchmark_rb2_crosssource_v3.sh` → **667/667** tugas dari 7 sumber data nyata (T83) |
-| Audit validasi RB2 | `scripts/audit_validation.sh` menjalankan ctest + benchmark lintas sumber v14 + ukuran artefak B4 + checksum rilis + drift OpenAPI → `RB2_AUDIT_OK` dan laporan `reports/RB2_AUDIT_V1.md`; T79/T80 membersihkan proses server di trap (T84) |
-| Benchmark lintas sumber v14 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v14.sh` — 18 sumber data nyata (repo + 17 indikator World Bank termasuk `SH.XPD.CHEX.GD.ZS` belanja kesehatan 1 desimal), **1877/1877 tugas**; audit validasi memakai v14 (T119) |
+| Audit validasi RB2 | `scripts/audit_validation.sh` menjalankan ctest + benchmark lintas sumber v15 + ukuran artefak B4 + checksum rilis + drift OpenAPI → `RB2_AUDIT_OK` dan laporan `reports/RB2_AUDIT_V1.md`; T79/T80 membersihkan proses server di trap (T84) |
+| Benchmark lintas sumber v15 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v15.sh` — 19 sumber data nyata (repo + 18 indikator World Bank termasuk `NY.GDP.MKTP.KD.ZG` pertumbuhan PDB 1 desimal), **1987/1987 tugas**; audit validasi memakai v15 (T120) |
+| Dataset pertumbuhan PDB World Bank (RB2 B2) | `data/worldbank_gdp_growth_2019_2023.txt` — indikator `NY.GDP.MKTP.KD.ZG` (GDP growth annual %) 10 negara × 5 tahun (50 baris, 1 desimal, 11 negatif, lastupdated 2026-12-16) + `scripts/benchmark_worldbank_gdp_growth_tasks.sh` 110/110 tugas (T120) |
+| Benchmark lintas sumber v14 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v14.sh` — 18 sumber data nyata (repo + 17 indikator World Bank termasuk `SH.XPD.CHEX.GD.ZS` belanja kesehatan 1 desimal), **1877/1877 tugas** (T119) |
 | Dataset belanja kesehatan World Bank (RB2 B2) | `data/worldbank_health_2019_2023.txt` — indikator `SH.XPD.CHEX.GD.ZS` (current health expenditure % of GDP) 10 negara × 5 tahun (50 baris, 1 desimal, lastupdated 2026-12-16) + `scripts/benchmark_worldbank_health_tasks.sh` 110/110 tugas (T119) |
 | Benchmark lintas sumber v13 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v13.sh` — 17 sumber data nyata (repo + 16 indikator World Bank termasuk `FP.CPI.TOTL.ZG` inflasi 1 desimal), **1767/1767 tugas** (T117) |
 | Dataset inflasi World Bank (RB2 B2) | `data/worldbank_inflation_2019_2023.txt` — indikator `FP.CPI.TOTL.ZG` 10 negara × 5 tahun (50 baris, 1 desimal termasuk nilai negatif, lastupdated 2026-12-16) + `scripts/benchmark_worldbank_inflation_tasks.sh` 110/110 tugas (T117) |
@@ -240,7 +243,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 513.232 B (Linux, v0.74.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 513.232 B (Linux, v0.75.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji

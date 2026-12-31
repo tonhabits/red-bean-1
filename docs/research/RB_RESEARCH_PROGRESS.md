@@ -1096,3 +1096,15 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (`RB2_AUDIT_OK cross=1877/1877 sources=18 checksums=74`); OpenAPI 16 path versi 0.74.0.
 - Artefak di `releases/v0.74.0/`; `CHANGELOG.md` entri 0.74.0; kandidat siklus 19: P20 B2
   gelombang 15, P21 OPE-9 + validasi berkala.
+
+## 78. T120 + Rilis v0.75.0 (2026-12-31)
+
+- INSIGHTS P20 diwujudkan: dataset World Bank `NY.GDP.MKTP.KD.ZG` (GDP growth annual %, 1
+  desimal, 50 baris, 11 negatif) + `scripts/benchmark_worldbank_gdp_growth_tasks.sh` (110/110)
+  + `scripts/benchmark_rb2_crosssource_v15.sh` (19 sumber, 1987/1987) + T120.
+- `docs/INSIGHTS.md` siklus 19: World Bank API `NY.GDP.MKTP.KD.ZG` + WDI Economy; P20 selesai;
+  kandidat siklus 20 (P21 OPE-9 + validasi berkala, P22 B2 gelombang 16).
+- Audit validasi memakai v15 (`RB2_AUDIT_OK cross=1987/1987 sources=19`); artefak B4 851.492 B
+  (2,46%, 18 dataset World Bank); biner 513.232 B.
+- Artefak di `releases/v0.75.0/`; `CHANGELOG.md` entri 0.75.0; verifikasi: `verify.sh` LULUS
+  (T07–T120), `check_release_checksums.sh` OK (75 direktori), OpenAPI 16 path.

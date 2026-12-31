@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased] — 2026-12-31 — P20: dataset pertumbuhan PDB World Bank + benchmark lintas sumber v15 + INSIGHTS siklus 19
+## [0.75.0] — 2026-12-31 — Benchmark lintas sumber v15 (INSIGHTS P20: pertumbuhan PDB World Bank) + INSIGHTS siklus 19
 
 ### Added
 - `data/worldbank_gdp_growth_2019_2023.txt`: indikator World Bank `NY.GDP.MKTP.KD.ZG` (GDP
@@ -25,7 +25,8 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - `scripts/audit_validation.sh` memakai v15; `scripts/benchmark_artifact_size.sh` menghitung
   18 dataset World Bank (label `Data (alias, sinonim, 18 dataset World Bank)`); `tests/accept/T84.sh`
   dan `T82.sh` diperbarui.
-- Increment berikut: versi 0.75.0, verify.sh + audit, rilis v0.75.0 + biner Linux/Windows.
+- Versi 0.75.0 di CMake/OpenAPI/report; biner Linux 513.232 B; artefak B4 851.492 B (2,46%);
+  model card `Benchmark Version` = `verify.sh` T07–T120.
 
 ## [0.74.0] — 2026-12-31 — Dossier kesiapan RB1/RB2 v3 (INSIGHTS P19) + INSIGHTS siklus 18
 
