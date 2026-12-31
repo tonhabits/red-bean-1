@@ -1072,3 +1072,16 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 513.232 B.
 - Artefak di `releases/v0.72.0/`; `CHANGELOG.md` entri 0.72.0; verifikasi: `verify.sh` LULUS
   (T07–T118), `check_release_checksums.sh` OK (72 direktori), OpenAPI 16 path.
+
+## 76. T119 + Rilis v0.73.0 (2026-12-31)
+
+- INSIGHTS P18 diwujudkan: dataset World Bank `SH.XPD.CHEX.GD.ZS` (current health expenditure
+  % of GDP, 1 desimal, 10 negara × 5 tahun = 50 baris) + `scripts/benchmark_worldbank_health_tasks.sh`
+  (110/110) + `scripts/benchmark_rb2_crosssource_v14.sh` (18 sumber, 1877/1877) + T119.
+- `docs/INSIGHTS.md` siklus 17: World Bank API `SH.XPD.CHEX.GD.ZS` + WHO Global Health
+  Expenditure Database; P18 selesai; kandidat siklus 18 (P19 validasi akhir bulan + dossier
+  kesiapan RB1/RB2, P20 B2 gelombang 15).
+- Audit validasi memakai v14 (`RB2_AUDIT_OK cross=1877/1877 sources=18`); artefak B4 850.026 B
+  (2,46%, 17 dataset World Bank); biner 513.232 B.
+- Artefak di `releases/v0.73.0/`; `CHANGELOG.md` entri 0.73.0; verifikasi: `verify.sh` LULUS
+  (T07–T119), `check_release_checksums.sh` OK (73 direktori), OpenAPI 16 path.

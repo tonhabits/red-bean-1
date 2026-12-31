@@ -2987,3 +2987,37 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T118` (103 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1767/1767 sources=17 artifact=848526/34603008
   checksums=72 openapi=ok ctest=ok`.
+
+## 231. T119 — Benchmark belanja kesehatan World Bank + lintas sumber v14 (INSIGHTS P18, 2026-12-31)
+
+- Dataset baru `data/worldbank_health_2019_2023.txt`: indikator `SH.XPD.CHEX.GD.ZS` (current
+  health expenditure % of GDP), 10 negara × 5 tahun = 50 baris, 1 desimal (2.7–18.5),
+  lastupdated 2026-12-16; sumber World Bank API + WHO Global Health Expenditure Database.
+- `scripts/benchmark_worldbank_health_tasks.sh`: 110 tugas (7 agregat + DIFF/PERCENT/MODE/RANK),
+  ekspektasi awk terpisah → 110/110; laporan `reports/BENCHMARK_WORLDBANK_HEALTH_V1.md`.
+- `scripts/benchmark_rb2_crosssource_v14.sh`: 18 sumber data nyata (repo + 17 indikator World
+  Bank) → `RB2_CROSSSOURCE_BENCH_V14_OK total=1877/1877 sources=18`; laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V14.md`.
+- `scripts/audit_validation.sh` memakai v14 → `RB2_AUDIT_OK cross=1877/1877 sources=18`;
+  `tests/accept/T84.sh` diperbarui; `scripts/benchmark_artifact_size.sh` menghitung 17 dataset
+  World Bank (label `Data (alias, sinonim, 17 dataset World Bank)`); `tests/accept/T82.sh`
+  diperbarui.
+- `tests/accept/T119.sh`: dataset 50 baris 1 desimal + indikator di header; benchmark
+  kesehatan 110/110; lintas sumber v14 1877/1877 dari 18 sumber. Hasil: `T119 OK`.
+- `docs/INSIGHTS.md` siklus 17: World Bank `SH.XPD.CHEX.GD.ZS` + WHO Global Health Expenditure
+  Database; P18 selesai; kandidat siklus 18 (P19 validasi akhir bulan + dossier kesiapan
+  RB1/RB2, P20 B2 gelombang 15).
+
+## 232. Rilis v0.73.0 "Benchmark lintas sumber v14 (P18: belanja kesehatan World Bank) + INSIGHTS siklus 17" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.73.0, `docs/research/RB1_OPENAPI.yaml` 0.73.0, `scripts/report.sh` header 0.73.0.
+- Isi: dataset belanja kesehatan World Bank `SH.XPD.CHEX.GD.ZS` (T119), benchmark lintas
+  sumber v14 1877/1877 dari 18 sumber, `docs/INSIGHTS.md` siklus 17 (World Bank API + WHO
+  Global Health Expenditure Database; P18 selesai; kandidat P19/P20), model card
+  `Benchmark Version` = T07–T119.
+- Aset `releases/v0.73.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.72.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.73.0: 513.232 B, 0 peringatan kompilasi; artefak B4 850.026 B (2,46%), sisa 33.752.982 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T119` (104 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1877/1877 sources=18 artifact=850026/34603008
+  checksums=73 openapi=ok ctest=ok`.

@@ -611,3 +611,50 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P19 | Laporan validasi akhir bulan + dossier kesiapan RB1/RB2 (RB1_READINESS_V3) dengan bukti terkini | Bahan keputusan owner |
 
 **Pilihan siklus berikutnya: P18** (B2 gelombang 14 — indikator World Bank ke-17, benchmark lintas sumber v14) kecuali owner memutuskan lain.
+
+## Siklus 17 — 2026-12-31 (v0.73.0, INSIGHTS P18: B2 gelombang 14 — indikator World Bank ke-17 `SH.XPD.CHEX.GD.ZS`)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `SH.XPD.CHEX.GD.ZS`**
+   (https://api.worldbank.org/v2/indicator/SH.XPD.CHEX.GD.ZS?format=json). Nama resmi
+   "Current health expenditure (% of GDP)"; `sourceNote`: "Level of current health
+   expenditure expressed as a percentage of GDP. Estimates of current health expenditures
+   include healthcare goods and services consumed during each year. This indicator does not
+   include capital health expenditures such as buildings, machinery, IT and stocks of
+   vaccines for emergency or outbreaks."; `sourceOrganization`: "Global Health Expenditure
+   Database, updated December 12th, 2025, World Health Organization (WHO), uri:
+   https://apps.who.int/nha/database"; topik Health. Respons data 2019–2023 untuk 10 negara
+   (IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA) lengkap 50/50 nilai, `lastupdated` 2026-12-16.
+2. **WHO — Global Health Expenditure Database** (https://apps.who.int/nha/database). Halaman
+   resmi berjudul "Global Health Expenditure Database" — basis data belanja kesehatan WHO
+   yang menjadi sumber indikator `SH.XPD.CHEX.GD.ZS`; menyediakan data belanja kesehatan
+   lintas negara untuk perbandingan kebijakan dan riset pasar.
+
+### Kebutuhan pengguna
+
+- **Bukti B2 lebih luas di domain kesehatan**: analis kebijakan, peneliti pasar, dan jurnalis
+  data membandingkan porsi belanja kesehatan terhadap PDB antar negara dan antar tahun;
+  indikator ini melengkapi 16 indikator World Bank sebelumnya (populasi, PDB, urban/rural,
+  harapan hidup, ketenagakerjaan, internet, CO2, listrik, hutan, inflasi).
+- **Rentang nilai berbeda**: nilai positif 1 desimal (2.7–18.5) menguji parsing fixed-point
+  dan pembulatan pada rentang yang tidak memuat negatif/nol seperti inflasi, sehingga
+  membuktikan generalisasi masukan desimal pada domain baru.
+- **Benchmark deterministik**: 110 tugas per indikator (7 agregat + DIFF/PERCENT/MODE/RANK)
+  dengan ekspektasi awk terpisah, lalu diagregasi lintas sumber v14 (18 sumber, 1877/1877).
+
+### Status usulan sebelumnya
+
+- P18 **diwujudkan (v0.73.0)**: dataset `data/worldbank_health_2019_2023.txt` (50 baris,
+  10 negara × 5 tahun, 1 desimal) + `scripts/benchmark_worldbank_health_tasks.sh` (110/110)
+  + `scripts/benchmark_rb2_crosssource_v14.sh` (18 sumber, 1877/1877) + `tests/accept/T119.sh`.
+- P1–P4, P6–P17 selesai (v0.56.0–v0.72.0).
+
+### Usulan (kandidat siklus 18)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P19 | Laporan validasi akhir bulan + dossier kesiapan RB1/RB2 (RB1_READINESS_V3) dengan bukti terkini | Bahan keputusan owner |
+| P20 | B2 gelombang 15: indikator World Bank ke-18 + benchmark lintas sumber v15 (19 sumber) | Bukti B2 lebih luas |
+
+**Pilihan siklus berikutnya: P19** (validasi akhir bulan + dossier kesiapan RB1/RB2) kecuali owner memutuskan lain.
