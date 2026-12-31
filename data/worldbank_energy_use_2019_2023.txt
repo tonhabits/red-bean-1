@@ -1,0 +1,53 @@
+# Penggunaan energi per kapita (kg setara minyak) 2019-2023 — sumber: World Bank API, indikator EG.USE.PCAP.KG.OE.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/EG.USE.PCAP.KG.OE?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 1 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 1415.8
+Brazil | 2020 | 1379.2
+Brazil | 2021 | 1430.4
+Brazil | 2022 | 1440.5
+Brazil | 2023 | 1495.2
+China | 2019 | 2399.5
+China | 2020 | 2466.9
+China | 2021 | 2631.0
+China | 2022 | 2679.7
+China | 2023 | 2858.7
+Germany | 2019 | 3570.9
+Germany | 2020 | 3349.2
+Germany | 2021 | 3467.0
+Germany | 2022 | 3261.0
+Germany | 2023 | 2927.8
+France | 2019 | 3604.8
+France | 2020 | 3229.8
+France | 2021 | 3471.2
+France | 2022 | 3098.0
+France | 2023 | 3132.4
+United Kingdom | 2019 | 2516.1
+United Kingdom | 2020 | 2317.5
+United Kingdom | 2021 | 2377.5
+United Kingdom | 2022 | 2249.6
+United Kingdom | 2023 | 2129.2
+Indonesia | 2019 | 850.0
+Indonesia | 2020 | 856.0
+Indonesia | 2021 | 904.4
+Indonesia | 2022 | 969.8
+Indonesia | 2023 | 991.8
+India | 2019 | 663.7
+India | 2020 | 627.9
+India | 2021 | 677.2
+India | 2022 | 725.9
+India | 2023 | 764.8
+Japan | 2019 | 3261.6
+Japan | 2020 | 3046.8
+Japan | 2021 | 3196.4
+Japan | 2022 | 3131.3
+Japan | 2023 | 3039.4
+Nigeria | 2019 | 331.1
+Nigeria | 2020 | 324.3
+Nigeria | 2021 | 334.3
+Nigeria | 2022 | 334.1
+Nigeria | 2023 | 320.9
+United States | 2019 | 6700.9
+United States | 2020 | 6141.6
+United States | 2021 | 6445.9
+United States | 2022 | 6512.2
+United States | 2023 | 6364.9

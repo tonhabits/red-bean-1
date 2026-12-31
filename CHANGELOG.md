@@ -4,6 +4,16 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased] — P24: B2 gelombang 17 (indikator World Bank ke-20 — penggunaan energi)
+
+### Added
+- Dataset `data/worldbank_energy_use_2019_2023.txt`: indikator `EG.USE.PCAP.KG.OE` (penggunaan
+  energi per kapita, kg setara minyak) 10 negara x 5 tahun 2019-2023, 50 baris, 1 desimal
+  (ROUND_HALF_UP), lastupdated 2026-12-16, nilai 320,9-6700,9.
+- `scripts/benchmark_worldbank_energy_use_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM, MAX,
+  MIN, COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 1`; laporan
+  `reports/BENCHMARK_WORLDBANK_ENERGY_USE_V1.md` (110/110 lulus).
+
 ## [0.77.0] — 2026-12-31 — P22: B2 gelombang 16 (indikator World Bank ke-19 — langganan seluler) + INSIGHTS siklus 21
 
 ### Added
