@@ -527,3 +527,45 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P17 | `rb1 vault record --from-file <path>` (fakta batch dari berkas) | Paritas input berkas untuk vault record |
 
 **Pilihan siklus berikutnya: P16** (B2 gelombang 13 — indikator World Bank ke-16, benchmark lintas sumber v13) kecuali owner memutuskan lain.
+
+## Siklus 15 — 2026-12-31 (v0.71.0, B2 gelombang 13 / INSIGHTS P16: benchmark lintas sumber v13 — inflasi World Bank)
+
+### Sumber nyata
+
+1. **World Bank — Inflation, consumer prices (annual %), indikator `FP.CPI.TOTL.ZG`**
+   (https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG). Halaman indikator mencantumkan
+   sumber *International Financial Statistics database, International Monetary Fund (IMF)*
+   dengan lisensi CC BY-4.0; nilai 2019–2023 untuk 10 negara diambil lewat API
+   (`lastupdated` 2026-12-16) dan disimpan di `data/worldbank_inflation_2019_2023.txt`
+   (1 desimal, termasuk deflasi Jepang 2021 = -0,2 dan nol).
+2. **World Bank Indicators API documentation**
+   (https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation).
+   API indikator resmi (metadata `lastupdated`, format JSON) yang dipakai untuk mengambil
+   seri inflasi secara deterministik dan bisa direproduksi.
+
+### Kebutuhan pengguna
+
+- **Hitung ulang inflasi resmi lintas negara**: 110 tugas per dataset (7 agregat + DIFF,
+  PERCENT, MODE, RANK 2023) dengan fixed-point 1 desimal — termasuk nilai negatif (deflasi)
+  dan nol tanpa pembulatan ke integer.
+- **Bukti B2 lebih luas**: indikator makroekonomi berbeda menambah keragaman sumber nyata
+  menjadi 17 sumber dan 1767 tugas lintas sumber.
+- **Audit & reproduksi**: dataset disimpan apa adanya dengan header indikator + URL + tanggal
+  `lastupdated`; ekspektasi dihitung terpisah dengan awk (skala 10).
+
+### Status usulan sebelumnya
+
+- P16 **diwujudkan (v0.71.0)**: dataset `data/worldbank_inflation_2019_2023.txt` (50 baris,
+  10 negara × 5 tahun, 1 desimal) + `scripts/benchmark_worldbank_inflation_tasks.sh`
+  (110/110) + `scripts/benchmark_rb2_crosssource_v13.sh` (17 sumber, 1767/1767) +
+  `tests/accept/T117.sh`.
+- P1–P4, P6–P15 selesai (v0.56.0–v0.70.0).
+
+### Usulan (kandidat siklus 16)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P17 | `rb1 vault record --from-file <path>` (fakta batch dari berkas) | Paritas input berkas untuk vault record |
+| P18 | B2 gelombang 14: indikator World Bank ke-17 + benchmark lintas sumber v14 (18 sumber) | Bukti B2 lebih luas |
+
+**Pilihan siklus berikutnya: P17** (`rb1 vault record --from-file <path>`) kecuali owner memutuskan lain.

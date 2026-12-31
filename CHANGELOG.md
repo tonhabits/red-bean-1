@@ -4,6 +4,35 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.71.0] — 2026-12-31 — Benchmark lintas sumber v13 (P16: inflasi World Bank) + INSIGHTS siklus 15
+
+### Added
+- Dataset World Bank baru `data/worldbank_inflation_2019_2023.txt`: indikator `FP.CPI.TOTL.ZG`
+  (inflasi harga konsumen, % tahunan), 10 negara × 5 tahun (2019–2023) = 50 baris, 1 angka
+  desimal (termasuk nilai negatif/deflasi Jepang 2021 = -0,2 dan nol), lastupdated API
+  2026-12-16 (T117).
+- `scripts/benchmark_worldbank_inflation_tasks.sh`: 110 tugas inflasi 1 desimal
+  (`--decimals 1`, 7 agregat + DIFF/PERCENT/MODE/RANK, ekspektasi awk terpisah) → 110/110,
+  laporan `reports/BENCHMARK_WORLDBANK_INFLATION_V1.md` (T117).
+- `scripts/benchmark_rb2_crosssource_v13.sh`: benchmark lintas sumber v13 — 17 sumber data
+  nyata (agregat repo + 16 indikator World Bank) → **1767/1767 tugas**,
+  `RB2_CROSSSOURCE_BENCH_V13_OK total=1767/1767 sources=17`, laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V13.md` (T117).
+- `tests/accept/T117.sh`: dataset inflasi 50 baris 1 desimal (termasuk negatif), header
+  indikator, benchmark inflasi 110/110, benchmark lintas sumber v13 1767/1767 dari 17 sumber.
+- `docs/INSIGHTS.md` siklus 15: 2 sumber nyata (World Bank `FP.CPI.TOTL.ZG` — sumber IMF
+  International Financial Statistics, CC BY-4.0; World Bank Indicators API documentation),
+  kebutuhan pengguna, status P16 selesai, kandidat siklus 16 (P17 `rb1 vault record
+  --from-file <path>`, P18 B2 gelombang 14 indikator ke-17).
+
+### Changed
+- `scripts/audit_validation.sh` memakai benchmark lintas sumber v13 → `RB2_AUDIT_OK
+  cross=1767/1767 sources=17`; `tests/accept/T84.sh` diperbarui.
+- `scripts/benchmark_artifact_size.sh` menghitung 16 dataset World Bank (label
+  `Data (alias, sinonim, 16 dataset World Bank)`); `tests/accept/T82.sh` diperbarui.
+- Versi 0.71.0 di CMake/OpenAPI/report; biner Linux 513.232 B; artefak B4 846.240 B (2,44%);
+  model card `Benchmark Version` = `verify.sh` T07–T117.
+
 ## [0.70.0] — 2026-12-31 — `rb1 batch --from-file <path>` (INSIGHTS P15) + INSIGHTS siklus 14
 
 ### Added

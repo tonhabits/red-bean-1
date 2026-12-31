@@ -1046,3 +1046,16 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 513.232 B.
 - Artefak di `releases/v0.70.0/`; `CHANGELOG.md` entri 0.70.0; verifikasi: `verify.sh` LULUS
   (T07–T116), `check_release_checksums.sh` OK (70 direktori), OpenAPI 16 path.
+
+## 74. T117 + Rilis v0.71.0 (2026-12-31)
+
+- B2 gelombang 13 / INSIGHTS P16 diwujudkan: dataset World Bank baru `FP.CPI.TOTL.ZG`
+  (inflasi, 10 negara × 5 tahun, 50 baris 1 desimal termasuk negatif/nol) + benchmark
+  110/110 + `benchmark_rb2_crosssource_v13.sh` 17 sumber, **1767/1767 tugas**; T117.
+- `docs/INSIGHTS.md` siklus 15: World Bank `FP.CPI.TOTL.ZG` (IMF IFS, CC BY-4.0) + World
+  Bank Indicators API documentation; P16 selesai; kandidat siklus 16 (P17 `vault record
+  --from-file`, P18 B2 gelombang 14).
+- Audit validasi memakai v13 (`RB2_AUDIT_OK cross=1767/1767 sources=17`); artefak B4 846.240 B
+  (2,44%, 16 dataset World Bank); biner 513.232 B.
+- Artefak di `releases/v0.71.0/`; `CHANGELOG.md` entri 0.71.0; verifikasi: `verify.sh` LULUS
+  (T07–T117), `check_release_checksums.sh` OK (71 direktori), OpenAPI 16 path.
