@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased] — 2026-12-31 — P21 increment 1: perbaikan OPE-10 (here-string di tests/accept)
+## [Unreleased] — 2026-12-31 — P21: perbaikan OPE-10 (here-string tests/accept) + OPE-9 (aset v0.1.0) + validasi berkala
 
 ### Changed
 - 242 baris `echo "$var" | grep -q ...` di 47 berkas `tests/accept/*.sh` diganti menjadi
@@ -12,7 +12,13 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   (T109 dkk, OPE-10; kelas sama dengan T104 yang diperbaiki v0.72.0). Total 325 here-string
   di 79 berkas; `bash -n` seluruh `tests/accept/*.sh` OK; subset tes T109/T118/T112/T104/T15/T33
   lulus dengan biner lokal.
-- Increment berikut: OPE-9 (arsip historis v0.1.0) + laporan validasi berkala + rilis v0.76.0.
+- **OPE-9 (low, historis v0.1.0) selesai**: aset GitHub Release v0.1.0 diselaraskan dengan
+  tag `v0.1.0` (README.md diunggah dari `releases/v0.1.0/README.md`; RB1_MODEL_CARD.md,
+  RB1_REPORT.md, SHA256SUMS format `*nama` dari tag); unduhan segar `sha256sum -c SHA256SUMS`
+  → 5/5 OK.
+- `reports/RB1_PERIODIC_VALIDATION_2026_12_31.md`: laporan validasi berkala (bukti v0.75.0 +
+  status OPE-9/OPE-10 + kesenjangan/keputusan owner).
+- Increment berikut: dokumen rilis v0.76.0 (INSIGHTS siklus 20), verify penuh + rilis biner.
 
 ## [0.75.0] — 2026-12-31 — Benchmark lintas sumber v15 (INSIGHTS P20: pertumbuhan PDB World Bank) + INSIGHTS siklus 19
 
