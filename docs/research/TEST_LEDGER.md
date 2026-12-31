@@ -3123,3 +3123,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   artefak B4 menyertakan dataset energi.
 - Bukti: `bash tests/accept/T122.sh build/rb1` → `T122 OK`; `benchmark_rb2_crosssource_v17.sh`
   → `RB2_CROSSSOURCE_BENCH_V17_OK total=2207/2207 sources=21`.
+
+## 240. Rilis v0.78.0 "P24: B2 gelombang 17 (indikator World Bank ke-20 — penggunaan energi) + INSIGHTS siklus 22" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.78.0, `docs/research/RB1_OPENAPI.yaml` 0.78.0, `scripts/report.sh` header 0.78.0.
+- Isi: dataset `EG.USE.PCAP.KG.OE` (penggunaan energi per kapita kg setara minyak, 10 negara x
+  5 tahun, 1 desimal) + benchmark 110/110 + lintas sumber v17 2207/2207 dari 21 sumber + T122;
+  `docs/INSIGHTS.md` siklus 22 (IEA Energy Statistics Data Browser + WEO 2026 + metadata
+  World Bank API `EG.USE.PCAP.KG.OE`); model byte-identik v0.2.0–v0.77.0.
+- Aset `releases/v0.78.0/`: model `.rbn` 471 B + `.rbn1` 135 B, `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.78.0: 513.232 B; artefak B4 854.653 B (2,47%), 20 dataset World Bank.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T122`, `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=2207/2207 sources=21`.

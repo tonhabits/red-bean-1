@@ -1132,3 +1132,16 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (2,47%, 19 dataset); audit v16 (`RB2_AUDIT_OK cross=2097/2097 sources=20 checksums=77`);
   OpenAPI 16 path versi 0.77.0.
 - Artefak di `releases/v0.77.0/`; `CHANGELOG.md` entri 0.77.0.
+
+## 81. Rilis v0.78.0 — P24: B2 gelombang 17 (penggunaan energi World Bank) + INSIGHTS siklus 22 (2026-12-31)
+
+- INSIGHTS P24 diwujudkan: dataset `EG.USE.PCAP.KG.OE` (penggunaan energi per kapita, 50
+  baris, 1 desimal) + benchmark 110/110 + lintas sumber v17 (21 sumber, 2207/2207) + T122;
+  T84 diperbarui ke audit v17 (PR #227).
+- `docs/INSIGHTS.md` siklus 22: IEA Energy Statistics Data Browser + IEA World Energy Outlook
+  2026 + metadata World Bank API `EG.USE.PCAP.KG.OE`; P24 selesai; kandidat siklus 23 (P25
+  hardening TMPDIR verify.sh, P26 B2 gelombang 18, P27 Sprint 2 CSTLR-CPM).
+- Rilis docs/data: model byte-identik v0.2.0–v0.77.0; biner 513.232 B; artefak B4 854.653 B
+  (2,47%, 20 dataset); audit v17 (`RB2_AUDIT_OK cross=2207/2207 sources=21 checksums=78`);
+  OpenAPI 16 path versi 0.78.0.
+- Artefak di `releases/v0.78.0/`; `CHANGELOG.md` entri 0.78.0.

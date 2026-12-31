@@ -842,3 +842,61 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P25 | Ketahanan `verify.sh`: TMPDIR otomatis ke `/data` bila `/tmp` hampir penuh | Verifikasi bebas timeout |
 
 **Pilihan siklus berikutnya: P23** (Sprint 1 CSTLR-CPM — Datalog semi-naive + negasi terstratifikasi) kecuali owner memutuskan lain.
+
+## Siklus 22 — 2026-12-31 (v0.78.0, INSIGHTS P24: indikator World Bank ke-20 — penggunaan energi)
+
+### Sumber nyata
+
+1. **IEA — Energy Statistics Data Browser**
+   (https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser). Halaman
+   resmi IEA (HTTP 200): "The most extensive selection of IEA statistics with charts and tables
+   on 16 energy topics for over 170 countries and regions" (last updated 28 Sep 2026, lisensi
+   CC BY 4.0). Menegaskan cakupan data energi IEA yang menjadi sumber indikator World Bank
+   `EG.USE.PCAP.KG.OE`.
+2. **IEA — World Energy Outlook 2026**
+   (https://www.iea.org/reports/world-energy-outlook-2026). Halaman resmi WEO-2026 (HTTP 200,
+   terbit 19 November 2026, lisensi CC BY 4.0): "draws on the latest energy data across all
+   fuels and technologies, together with detailed modelling and analysis, to provide insights
+   into potential pathways for the energy sector at a moment of extraordinary uncertainty."
+3. **World Bank API — metadata indikator `EG.USE.PCAP.KG.OE`**
+   (https://api.worldbank.org/v2/indicator/EG.USE.PCAP.KG.OE?format=json). Respons API
+   (HTTP 200): nama "Energy use (kg of oil equivalent per capita)", sumber "World Development
+   Indicators", organisasi sumber "IEA Energy Statistics Data Browser, International Energy
+   Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser,
+   publisher: International Energy Agency (IEA), date accessed: 2025-03-25"; catatan sumber:
+   "Energy use refers to use of primary energy before transformation to other end-use fuels,
+   which is equal to indigenous production plus imports and stock changes, minus exports and
+   fuels supplied to ships and aircraft engaged in international transport."
+
+### Kebutuhan pengguna
+
+- **Melengkapi sisi energi bersama emisi CO2 dan akses listrik**: dataset CO2 per kapita
+  (`EN.GHG.CO2.PC.CE.AR5`) dan akses listrik (`EG.ELC.ACCS.ZS`) sudah ada; penggunaan energi
+  per kapita menambah ukuran intensitas energi primer per orang (320,9–6700,9 kg setara minyak)
+  sehingga pengguna dapat membandingkan konsumsi energi, akses, dan emisi secara deterministik.
+- **Rentang nilai besar tetap fixed-point**: 50 nilai 320,9–6700,9 (1 desimal) menguji
+  aritmetika skala 10 dan pembulatan ROUND_HALF_UP pada angka ribuan; SUM/MEAN/PERCENT/RANK
+  lintas 10 negara lulus 110/110 tanpa overflow maupun pembulatan biner.
+- **Integrasi tanpa regresi**: benchmark lintas sumber v17 (21 sumber, 2207/2207) dan T122
+  memastikan dataset baru tidak menurunkan 20 sumber lama; audit validasi v17 memeriksa
+  checksum 78 rilis dan 16 path OpenAPI.
+
+### Status usulan sebelumnya
+
+- P24 **diwujudkan (v0.78.0)**: `data/worldbank_energy_use_2019_2023.txt` (indikator
+  `EG.USE.PCAP.KG.OE`, 50 baris, 10 negara × 5 tahun, 1 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_energy_use_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v17.sh` (21 sumber, 2207/2207) + `tests/accept/T122.sh`.
+- P23 **diwujudkan (CSTLR-CPM v0.2.0)**: Datalog semi-naive + negasi terstratifikasi, aturan
+  TLR→KG, jembatan JSONL rb1/rb3, rilis biner Linux/Windows.
+- P1–P4, P6–P22 selesai (v0.56.0–v0.77.0).
+
+### Usulan (kandidat siklus 23)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P25 | Ketahanan `verify.sh`: TMPDIR otomatis ke `/data` bila `/tmp` hampir penuh | Verifikasi bebas timeout |
+| P26 | B2 gelombang 18: indikator World Bank ke-21 (broadband tetap `IT.NET.BBND.P2` atau fertilitas `SP.DYN.TFRT.IN`) + lintas sumber v18 (22 sumber) | Bukti B2 lebih luas |
+| P27 | Sprint 2 CSTLR-CPM: CSP Z3/OR-Tools + CPM CFG/sintesis AV | Jalur arsitektur deterministik baru |
+
+**Pilihan siklus berikutnya: P25** (ketahanan `verify.sh` — TMPDIR otomatis) kecuali owner memutuskan lain.
