@@ -2852,3 +2852,33 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T113` (98 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1657/1657 sources=16 artifact=837445/34603008
   checksums=67 openapi=ok ctest=ok`.
+
+## 221. T114 — `rb1 vault ask --from-file <path>` (INSIGHTS P13)
+
+- `rb1 vault ask <vault.idx> <instruction> [<numbers> | --from-file <path>]` membaca angka
+  dari berkas teks/CSV lewat `load_numbers_file` (pemisah spasi/tab/koma/titik koma, komentar
+  `#` diabaikan, berkas kosong ditolak `Empty numbers file: <path>`), bermakna sama dengan
+  argumen posisi `<numbers>`; kompatibel `--decimals`, `--round`, `--expect`, `--json`,
+  `--fuzzy`, `--synonyms`, `--record` (fakta direkam dari angka berkas; `--record` +
+  `--decimals` tetap ditolak).
+- Galat: `Missing from-file path`, `Cannot combine numbers argument with --from-file`,
+  `Cannot open numbers file: <path>`, `Empty numbers file: <path>`,
+  `Missing numbers (or --from-file)`; argumen < 5 → usage `rb1 vault ask`.
+- Usage `rb1 --help` baris `vault ask` + `docs/research/RB1_API_V1.md` diperbarui.
+- `tests/accept/T114.sh`: 15 kelompok skenario (teks/CSV/campuran/desimal, round+expect,
+  json+expect, record+vault facts, kombinasi ditolak, berkas hilang/kosong/token invalid,
+  desimal tanpa --decimals, perilaku lama, opsi asing, usage). Hasil: `T114 OK`.
+
+## 222. Rilis v0.68.0 "`rb1 vault ask --from-file <path>` (INSIGHTS P13) + INSIGHTS siklus 12" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.68.0, `docs/research/RB1_OPENAPI.yaml` 0.68.0, `scripts/report.sh` header 0.68.0.
+- Isi: `rb1 vault ask --from-file <path>` (T114), `docs/INSIGHTS.md` siklus 12 (Python
+  argparse "Arguments read from a file"; curl `-K, --config <file>`; P13 selesai; kandidat
+  P14 `batch --allow-beda N`, P15 `batch --from-file`), usage + `RB1_API_V1.md`, model card
+  `Benchmark Version` = T07–T114.
+- Aset `releases/v0.68.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.67.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.68.0: 513.392 B, 0 peringatan kompilasi; artefak B4 842.843 B (2,44%), sisa 33.760.165 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T114` (99 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1657/1657 sources=16 artifact=842843/34603008
+  checksums=68 openapi=ok ctest=ok`.

@@ -4,6 +4,30 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.68.0] — 2026-12-31 — `rb1 vault ask --from-file <path>` (INSIGHTS P13) + INSIGHTS siklus 12
+
+### Added
+- `rb1 vault ask <vault.idx> <instruction> [<numbers> | --from-file <path>]` membaca deretan
+  angka dari berkas teks/CSV (pemisah spasi/tab/koma/titik koma, komentar `#` diabaikan,
+  berkas kosong ditolak) dengan makna identik argumen posisi `<numbers>`; kompatibel dengan
+  `--json`, `--decimals`, `--round`, `--fuzzy`, `--synonyms`, `--expect`, dan `--record`
+  (fakta direkam dari angka berkas); `--record` + `--decimals` tetap ditolak (T114).
+- Galat baru: `Missing from-file path`, `Cannot combine numbers argument with --from-file`,
+  `Cannot open numbers file: <path>`, `Empty numbers file: <path>`,
+  `Missing numbers (or --from-file)` (T114).
+- `tests/accept/T114.sh`: 15 kelompok skenario — from-file teks/CSV/campuran/desimal,
+  `--round` + `--expect`, `--json` + `--expect`, `--record` + `vault facts`, kombinasi
+  ditolak, berkas hilang/kosong/token invalid, perilaku lama, opsi asing, usage.
+- `docs/INSIGHTS.md` siklus 12: 2 sumber nyata (Python argparse "Arguments read from a file";
+  curl `-K, --config <file>`), kebutuhan pengguna, status P13 selesai, kandidat siklus 13
+  (P14 `rb1 batch --allow-beda N`, P15 `rb1 batch --from-file <path>`).
+
+### Changed
+- Usage `rb1 --help` baris `vault ask` dan `docs/research/RB1_API_V1.md` mencatat
+  `--from-file <path>`.
+- Versi 0.68.0 di CMake/OpenAPI/report; biner Linux 513.392 B; artefak B4 842.843 B (2,44%);
+  model card `Benchmark Version` = `verify.sh` T07–T114.
+
 ## [0.67.0] — 2026-12-31 — Benchmark lintas sumber v12 (P9: luas hutan World Bank) + INSIGHTS siklus 11
 
 ### Added
