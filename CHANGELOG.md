@@ -4,15 +4,22 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased] — 2026-12-31 — Dossier kesiapan RB1/RB2 v3 (P19, increment 1/2)
+## [0.74.0] — 2026-12-31 — Dossier kesiapan RB1/RB2 v3 (INSIGHTS P19) + INSIGHTS siklus 18
 
 ### Added
 - `reports/RB1_READINESS_V3.md`: dossier kesiapan RB1/RB2 berbasis bukti terverifikasi v0.73.0
   (T07–T119, lintas sumber v14 1877/1877 dari 18 sumber, artefak 850.026 B / 2,46%, 73 rilis
   terchecksum, OpenAPI 16 path v0.73.0, biner Linux/Windows + smoke arsip, LTC gate/CI,
   verifikasi silang HOME-4, ringkasan perubahan sejak v2, klaim vs bukti, kesenjangan, rekomendasi).
-- Increment 1/2: versi/rilis v0.74.0 + `docs/INSIGHTS.md` siklus 18 menyusul di increment
-  berikutnya.
+- `docs/INSIGHTS.md` siklus 18: 2 sumber nyata (SLSA v1.0 specification; NIST SP 800-218 SSDF
+  v1.1), kebutuhan pengguna (bahan keputusan clear RB1/RB2 dengan bukti terkini), status P19
+  selesai, kandidat siklus 19 (P20 B2 gelombang 15 indikator World Bank ke-18, P21 tindak lanjut
+  OPE-9 + laporan validasi berkala).
+
+### Changed
+- Versi 0.74.0 di CMake/OpenAPI/report; biner Linux 513.232 B; artefak B4 850.026 B (2,46%);
+  model card `Benchmark Version` = `verify.sh` T07–T119; rilis docs-only (model byte-identik
+  v0.2.0–v0.73.0).
 
 ## [0.73.0] — 2026-12-31 — Benchmark lintas sumber v14 (P18: belanja kesehatan World Bank) + INSIGHTS siklus 17
 
