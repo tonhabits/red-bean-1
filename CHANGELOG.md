@@ -4,6 +4,33 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.72.0] — 2026-12-31 — `rb1 vault record --from-file <path>` (INSIGHTS P17) + INSIGHTS siklus 16
+
+### Added
+- `rb1 vault record <vault.idx> <facts.txt> --from-file <path> [--json]` membaca fakta batch
+  `instruksi | angka` dari berkas (komentar `#` dan baris kosong dilewati, CRLF didukung,
+  validasi atomik tetap: satu baris invalid/instruksi asing → seluruh batch ditolak tanpa
+  menulis berkas); keluaran teks `RECORDED … EXPERT=… SOURCE=… APPENDED=0|1` dan JSONL sama
+  dengan `--batch`; berkas kosong → tanpa output exit 0 (T118).
+- Galat baru: `Missing from-file path` (termasuk path kosong), `Cannot open from-file: <path>`,
+  `Cannot combine --batch with --from-file` (dua arah) (T118).
+- `tests/accept/T118.sh`: 13 kelompok skenario — from-file teks/json, paritas dengan stdin
+  `--batch`, CRLF/komentar, baris invalid + instruksi asing atomik, berkas kosong, path
+  hilang/kosong, kombinasi `--batch` ditolak, opsi asing, idempoten, mode posisional lama,
+  usage.
+- `docs/INSIGHTS.md` siklus 16: 2 sumber nyata (PostgreSQL psql `-f/--file`; SQLite CLI
+  `.read FILE`), kebutuhan pengguna, status P17 selesai, kandidat siklus 17 (P18 B2 gelombang
+  14 indikator World Bank ke-17, P19 laporan validasi akhir bulan + dossier kesiapan
+  RB1/RB2).
+
+### Changed
+- Usage `rb1 --help` baris `vault record` dan `docs/research/RB1_API_V1.md` mencatat
+  `--from-file <path>`.
+- `tests/accept/T104.sh`: cek keluaran multi-baris `--sentence` memakai here-string (bukan
+  pipe `echo | grep -q`) sehingga tidak flaky SIGPIPE dengan `pipefail` saat beban tinggi.
+- Versi 0.72.0 di CMake/OpenAPI/report; biner Linux 513.232 B; artefak B4 848.526 B (2,45%);
+  model card `Benchmark Version` = `verify.sh` T07–T118.
+
 ## [0.71.0] — 2026-12-31 — Benchmark lintas sumber v13 (P16: inflasi World Bank) + INSIGHTS siklus 15
 
 ### Added

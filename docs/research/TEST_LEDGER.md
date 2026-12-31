@@ -2960,3 +2960,30 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T117` (102 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1767/1767 sources=17 artifact=846240/34603008
   checksums=71 openapi=ok ctest=ok`.
+
+## 229. T118 — `rb1 vault record --from-file <path>` (INSIGHTS P17)
+
+- `rb1 vault record <vault.idx> <facts.txt> --from-file <path> [--json]` membaca fakta batch
+  `instruksi | angka` dari berkas (komentar `#`, baris kosong, CRLF); validasi atomik tetap;
+  keluaran teks `RECORDED … APPENDED=0|1` dan JSONL sama dengan `--batch`; berkas kosong →
+  tanpa output exit 0; idempoten.
+- Galat: `Missing from-file path` (termasuk path kosong), `Cannot open from-file: <path>`,
+  `Cannot combine --batch with --from-file` (dua arah), `Unknown vault option: <opsi>`.
+- Usage `rb1 --help` baris `vault record` + `docs/research/RB1_API_V1.md` diperbarui.
+- `tests/accept/T118.sh`: 13 kelompok skenario. Hasil: `T118 OK`.
+- Perbaikan flake: `tests/accept/T104.sh` memakai here-string untuk cek keluaran multi-baris
+  `--sentence` (menghindari SIGPIPE `echo | grep -q` dengan `pipefail` saat beban tinggi).
+
+## 230. Rilis v0.72.0 "`rb1 vault record --from-file <path>` (INSIGHTS P17) + INSIGHTS siklus 16" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.72.0, `docs/research/RB1_OPENAPI.yaml` 0.72.0, `scripts/report.sh` header 0.72.0.
+- Isi: `rb1 vault record --from-file <path>` (T118), `docs/INSIGHTS.md` siklus 16 (PostgreSQL
+  psql `-f/--file`; SQLite CLI `.read FILE`; P17 selesai; kandidat P18 B2 gelombang 14, P19
+  validasi akhir bulan + dossier kesiapan), usage + `RB1_API_V1.md`, model card
+  `Benchmark Version` = T07–T118.
+- Aset `releases/v0.72.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.71.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.72.0: 513.232 B, 0 peringatan kompilasi; artefak B4 848.526 B (2,45%), sisa 33.754.482 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T118` (103 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1767/1767 sources=17 artifact=848526/34603008
+  checksums=72 openapi=ok ctest=ok`.

@@ -82,8 +82,8 @@ PY
 printf '1 1 1 2\n' > "$TMP/angka.txt"
 rc=0; out=$("$RB1" ask "$M" mean --from-file "$TMP/angka.txt" --decimals 1 --round trunc --sentence 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "from-file+round exit $rc: $out"
-echo "$out" | grep -q 'RESULT=1.2 ' || fail_msg "from-file+trunc hasil salah: $out"
-echo "$out" | grep -q '^SENTENCE=' || fail_msg "SENTENCE hilang: $out"
+grep -q 'RESULT=1.2 ' <<<"$out" || fail_msg "from-file+trunc hasil salah: $out"
+grep -q '^SENTENCE=' <<<"$out" || fail_msg "SENTENCE hilang: $out"
 
 # 11) Mode invalid / tanpa nilai ditolak.
 rc=0; out=$("$RB1" ask "$M" mean "1 1 1 2" --decimals 1 --round bogus 2>&1) || rc=$?
