@@ -3035,3 +3035,37 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T119` (104 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1877/1877 sources=18 artifact=850026/34603008
   checksums=74 openapi=ok ctest=ok`.
+
+## 234. T120 — Benchmark pertumbuhan PDB World Bank + lintas sumber v15 (INSIGHTS P20, 2026-12-31)
+
+- Dataset baru `data/worldbank_gdp_growth_2019_2023.txt`: indikator `NY.GDP.MKTP.KD.ZG` (GDP
+  growth annual %), 10 negara × 5 tahun = 50 baris, 1 desimal, 11 nilai negatif (termasuk
+  2020), lastupdated 2026-12-16; sumber World Bank API + WDI Economy.
+- `scripts/benchmark_worldbank_gdp_growth_tasks.sh`: 110 tugas (7 agregat + DIFF/PERCENT/MODE/RANK),
+  ekspektasi awk terpisah dengan pembulatan negatif simetris → 110/110; laporan
+  `reports/BENCHMARK_WORLDBANK_GDP_GROWTH_V1.md`.
+- `scripts/benchmark_rb2_crosssource_v15.sh`: 19 sumber data nyata (repo + 18 indikator World
+  Bank) → `RB2_CROSSSOURCE_BENCH_V15_OK total=1987/1987 sources=19`; laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V15.md`.
+- `scripts/audit_validation.sh` memakai v15 → `RB2_AUDIT_OK cross=1987/1987 sources=19`;
+  `tests/accept/T84.sh` diperbarui; `scripts/benchmark_artifact_size.sh` menghitung 18 dataset
+  World Bank (label `Data (alias, sinonim, 18 dataset World Bank)`); `tests/accept/T82.sh`
+  diperbarui.
+- `tests/accept/T120.sh`: dataset 50 baris 1 desimal (≥5 negatif, Indonesia 2020 negatif);
+  benchmark pertumbuhan PDB 110/110 termasuk cek PERCENT negatif Germany -91.0 / Japan -233.0;
+  lintas sumber v15 1987/1987 dari 19 sumber. Hasil: `T120 OK`.
+- `docs/INSIGHTS.md` siklus 19: World Bank API `NY.GDP.MKTP.KD.ZG` + WDI Economy; P20 selesai;
+  kandidat siklus 20 (P21 OPE-9 + validasi berkala, P22 B2 gelombang 16).
+
+## 235. Rilis v0.75.0 "Benchmark lintas sumber v15 (INSIGHTS P20: pertumbuhan PDB World Bank) + INSIGHTS siklus 19" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.75.0, `docs/research/RB1_OPENAPI.yaml` 0.75.0, `scripts/report.sh` header 0.75.0.
+- Isi: dataset pertumbuhan PDB World Bank `NY.GDP.MKTP.KD.ZG` (T120), benchmark lintas sumber
+  v15 1987/1987 dari 19 sumber, `docs/INSIGHTS.md` siklus 19 (World Bank API + WDI Economy;
+  P20 selesai; kandidat P21/P22), model card `Benchmark Version` = T07–T120.
+- Aset `releases/v0.75.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.74.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.75.0: 513.232 B, 0 peringatan kompilasi; artefak B4 851.492 B (2,46%), sisa 33.751.516 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T120` (105 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1987/1987 sources=19 artifact=851492/34603008
+  checksums=75 openapi=ok ctest=ok`.
