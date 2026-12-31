@@ -4,6 +4,27 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [0.69.0] — 2026-12-31 — `rb1 batch --allow-beda N` (INSIGHTS P14) + INSIGHTS siklus 13
+
+### Added
+- `rb1 batch <model> ... --allow-beda N` (dengan `--expect`/`--expect-file`): toleransi
+  jumlah baris beda untuk CI — exit 0 bila `beda <= N`, exit 1 bila `beda > N`; default N=0
+  mempertahankan perilaku lama; baris `BATCH_AUDIT` dan `BATCH_AUDIT_JSON` tidak berubah;
+  berlaku untuk JSONL, `--csv`, `--csv --out`, dan stdin; flag terakhir menang (T115).
+- Galat baru: `--allow-beda requires --expect or --expect-file` (termasuk nilai 0 tanpa
+  audit), `Missing allow-beda value`, `Invalid allow-beda (0..1000000)` (T115).
+- `tests/accept/T115.sh`: 12 kelompok skenario — default/0/1/2, ambang di bawah/sama dengan
+  jumlah beda, semua cocok, UNKNOWN, `--csv`, `--csv --out`, stdin, tanpa audit, nilai invalid,
+  flag terakhir menang, opsi asing + usage.
+- `docs/INSIGHTS.md` siklus 13: 2 sumber nyata (ESLint CLI `--max-warnings`; GitLab CI/CD
+  `allow_failure:exit_codes`), kebutuhan pengguna, status P14 selesai, kandidat siklus 14
+  (P15 `rb1 batch --from-file <path>`, P16 B2 gelombang 13 indikator World Bank ke-16).
+
+### Changed
+- Usage `rb1 --help` baris `batch` dan `docs/research/RB1_API_V1.md` mencatat `--allow-beda N`.
+- Versi 0.69.0 di CMake/OpenAPI/report; biner Linux 513.392 B; artefak B4 843.785 B (2,44%);
+  model card `Benchmark Version` = `verify.sh` T07–T115.
+
 ## [0.68.0] — 2026-12-31 — `rb1 vault ask --from-file <path>` (INSIGHTS P13) + INSIGHTS siklus 12
 
 ### Added

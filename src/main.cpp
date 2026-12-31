@@ -9126,7 +9126,7 @@ void usage() {
 
         << "  rb1 stream <model.rbn> [--decimals N] [--fuzzy] [--synonyms] [--sentence] [--json]\n"
 
-        << "  rb1 batch <model.rbn> [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--expect] [--expect-file <path>] [--csv] [--out <path>]\n"
+        << "  rb1 batch <model.rbn> [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--expect] [--expect-file <path>] [--allow-beda N] [--csv] [--out <path>]\n"
 
         << "  rb1 eval <model.rbn> <dataset.txt> [--fuzzy] [--synonyms] [--json]\n"
 
@@ -9798,6 +9798,8 @@ int main(int argc, char** argv) {
             bool csv = false;
             std::string out_path;
             std::string expect_file;
+            long long allow_beda = 0;
+            bool allow_beda_set = false;
             RoundMode round_mode = RoundMode::HalfUp;
 
             for (int i = 3; i < argc; ++i) {
@@ -9836,6 +9838,23 @@ int main(int argc, char** argv) {
 
                     expect_file = argv[++i];
                     audit = true;
+                } else if (flag == "--allow-beda") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing allow-beda value"
+                        );
+                    }
+
+                    const Integer parsed = parse_integer(argv[++i]);
+
+                    if (parsed < 0 || parsed > 1000000) {
+                        throw std::runtime_error(
+                            "Invalid allow-beda (0..1000000)"
+                        );
+                    }
+
+                    allow_beda = static_cast<long long>(parsed);
+                    allow_beda_set = true;
                 } else if (flag == "--round") {
                     if (i + 1 >= argc) {
                         throw std::runtime_error(
@@ -9855,6 +9874,12 @@ int main(int argc, char** argv) {
             if (!out_path.empty() && !csv) {
                 throw std::runtime_error(
                     "--out requires --csv"
+                );
+            }
+
+            if (allow_beda_set && !audit) {
+                throw std::runtime_error(
+                    "--allow-beda requires --expect or --expect-file"
                 );
             }
 
@@ -10103,7 +10128,7 @@ int main(int argc, char** argv) {
                     << ",\"beda\":" << audit_beda
                     << "}\n";
 
-                return audit_beda == 0 ? 0 : 1;
+                return audit_beda <= allow_beda ? 0 : 1;
             }
 
             return 0;

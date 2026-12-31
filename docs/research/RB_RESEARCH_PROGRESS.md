@@ -1021,3 +1021,16 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   biner 513.392 B.
 - Artefak di `releases/v0.68.0/`; `CHANGELOG.md` entri 0.68.0; verifikasi: `verify.sh` LULUS
   (T07–T114), `check_release_checksums.sh` OK (68 direktori), OpenAPI 16 path.
+
+## 72. T115 + Rilis v0.69.0 (2026-12-31)
+
+- INSIGHTS P14 diwujudkan: `rb1 batch --allow-beda N` — exit 0 bila `beda <= N`, exit 1 bila
+  `beda > N` (default 0); ringkasan `BATCH_AUDIT`/`BATCH_AUDIT_JSON` dan keluaran tidak
+  berubah; tanpa audit ditolak; galat nilai jelas; T115 (12 kelompok skenario).
+- `docs/INSIGHTS.md` siklus 13: ESLint CLI `--max-warnings` + GitLab CI/CD
+  `allow_failure:exit_codes`; P14 selesai; kandidat siklus 14 (P15 `batch --from-file`,
+  P16 B2 gelombang 13).
+- Benchmark lintas sumber tetap v12 (1657/1657 dari 16 sumber); artefak B4 843.785 B (2,44%);
+  biner 513.392 B.
+- Artefak di `releases/v0.69.0/`; `CHANGELOG.md` entri 0.69.0; verifikasi: `verify.sh` LULUS
+  (T07–T115), `check_release_checksums.sh` OK (69 direktori), OpenAPI 16 path.
