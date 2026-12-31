@@ -20,19 +20,19 @@ before=$(cat "$V/facts.txt")
 
 # 1) --check teks: melaporkan duplikat tanpa mengubah berkas.
 out=$("$RB1" vault compact "$V/vault.idx" "$V/facts.txt" --check 2>&1) || { fail_msg "compact --check gagal -> $out"; out=""; }
-echo "$out" | grep -q '^CHECK file=facts.txt before=4 after=2 removed=2$' || fail_msg "keluaran CHECK salah: $out"
+grep -q '^CHECK file=facts.txt before=4 after=2 removed=2$' <<<"$out" || fail_msg "keluaran CHECK salah: $out"
 [[ "$(cat "$V/facts.txt")" == "$before" ]] || fail_msg "berkas berubah pada --check"
 if [[ -e "$V/facts.txt.tmp" ]]; then fail_msg "berkas sementara tertinggal pada --check"; fi
 
 # 2) --check --json: field check=true, angka sama.
 out=$("$RB1" vault compact "$V/vault.idx" "$V/facts.txt" --check --json 2>&1) || { fail_msg "compact --check --json gagal -> $out"; out=""; }
-echo "$out" | grep -q '^{"file":"facts.txt","before":4,"after":2,"removed":2,"check":true}$' || fail_msg "JSON CHECK salah: $out"
+grep -q '^{"file":"facts.txt","before":4,"after":2,"removed":2,"check":true}$' <<<"$out" || fail_msg "JSON CHECK salah: $out"
 [[ "$(cat "$V/facts.txt")" == "$before" ]] || fail_msg "berkas berubah pada --check --json"
 
 # 3) Urutan opsi bebas (--json --check) dan tanpa duplikat -> removed=0.
 printf 'add | 21 31 41 | 93\njumlahkan | 7 8 | 15\n' > "$V/clean.txt"
 out=$("$RB1" vault compact "$V/vault.idx" "$V/clean.txt" --json --check 2>&1) || { fail_msg "urutan opsi gagal -> $out"; out=""; }
-echo "$out" | grep -q '"removed":0' || fail_msg "clean bukan removed=0: $out"
+grep -q '"removed":0' <<<"$out" || fail_msg "clean bukan removed=0: $out"
 
 # 4) Dataset tidak valid tetap ditolak pada --check.
 printf 'add | 21 31 41 | 93\nadd | 21 31 41 | 999\n' > "$V/conflict.txt"
@@ -45,7 +45,7 @@ if "$RB1" vault compact "$V/vault.idx" >/dev/null 2>&1; then fail_msg "argumen k
 
 # 6) Setelah --check, compact biasa tetap menghapus duplikat.
 out=$("$RB1" vault compact "$V/vault.idx" "$V/facts.txt" 2>&1) || { fail_msg "compact biasa gagal -> $out"; out=""; }
-echo "$out" | grep -q '^COMPACT file=facts.txt before=4 after=2 removed=2$' || fail_msg "compact setelah check salah: $out"
+grep -q '^COMPACT file=facts.txt before=4 after=2 removed=2$' <<<"$out" || fail_msg "compact setelah check salah: $out"
 [[ $(grep -vc '^#' "$V/facts.txt") -eq 2 ]] || fail_msg "facts.txt bukan 2 baris fakta"
 
 if [[ $fail -ne 0 ]]; then exit 1; fi

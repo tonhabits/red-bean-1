@@ -48,10 +48,10 @@ PY
 # 3) Rekam fakta dari BASE (instruksi dasar "jumlahkan"), keluaran teks.
 "$RB1" vault record "$V/vault.idx" "$V/facts.txt" add "15 16 17" >/dev/null 2>&1 || fail_msg "record add kedua gagal"
 text=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" jumlahkan "7 8" 2>&1) || { fail_msg "record teks gagal -> $text"; text=""; }
-echo "$text" | grep -q '^RECORD_EXPERT=SUM$' || fail_msg "RECORD_EXPERT salah"
-echo "$text" | grep -q '^RECORD_RESULT=15$' || fail_msg "RECORD_RESULT salah"
-echo "$text" | grep -q '^RECORD_FILE=facts.txt$' || fail_msg "RECORD_FILE salah"
-echo "$text" | grep -q '^RECORD_APPENDED=1$' || fail_msg "RECORD_APPENDED salah"
+grep -q '^RECORD_EXPERT=SUM$' <<<"$text" || fail_msg "RECORD_EXPERT salah"
+grep -q '^RECORD_RESULT=15$' <<<"$text" || fail_msg "RECORD_RESULT salah"
+grep -q '^RECORD_FILE=facts.txt$' <<<"$text" || fail_msg "RECORD_FILE salah"
+grep -q '^RECORD_APPENDED=1$' <<<"$text" || fail_msg "RECORD_APPENDED salah"
 "$RB1" vault record "$V/vault.idx" "$V/facts.txt" jumlahkan "1 2" >/dev/null 2>&1 || fail_msg "record jumlahkan kedua gagal"
 grep -q '^jumlahkan | 7 8 | 15$' "$V/facts.txt" || fail_msg "baris kedua tidak tertulis"
 [[ $(wc -l < "$V/facts.txt") -eq 4 ]] || fail_msg "jumlah baris facts.txt bukan 4"

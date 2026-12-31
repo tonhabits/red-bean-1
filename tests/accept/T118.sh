@@ -24,9 +24,9 @@ printf 'jumlahkan | 5 6\n' > "$TMP/empty_like.txt"
 # 1) --from-file teks: 3 baris fakta (duplikat ketiga appended=0), berkas fakta tertulis.
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" --from-file "$TMP/facts1.txt" 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "from-file teks exit $rc: $out"
-echo "$out" | grep -q '^RECORDED jumlahkan | 7 8 | 15 EXPERT=SUM SOURCE=base.rbn APPENDED=1$' || fail_msg "baris pertama salah: $out"
-echo "$out" | grep -q '^RECORDED selisih | 4 9 | -5 EXPERT=DIFF SOURCE=base.rbn APPENDED=1$' || fail_msg "baris kedua salah: $out"
-echo "$out" | grep -q '^RECORDED jumlahkan | 7 8 | 15 EXPERT=SUM SOURCE=base.rbn APPENDED=0$' || fail_msg "baris duplikat salah: $out"
+grep -q '^RECORDED jumlahkan | 7 8 | 15 EXPERT=SUM SOURCE=base.rbn APPENDED=1$' <<<"$out" || fail_msg "baris pertama salah: $out"
+grep -q '^RECORDED selisih | 4 9 | -5 EXPERT=DIFF SOURCE=base.rbn APPENDED=1$' <<<"$out" || fail_msg "baris kedua salah: $out"
+grep -q '^RECORDED jumlahkan | 7 8 | 15 EXPERT=SUM SOURCE=base.rbn APPENDED=0$' <<<"$out" || fail_msg "baris duplikat salah: $out"
 [[ $(wc -l < "$V/facts.txt") -eq 2 ]] || fail_msg "facts.txt bukan 2 baris: $(cat "$V/facts.txt")"
 grep -q '^jumlahkan | 7 8 | 15$' "$V/facts.txt" || fail_msg "fakta jumlahkan tidak ada"
 grep -q '^selisih | 4 9 | -5$' "$V/facts.txt" || fail_msg "fakta selisih tidak ada"
@@ -58,13 +58,13 @@ PY
 printf '# komentar\r\n\r\njumlahkan | 2 3\r\n' > "$TMP/crlf.txt"
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/crlf.txt" --from-file "$TMP/crlf.txt" 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "from-file crlf exit $rc: $out"
-echo "$out" | grep -q '^RECORDED jumlahkan | 2 3 | 5 EXPERT=SUM SOURCE=base.rbn APPENDED=1$' || fail_msg "baris crlf salah: $out"
+grep -q '^RECORDED jumlahkan | 2 3 | 5 EXPERT=SUM SOURCE=base.rbn APPENDED=1$' <<<"$out" || fail_msg "baris crlf salah: $out"
 
 # 5) Baris invalid ditolak dan atomik (berkas fakta tidak berubah).
 before=$(cat "$V/facts.txt")
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" --from-file "$TMP/bad.txt" 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "baris tanpa pemisah tidak ditolak: $out"
-echo "$out" | grep -q "Invalid batch line (expected 'instruction | numbers'): tanpa pemisah" || fail_msg "pesan baris invalid salah: $out"
+grep -q "Invalid batch line (expected 'instruction | numbers'): tanpa pemisah" <<<"$out" || fail_msg "pesan baris invalid salah: $out"
 [[ "$(cat "$V/facts.txt")" == "$before" ]] || fail_msg "facts.txt berubah setelah baris invalid"
 
 # 6) Batch dengan instruksi asing ditolak atomik.
@@ -81,45 +81,45 @@ rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" --from-file "$TMP/
 # 8) --from-file tanpa path / path kosong / berkas tidak ada ditolak jelas.
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" --from-file 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "from-file tanpa path tidak ditolak: $out"
-echo "$out" | grep -q 'Missing from-file path' || fail_msg "pesan tanpa path salah: $out"
+grep -q 'Missing from-file path' <<<"$out" || fail_msg "pesan tanpa path salah: $out"
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" --from-file "" 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "from-file path kosong tidak ditolak: $out"
-echo "$out" | grep -q 'Missing from-file path' || fail_msg "pesan path kosong salah: $out"
+grep -q 'Missing from-file path' <<<"$out" || fail_msg "pesan path kosong salah: $out"
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" --from-file "$TMP/tidak-ada.txt" 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "berkas hilang tidak ditolak: $out"
-echo "$out" | grep -q 'Cannot open from-file:' || fail_msg "pesan berkas hilang salah: $out"
+grep -q 'Cannot open from-file:' <<<"$out" || fail_msg "pesan berkas hilang salah: $out"
 
 # 9) Kombinasi --batch dengan --from-file ditolak dua arah.
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" --batch --from-file "$TMP/facts2.txt" 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "batch + from-file tidak ditolak: $out"
-echo "$out" | grep -q 'Cannot combine --batch with --from-file' || fail_msg "pesan kombinasi (batch dulu) salah: $out"
+grep -q 'Cannot combine --batch with --from-file' <<<"$out" || fail_msg "pesan kombinasi (batch dulu) salah: $out"
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" --from-file "$TMP/facts2.txt" --batch 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "from-file + batch tidak ditolak: $out"
-echo "$out" | grep -q 'Cannot combine --batch with --from-file' || fail_msg "pesan kombinasi (from-file dulu) salah: $out"
+grep -q 'Cannot combine --batch with --from-file' <<<"$out" || fail_msg "pesan kombinasi (from-file dulu) salah: $out"
 
 # 10) Opsi asing setelah --from-file ditolak.
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" --from-file "$TMP/facts2.txt" --bogus 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "opsi asing tidak ditolak: $out"
-echo "$out" | grep -q 'Unknown vault option: --bogus' || fail_msg "pesan opsi asing salah: $out"
+grep -q 'Unknown vault option: --bogus' <<<"$out" || fail_msg "pesan opsi asing salah: $out"
 
 # 11) Idempoten: from-file kedua menandai APPENDED=0 dan berkas tidak berubah.
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" --from-file "$TMP/facts2.txt" 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "from-file pertama exit $rc: $out"
-echo "$out" | grep -q 'APPENDED=1$' || fail_msg "from-file pertama bukan APPENDED=1: $out"
+grep -q 'APPENDED=1$' <<<"$out" || fail_msg "from-file pertama bukan APPENDED=1: $out"
 mid=$(cat "$V/facts.txt")
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/facts.txt" --from-file "$TMP/facts2.txt" 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "from-file kedua exit $rc: $out"
-echo "$out" | grep -q 'APPENDED=0$' || fail_msg "from-file kedua bukan APPENDED=0: $out"
+grep -q 'APPENDED=0$' <<<"$out" || fail_msg "from-file kedua bukan APPENDED=0: $out"
 [[ "$(cat "$V/facts.txt")" == "$mid" ]] || fail_msg "facts.txt berubah saat idempoten"
 
 # 12) Mode posisional lama tetap: single record + --json.
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/pos.txt" jumlahkan "7 8" 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "posisional lama exit $rc: $out"
-echo "$out" | grep -q '^RECORD_EXPERT=SUM$' || fail_msg "posisional lama expert salah: $out"
-echo "$out" | grep -q '^RECORD_RESULT=15$' || fail_msg "posisional lama result salah: $out"
-echo "$out" | grep -q '^RECORD_SOURCE=base.rbn$' || fail_msg "posisional lama source salah: $out"
-echo "$out" | grep -q '^RECORD_FILE=pos.txt$' || fail_msg "posisional lama file salah: $out"
-echo "$out" | grep -q '^RECORD_APPENDED=1$' || fail_msg "posisional lama appended salah: $out"
+grep -q '^RECORD_EXPERT=SUM$' <<<"$out" || fail_msg "posisional lama expert salah: $out"
+grep -q '^RECORD_RESULT=15$' <<<"$out" || fail_msg "posisional lama result salah: $out"
+grep -q '^RECORD_SOURCE=base.rbn$' <<<"$out" || fail_msg "posisional lama source salah: $out"
+grep -q '^RECORD_FILE=pos.txt$' <<<"$out" || fail_msg "posisional lama file salah: $out"
+grep -q '^RECORD_APPENDED=1$' <<<"$out" || fail_msg "posisional lama appended salah: $out"
 rc=0; out=$("$RB1" vault record "$V/vault.idx" "$V/pos.jsonl" jumlahkan "7 8" --json 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "posisional json exit $rc: $out"
 python3 - "$out" <<'PY' || fail_msg "JSON posisional lama salah: $out"

@@ -11,7 +11,7 @@ fail_msg() { echo "GAGAL T77: $*"; fail=1; }
 
 out=$(RB1="$RB1" OUT="$TMP/report.md" bash scripts/benchmark_rb2_crosssource.sh 2>&1) || { fail_msg "benchmark gagal -> $out"; exit 1; }
 
-echo "$out" | grep -q '^RB2_CROSSSOURCE_BENCH_OK total=447/447 sources=5$' || fail_msg "ringkasan salah: $out"
+grep -q '^RB2_CROSSSOURCE_BENCH_OK total=447/447 sources=5$' <<<"$out" || fail_msg "ringkasan salah: $out"
 
 [[ -s "$TMP/report.md" ]] || fail_msg "laporan tidak dibuat"
 grep -q '^Lulus: 447/447 tugas dari 5 sumber data nyata\.$' "$TMP/report.md" || fail_msg "ringkasan laporan salah"

@@ -19,13 +19,13 @@ grep -q 'FP.CPI.TOTL.ZG' data/worldbank_inflation_2019_2023.txt || fail_msg "ind
 
 # 2) Benchmark inflasi 110/110.
 out=$(RB1="$RB1" OUT="$TMP/inflation.md" WORK="$TMP/work_inflation" bash scripts/benchmark_worldbank_inflation_tasks.sh 2>&1) || { fail_msg "benchmark inflasi gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^Lulus: 110/110$' || fail_msg "ringkasan inflasi salah: $out"
+grep -q '^Lulus: 110/110$' <<<"$out" || fail_msg "ringkasan inflasi salah: $out"
 grep -q '| Indonesia | SUM |' "$TMP/inflation.md" || fail_msg "baris SUM Indonesia tidak ada"
 grep -q '| Indonesia | RANK |' "$TMP/inflation.md" || fail_msg "baris RANK Indonesia tidak ada"
 
 # 3) Benchmark lintas sumber v13: 1767/1767 dari 17 sumber.
 out=$(RB1="$RB1" OUT="$TMP/cross.md" bash scripts/benchmark_rb2_crosssource_v13.sh 2>&1) || { fail_msg "benchmark v13 gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^RB2_CROSSSOURCE_BENCH_V13_OK total=1767/1767 sources=17$' || fail_msg "ringkasan v13 salah: $out"
+grep -q '^RB2_CROSSSOURCE_BENCH_V13_OK total=1767/1767 sources=17$' <<<"$out" || fail_msg "ringkasan v13 salah: $out"
 grep -q '^Lulus: 1767/1767 tugas dari 17 sumber data nyata\.$' "$TMP/cross.md" || fail_msg "ringkasan laporan v13 salah"
 grep -q '| World Bank `FP.CPI.TOTL.ZG` 2019-2023 (1 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris inflasi tidak ada"
 grep -q '| World Bank `SL.UEM.1524.ZS` 2019-2023 (2 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris pengangguran usia muda tidak ada"

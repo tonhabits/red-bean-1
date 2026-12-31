@@ -74,24 +74,24 @@ grep -q '^BATCH_AUDIT total=2 cocok=1 beda=1$' "$TMP/err.txt" || fail_msg "ringk
 # 9) --allow-beda tanpa audit ditolak (termasuk nilai 0).
 rc=0; out=$("$RB1" batch "$M" --allow-beda 1 < /dev/null 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "allow-beda tanpa audit tidak ditolak: $out"
-echo "$out" | grep -q -- '--allow-beda requires --expect or --expect-file' || fail_msg "pesan allow-beda tanpa audit salah: $out"
+grep -q -- '--allow-beda requires --expect or --expect-file' <<<"$out" || fail_msg "pesan allow-beda tanpa audit salah: $out"
 rc=0; out=$("$RB1" batch "$M" --csv --allow-beda 0 < /dev/null 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "allow-beda 0 tanpa audit tidak ditolak: $out"
-echo "$out" | grep -q -- '--allow-beda requires --expect or --expect-file' || fail_msg "pesan allow-beda 0 tanpa audit salah: $out"
+grep -q -- '--allow-beda requires --expect or --expect-file' <<<"$out" || fail_msg "pesan allow-beda 0 tanpa audit salah: $out"
 
 # 10) Nilai --allow-beda invalid ditolak jelas.
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/mix.txt" --allow-beda 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "allow-beda tanpa nilai tidak ditolak: $out"
-echo "$out" | grep -q 'Missing allow-beda value' || fail_msg "pesan tanpa nilai salah: $out"
+grep -q 'Missing allow-beda value' <<<"$out" || fail_msg "pesan tanpa nilai salah: $out"
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/mix.txt" --allow-beda abc 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "allow-beda abc tidak ditolak: $out"
-echo "$out" | grep -q 'Invalid integer: abc' || fail_msg "pesan abc salah: $out"
+grep -q 'Invalid integer: abc' <<<"$out" || fail_msg "pesan abc salah: $out"
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/mix.txt" --allow-beda -1 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "allow-beda -1 tidak ditolak: $out"
-echo "$out" | grep -q 'Invalid allow-beda (0..1000000)' || fail_msg "pesan -1 salah: $out"
+grep -q 'Invalid allow-beda (0..1000000)' <<<"$out" || fail_msg "pesan -1 salah: $out"
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/mix.txt" --allow-beda 1000001 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "allow-beda 1000001 tidak ditolak: $out"
-echo "$out" | grep -q 'Invalid allow-beda (0..1000000)' || fail_msg "pesan 1000001 salah: $out"
+grep -q 'Invalid allow-beda (0..1000000)' <<<"$out" || fail_msg "pesan 1000001 salah: $out"
 
 # 11) Flag terakhir menang.
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/mix.txt" --allow-beda 0 --allow-beda 1 2>/dev/null) || rc=$?
@@ -102,7 +102,7 @@ rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/mix.txt" --allow-beda 1 --allo
 # 12) Perilaku lama tanpa --allow-beda: opsi asing tetap ditolak; bantuan menyebut --allow-beda N.
 rc=0; out=$("$RB1" batch "$M" --bogus < /dev/null 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "opsi bogus tidak ditolak: $out"
-echo "$out" | grep -q 'Unknown batch option: --bogus' || fail_msg "pesan opsi bogus salah: $out"
+grep -q 'Unknown batch option: --bogus' <<<"$out" || fail_msg "pesan opsi bogus salah: $out"
 "$RB1" --help 2>&1 | grep -q 'rb1 batch <model.rbn> .*\[--allow-beda N\]' || fail_msg "usage batch tidak menyebut --allow-beda N"
 
 if [[ $fail -ne 0 ]]; then exit 1; fi

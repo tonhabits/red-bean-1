@@ -11,7 +11,7 @@ fail_msg() { echo "GAGAL T84: $*"; fail=1; }
 
 # 1) Audit pada build yang ada -> LULUS + ringkasan terbaca.
 out=$(RB1="$RB1" BUILD="$(dirname "$RB1")" OUT="$TMP/audit.md" WORK="$TMP/work" bash scripts/audit_validation.sh 2>&1) || { fail_msg "audit gagal -> $out"; exit 1; }
-echo "$out" | grep -qE '^RB2_AUDIT_OK cross=1987/1987 sources=19 artifact=[0-9]+/34603008 checksums=[0-9]+ openapi=ok ctest=ok$' || fail_msg "ringkasan audit salah: $out"
+grep -qE '^RB2_AUDIT_OK cross=1987/1987 sources=19 artifact=[0-9]+/34603008 checksums=[0-9]+ openapi=ok ctest=ok$' <<<"$out" || fail_msg "ringkasan audit salah: $out"
 
 python3 - "$TMP/audit.md" <<'PY' || fail_msg "laporan audit tidak lengkap"
 import sys

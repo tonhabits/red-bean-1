@@ -40,8 +40,8 @@ grep -q '^jumlahkan | 1 2 | 3$' "$V/facts.txt" || fail_msg "baris jumlahkan tida
 # 2) Batch ulang: semua appended=false, berkas tidak berubah.
 before=$(cat "$V/facts.txt")
 again=$(printf 'add | 21 31 41\njumlahkan | 7 8\n' | "$RB1" vault record "$V/vault.idx" "$V/facts.txt" --batch 2>&1) || { fail_msg "batch ulang gagal -> $again"; again=""; }
-echo "$again" | grep -q '^RECORDED add | 21 31 41 | 93 EXPERT=SUM SOURCE=derived.rbn APPENDED=0$' || fail_msg "keluaran teks batch salah: $again"
-echo "$again" | grep -q 'APPENDED=0$' || fail_msg "batch ulang menandai appended"
+grep -q '^RECORDED add | 21 31 41 | 93 EXPERT=SUM SOURCE=derived.rbn APPENDED=0$' <<<"$again" || fail_msg "keluaran teks batch salah: $again"
+grep -q 'APPENDED=0$' <<<"$again" || fail_msg "batch ulang menandai appended"
 after=$(cat "$V/facts.txt")
 [[ "$before" == "$after" ]] || fail_msg "facts.txt berubah saat batch ulang"
 

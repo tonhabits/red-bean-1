@@ -19,13 +19,13 @@ grep -q 'IT.NET.USER.ZS' data/worldbank_internet_2019_2023.txt || fail_msg "indi
 
 # 2) Benchmark pengguna internet 110/110.
 out=$(RB1="$RB1" OUT="$TMP/internet.md" WORK="$TMP/work_internet" bash scripts/benchmark_worldbank_internet_tasks.sh 2>&1) || { fail_msg "benchmark pengguna internet gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^Lulus: 110/110$' || fail_msg "ringkasan pengguna internet salah: $out"
+grep -q '^Lulus: 110/110$' <<<"$out" || fail_msg "ringkasan pengguna internet salah: $out"
 grep -q '| Indonesia | SUM |' "$TMP/internet.md" || fail_msg "baris SUM Indonesia tidak ada"
 grep -q '| Indonesia | RANK |' "$TMP/internet.md" || fail_msg "baris RANK Indonesia tidak ada"
 
 # 3) Benchmark lintas sumber v9: 1327/1327 dari 13 sumber.
 out=$(RB1="$RB1" OUT="$TMP/cross.md" bash scripts/benchmark_rb2_crosssource_v9.sh 2>&1) || { fail_msg "benchmark v9 gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^RB2_CROSSSOURCE_BENCH_V9_OK total=1327/1327 sources=13$' || fail_msg "ringkasan v9 salah: $out"
+grep -q '^RB2_CROSSSOURCE_BENCH_V9_OK total=1327/1327 sources=13$' <<<"$out" || fail_msg "ringkasan v9 salah: $out"
 grep -q '^Lulus: 1327/1327 tugas dari 13 sumber data nyata\.$' "$TMP/cross.md" || fail_msg "ringkasan laporan v9 salah"
 grep -q '| World Bank `IT.NET.USER.ZS` 2019-2023 (1 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris pengguna internet tidak ada"
 grep -q '| World Bank `SL.UEM.1524.ZS` 2019-2023 (2 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris pengangguran usia muda tidak ada"

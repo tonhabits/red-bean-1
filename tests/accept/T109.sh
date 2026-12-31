@@ -19,9 +19,9 @@ fail_msg() { echo "GAGAL T109: $*"; fail=1; }
 # 1) Acceptance standalone LTC (tanpa sudo/systemd): unit, server + egress guard, (a)-(e),
 #    load test, demo thread, demo red-bean, tes red-bean, healthcheck, audit verify.
 out=$(bash ltc/tests/ci_acceptance.sh 2>&1) || { fail_msg "ci_acceptance gagal -> $(printf '%s\n' "$out" | tail -20)"; }
-echo "$out" | grep -q '^LTC CI ACCEPTANCE: PASS$' || fail_msg "ringkasan ci_acceptance salah: $(printf '%s\n' "$out" | tail -5)"
+grep -q '^LTC CI ACCEPTANCE: PASS$' <<<"$out" || fail_msg "ringkasan ci_acceptance salah: $(printf '%s\n' "$out" | tail -5)"
 for step in "unit tests" "standalone server health + egress guard" "acceptance (a)-(e) + token rotation" "red-bean flow demo (profile red-bean, freepi forbidden)" "red-bean flow tests" "audit hash chain verify"; do
-    echo "$out" | grep -q "^PASS  $step\$" || fail_msg "langkah LTC tidak PASS: $step"
+    grep -q "^PASS  $step\$" <<<"$out" || fail_msg "langkah LTC tidak PASS: $step"
 done
 
 # 2) Berkas integrasi LTC ada dan workflow CI memanggil ci_acceptance.sh.
@@ -72,36 +72,36 @@ LTC_AUTHVAL_LOCAL="$(cat "$LTC_HOME_DIR/data/token")"
 printf '# Dokumen publik\nRB1 v0.63.0: jumlahkan 2 3 9 = 14.\n' > "$TMP/clean.md"
 rc=0; out=$(LTC_URL="$LTC_URL_LOCAL" LTC_TOKEN="$LTC_AUTHVAL_LOCAL" python3 scripts/ltc_gate.py --files "$TMP/clean.md" 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "gate berkas bersih exit $rc: $out"
-echo "$out" | grep -q '^LTC gate: OK (profile red-bean, freepi dilarang, 1 berkas dipindai)$' || fail_msg "pesan gate bersih salah: $out"
+grep -q '^LTC gate: OK (profile red-bean, freepi dilarang, 1 berkas dipindai)$' <<<"$out" || fail_msg "pesan gate bersih salah: $out"
 
 # 5) Gate: berkas dengan pola rahasia/PII sintetis -> tolak (exit 1) dengan alasan pola.
 printf 'Dokumen proprietary red-bean (belum publik): email %s@%s token ghp_%s pass''word: %s\n' \
     "rb-canary" "example-secret.test" "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" "RbCanaryPassxxx" > "$TMP/bad.txt"
 rc=0; out=$(LTC_URL="$LTC_URL_LOCAL" LTC_TOKEN="$LTC_AUTHVAL_LOCAL" python3 scripts/ltc_gate.py --files "$TMP/bad.txt" 2>&1) || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "gate tidak menolak berkas K3 (exit $rc): $out"
-echo "$out" | grep -q 'LTC gate: tolak commit' || fail_msg "pesan tolak gate salah: $out"
-echo "$out" | grep -q 'pattern:email' || fail_msg "alasan email tidak muncul: $out"
-echo "$out" | grep -q 'pattern:github_token' || fail_msg "alasan token tidak muncul: $out"
-echo "$out" | grep -q 'pattern:password_assignment' || fail_msg "alasan password tidak muncul: $out"
+grep -q 'LTC gate: tolak commit' <<<"$out" || fail_msg "pesan tolak gate salah: $out"
+grep -q 'pattern:email' <<<"$out" || fail_msg "alasan email tidak muncul: $out"
+grep -q 'pattern:github_token' <<<"$out" || fail_msg "alasan token tidak muncul: $out"
+grep -q 'pattern:password_assignment' <<<"$out" || fail_msg "alasan password tidak muncul: $out"
 
 # 6) Policy: K3 mentah ke Zona B ditolak; turunan K3 boleh; freepi selalu ditolak untuk semua kelas.
 rc=0; out=$(LTC_URL="$LTC_URL_LOCAL" LTC_TOKEN="$LTC_AUTHVAL_LOCAL" python3 ltc/ltc_cli.py policy check --class K3 --zone B --profile red-bean 2>&1) || rc=$?
 [[ "$rc" == "3" ]] || fail_msg "K3 raw -> B harus exit 3, dapat $rc: $out"
-echo "$out" | grep -q '"code": "K3_ONLY_ZONE_A"' || fail_msg "kode K3 raw -> B salah: $out"
+grep -q '"code": "K3_ONLY_ZONE_A"' <<<"$out" || fail_msg "kode K3 raw -> B salah: $out"
 rc=0; out=$(LTC_URL="$LTC_URL_LOCAL" LTC_TOKEN="$LTC_AUTHVAL_LOCAL" python3 ltc/ltc_cli.py policy check --class K3 --zone B --profile red-bean --derivative 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "turunan K3 -> B harus exit 0, dapat $rc: $out"
-echo "$out" | grep -q '"code": "K3_DERIVATIVE_ONLY"' || fail_msg "kode turunan K3 salah: $out"
+grep -q '"code": "K3_DERIVATIVE_ONLY"' <<<"$out" || fail_msg "kode turunan K3 salah: $out"
 for cls in K1 K2 K3; do
     rc=0; out=$(LTC_URL="$LTC_URL_LOCAL" LTC_TOKEN="$LTC_AUTHVAL_LOCAL" python3 ltc/ltc_cli.py policy check --class "$cls" --zone freepi --profile red-bean 2>&1) || rc=$?
     [[ "$rc" == "3" ]] || fail_msg "freepi $cls harus exit 3, dapat $rc: $out"
-    echo "$out" | grep -q '"code": "REDBEAN_FREEPI_FORBIDDEN"' || fail_msg "kode freepi $cls salah: $out"
+    grep -q '"code": "REDBEAN_FREEPI_FORBIDDEN"' <<<"$out" || fail_msg "kode freepi $cls salah: $out"
 done
 rc=0; out=$(LTC_URL="$LTC_URL_LOCAL" LTC_TOKEN="$LTC_AUTHVAL_LOCAL" python3 ltc/ltc_cli.py policy check --class K3 --zone A --profile red-bean 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "K3 -> Zona A harus exit 0, dapat $rc: $out"
 
 # 7) Audit hash chain valid setelah semua pemrosesan.
 out=$(LTC_URL="$LTC_URL_LOCAL" LTC_TOKEN="$LTC_AUTHVAL_LOCAL" python3 ltc/ltc_cli.py audit verify 2>&1) || fail_msg "audit verify gagal: $out"
-echo "$out" | grep -q '"ok": true' || fail_msg "audit chain tidak ok: $out"
+grep -q '"ok": true' <<<"$out" || fail_msg "audit chain tidak ok: $out"
 out=$(LTC_URL="$LTC_URL_LOCAL" LTC_TOKEN="$LTC_AUTHVAL_LOCAL" python3 ltc/ltc_cli.py audit tail --limit 5 2>&1) || fail_msg "audit tail gagal: $out"
 printf '%s' "$out" | grep -q 'input_sha256' || fail_msg "audit tail tidak memuat metadata hash: $out"
 printf '%s' "$out" | grep -q 'rb-canary' && fail_msg "audit log memuat data mentah!"

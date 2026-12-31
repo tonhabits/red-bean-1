@@ -4,6 +4,16 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased] — 2026-12-31 — P21 increment 1: perbaikan OPE-10 (here-string di tests/accept)
+
+### Changed
+- 242 baris `echo "$var" | grep -q ...` di 47 berkas `tests/accept/*.sh` diganti menjadi
+  `grep -q ... <<<"$var"` untuk menutup kelas flake SIGPIPE dengan `set -o pipefail`
+  (T109 dkk, OPE-10; kelas sama dengan T104 yang diperbaiki v0.72.0). Total 325 here-string
+  di 79 berkas; `bash -n` seluruh `tests/accept/*.sh` OK; subset tes T109/T118/T112/T104/T15/T33
+  lulus dengan biner lokal.
+- Increment berikut: OPE-9 (arsip historis v0.1.0) + laporan validasi berkala + rilis v0.76.0.
+
 ## [0.75.0] — 2026-12-31 — Benchmark lintas sumber v15 (INSIGHTS P20: pertumbuhan PDB World Bank) + INSIGHTS siklus 19
 
 ### Added

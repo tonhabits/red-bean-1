@@ -63,7 +63,7 @@ if "$RB1" serve "$V/base.rbn" --port 0 --record-facts "$V/facts.txt" >/dev/null 
 start_server --vault "$V/vault.idx" --record-facts facts.txt || exit 1
 
 out=$(ask_http '{"prompt":"add | 21 31 41"}') || { fail_msg "ask gagal -> $out"; out=""; }
-echo "$out" | grep -q '"result":"93"' || fail_msg "jawaban add salah: $out"
+grep -q '"result":"93"' <<<"$out" || fail_msg "jawaban add salah: $out"
 [[ $(wc -l < "$V/facts.txt") -eq 1 ]] || fail_msg "facts.txt bukan 1 baris setelah ask pertama"
 grep -q '^add | 21 31 41 | 93$' "$V/facts.txt" || fail_msg "baris add tidak terekam"
 
@@ -73,19 +73,19 @@ ask_http '{"prompt":"add | 21 31 41"}' >/dev/null 2>&1 || fail_msg "ask ulang ga
 
 # 4) Prompt tanpa pemisah '|' tetap terekam dengan numbers ternormalisasi.
 out=$(ask_http '{"prompt":"add 15 16 17"}') || { fail_msg "ask tanpa bar gagal -> $out"; out=""; }
-echo "$out" | grep -q '"result":"48"' || fail_msg "jawaban add kedua salah: $out"
+grep -q '"result":"48"' <<<"$out" || fail_msg "jawaban add kedua salah: $out"
 [[ $(wc -l < "$V/facts.txt") -eq 2 ]] || fail_msg "facts.txt bukan 2 baris"
 grep -q '^add | 15 16 17 | 48$' "$V/facts.txt" || fail_msg "baris add kedua tidak terekam"
 
 # 5) UNKNOWN tidak terekam.
 out=$(ask_http '{"prompt":"halo | 1 2"}') || { fail_msg "ask unknown gagal -> $out"; out=""; }
-echo "$out" | grep -q '"known":false' || fail_msg "unknown tidak unknown: $out"
+grep -q '"known":false' <<<"$out" || fail_msg "unknown tidak unknown: $out"
 [[ $(wc -l < "$V/facts.txt") -eq 2 ]] || fail_msg "unknown terekam"
 
 # 6) Prompt desimal tidak terekam (fakta hanya integer), jawaban tetap 200.
 before=$(cat "$V/facts.txt")
 out=$(ask_http '{"prompt":"add | 1.5 2.5","decimals":2}') || { fail_msg "ask desimal gagal -> $out"; out=""; }
-echo "$out" | grep -q '"result":"4.00"' || fail_msg "jawaban desimal salah: $out"
+grep -q '"result":"4.00"' <<<"$out" || fail_msg "jawaban desimal salah: $out"
 [[ "$(cat "$V/facts.txt")" == "$before" ]] || fail_msg "fakta desimal terekam"
 stop_server
 

@@ -97,7 +97,7 @@ after=$(cat "$V/facts.txt")
 
 # 3) POST ulang -> semua appended=false, berkas tidak berubah.
 again=$(record_http '{"facts_file":"facts.txt","facts":[{"instruction":"add","numbers":"21 31 41"}]}') || { fail_msg "record ulang gagal -> $again"; again=""; }
-echo "$again" | grep -q '"appended":false' || fail_msg "record ulang menandai appended: $again"
+grep -q '"appended":false' <<<"$again" || fail_msg "record ulang menandai appended: $again"
 [[ "$(cat "$V/facts.txt")" == "$after" ]] || fail_msg "facts.txt berubah saat record ulang"
 
 # 4) Body invalid -> 400.

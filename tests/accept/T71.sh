@@ -50,10 +50,10 @@ PY
 
 # 2) Tambah dari dalam direktori vault dengan path relatif.
 add_text=$(cd "$V" && "$RB1" vault add vault.idx extra.rbn1 MAX 2>&1) || { fail_msg "vault add relatif gagal -> $add_text"; add_text=""; }
-echo "$add_text" | grep -q '^VAULT_BASE=base.rbn$' || fail_msg "VAULT_BASE salah"
-echo "$add_text" | grep -q '^VAULT_LINKS=3$' || fail_msg "VAULT_LINKS bukan 3"
-echo "$add_text" | grep -q "^VAULT_TOTAL_BYTES=$((BASE_SIZE + LINK_SIZE + DERIVED_SIZE + EXTRA_SIZE))$" || fail_msg "VAULT_TOTAL_BYTES salah"
-echo "$add_text" | grep -q '^VAULT_OK$' || fail_msg "VAULT_OK tidak ada"
+grep -q '^VAULT_BASE=base.rbn$' <<<"$add_text" || fail_msg "VAULT_BASE salah"
+grep -q '^VAULT_LINKS=3$' <<<"$add_text" || fail_msg "VAULT_LINKS bukan 3"
+grep -q "^VAULT_TOTAL_BYTES=$((BASE_SIZE + LINK_SIZE + DERIVED_SIZE + EXTRA_SIZE))$" <<<"$add_text" || fail_msg "VAULT_TOTAL_BYTES salah"
+grep -q '^VAULT_OK$' <<<"$add_text" || fail_msg "VAULT_OK tidak ada"
 grep -q "^LINK extra.rbn1 MAX $EXTRA_SIZE$" "$V/vault.idx" || fail_msg "baris LINK extra tidak tertulis"
 
 # 3) Negatif: semua harus ditolak dan indeks tidak berubah.

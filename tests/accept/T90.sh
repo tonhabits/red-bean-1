@@ -84,8 +84,8 @@ code=$(record_code '{"facts_file":"facts.txt","facts":[{"instruction":"add","num
 
 # 5) Fakta valid tetap 200 dan tercatat.
 out=$(record_http '{"facts_file":"facts.txt","facts":[{"instruction":"add","numbers":"21 31 41"}]}') || { fail_msg "record valid gagal -> $out"; out=""; }
-echo "$out" | grep -q '"result":"93"' || fail_msg "respons valid salah: $out"
-echo "$out" | grep -q '"appended":true' || fail_msg "appended bukan true: $out"
+grep -q '"result":"93"' <<<"$out" || fail_msg "respons valid salah: $out"
+grep -q '"appended":true' <<<"$out" || fail_msg "appended bukan true: $out"
 [[ -e "$V/facts.txt" ]] || fail_msg "facts.txt tidak dibuat untuk fakta valid"
 
 stop_server

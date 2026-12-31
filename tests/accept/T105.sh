@@ -50,39 +50,39 @@ grep -q '^BATCH_AUDIT total=3 cocok=3 beda=0$' "$TMP/err.txt" || fail_msg "ringk
 printf 'mean | 1 1 1 2 | 1.2\n' > "$TMP/round.txt"
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/round.txt" --decimals 1 --round half-even 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "round half-even exit $rc: $out"
-echo "$out" | grep -q '"result":"1.2"' || fail_msg "hasil round half-even salah: $out"
-echo "$out" | grep -q '"match":true' || fail_msg "match half-even bukan true: $out"
+grep -q '"result":"1.2"' <<<"$out" || fail_msg "hasil round half-even salah: $out"
+grep -q '"match":true' <<<"$out" || fail_msg "match half-even bukan true: $out"
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/round.txt" --decimals 1 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "default half-up harus beda (exit 1), dapat $rc: $out"
-echo "$out" | grep -q '"result":"1.3"' || fail_msg "hasil default salah: $out"
-echo "$out" | grep -q '"match":false' || fail_msg "match default bukan false: $out"
+grep -q '"result":"1.3"' <<<"$out" || fail_msg "hasil default salah: $out"
+grep -q '"match":false' <<<"$out" || fail_msg "match default bukan false: $out"
 
 # 6) UNKNOWN: known=false, match=false, dihitung beda, exit 1.
 printf 'halo | 1 2 | 1\n' > "$TMP/unknown.txt"
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/unknown.txt" 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "unknown audit exit $rc (harus 1): $out"
-echo "$out" | grep -q '"known":false' || fail_msg "unknown bukan known=false: $out"
-echo "$out" | grep -q '"match":false' || fail_msg "unknown bukan match=false: $out"
+grep -q '"known":false' <<<"$out" || fail_msg "unknown bukan known=false: $out"
+grep -q '"match":false' <<<"$out" || fail_msg "unknown bukan match=false: $out"
 grep -q '^BATCH_AUDIT total=1 cocok=0 beda=1$' "$TMP/err.txt" || fail_msg "ringkasan unknown salah: $(cat "$TMP/err.txt")"
 
 # 7) Baris tanpa harapan / harapan invalid -> baris error JSON, dihitung beda, exit 1.
 printf 'jumlahkan | 7 8\n' > "$TMP/missing.txt"
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/missing.txt" 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "baris tanpa harapan exit $rc (harus 1): $out"
-echo "$out" | grep -q '"error":"Missing expect value"' || fail_msg "error missing expect salah: $out"
+grep -q '"error":"Missing expect value"' <<<"$out" || fail_msg "error missing expect salah: $out"
 grep -q '^BATCH_AUDIT total=1 cocok=0 beda=1$' "$TMP/err.txt" || fail_msg "ringkasan missing salah"
 printf 'jumlahkan | 7 8 | abc\n' > "$TMP/bad.txt"
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/bad.txt" 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "harapan invalid exit $rc (harus 1): $out"
-echo "$out" | grep -q '"error":"Invalid expect value: abc"' || fail_msg "error expect invalid salah: $out"
+grep -q '"error":"Invalid expect value: abc"' <<<"$out" || fail_msg "error expect invalid salah: $out"
 
 # 8) --expect-file tidak ada ditolak.
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/tidak-ada.txt" 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "expect-file hilang tidak ditolak: $out"
-echo "$out" | grep -q 'Cannot open expect file:' || fail_msg "pesan expect-file hilang salah: $out"
+grep -q 'Cannot open expect file:' <<<"$out" || fail_msg "pesan expect-file hilang salah: $out"
 rc=0; out=$("$RB1" batch "$M" --expect-file 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "expect-file tanpa path tidak ditolak: $out"
-echo "$out" | grep -q 'Missing expect-file path' || fail_msg "pesan expect-file tanpa path salah: $out"
+grep -q 'Missing expect-file path' <<<"$out" || fail_msg "pesan expect-file tanpa path salah: $out"
 
 # 9) Mode batch lama tidak berubah: tanpa --expect, JSON tanpa field expect/match, exit 0.
 printf 'jumlahkan | 7 8\nselisih | 4 9\n' > "$TMP/plain.txt"
@@ -102,7 +102,7 @@ PY
 printf 'mean | 1 1 1 2\n' > "$TMP/roundplain.txt"
 rc=0; out=$("$RB1" batch "$M" --decimals 1 --round half-even < "$TMP/roundplain.txt" 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "batch round exit $rc: $out"
-echo "$out" | grep -q '"result":"1.2"' || fail_msg "batch round hasil salah: $out"
+grep -q '"result":"1.2"' <<<"$out" || fail_msg "batch round hasil salah: $out"
 
 # 11) Bantuan menyebut --expect dan --expect-file.
 "$RB1" --help 2>&1 | grep -q -- '--expect-file <path>' || fail_msg "usage tidak menyebut --expect-file"

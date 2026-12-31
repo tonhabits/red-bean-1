@@ -93,7 +93,7 @@ grep -q '^# komentar$' "$V/facts.txt" || fail_msg "komentar hilang"
 
 # 4) Compact ulang -> removed=0, berkas tidak berubah.
 out=$(post '{"file":"facts.txt"}') || { fail_msg "compact ulang gagal -> $out"; out=""; }
-echo "$out" | grep -q '"removed":0' || fail_msg "compact ulang bukan removed=0: $out"
+grep -q '"removed":0' <<<"$out" || fail_msg "compact ulang bukan removed=0: $out"
 
 # 5) out: hasil ke berkas lain, sumber tidak berubah.
 printf 'add | 15 16 17 | 48\nadd | 15 16 17 | 48\n' > "$V/dup.txt"

@@ -17,7 +17,7 @@ expect_result() {
     local rc=0 out
     out=$("$RB1" ask "$M" "$@" $mode_flag 2>&1) || rc=$?
     [[ "$rc" == "0" ]] || fail_msg "$desc exit $rc: $out"
-    echo "$out" | grep -q "RESULT=$want " || fail_msg "$desc: harap RESULT=$want, dapat: $out"
+    grep -q "RESULT=$want " <<<"$out" || fail_msg "$desc: harap RESULT=$want, dapat: $out"
 }
 
 # 1) Default (tanpa --round) = half-up: mean 1 1 1 2 --decimals 1 -> 1.25 -> 1.3.
@@ -58,10 +58,10 @@ expect_result "--round trunc" "66" "percent trunc 66.67" persen "2 3"
 # 8) --round + --expect: audit memakai mode yang sama.
 rc=0; out=$("$RB1" ask "$M" mean "1 1 1 2" --decimals 1 --round half-even --expect 1.2 2>&1) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "expect+half-even cocok exit $rc: $out"
-echo "$out" | grep -q '^AUDIT=COCOK$' || fail_msg "expect+half-even bukan COCOK: $out"
+grep -q '^AUDIT=COCOK$' <<<"$out" || fail_msg "expect+half-even bukan COCOK: $out"
 rc=0; out=$("$RB1" ask "$M" mean "1 1 1 2" --decimals 1 --round half-even --expect 1.3 2>&1) || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "expect+half-even beda exit $rc (harus 1): $out"
-echo "$out" | grep -q '^AUDIT=BEDA$' || fail_msg "expect+half-even bukan BEDA: $out"
+grep -q '^AUDIT=BEDA$' <<<"$out" || fail_msg "expect+half-even bukan BEDA: $out"
 
 # 9) --round + --json: field result mengikuti mode; default tetap 1.3.
 rc=0; j=$("$RB1" ask "$M" mean "1 1 1 2" --decimals 1 --round half-even --json 2>&1) || rc=$?
@@ -88,10 +88,10 @@ grep -q '^SENTENCE=' <<<"$out" || fail_msg "SENTENCE hilang: $out"
 # 11) Mode invalid / tanpa nilai ditolak.
 rc=0; out=$("$RB1" ask "$M" mean "1 1 1 2" --decimals 1 --round bogus 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "round bogus tidak ditolak: $out"
-echo "$out" | grep -q 'Invalid round mode: bogus (expected half-up|half-even|trunc)' || fail_msg "pesan mode invalid salah: $out"
+grep -q 'Invalid round mode: bogus (expected half-up|half-even|trunc)' <<<"$out" || fail_msg "pesan mode invalid salah: $out"
 rc=0; out=$("$RB1" ask "$M" mean "1 1 1 2" --decimals 1 --round 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "round tanpa nilai tidak ditolak: $out"
-echo "$out" | grep -q 'Missing round mode' || fail_msg "pesan round tanpa nilai salah: $out"
+grep -q 'Missing round mode' <<<"$out" || fail_msg "pesan round tanpa nilai salah: $out"
 
 # 12) Bantuan menyebut --round.
 "$RB1" --help 2>&1 | grep -q -- '--round half-up|half-even|trunc' || fail_msg "usage tidak menyebut --round"

@@ -19,13 +19,13 @@ grep -q 'SL.TLF.CACT.ZS' data/worldbank_labor_force_2019_2023.txt || fail_msg "i
 
 # 2) Benchmark angkatan kerja 110/110.
 out=$(RB1="$RB1" OUT="$TMP/labor.md" WORK="$TMP/work_labor" bash scripts/benchmark_worldbank_labor_tasks.sh 2>&1) || { fail_msg "benchmark angkatan kerja gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^Lulus: 110/110$' || fail_msg "ringkasan angkatan kerja salah: $out"
+grep -q '^Lulus: 110/110$' <<<"$out" || fail_msg "ringkasan angkatan kerja salah: $out"
 grep -q '| Indonesia | SUM |' "$TMP/labor.md" || fail_msg "baris SUM Indonesia tidak ada"
 grep -q '| Indonesia | RANK |' "$TMP/labor.md" || fail_msg "baris RANK Indonesia tidak ada"
 
 # 3) Benchmark lintas sumber v5: 887/887 dari 9 sumber.
 out=$(RB1="$RB1" OUT="$TMP/cross.md" bash scripts/benchmark_rb2_crosssource_v5.sh 2>&1) || { fail_msg "benchmark v5 gagal -> $out"; exit 1; }
-echo "$out" | grep -q '^RB2_CROSSSOURCE_BENCH_V5_OK total=887/887 sources=9$' || fail_msg "ringkasan v5 salah: $out"
+grep -q '^RB2_CROSSSOURCE_BENCH_V5_OK total=887/887 sources=9$' <<<"$out" || fail_msg "ringkasan v5 salah: $out"
 grep -q '^Lulus: 887/887 tugas dari 9 sumber data nyata\.$' "$TMP/cross.md" || fail_msg "ringkasan laporan v5 salah"
 grep -q '| World Bank `SL.TLF.CACT.ZS` 2019-2023 (1 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris angkatan kerja tidak ada"
 grep -q '| World Bank `SL.UEM.TOTL.ZS` 2019-2023 (2 desimal) | 110 | 110 | OK |' "$TMP/cross.md" || fail_msg "baris pengangguran tidak ada"
