@@ -2882,3 +2882,28 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T114` (99 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1657/1657 sources=16 artifact=842843/34603008
   checksums=68 openapi=ok ctest=ok`.
+
+## 223. T115 — `rb1 batch --allow-beda N` (INSIGHTS P14)
+
+- `rb1 batch <model> ... --allow-beda N` (dengan `--expect`/`--expect-file`) → exit 0 bila
+  `beda <= N`, exit 1 bila `beda > N`; default 0 mempertahankan perilaku lama; baris
+  `BATCH_AUDIT` + `BATCH_AUDIT_JSON` dan keluaran JSONL/CSV tidak berubah; berlaku untuk
+  JSONL, `--csv`, `--csv --out`, stdin; flag terakhir menang.
+- Galat: `--allow-beda requires --expect or --expect-file` (termasuk nilai 0 tanpa audit),
+  `Missing allow-beda value`, `Invalid integer: <nilai>`, `Invalid allow-beda (0..1000000)`.
+- Usage `rb1 --help` baris `batch` + `docs/research/RB1_API_V1.md` diperbarui.
+- `tests/accept/T115.sh`: 12 kelompok skenario. Hasil: `T115 OK`.
+
+## 224. Rilis v0.69.0 "`rb1 batch --allow-beda N` (INSIGHTS P14) + INSIGHTS siklus 13" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.69.0, `docs/research/RB1_OPENAPI.yaml` 0.69.0, `scripts/report.sh` header 0.69.0.
+- Isi: `rb1 batch --allow-beda N` (T115), `docs/INSIGHTS.md` siklus 13 (ESLint CLI
+  `--max-warnings`; GitLab CI/CD `allow_failure:exit_codes`; P14 selesai; kandidat P15
+  `batch --from-file`, P16 B2 gelombang 13), usage + `RB1_API_V1.md`, model card
+  `Benchmark Version` = T07–T115.
+- Aset `releases/v0.69.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.68.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.69.0: 513.392 B, 0 peringatan kompilasi; artefak B4 843.785 B (2,44%), sisa 33.759.223 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T115` (100 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1657/1657 sources=16 artifact=843785/34603008
+  checksums=69 openapi=ok ctest=ok`.

@@ -444,3 +444,45 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P15 | `rb1 batch --from-file <path>` (baris `instruksi \| angka` dari berkas) | Paritas input berkas untuk batch |
 
 **Pilihan siklus berikutnya: P14** (`rb1 batch --allow-beda N`) kecuali owner memutuskan lain.
+
+## Siklus 13 — 2026-12-31 (v0.69.0, INSIGHTS P14: `rb1 batch --allow-beda N`)
+
+### Sumber nyata
+
+1. **ESLint CLI documentation — `--max-warnings Int`**
+   (https://eslint.org/docs/latest/use/command-line-interface#--max-warnings). "Number of
+   warnings to trigger nonzero exit code - default: -1" — ambang jumlah temuan yang masih
+   ditoleransi sebelum exit code non-nol; pola yang sama dengan `--allow-beda N` di `rb1 batch`.
+2. **GitLab CI/CD YAML reference — `allow_failure:exit_codes`**
+   (https://docs.gitlab.com/ci/yaml/#allow_failureexit_codes). "Use allow_failure:exit_codes
+   to control when a job should be allowed to fail. The job is allow_failure: true for any of
+   the listed exit codes, and allow_failure false for any other exit code." Exit code adalah
+   kontrak utama pipeline CI; ambang eksplisit menjaga pipeline tetap hijau untuk beda yang
+   masih diterima.
+
+### Kebutuhan pengguna
+
+- **Toleransi beda di CI**: audit batch dengan sedikit baris beda (mis. data eksternal
+  berubah) tidak langsung menggagalkan pipeline — `--allow-beda N` memberi exit 0 bila
+  `beda <= N`, exit 1 bila `beda > N`; default N=0 mempertahankan perilaku lama.
+- **Ringkasan tidak berubah**: `BATCH_AUDIT total=… cocok=… beda=…` dan
+  `BATCH_AUDIT_JSON {"total":…,"cocok":…,"beda":…}` tetap dicetak; hanya exit code berubah.
+  Berlaku untuk JSONL, `--csv`, `--csv --out`, dan stdin; flag terakhir menang.
+- **Kontrak jelas**: `--allow-beda` tanpa `--expect`/`--expect-file` ditolak
+  (`--allow-beda requires --expect or --expect-file`); nilai invalid → `Missing allow-beda
+  value`, `Invalid integer: …`, `Invalid allow-beda (0..1000000)`.
+
+### Status usulan sebelumnya
+
+- P14 **diwujudkan (v0.69.0)**: `rb1 batch … --allow-beda N` + `tests/accept/T115.sh`
+  (12 kelompok skenario).
+- P1–P4, P6–P13 selesai (v0.56.0–v0.68.0).
+
+### Usulan (kandidat siklus 14)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P15 | `rb1 batch --from-file <path>` (baris `instruksi \| angka` dari berkas) | Paritas input berkas untuk batch |
+| P16 | B2 gelombang 13: indikator World Bank ke-16 + benchmark lintas sumber v13 (17 sumber) | Bukti B2 lebih luas |
+
+**Pilihan siklus berikutnya: P15** (`rb1 batch --from-file <path>`) kecuali owner memutuskan lain.
