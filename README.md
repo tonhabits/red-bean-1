@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.70.0)
+# Red Bean 1: Fifteen Experts (v0.71.0)
 
 > **Status proprietary (pilot):** arahan owner 30 Des 2026 — klaster red-bean menjadi
 > proprietary (pilot mulai sekarang, proprietary penuh awal Februari 2027); standar Local
@@ -50,6 +50,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 - 📋 **[Dossier keputusan clear RB1](reports/RB1_CLEAR_DOSSIER_V1.md)** — ringkasan bukti per komponen, hal yang belum proven, dan perintah reproduksi sebelum owner memutuskan clear tahap RB1
 - 🧭 **[INSIGHTS — riset trend & kebutuhan nyata](docs/INSIGHTS.md)** — siklus 1 (30 Des 2026): 7 sumber nyata, kebutuhan pengguna, 5 usulan fitur (P1 `--expect` direncanakan untuk v0.56.0)
 - 🧭 **[Arsitektur RB1 v1](docs/research/RB1_ARCHITECTURE_V1.md)** — peta komponen: router + 15 expert, format model, 21 perintah CLI, 11 path HTTP, dan tabel bukti per komponen
+- 📦 **[Rilis v0.71.0](releases/v0.71.0/README.md)** — RB2 B2 gelombang 13: benchmark lintas sumber v13 1767/1767 dari 17 sumber (dataset inflasi World Bank `FP.CPI.TOTL.ZG`) + `docs/INSIGHTS.md` siklus 15 (T117)
 - 📦 **[Rilis v0.70.0](releases/v0.70.0/README.md)** — `rb1 batch --from-file <path>` (INSIGHTS P15: baris input batch dari berkas) + `docs/INSIGHTS.md` siklus 14 (T116)
 - 📦 **[Rilis v0.69.0](releases/v0.69.0/README.md)** — `rb1 batch --allow-beda N` (INSIGHTS P14: toleransi beda untuk CI) + `docs/INSIGHTS.md` siklus 13 (T115)
 - 📦 **[Rilis v0.68.0](releases/v0.68.0/README.md)** — `rb1 vault ask --from-file <path>` (INSIGHTS P13: angka dari berkas untuk jawaban vault) + `docs/INSIGHTS.md` siklus 12 (T114)
@@ -174,7 +175,9 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Vault serve record (RB2 B3) | `rb1 serve … --vault <vault.idx> --record-facts <facts.txt>` merekam otomatis setiap jawaban `POST /v1/vault/ask` yang `known=true` ke berkas fakta (validasi + tulis atomik sama); UNKNOWN/desimal tidak terekam; `--record-facts` tanpa `--vault` ditolak (T80) |
 | Benchmark lintas sumber v2 (RB2 B2) | Dataset baru World Bank `SP.RUR.TOTL` (`data/worldbank_rural_population_2019_2023.txt`, 10 negara × 5 tahun) + `scripts/benchmark_worldbank_rural_tasks.sh` (110 tugas) + `scripts/benchmark_rb2_crosssource_v2.sh` → **557/557** tugas dari 6 sumber data nyata (T81) |
 | Benchmark harapan hidup & lintas sumber v3 (RB2 B2) | Dataset World Bank `SP.DYN.LE00.IN` 1 desimal (`data/worldbank_life_expectancy_2019_2023.txt`, 10 negara × 5 tahun) + `scripts/benchmark_worldbank_life_decimal_tasks.sh` (110 tugas, `--decimals 1`) + `scripts/benchmark_rb2_crosssource_v3.sh` → **667/667** tugas dari 7 sumber data nyata (T83) |
-| Audit validasi RB2 | `scripts/audit_validation.sh` menjalankan ctest + benchmark lintas sumber v12 + ukuran artefak B4 + checksum rilis + drift OpenAPI → `RB2_AUDIT_OK` dan laporan `reports/RB2_AUDIT_V1.md`; T79/T80 membersihkan proses server di trap (T84) |
+| Audit validasi RB2 | `scripts/audit_validation.sh` menjalankan ctest + benchmark lintas sumber v13 + ukuran artefak B4 + checksum rilis + drift OpenAPI → `RB2_AUDIT_OK` dan laporan `reports/RB2_AUDIT_V1.md`; T79/T80 membersihkan proses server di trap (T84) |
+| Benchmark lintas sumber v13 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v13.sh` — 17 sumber data nyata (repo + 16 indikator World Bank termasuk `FP.CPI.TOTL.ZG` inflasi 1 desimal), **1767/1767 tugas**; audit validasi memakai v13 (T117) |
+| Dataset inflasi World Bank (RB2 B2) | `data/worldbank_inflation_2019_2023.txt` — indikator `FP.CPI.TOTL.ZG` 10 negara × 5 tahun (50 baris, 1 desimal termasuk nilai negatif, lastupdated 2026-12-16) + `scripts/benchmark_worldbank_inflation_tasks.sh` 110/110 tugas (T117) |
 | Benchmark lintas sumber v12 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v12.sh` — 16 sumber data nyata (repo + 15 indikator World Bank termasuk `AG.LND.FRST.K2` luas hutan 1 desimal), **1657/1657 tugas**; audit validasi memakai v12 (T113) |
 | Dataset luas hutan World Bank (RB2 B2) | `data/worldbank_forest_2019_2023.txt` — indikator `AG.LND.FRST.K2` 10 negara × 5 tahun (50 baris, 1 desimal, lastupdated 2026-12-16) + `scripts/benchmark_worldbank_forest_tasks.sh` 110/110 tugas (T113) |
 | Benchmark lintas sumber v11 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v11.sh` — 15 sumber data nyata (repo + 14 indikator World Bank termasuk `EG.ELC.ACCS.ZS` 1 desimal), **1547/1547 tugas**; audit validasi memakai v11 (T106) |
@@ -197,7 +200,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Vault compact (RB2 B3) | `rb1 vault compact <vault.idx> <facts.txt> [--json]` memvalidasi lalu menghapus duplikat fakta (komentar dipertahankan, tulis atomik bila ada yang dihapus); `COMPACT … before=… after=… removed=…`; tolak dataset tidak valid tanpa mengubah berkas (T87) |
 | Vault compact --check (RB2 B3) | `rb1 vault compact … --check [--json]` melaporkan duplikat tanpa menulis berkas (`CHECK file=… before=… after=… removed=…` / JSON `"check":true`); dataset tidak valid tetap ditolak (T88) |
 | Vault compact --out (RB2 B3) | `rb1 vault compact … --out <keluaran.txt> [--json]` menulis hasil deduplikasi ke berkas lain di dalam vault tanpa mengubah sumber (selalu ditulis bila valid, termasuk `removed=0`); `--check`+`--out` ditolak; `COMPACT file=… source=… before=… after=… removed=…` (T89) |
-| Ukuran artefak B4 (RB2) | `scripts/benchmark_artifact_size.sh` mengukur total paket (biner + model + data + source + vault contoh) terhadap plafon 33 MB → **844.779 B (2,44%)**, sisa 33.758.229 B; gagal bila melewati plafon (T82) |
+| Ukuran artefak B4 (RB2) | `scripts/benchmark_artifact_size.sh` mengukur total paket (biner + model + data + source + vault contoh) terhadap plafon 33 MB → **846.240 B (2,44%)**, sisa 33.756.768 B; gagal bila melewati plafon (T82) |
 | Cek checksum rilis | `scripts/check_release_checksums.sh` memverifikasi `SHA256SUMS` di semua `releases/v*/` (36 direktori) dan dipanggil T82; rilis v0.1.0 diperbaiki (T82) |
 | Pemeriksa OpenAPI | `scripts/check_openapi.py` memastikan daftar path OpenAPI sama dengan rute di `src/main.cpp` dan versinya sinkron dengan `CMakeLists.txt` (T68) |
 | Alias CLI | `rb1 --version`/`-v` mencetak baris versi, `rb1 --help`/`-h` mencetak usage; alias hanya untuk tanpa argumen tambahan (T66) |
@@ -230,7 +233,7 @@ lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 513.232 B (Linux, v0.70.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 513.232 B (Linux, v0.71.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji

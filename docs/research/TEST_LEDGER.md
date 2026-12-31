@@ -2931,3 +2931,32 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T116` (101 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1657/1657 sources=16 artifact=844779/34603008
   checksums=70 openapi=ok ctest=ok`.
+
+## 227. T117 — dataset inflasi World Bank + benchmark lintas sumber v13 (17 sumber, 1767 tugas)
+
+- `data/worldbank_inflation_2019_2023.txt`: indikator `FP.CPI.TOTL.ZG` (inflasi harga
+  konsumen, % tahunan), 10 negara × 5 tahun = 50 baris data, semua 1 desimal (termasuk
+  negatif -0,2 dan nol), header indikator + URL + lastupdated 2026-12-16; nilai API
+  dibulatkan ROUND_HALF_UP ke 1 desimal (min -0,2; maks 24,7).
+- `scripts/benchmark_worldbank_inflation_tasks.sh`: 110 tugas (7 agregat + DIFF/PERCENT/
+  MODE/RANK) dengan `--decimals 1`, ekspektasi awk terpisah → `Lulus: 110/110`; laporan
+  `reports/BENCHMARK_WORLDBANK_INFLATION_V1.md`.
+- `scripts/benchmark_rb2_crosssource_v13.sh`: 17 sumber (agregat repo + 16 indikator World
+  Bank) → `RB2_CROSSSOURCE_BENCH_V13_OK total=1767/1767 sources=17`; laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V13.md`.
+- `tests/accept/T117.sh`: dataset 50 baris 1 desimal + indikator, benchmark inflasi
+  110/110 (baris Indonesia SUM/RANK), benchmark v13 1767/1767 dari 17 sumber. Hasil: `T117 OK`.
+
+## 228. Rilis v0.71.0 "Benchmark lintas sumber v13 (P16: inflasi World Bank) + INSIGHTS siklus 15" (2026-12-31)
+
+- Versi: `CMakeLists.txt` 0.71.0, `docs/research/RB1_OPENAPI.yaml` 0.71.0, `scripts/report.sh` header 0.71.0.
+- Isi: dataset + benchmark inflasi (T117), benchmark lintas sumber v13 (17 sumber,
+  1767/1767), `docs/INSIGHTS.md` siklus 15 (World Bank `FP.CPI.TOTL.ZG` — IMF IFS, CC
+  BY-4.0; World Bank Indicators API docs; P16 selesai; kandidat P17, P18), audit v13,
+  artefak B4 16 dataset World Bank, model card `Benchmark Version` = T07–T117.
+- Aset `releases/v0.71.0/`: model `.rbn` 471 B + `.rbn1` 135 B (byte-identik v0.2.0–v0.70.0),
+  `data/aliases.txt`, `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.71.0: 513.232 B, 0 peringatan kompilasi; artefak B4 846.240 B (2,44%), sisa 33.756.768 B.
+- Bukti: `bash scripts/verify.sh` → `LULUS T07–T117` (102 baris), `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=1767/1767 sources=17 artifact=846240/34603008
+  checksums=71 openapi=ok ctest=ok`.

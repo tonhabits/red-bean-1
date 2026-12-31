@@ -1,0 +1,53 @@
+# Inflasi harga konsumen (% tahunan) 2019-2023 — sumber: World Bank API, indikator FP.CPI.TOTL.ZG.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/FP.CPI.TOTL.ZG?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 1 angka desimal untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 3.7
+Brazil | 2020 | 3.2
+Brazil | 2021 | 8.3
+Brazil | 2022 | 9.3
+Brazil | 2023 | 4.6
+China | 2019 | 2.9
+China | 2020 | 2.4
+China | 2021 | 1.0
+China | 2022 | 2.0
+China | 2023 | 0.2
+Germany | 2019 | 1.4
+Germany | 2020 | 0.1
+Germany | 2021 | 3.1
+Germany | 2022 | 6.9
+Germany | 2023 | 5.9
+France | 2019 | 1.1
+France | 2020 | 0.5
+France | 2021 | 1.6
+France | 2022 | 5.2
+France | 2023 | 4.9
+United Kingdom | 2019 | 1.7
+United Kingdom | 2020 | 1.0
+United Kingdom | 2021 | 2.5
+United Kingdom | 2022 | 7.9
+United Kingdom | 2023 | 6.8
+Indonesia | 2019 | 3.0
+Indonesia | 2020 | 1.9
+Indonesia | 2021 | 1.6
+Indonesia | 2022 | 4.2
+Indonesia | 2023 | 3.7
+India | 2019 | 3.7
+India | 2020 | 6.6
+India | 2021 | 5.1
+India | 2022 | 6.7
+India | 2023 | 5.6
+Japan | 2019 | 0.5
+Japan | 2020 | 0.0
+Japan | 2021 | -0.2
+Japan | 2022 | 2.5
+Japan | 2023 | 3.3
+Nigeria | 2019 | 11.4
+Nigeria | 2020 | 13.2
+Nigeria | 2021 | 17.0
+Nigeria | 2022 | 18.8
+Nigeria | 2023 | 24.7
+United States | 2019 | 1.8
+United States | 2020 | 1.2
+United States | 2021 | 4.7
+United States | 2022 | 8.0
+United States | 2023 | 4.1
