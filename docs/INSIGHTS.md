@@ -789,3 +789,56 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P23 | Sprint 1 CSTLR-CPM: evaluator Datalog semi-naive + negasi terstratifikasi di repo cstlr-cpm | Jalur arsitektur deterministik baru |
 
 **Pilihan siklus berikutnya: P22** (B2 gelombang 16 — indikator World Bank ke-19, benchmark lintas sumber v16) kecuali owner memutuskan lain.
+
+## Siklus 21 — 2026-12-31 (v0.77.0, INSIGHTS P22: indikator World Bank ke-19 — langganan seluler)
+
+### Sumber nyata
+
+1. **ITU — Measuring digital development: Facts and Figures 2026**
+   (https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx). Halaman resmi ITU
+   (HTTP 200): "an estimated 6.3 billion people, or 76 per cent of the world's population,
+   are using the Internet in 2026" dan "2 billion people remain offline"; juga "In most
+   countries, mobile phone ownership is higher than Internet use." Menunjukkan kepemilikan
+   perangkat seluler dan penggunaan internet adalah dua ukuran berbeda yang saling melengkapi.
+2. **World Bank API — metadata indikator `IT.CEL.SETS.P2`**
+   (https://api.worldbank.org/v2/indicator/IT.CEL.SETS.P2?format=json). Respons API (HTTP 200):
+   nama "Mobile cellular subscriptions (per 100 people)", sumber "World Development Indicators",
+   organisasi sumber "World Telecommunication/ICT Indicators Database, International
+   Telecommunication Union (ITU)"; catatan sumber menjelaskan cakupan langganan pascabayar dan
+   akun prabayar aktif (dipakai dalam 3 bulan terakhir) serta pengecualian kartu data/modem USB.
+3. **World Bank — World Development Indicators (WDI)**
+   (https://datatopics.worldbank.org/world-development-indicators/). Halaman resmi WDI
+   (HTTP 200): "The database contains 1,400 time series indicators for 217 economies and more
+   than 40 country groups, with data for many indicators going back more than 50 years."
+
+### Kebutuhan pengguna
+
+- **Membandingkan akses perangkat vs adopsi internet**: dataset pengguna internet
+  (`IT.NET.USER.ZS`) sudah ada; indikator langganan seluler per 100 penduduk menambah sisi
+  kepemilikan/akses perangkat (ITU: kepemilikan ponsel sering lebih tinggi daripada penggunaan
+  internet) sehingga pengguna bisa menjalankan benchmark deterministik pada dua indikator
+  konektivitas berdampingan.
+- **Angka di atas 100 per 100 penduduk (multi-SIM)**: 50 nilai 80,6–178,4 (1 desimal) menguji
+  aritmetika fixed-point dan pembulatan ROUND_HALF_UP tanpa overflow maupun asumsi nilai ≤100;
+  PERCENT dan RANK lintas 10 negara tetap deterministik.
+- **Integrasi tanpa regresi**: benchmark lintas sumber v16 (20 sumber, 2097/2097) dan T121
+  memastikan dataset baru tidak menurunkan 19 sumber lama; audit validasi v16 memeriksa
+  checksum 76 rilis dan 16 path OpenAPI.
+
+### Status usulan sebelumnya
+
+- P22 **diwujudkan (v0.77.0)**: `data/worldbank_mobile_2019_2023.txt` (indikator
+  `IT.CEL.SETS.P2`, 50 baris, 10 negara × 5 tahun, 1 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_mobile_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v16.sh` (20 sumber, 2097/2097) + `tests/accept/T121.sh`.
+- P1–P4, P6–P21 selesai (v0.56.0–v0.76.0).
+
+### Usulan (kandidat siklus 22)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P23 | Sprint 1 CSTLR-CPM: evaluator Datalog semi-naive + negasi terstratifikasi di repo cstlr-cpm | Jalur arsitektur deterministik baru |
+| P24 | B2 gelombang 17: indikator World Bank ke-20 (konektivitas/air/sanitasi) + benchmark lintas sumber v17 (21 sumber) | Bukti B2 lebih luas |
+| P25 | Ketahanan `verify.sh`: TMPDIR otomatis ke `/data` bila `/tmp` hampir penuh | Verifikasi bebas timeout |
+
+**Pilihan siklus berikutnya: P23** (Sprint 1 CSTLR-CPM — Datalog semi-naive + negasi terstratifikasi) kecuali owner memutuskan lain.
