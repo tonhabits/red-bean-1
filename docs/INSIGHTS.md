@@ -402,3 +402,45 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P14 | `rb1 batch --allow-beda N` (toleransi beda untuk CI) | Ambang audit fleksibel |
 
 **Pilihan siklus berikutnya: P13** (`rb1 vault ask --from-file`) kecuali owner memutuskan lain.
+
+## Siklus 12 — 2026-12-31 (v0.68.0, INSIGHTS P13: `rb1 vault ask --from-file <path>`)
+
+### Sumber nyata
+
+1. **Python documentation — `argparse`: "Arguments read from a file"**
+   (https://docs.python.org/3/library/argparse.html#fromfile-prefix-chars). Parameter
+   `fromfile_prefix_chars` (sejak Python 3.2) membuat argumen dari berkas dibaca satu per
+   baris dan diperlakukan seolah berada di posisi asli argumen berkas di command line
+   (contoh `['-f', 'foo', '@args.txt']` setara `['-f', 'foo', '-f', 'bar']`). Pola CLI mapan:
+   masukan panjang dari berkas teks bermakna sama dengan argumen posisi.
+2. **curl man page — `-K, --config <file>`** (https://curl.se/docs/manpage.html#-K).
+   "Specify a text file to read curl arguments from. The command line arguments found in the
+   text file are used as if they were provided on the command line." Opsi dan parameter boleh
+   dipisah whitespace, titik dua, atau tanda sama dengan — sejalan dengan pemisah longgar
+   `load_numbers_file` RB1 (spasi/tab/koma/titik koma, komentar `#`).
+
+### Kebutuhan pengguna
+
+- **Berkas → vault**: menjawab `rb1 vault ask` atas angka yang tersimpan di berkas teks/CSV
+  tanpa menyalin ulang ke command line — paritas dengan `rb1 ask --from-file` (P2, v0.57.0).
+- **Kompatibel penuh**: `--decimals`, `--round`, `--expect`, `--json`, `--fuzzy`, `--synonyms`,
+  dan `--record` (merekam fakta dari angka berkas) bekerja sama seperti argumen posisi;
+  `--record` + `--decimals` tetap ditolak.
+- **Galat jelas**: `Missing from-file path`, `Cannot combine numbers argument with
+  --from-file`, `Cannot open numbers file: <path>`, `Empty numbers file: <path>`,
+  `Missing numbers (or --from-file)`.
+
+### Status usulan sebelumnya
+
+- P13 **diwujudkan (v0.68.0)**: `rb1 vault ask <vault.idx> <instruction> [<numbers> |
+  --from-file <path>] ...` + `tests/accept/T114.sh` (15 kelompok skenario).
+- P1–P4, P6–P12 selesai (v0.56.0–v0.67.0).
+
+### Usulan (kandidat siklus 13)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P14 | `rb1 batch --allow-beda N` (toleransi beda untuk CI) | Ambang audit fleksibel |
+| P15 | `rb1 batch --from-file <path>` (baris `instruksi \| angka` dari berkas) | Paritas input berkas untuk batch |
+
+**Pilihan siklus berikutnya: P14** (`rb1 batch --allow-beda N`) kecuali owner memutuskan lain.

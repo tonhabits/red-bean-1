@@ -1008,3 +1008,16 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (2,42%, 15 dataset World Bank); biner 509.208 B.
 - Artefak di `releases/v0.67.0/`; `CHANGELOG.md` entri 0.67.0; verifikasi: `verify.sh` LULUS
   (T07–T113), `check_release_checksums.sh` OK (67 direktori), OpenAPI 16 path.
+
+## 71. T114 + Rilis v0.68.0 (2026-12-31)
+
+- INSIGHTS P13 diwujudkan: `rb1 vault ask --from-file <path>` — angka dari berkas teks/CSV
+  (pemisah spasi/tab/koma/titik koma, komentar `#`), kompatibel `--decimals`/`--round`/
+  `--expect`/`--json`/`--record`; galat jelas; T114 (15 kelompok skenario).
+- `docs/INSIGHTS.md` siklus 12: Python argparse "Arguments read from a file" + curl
+  `-K, --config <file>`; P13 selesai; kandidat siklus 13 (P14 `batch --allow-beda N`,
+  P15 `batch --from-file`).
+- Benchmark lintas sumber tetap v12 (1657/1657 dari 16 sumber); artefak B4 842.843 B (2,44%);
+  biner 513.392 B.
+- Artefak di `releases/v0.68.0/`; `CHANGELOG.md` entri 0.68.0; verifikasi: `verify.sh` LULUS
+  (T07–T114), `check_release_checksums.sh` OK (68 direktori), OpenAPI 16 path.

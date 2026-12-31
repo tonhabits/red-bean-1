@@ -9156,7 +9156,7 @@ void usage() {
 
         << "  rb1 vault derive <vault.idx> <train.txt> <validation.txt> <out.rbn> <EXPERT> [--json]\n"
 
-        << "  rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--record <facts.txt>] [--expect <nilai>]\n"
+        << "  rb1 vault ask <vault.idx> <instruction> [<numbers> | --from-file <path>] [--json] [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--record <facts.txt>] [--expect <nilai>]\n"
 
         << "  rb1 vault record <vault.idx> <facts.txt> <instruction> <numbers> [--json]\n"
 
@@ -10645,9 +10645,9 @@ int main(int argc, char** argv) {
             argc >= 3 &&
             std::string_view(argv[2]) == "ask"
         ) {
-            if (argc < 6) {
+            if (argc < 5) {
                 throw std::runtime_error(
-                    "Usage: rb1 vault ask <vault.idx> <instruction> <numbers> [--json] [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--record <facts.txt>] [--expect <nilai>]"
+                    "Usage: rb1 vault ask <vault.idx> <instruction> [<numbers> | --from-file <path>] [--json] [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--record <facts.txt>] [--expect <nilai>]"
                 );
             }
 
@@ -10660,12 +10660,31 @@ int main(int argc, char** argv) {
             bool has_expect = false;
             std::string expect_raw;
             std::string expect_norm;
+            std::string numbers_arg;
+            std::string from_file;
             RoundMode round_mode = RoundMode::HalfUp;
+            int first_flag = 5;
 
-            for (int i = 6; i < argc; ++i) {
+            if (
+                argc > 5 &&
+                std::string_view(argv[5]).rfind("--", 0) != 0
+            ) {
+                numbers_arg = argv[5];
+                first_flag = 6;
+            }
+
+            for (int i = first_flag; i < argc; ++i) {
                 const std::string_view flag = argv[i];
 
-                if (flag == "--json") {
+                if (flag == "--from-file") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error(
+                            "Missing from-file path"
+                        );
+                    }
+
+                    from_file = argv[++i];
+                } else if (flag == "--json") {
                     vault_json = true;
                 } else if (flag == "--fuzzy") {
                     fuzzy = true;
@@ -10725,6 +10744,24 @@ int main(int argc, char** argv) {
                 }
             }
 
+            if (!from_file.empty() && !numbers_arg.empty()) {
+                throw std::runtime_error(
+                    "Cannot combine numbers argument with --from-file"
+                );
+            }
+
+            std::string numbers_text = numbers_arg;
+
+            if (!from_file.empty()) {
+                numbers_text = load_numbers_file(from_file);
+            }
+
+            if (numbers_text.empty()) {
+                throw std::runtime_error(
+                    "Missing numbers (or --from-file)"
+                );
+            }
+
             if (!record_path.empty() && decimals != 0) {
                 throw std::runtime_error(
                     "Cannot combine --record with --decimals"
@@ -10732,7 +10769,7 @@ int main(int argc, char** argv) {
             }
 
             const ParsedInput input =
-                parse_input_numbers(argv[5], decimals);
+                parse_input_numbers(numbers_text, decimals);
             const VaultAnswer answer = vault_ask(
                 argv[3],
                 instruction,
@@ -10747,7 +10784,7 @@ int main(int argc, char** argv) {
                 record_vault_facts(
                     argv[3],
                     record_path,
-                    {{instruction, argv[5]}}
+                    {{instruction, numbers_text}}
                 );
             }
 
