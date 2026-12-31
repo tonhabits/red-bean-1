@@ -4,6 +4,16 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased] — P22: B2 gelombang 16 (indikator World Bank ke-19)
+
+### Added
+- Dataset `data/worldbank_mobile_2019_2023.txt`: indikator `IT.CEL.SETS.P2` (langganan seluler
+  per 100 penduduk) 10 negara x 5 tahun 2019-2023, 50 baris, 1 desimal (ROUND_HALF_UP),
+  lastupdated 2026-12-16.
+- `scripts/benchmark_worldbank_mobile_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM, MAX, MIN,
+  COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 1`; laporan
+  `reports/BENCHMARK_WORLDBANK_MOBILE_V1.md` (110/110 lulus).
+
 ## [0.76.0] — 2026-12-31 — P21: perbaikan OPE-10 (here-string tests/accept) + OPE-9 (aset v0.1.0) + validasi berkala + INSIGHTS siklus 20
 
 ### Changed
