@@ -3084,3 +3084,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T120` (105 baris), `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=1987/1987 sources=19 artifact=851492/34603008
   checksums=76 openapi=ok ctest=ok`.
+
+## 237. T121 — Benchmark langganan seluler World Bank + lintas sumber v16 (P22 gelombang 16, 2026-12-31)
+
+- Dataset: `data/worldbank_mobile_2019_2023.txt` — indikator `IT.CEL.SETS.P2` (langganan seluler
+  per 100 penduduk), 10 negara x 5 tahun 2019-2023 (50 baris, 1 desimal ROUND_HALF_UP,
+  lastupdated 2026-12-16).
+- Benchmark: `scripts/benchmark_worldbank_mobile_tasks.sh` 110/110 tugas (`--decimals 1`);
+  laporan `reports/BENCHMARK_WORLDBANK_MOBILE_V1.md`.
+- Integrasi: `scripts/benchmark_rb2_crosssource_v16.sh` — 20 sumber, 2097/2097 tugas;
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V16.md`; audit validasi memakai v16; artefak B4
+  menyertakan dataset seluler.
+- Bukti: `bash tests/accept/T121.sh build/rb1` → `T121 OK`; `benchmark_rb2_crosssource_v16.sh`
+  → `RB2_CROSSSOURCE_BENCH_V16_OK total=2097/2097 sources=20`; `RB2_CROSSSOURCE_BENCH_V16_OK`.

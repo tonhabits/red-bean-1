@@ -13,6 +13,13 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - `scripts/benchmark_worldbank_mobile_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM, MAX, MIN,
   COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 1`; laporan
   `reports/BENCHMARK_WORLDBANK_MOBILE_V1.md` (110/110 lulus).
+- `scripts/benchmark_rb2_crosssource_v16.sh`: benchmark lintas sumber v16 — 20 sumber data nyata
+  (agregat repo + 19 indikator World Bank), 2097/2097 tugas; laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V16.md`.
+- `tests/accept/T121.sh`: tes penerimaan dataset seluler + benchmark 110/110 + lintas sumber v16
+  (20 sumber, 2097/2097) → `T121 OK`.
+- `scripts/audit_validation.sh` memakai v16 dan rentang T07–T121; `scripts/benchmark_artifact_size.sh`
+  menyertakan `data/worldbank_mobile_2019_2023.txt`.
 
 ## [0.76.0] — 2026-12-31 — P21: perbaikan OPE-10 (here-string tests/accept) + OPE-9 (aset v0.1.0) + validasi berkala + INSIGHTS siklus 20
 
