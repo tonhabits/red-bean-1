@@ -33,7 +33,8 @@ Bobot model **identik byte-per-byte** dengan v0.2.0–v0.78.0 (pelatihan determi
   < 1 GiB (tmpfs sempit di device), `verify.sh` otomatis memakai `.rb1-verify-tmp` di direktori
   induk repo, mencetak `TMPDIR=... (bebas /tmp N KB < 1048576 KB)`, dan membersihkannya lewat
   trap EXIT; `TMPDIR` yang sudah diset atau `/tmp` lega (≥ 1 GiB, mis. runner CI) tidak berubah
-  (PR #230, commit 111d360). Menutup timeout verifikasi akibat `/tmp` 86% (v0.76.0).
+  (PR #230, commit 111d360; blok TMPDIR dipindah setelah `flock` untuk menutup balapan dua run
+  bersamaan — OPE-11). Menutup timeout verifikasi akibat `/tmp` 86% (v0.76.0).
 - **`docs/INSIGHTS.md` siklus 23**: 4 sumber nyata — GNU Coreutils "mktemp: Create temporary
   file or directory" (`mktemp` mengelola berkas/direktori sementara; contoh resmi memakai
   `TMPDIR`), Linux kernel "Tmpfs" (berkas di memori virtual, hilang saat unmount, tampil sebagai
