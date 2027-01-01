@@ -15,6 +15,19 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - `scripts/benchmark_worldbank_fertility_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM, MAX,
   MIN, COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 1`; laporan
   `reports/BENCHMARK_WORLDBANK_FERTILITY_V1.md` (110/110 lulus).
+- `scripts/benchmark_rb2_crosssource_v18.sh`: benchmark lintas sumber v18 — 22 sumber data nyata
+  (agregat repo + 21 indikator World Bank termasuk `SP.DYN.TFRT.IN`), 2317/2317 tugas; laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V18.md`.
+- `tests/accept/T123.sh`: tes penerimaan dataset fertilitas + benchmark 110/110 + lintas sumber
+  v18 (22 sumber, 2317/2317) → `T123 OK`; T84 diperbarui ke audit v18; `scripts/audit_validation.sh`
+  memakai v18 dan rentang T07–T123; `scripts/benchmark_artifact_size.sh` menyertakan
+  `data/worldbank_fertility_2019_2023.txt` (21 dataset World Bank).
+
+### Fixed
+- OPE-12: sisa pola pipe `| grep -q` di bawah `set -o pipefail` diganti here-string —
+  `tests/accept/T109.sh` (`printf '%s' "$out" | grep -q` baris audit tail, flake SIGPIPE 141
+  terukur 0,2–0,4% pada keluaran 2.925 B) dan 9 baris `"$RB1" --help 2>&1 | grep -q` di T102,
+  T103, T104, T105 (2), T114, T115, T116, T118; T82 diperbarui ke label 21 dataset World Bank.
 
 ## [0.79.0] — 2027-01-01 — P25: hardening verify.sh (TMPDIR otomatis) + INSIGHTS siklus 23
 

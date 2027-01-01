@@ -103,7 +103,7 @@ rc=0; out=$(LTC_URL="$LTC_URL_LOCAL" LTC_TOKEN="$LTC_AUTHVAL_LOCAL" python3 ltc/
 out=$(LTC_URL="$LTC_URL_LOCAL" LTC_TOKEN="$LTC_AUTHVAL_LOCAL" python3 ltc/ltc_cli.py audit verify 2>&1) || fail_msg "audit verify gagal: $out"
 grep -q '"ok": true' <<<"$out" || fail_msg "audit chain tidak ok: $out"
 out=$(LTC_URL="$LTC_URL_LOCAL" LTC_TOKEN="$LTC_AUTHVAL_LOCAL" python3 ltc/ltc_cli.py audit tail --limit 5 2>&1) || fail_msg "audit tail gagal: $out"
-printf '%s' "$out" | grep -q 'input_sha256' || fail_msg "audit tail tidak memuat metadata hash: $out"
-printf '%s' "$out" | grep -q 'rb-canary' && fail_msg "audit log memuat data mentah!"
+grep -q 'input_sha256' <<<"$out" || fail_msg "audit tail tidak memuat metadata hash: $out"
+grep -q 'rb-canary' <<<"$out" && fail_msg "audit log memuat data mentah!"
 
 if [[ "$fail" -eq 0 ]]; then echo "T109 OK"; else exit 1; fi

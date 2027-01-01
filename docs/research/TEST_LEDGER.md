@@ -3151,3 +3151,15 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `TMPDIR=/x` dipertahankan); `verify.sh` → `LULUS T07–T122`, `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=2207/2207 sources=21 checksums=79`.
 
+## 242. P26 integrasi lintas sumber v18 + T123 (2027-01-01)
+
+- Indikator World Bank ke-21 `SP.DYN.TFRT.IN` (tingkat fertilitas total, kelahiran per perempuan):
+  `data/worldbank_fertility_2019_2023.txt` 10 negara x 5 tahun, 50 baris, 1 desimal ROUND_HALF_UP,
+  lastupdated 2026-12-16, nilai 1,0-4,9; `scripts/benchmark_worldbank_fertility_tasks.sh` 110/110.
+- `scripts/benchmark_rb2_crosssource_v18.sh`: 22 sumber (agregat repo + 21 indikator World Bank),
+  **RB2_CROSSSOURCE_BENCH_V18_OK total=2317/2317 sources=22**; laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V18.md`.
+- `tests/accept/T123.sh` -> `T123 OK`; T84 + `scripts/audit_validation.sh` memakai v18 (T07–T123);
+  `scripts/benchmark_artifact_size.sh` menyertakan dataset fertilitas (21 dataset World Bank).
+- Bukti: `bash tests/accept/T123.sh build/rb1` -> `T123 OK`.
+

@@ -105,8 +105,8 @@ rc=0; out=$("$RB1" batch "$M" --decimals 1 --round half-even < "$TMP/roundplain.
 grep -q '"result":"1.2"' <<<"$out" || fail_msg "batch round hasil salah: $out"
 
 # 11) Bantuan menyebut --expect dan --expect-file.
-"$RB1" --help 2>&1 | grep -q -- '--expect-file <path>' || fail_msg "usage tidak menyebut --expect-file"
-"$RB1" --help 2>&1 | grep -q -- '\[--expect\]' || fail_msg "usage tidak menyebut --expect"
+grep -q -- '--expect-file <path>' <<<"$("$RB1" --help 2>&1)" || fail_msg "usage tidak menyebut --expect-file"
+grep -q -- '\[--expect\]' <<<"$("$RB1" --help 2>&1)" || fail_msg "usage tidak menyebut --expect"
 
 if [[ $fail -ne 0 ]]; then exit 1; fi
 echo "T105 OK"

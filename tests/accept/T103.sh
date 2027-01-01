@@ -105,7 +105,7 @@ rc=0; out=$("$RB1" ask "$M" jumlahkan "7 8" --expect 15 2>&1) || rc=$?
 grep -q '^AUDIT=COCOK$' <<<"$out" || fail_msg "ask posisi lama bukan COCOK: $out"
 
 # 16) Bantuan menyebut --from-file.
-"$RB1" --help 2>&1 | grep -q -- '--from-file <path>' || fail_msg "usage tidak menyebut --from-file"
+grep -q -- '--from-file <path>' <<<"$("$RB1" --help 2>&1)" || fail_msg "usage tidak menyebut --from-file"
 
 if [[ $fail -ne 0 ]]; then exit 1; fi
 echo "T103 OK"

@@ -107,7 +107,7 @@ rc=0; out=$(printf 'jumlahkan | 7 8 | 15\n' | "$RB1" batch "$M" --expect 2>"$TMP
 [[ "$rc" == "0" ]] || fail_msg "stdin lama exit $rc: $out"
 rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/expect.txt" 2>"$TMP/err.txt") || rc=$?
 [[ "$rc" == "1" ]] || fail_msg "expect-file lama exit $rc: $out"
-"$RB1" --help 2>&1 | grep -q 'rb1 batch <model.rbn> \[--from-file <path>\]' || fail_msg "usage batch tidak menyebut --from-file <path>"
+grep -q 'rb1 batch <model.rbn> \[--from-file <path>\]' <<<"$("$RB1" --help 2>&1)" || fail_msg "usage batch tidak menyebut --from-file <path>"
 
 if [[ $fail -ne 0 ]]; then exit 1; fi
 echo "T116 OK"

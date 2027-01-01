@@ -117,7 +117,7 @@ rc=0; out=$("$RB1" ask "$M" jumlahkan "7 8" --expect 2>&1) || rc=$?
 grep -q 'Missing expect value' <<<"$out" || fail_msg "pesan expect tanpa nilai salah: $out"
 
 # 11) Bantuan menyebut --expect.
-"$RB1" --help 2>&1 | grep -q -- '--expect <nilai>' || fail_msg "usage tidak menyebut --expect"
+grep -q -- '--expect <nilai>' <<<"$("$RB1" --help 2>&1)" || fail_msg "usage tidak menyebut --expect"
 
 if [[ $fail -ne 0 ]]; then exit 1; fi
 echo "T102 OK"

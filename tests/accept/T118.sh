@@ -129,7 +129,7 @@ assert obj["instruction"] == "jumlahkan" and obj["result"] == "15" and obj["appe
 PY
 
 # 13) Bantuan menyebut --from-file <path> untuk vault record.
-"$RB1" --help 2>&1 | grep -q 'rb1 vault record <vault.idx> <facts.txt> --from-file <path> \[--json\]' || fail_msg "usage vault record tidak menyebut --from-file"
+grep -q 'rb1 vault record <vault.idx> <facts.txt> --from-file <path> \[--json\]' <<<"$("$RB1" --help 2>&1)" || fail_msg "usage vault record tidak menyebut --from-file"
 
 if [[ $fail -ne 0 ]]; then exit 1; fi
 echo "T118 OK"

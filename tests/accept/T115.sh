@@ -103,7 +103,7 @@ rc=0; out=$("$RB1" batch "$M" --expect-file "$TMP/mix.txt" --allow-beda 1 --allo
 rc=0; out=$("$RB1" batch "$M" --bogus < /dev/null 2>&1) || rc=$?
 [[ "$rc" != "0" ]] || fail_msg "opsi bogus tidak ditolak: $out"
 grep -q 'Unknown batch option: --bogus' <<<"$out" || fail_msg "pesan opsi bogus salah: $out"
-"$RB1" --help 2>&1 | grep -q 'rb1 batch <model.rbn> .*\[--allow-beda N\]' || fail_msg "usage batch tidak menyebut --allow-beda N"
+grep -q 'rb1 batch <model.rbn> .*\[--allow-beda N\]' <<<"$("$RB1" --help 2>&1)" || fail_msg "usage batch tidak menyebut --allow-beda N"
 
 if [[ $fail -ne 0 ]]; then exit 1; fi
 echo "T115 OK"
