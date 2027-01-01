@@ -1,9 +1,9 @@
 # Benchmark Lintas Sumber RB2 v20 (B2)
 
-- Waktu (UTC): 2027-01-01T19:26:11Z
-- Commit: 176e9cc
+- Waktu (UTC): 2027-01-01T21:21:24Z
+- Commit: c8b8e21
 - Sistem: Linux x86_64
-- Sumber angka: `scripts/benchmark_rb2_crosssource_v19.sh` (tanpa angka manual)
+- Sumber angka: `scripts/benchmark_rb2_crosssource_v20.sh` (tanpa angka manual)
 
 ## Ringkasan
 
