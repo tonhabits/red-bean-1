@@ -14,6 +14,13 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - `scripts/benchmark_worldbank_broadband_decimal_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM,
   MAX, MIN, COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 2`; laporan
   `reports/BENCHMARK_WORLDBANK_BROADBAND_V1.md` (110/110 lulus).
+- `scripts/benchmark_rb2_crosssource_v19.sh`: benchmark lintas sumber v19 — 23 sumber data nyata
+  (agregat repo + 22 indikator World Bank termasuk `IT.NET.BBND.P2` 2 desimal), 2427/2427 tugas;
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V19.md`.
+- `tests/accept/T124.sh`: tes penerimaan dataset broadband 2 desimal + benchmark 110/110 + lintas
+  sumber v19 (23 sumber, 2427/2427) → `T124 OK`; T84 diperbarui ke audit v19; `scripts/audit_validation.sh`
+  memakai v19 dan rentang T07–T124; `scripts/benchmark_artifact_size.sh` menyertakan
+  `data/worldbank_broadband_2019_2023_2dp.txt` (22 dataset World Bank); T82 label 22 dataset.
 
 ### Fixed
 - OPE-13: `tests/accept/T116.sh` baris 57 (`printf 'sampah | bukan angka\n' | "$RB1" batch --from-file`)

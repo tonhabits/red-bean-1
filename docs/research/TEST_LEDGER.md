@@ -3177,3 +3177,16 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Bukti: `bash scripts/verify.sh` -> `LULUS T07–T123`, `VERIFIKASI LULUS`;
   `audit_validation.sh` -> `RB2_AUDIT_OK cross=2317/2317 sources=22 checksums=80`.
 
+## 244. P29 integrasi lintas sumber v19 + T124 (2027-01-01)
+
+- Indikator World Bank ke-22 `IT.NET.BBND.P2` (langganan broadband tetap per 100 penduduk)
+  varian 2 desimal: `data/worldbank_broadband_2019_2023_2dp.txt` 10 negara x 5 tahun, 50 baris,
+  2 desimal ROUND_HALF_UP, lastupdated 2026-12-16, nilai 0,03-48,67;
+  `scripts/benchmark_worldbank_broadband_decimal_tasks.sh` 110/110.
+- `scripts/benchmark_rb2_crosssource_v19.sh`: 23 sumber (agregat repo + 22 indikator World Bank),
+  **RB2_CROSSSOURCE_BENCH_V19_OK total=2427/2427 sources=23**; laporan
+  `reports/RB2_CROSSSOURCE_BENCH_V19.md`.
+- `tests/accept/T124.sh` -> `T124 OK`; T84 + `scripts/audit_validation.sh` memakai v19 (T07–T124);
+  `scripts/benchmark_artifact_size.sh` + T82 memakai 22 dataset World Bank.
+- Bukti: `bash tests/accept/T124.sh build/rb1` -> `T124 OK`.
+
