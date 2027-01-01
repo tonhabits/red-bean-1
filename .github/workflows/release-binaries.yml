@@ -64,6 +64,9 @@ jobs:
           fi
           cp README.md LICENSE "$STAGE/"
           cp data/aliases.txt data/synonyms.txt "$STAGE/data/"
+          mkdir -p "$STAGE/docs/assets"
+          cp docs/assets/* "$STAGE/docs/assets/"
+          cp docs/QUALITY.md "$STAGE/docs/"
           "$STAGE/${BINARY}" version
           export STAGE
           "$PYTHON" - <<'PY'

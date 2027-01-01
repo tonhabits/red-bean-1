@@ -4,6 +4,18 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased]
+
+### Added
+- `docs/assets/`: `logo.png` (512x512) + `logo.ico` (16..256), `screenshot-cli.png`,
+  `screenshot-http.png`, `flow-15-experts.gif` (animasi router + 15 expert, 2 kueri SUM lalu
+  MAX), `demo.webm` (8 dtk VP9+Opus, audio nada prosedural ffmpeg = simulasi) — semuanya
+  dirender dari keluaran nyata `build/rb1` oleh `scripts/make_visual_assets.sh`.
+- README: bagian **Demo visual** (GIF animasi + 2 screenshot + tautan WebM) dan logo di kepala README.
+- `docs/QUALITY.md`: checklist pengalaman inti produk utama (mesin instruksi deterministik
+  15 expert) + standar pembanding.
+- `.github/workflows/release-binaries.yml`: arsip rilis menyertakan `docs/assets/` (logo + aset visual).
+
 ## [0.81.0] — 2027-01-01 — P29: B2 gelombang 19 (indikator World Bank ke-22 — broadband tetap 2 desimal) + INSIGHTS siklus 25
 
 ### Added
