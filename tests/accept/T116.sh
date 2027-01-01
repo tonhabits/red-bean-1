@@ -54,7 +54,7 @@ rc=0; out2=$("$RB1" batch "$M" --csv --from-file "$TMP/plain.txt" --out "$TMP/ou
 cmp -s "$TMP/out.csv" <(printf '%s\n' "$out") || fail_msg "isi --out beda dengan stdout: $(cat "$TMP/out.csv")"
 
 # 5) --from-file tidak membaca stdin (stdin berisi sampah diabaikan).
-rc=0; out=$(printf 'sampah | bukan angka\n' | "$RB1" batch "$M" --from-file "$TMP/plain.txt" 2>/dev/null) || rc=$?
+rc=0; out=$("$RB1" batch "$M" --from-file "$TMP/plain.txt" <<<'sampah | bukan angka' 2>/dev/null) || rc=$?
 [[ "$rc" == "0" ]] || fail_msg "from-file dengan stdin sampah exit $rc: $out"
 [[ "$out" == "$from_out" ]] || fail_msg "stdin ikut terbaca saat --from-file: $out"
 
