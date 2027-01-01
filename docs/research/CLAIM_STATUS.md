@@ -1,6 +1,6 @@
 # Status Klaim Red Bean — Apa yang Terbukti, Apa yang Belum
 
-Disusun: **2026-12-25 (UTC)** · Diperbarui: **2026-12-31** · Prinsip: hanya klaim yang didukung bukti yang dapat diulang yang
+Disusun: **2026-12-25 (UTC)** · Diperbarui: **2027-01-01** · Prinsip: hanya klaim yang didukung bukti yang dapat diulang yang
 diberi status `TERBUKTI`; sisanya `PARSIAL`, `VISI`, atau `BELUM`.
 
 | Klaim | Status | Bukti / catatan |
@@ -17,6 +17,8 @@ diberi status `TERBUKTI`; sisanya `PARSIAL`, `VISI`, atau `BELUM`.
 | Benchmark sangat tinggi dengan database variatif | **PARSIAL** | Tinggi pada suite sempit: v0.5–v0.7 (1.320/1.320 per kategori sintetis), data repo 7/7, World Bank populasi 10 negara 7/7 dan 110/110 tugas v2, World Bank PDB per kapita 110/110 tugas v3 dan 110/110 tugas 2 desimal v4 (termasuk DIFF/PERCENT/MODE/RANK), 20 indikator World Bank × 110 tugas termasuk belanja kesehatan `SH.XPD.CHEX.GD.ZS` 110/110, pertumbuhan PDB `NY.GDP.MKTP.KD.ZG` 110/110 (1-desimal, termasuk nilai negatif), langganan seluler `IT.CEL.SETS.P2` 110/110, dan penggunaan energi `EG.USE.PCAP.KG.OE` 110/110, lintas sumber v17 2207/2207 dari 21 sumber; belum sebanding dengan benchmark AA/Epoch; database belum variatif |
 | Bukan lagi kelas eksperimental/standar | **BELUM** | `README.md` menyebut "Prototipe riset"; comparement menempatkan RB1 di Level 1; rilis v0.1.0 berlabel "Research Artifact" |
 | Butuh filtering pengguna khusus | **KEPUTUSAN POSISI** | Bukan klaim teknis; dapat diputuskan kemudian (mis. mode akses/izin) |
+
+Catatan 2027-01-01 (v0.79.0, P25): `scripts/verify.sh` otomatis memakai `TMPDIR` di disk kerja (`.rb1-verify-tmp` di samping repo, dibersihkan trap EXIT) bila `TMPDIR` kosong dan `/tmp` bebas < 1 GiB; `TMPDIR` eksplisit dan runner CI tidak berubah.
 
 ## Data yang masih perlu dilengkapi untuk klaim
 

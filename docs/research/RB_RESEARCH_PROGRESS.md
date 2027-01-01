@@ -1145,3 +1145,18 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (2,47%, 20 dataset); audit v17 (`RB2_AUDIT_OK cross=2207/2207 sources=21 checksums=78`);
   OpenAPI 16 path versi 0.78.0.
 - Artefak di `releases/v0.78.0/`; `CHANGELOG.md` entri 0.78.0.
+
+## 82. Rilis v0.79.0 — P25: hardening verify.sh (TMPDIR otomatis) + INSIGHTS siklus 23 (2027-01-01)
+
+- INSIGHTS P25 diwujudkan: `scripts/verify.sh` memilih `.rb1-verify-tmp` di direktori induk
+  repo bila `TMPDIR` kosong dan `/tmp` bebas < 1 GiB, mencetak `TMPDIR=... (bebas /tmp N KB <
+  1048576 KB)`, dan membersihkannya lewat trap EXIT; `TMPDIR` eksplisit / `/tmp` lega tidak
+  berubah (PR #230, commit 111d360).
+- `docs/INSIGHTS.md` siklus 23: GNU Coreutils "mktemp" + Linux kernel "Tmpfs" + Python
+  "tempfile" + POSIX.1-2024 Environment Variables (`TMPDIR`); P25 selesai; kandidat siklus 24
+  (P26 B2 gelombang 18, P27 Sprint 2 CSTLR-CPM, P28 ringkasan JSON verify.sh).
+- Rilis docs: model byte-identik v0.2.0–v0.78.0; biner 513.232 B; artefak B4 854.653 B
+  (2,47%, 20 dataset); audit v17 (`RB2_AUDIT_OK cross=2207/2207 sources=21 checksums=79`);
+  OpenAPI 16 path versi 0.79.0.
+- Artefak di `releases/v0.79.0/`; `CHANGELOG.md` entri 0.79.0.
+

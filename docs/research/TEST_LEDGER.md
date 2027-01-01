@@ -3136,3 +3136,18 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.78.0: 513.232 B; artefak B4 854.653 B (2,47%), 20 dataset World Bank.
 - Bukti: `bash scripts/verify.sh` → `LULUS T07–T122`, `VERIFIKASI LULUS`;
   `audit_validation.sh` → `RB2_AUDIT_OK cross=2207/2207 sources=21`.
+
+## 241. Rilis v0.79.0 "P25: hardening verify.sh (TMPDIR otomatis) + INSIGHTS siklus 23" (2027-01-01)
+
+- Versi: `CMakeLists.txt` 0.79.0, `docs/research/RB1_OPENAPI.yaml` 0.79.0, `scripts/report.sh` header 0.79.0.
+- Isi: `scripts/verify.sh` otomatis memakai `.rb1-verify-tmp` di direktori induk repo bila
+  `TMPDIR` kosong dan `/tmp` bebas < 1 GiB (log `TMPDIR=... (bebas /tmp N KB < 1048576 KB)`,
+  cleanup trap EXIT; PR #230); `docs/INSIGHTS.md` siklus 23 (GNU Coreutils mktemp + Linux
+  kernel tmpfs + Python tempfile + POSIX.1-2024 TMPDIR); model byte-identik v0.2.0–v0.78.0.
+- Aset `releases/v0.79.0/`: model `.rbn` 471 B + `.rbn1` 135 B, `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.79.0: 513.232 B; artefak B4 854.653 B (2,47%), 20 dataset World Bank.
+- Bukti: `bash -n scripts/verify.sh` OK; deteksi TMPDIR teruji (avail 226.484 KB → trigger,
+  `TMPDIR=/x` dipertahankan); `verify.sh` → `LULUS T07–T122`, `VERIFIKASI LULUS`;
+  `audit_validation.sh` → `RB2_AUDIT_OK cross=2207/2207 sources=21 checksums=79`.
+
