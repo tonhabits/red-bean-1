@@ -4,7 +4,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# Serialisasi agar verify manual dan autoloop tidak menghapus build bersamaan.
+if command -v flock >/dev/null 2>&1; then
+    exec 9>/tmp/rb1-verify.lock
+    flock 9
+fi
+
 # /tmp di device bisa berupa tmpfs sempit; pakai disk kerja bila bebas < 1 GiB.
+# Dipilih setelah flock agar dua run bersamaan tidak berebut direktori sementara.
 if [[ -z "${TMPDIR:-}" ]]; then
     avail_kb=$(df -Pk /tmp 2>/dev/null | awk 'NR == 2 { print $4 }' || true)
     if [[ -n "$avail_kb" && "$avail_kb" -lt 1048576 ]]; then
@@ -17,11 +24,6 @@ if [[ -z "${TMPDIR:-}" ]]; then
     fi
 fi
 
-# Serialisasi agar verify manual dan autoloop tidak menghapus build bersamaan.
-if command -v flock >/dev/null 2>&1; then
-    exec 9>/tmp/rb1-verify.lock
-    flock 9
-fi
 TASK="${1:-}"
 OUT=reports/local
 M=$OUT/models

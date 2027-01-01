@@ -20,7 +20,8 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 ### Changed
 - `scripts/verify.sh`: bila `TMPDIR` kosong dan `/tmp` punya bebas < 1 GiB (tmpfs sempit), otomatis
   memakai `.rb1-verify-tmp` di direktori induk repo dan membersihkannya lewat trap EXIT; log
-  mencetak `TMPDIR=... (bebas /tmp N KB < 1048576 KB)`.
+  mencetak `TMPDIR=... (bebas /tmp N KB < 1048576 KB)`. Blok TMPDIR dipilih setelah `flock`
+  (OPE-11) sehingga dua run bersamaan tidak berebut direktori sementara.
 
 ## [0.78.0] — 2026-12-31 — P24: B2 gelombang 17 (indikator World Bank ke-20 — penggunaan energi) + INSIGHTS siklus 22
 

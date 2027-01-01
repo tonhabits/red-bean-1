@@ -3142,7 +3142,7 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Versi: `CMakeLists.txt` 0.79.0, `docs/research/RB1_OPENAPI.yaml` 0.79.0, `scripts/report.sh` header 0.79.0.
 - Isi: `scripts/verify.sh` otomatis memakai `.rb1-verify-tmp` di direktori induk repo bila
   `TMPDIR` kosong dan `/tmp` bebas < 1 GiB (log `TMPDIR=... (bebas /tmp N KB < 1048576 KB)`,
-  cleanup trap EXIT; PR #230); `docs/INSIGHTS.md` siklus 23 (GNU Coreutils mktemp + Linux
+  cleanup trap EXIT; PR #230; blok TMPDIR setelah `flock` menutup OPE-11); `docs/INSIGHTS.md` siklus 23 (GNU Coreutils mktemp + Linux
   kernel tmpfs + Python tempfile + POSIX.1-2024 TMPDIR); model byte-identik v0.2.0–v0.78.0.
 - Aset `releases/v0.79.0/`: model `.rbn` 471 B + `.rbn1` 135 B, `data/aliases.txt`,
   `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
