@@ -25,8 +25,8 @@ if [[ "$ctest_rc" -ne 0 ]]; then fail=1; fi
 
 cross_out=$(RB1="$RB1" OUT="$WORK/cross.md" WORK="$WORK/cross_work" bash scripts/benchmark_rb2_crosssource_v20.sh 2>&1)
 cross_rc=$?
-cross_line=$(grep -m1 '^RB2_CROSSSOURCE_BENCH_V19_OK ' <<<"$cross_out" || true)
-cross_total=$(sed -nE 's/^RB2_CROSSSOURCE_BENCH_V19_OK total=([0-9]+)\/([0-9]+) sources=([0-9]+)$/\1\/\2 sources=\3/p' <<<"$cross_line")
+cross_line=$(grep -m1 '^RB2_CROSSSOURCE_BENCH_V20_OK ' <<<"$cross_out" || true)
+cross_total=$(sed -nE 's/^RB2_CROSSSOURCE_BENCH_V20_OK total=([0-9]+)\/([0-9]+) sources=([0-9]+)$/\1\/\2 sources=\3/p' <<<"$cross_line")
 if [[ "$cross_rc" -ne 0 || -z "$cross_total" ]]; then fail=1; fi
 
 size_out=$(RB1="$RB1" OUT="$WORK/size.md" WORK="$WORK/size_work" bash scripts/benchmark_artifact_size.sh 2>&1)
@@ -76,7 +76,7 @@ status() { if [[ "$1" -eq 0 ]]; then echo OK; else echo GAGAL; fi; }
     echo
     echo "## Catatan"
     echo
-    echo "- \`verify.sh\` (tes penerimaan T07–T124) dijalankan terpisah sebelum audit ini; skrip ini tidak"
+    echo "- \`verify.sh\` (tes penerimaan T07–T126) dijalankan terpisah sebelum audit ini; skrip ini tidak"
     echo "  mengulanginya agar tidak membangun ulang biner."
     echo "- Benchmark memakai biner yang diberikan lewat \`RB1\` dan model v3 yang dilatih ulang oleh"
     echo "  masing-masing skrip benchmark; angka ekspektasi dihitung terpisah dengan awk."
