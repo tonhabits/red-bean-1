@@ -1,0 +1,53 @@
+# Lahan pertanian (% luas lahan) 2019-2023 (2 desimal) — sumber: World Bank API, indikator AG.LND.AGRI.ZS.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/AG.LND.AGRI.ZS?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16, 50/50 nilai terisi. Nilai dibulatkan ke 2 angka desimal (ROUND_HALF_UP) untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 28.34
+Brazil | 2020 | 28.33
+Brazil | 2021 | 28.33
+Brazil | 2022 | 28.33
+Brazil | 2023 | 28.35
+China | 2019 | 41.80
+China | 2020 | 41.64
+China | 2021 | 41.76
+China | 2022 | 41.74
+China | 2023 | 41.74
+France | 2019 | 52.92
+France | 2020 | 52.73
+France | 2021 | 53.05
+France | 2022 | 52.95
+France | 2023 | 52.87
+Germany | 2019 | 47.70
+Germany | 2020 | 47.50
+Germany | 2021 | 47.49
+Germany | 2022 | 47.50
+Germany | 2023 | 47.47
+India | 2019 | 60.22
+India | 2020 | 60.05
+India | 2021 | 60.05
+India | 2022 | 60.06
+India | 2023 | 60.06
+Indonesia | 2019 | 28.75
+Indonesia | 2020 | 28.96
+Indonesia | 2021 | 28.96
+Indonesia | 2022 | 29.01
+Indonesia | 2023 | 28.91
+Japan | 2019 | 12.94
+Japan | 2020 | 12.84
+Japan | 2021 | 12.78
+Japan | 2022 | 12.72
+Japan | 2023 | 12.64
+Nigeria | 2019 | 75.11
+Nigeria | 2020 | 74.89
+Nigeria | 2021 | 75.05
+Nigeria | 2022 | 76.06
+Nigeria | 2023 | 77.08
+United Kingdom | 2019 | 72.42
+United Kingdom | 2020 | 71.34
+United Kingdom | 2021 | 71.16
+United Kingdom | 2022 | 71.98
+United Kingdom | 2023 | 70.31
+United States | 2019 | 46.46
+United States | 2020 | 46.33
+United States | 2021 | 46.21
+United States | 2022 | 46.08
+United States | 2023 | 46.08

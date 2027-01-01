@@ -7,6 +7,21 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 ## [Unreleased]
 
 ### Added
+- Dataset `data/worldbank_agri_land_2019_2023_2dp.txt`: indikator `AG.LND.AGRI.ZS` (lahan pertanian
+  % luas lahan) 10 negara x 5 tahun 2019-2023, 50 baris, **2 desimal** (ROUND_HALF_UP), lastupdated
+  2026-12-16, 50/50 nilai terisi, rentang 12,64-77,08.
+- `scripts/benchmark_worldbank_agri_land_decimal_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM,
+  MAX, MIN, COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 2`; laporan
+  `reports/BENCHMARK_WORLDBANK_AGRI_LAND_V1.md` (110/110 lulus).
+- `scripts/benchmark_rb2_crosssource_v20.sh`: benchmark lintas sumber v20 — 24 sumber data nyata
+  (agregat repo + 23 indikator World Bank termasuk `AG.LND.AGRI.ZS` 2 desimal), 2537/2537 tugas;
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V20.md`.
+- `tests/accept/T126.sh`: dataset lahan pertanian 2 desimal + benchmark 110/110 + lintas sumber v20
+  2537/2537 dari 24 sumber; `scripts/audit_validation.sh` memakai v20.
+- `docs/INSIGHTS.md`: siklus 26 (P30 — sumber nyata World Bank API `AG.LND.AGRI.ZS` + halaman
+  indikator World Bank, FAO, CC BY-4.0).
+
+### Added
 - `docs/assets/`: `logo.png` (512x512) + `logo.ico` (16..256), `screenshot-cli.png`,
   `screenshot-http.png`, `flow-15-experts.gif` (animasi router + 15 expert, 2 kueri SUM lalu
   MAX), `demo.webm` (8 dtk VP9+Opus, audio nada prosedural ffmpeg = simulasi) — semuanya
