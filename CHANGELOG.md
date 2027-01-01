@@ -4,6 +4,18 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased] — P26: B2 gelombang 18 (indikator World Bank ke-21 — tingkat fertilitas)
+
+### Added
+- Dataset `data/worldbank_fertility_2019_2023.txt`: indikator `SP.DYN.TFRT.IN` (tingkat
+  fertilitas total, kelahiran per perempuan) 10 negara x 5 tahun 2019-2023, 50 baris, 1 desimal
+  (ROUND_HALF_UP), lastupdated 2026-12-16, nilai 1,0-4,9. Kandidat broadband tetap
+  `IT.NET.BBND.P2` ditolak untuk 1 desimal: Nigeria 2019-2022 dibulatkan ke 0,0 sehingga
+  PERCENT membagi nol (perlu varian 2 desimal).
+- `scripts/benchmark_worldbank_fertility_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM, MAX,
+  MIN, COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 1`; laporan
+  `reports/BENCHMARK_WORLDBANK_FERTILITY_V1.md` (110/110 lulus).
+
 ## [0.79.0] — 2027-01-01 — P25: hardening verify.sh (TMPDIR otomatis) + INSIGHTS siklus 23
 
 ### Added
