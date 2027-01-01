@@ -23,6 +23,12 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   memakai v18 dan rentang T07–T123; `scripts/benchmark_artifact_size.sh` menyertakan
   `data/worldbank_fertility_2019_2023.txt` (21 dataset World Bank).
 
+### Fixed
+- OPE-12: sisa pola pipe `| grep -q` di bawah `set -o pipefail` diganti here-string —
+  `tests/accept/T109.sh` (`printf '%s' "$out" | grep -q` baris audit tail, flake SIGPIPE 141
+  terukur 0,2–0,4% pada keluaran 2.925 B) dan 9 baris `"$RB1" --help 2>&1 | grep -q` di T102,
+  T103, T104, T105 (2), T114, T115, T116, T118; T82 diperbarui ke label 21 dataset World Bank.
+
 ## [0.79.0] — 2027-01-01 — P25: hardening verify.sh (TMPDIR otomatis) + INSIGHTS siklus 23
 
 ### Added

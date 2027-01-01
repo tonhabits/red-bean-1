@@ -136,7 +136,7 @@ rc=0; out=$("$RB1" vault ask "$V/vault.idx" jumlahkan --bogus 2>&1) || rc=$?
 grep -q 'Unknown vault option: --bogus' <<<"$out" || fail_msg "pesan bogus flag salah: $out"
 
 # 15) Bantuan menyebut [<numbers> | --from-file <path>] untuk vault ask.
-"$RB1" --help 2>&1 | grep -q 'rb1 vault ask <vault.idx> <instruction> \[<numbers> | --from-file <path>\]' || fail_msg "usage vault ask tidak menyebut --from-file"
+grep -q 'rb1 vault ask <vault.idx> <instruction> \[<numbers> | --from-file <path>\]' <<<"$("$RB1" --help 2>&1)" || fail_msg "usage vault ask tidak menyebut --from-file"
 
 if [[ $fail -ne 0 ]]; then exit 1; fi
 echo "T114 OK"

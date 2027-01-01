@@ -94,7 +94,7 @@ rc=0; out=$("$RB1" ask "$M" mean "1 1 1 2" --decimals 1 --round 2>&1) || rc=$?
 grep -q 'Missing round mode' <<<"$out" || fail_msg "pesan round tanpa nilai salah: $out"
 
 # 12) Bantuan menyebut --round.
-"$RB1" --help 2>&1 | grep -q -- '--round half-up|half-even|trunc' || fail_msg "usage tidak menyebut --round"
+grep -q -- '--round half-up|half-even|trunc' <<<"$("$RB1" --help 2>&1)" || fail_msg "usage tidak menyebut --round"
 
 if [[ $fail -ne 0 ]]; then exit 1; fi
 echo "T104 OK"
