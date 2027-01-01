@@ -4,7 +4,18 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased]
+## [0.79.0] — 2027-01-01 — P25: hardening verify.sh (TMPDIR otomatis) + INSIGHTS siklus 23
+
+### Added
+- `docs/INSIGHTS.md` siklus 23: GNU Coreutils "mktemp: Create temporary file or directory"
+  (`mktemp` mengelola pembuatan berkas/direktori sementara; contoh resmi memakai
+  `TMPDIR`), Linux kernel "Tmpfs" (seluruh berkas di memori virtual; hilang saat unmount;
+  tampil sebagai Shmem), Python `tempfile` (antarmuka sementara portabel), POSIX.1-2024
+  Environment Variables (`TMPDIR` variabel lingkungan standar); P25 selesai; kandidat siklus 24
+  (P26 B2 gelombang 18, P27 Sprint 2 CSTLR-CPM CSP/CFG, P28 ringkasan JSON verify.sh).
+- Versi 0.79.0 di CMake/OpenAPI/report; rilis docs `releases/v0.79.0/` (README, model card,
+  model `.rbn` 471 B + `.rbn1` 135 B byte-identik v0.2.0–v0.78.0, data alias/sinonim); artefak
+  B4 854.653 B (2,47%, 20 dataset World Bank).
 
 ### Changed
 - `scripts/verify.sh`: bila `TMPDIR` kosong dan `/tmp` punya bebas < 1 GiB (tmpfs sempit), otomatis

@@ -900,3 +900,63 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P27 | Sprint 2 CSTLR-CPM: CSP Z3/OR-Tools + CPM CFG/sintesis AV | Jalur arsitektur deterministik baru |
 
 **Pilihan siklus berikutnya: P25** (ketahanan `verify.sh` — TMPDIR otomatis) kecuali owner memutuskan lain.
+
+## Siklus 23 — 2027-01-01 (v0.79.0, INSIGHTS P25: ketahanan `verify.sh` — TMPDIR otomatis)
+
+### Sumber nyata
+
+1. **GNU Coreutils — `mktemp`: Create temporary file or directory**
+   (https://www.gnu.org/software/coreutils/manual/html_node/mktemp-invocation.html). Manual
+   resmi (HTTP 200): "`mktemp` manages the creation of temporary files and directories." dan
+   "Safely create a temporary file or directory based on template, and print its name."
+   Contoh resmi memakai `TMPDIR`: `dir=$(mktemp -p "${TMPDIR:-.}" -d dir-XXXX) || exit 1`.
+   Menegaskan `TMPDIR` sebagai lokasi pilihan berkas sementara skrip.
+2. **Linux kernel — Tmpfs**
+   (https://www.kernel.org/doc/html/latest/filesystems/tmpfs.html). Dokumentasi resmi
+   (HTTP 200): "Tmpfs is a file system which keeps all of its files in virtual memory." dan
+   "Everything in tmpfs is temporary in the sense that no files will be created on your hard
+   drive. If you unmount a tmpfs instance, everything stored therein is lost." Halaman tmpfs
+   juga tampil sebagai "Shmem" di `/proc/meminfo` dan "Shared" di `free(1)` — menjelaskan
+   mengapa `/tmp` pada device (tmpfs 2 GB) cepat penuh saat verifikasi besar.
+3. **Python — `tempfile`: Generate temporary files and directories**
+   (https://docs.python.org/3/library/tempfile.html). Dokumentasi resmi (HTTP 200): "This
+   module creates temporary files and directories. It works on all supported platforms." dan
+   "All the user-callable functions and constructors take additional arguments which allow
+   direct control over the location and name of temporary files and directories."
+4. **POSIX.1-2024 — Environment Variables**
+   (https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html). Spesifikasi
+   (HTTP 200): `TMPDIR` tercantum dalam tabel variabel lingkungan standar (bersama `FC`,
+   `LFLAGS`, `OPTARG`); "The value of an environment variable is an arbitrary sequence of
+   bytes, except for the null byte."
+
+### Kebutuhan pengguna
+
+- **Verifikasi tidak boleh gagal karena `/tmp` sempit**: device memakai tmpfs `/tmp` 2 GB
+  (bebas ~220–350 MB saat sesi sibuk, 83%); `verify.sh` penuh butuh ruang sementara besar untuk
+  107+ tes penerimaan. Sebelumnya verifikasi timeout 2400 dtk di tengah T119 karena `/tmp` 86%
+  (v0.76.0) dan harus dijalankan manual dengan `TMPDIR=/data/...`.
+- **Otomatis, aman, tanpa mengubah perilaku CI**: bila `TMPDIR` kosong dan `/tmp` bebas < 1 GiB,
+  `verify.sh` memilih `.rb1-verify-tmp` di direktori induk repo (disk kerja yang sama dengan
+  build) dan menghapusnya lewat trap EXIT; bila `TMPDIR` sudah diset atau `/tmp` lega (≥ 1 GiB,
+  seperti runner CI), perilaku lama dipertahankan.
+- **Transparan di log**: baris `TMPDIR=... (bebas /tmp N KB < 1048576 KB)` memudahkan audit
+  mengapa lokasi sementara berpindah.
+
+### Status usulan sebelumnya
+
+- P25 **diwujudkan (v0.79.0)**: `scripts/verify.sh` hardening TMPDIR otomatis (PR #230, commit
+  111d360).
+- P24 **diwujudkan (v0.78.0)**: dataset `EG.USE.PCAP.KG.OE` + benchmark 110/110 + lintas sumber
+  v17 2207/2207 + T122.
+- P23 **diwujudkan (CSTLR-CPM v0.2.0)**: Datalog + TLR→KG + jembatan JSONL + rilis biner.
+- P1–P4, P6–P22 selesai (v0.56.0–v0.77.0).
+
+### Usulan (kandidat siklus 24)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P26 | B2 gelombang 18: indikator World Bank ke-21 (broadband tetap `IT.NET.BBND.P2` atau fertilitas `SP.DYN.TFRT.IN`) + lintas sumber v18 (22 sumber) | Bukti B2 lebih luas |
+| P27 | Sprint 2 CSTLR-CPM: CSP Z3/OR-Tools + CPM CFG/sintesis AV | Jalur arsitektur deterministik baru |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) untuk audit lintas rilis | Observabilitas verifikasi |
+
+**Pilihan siklus berikutnya: P26** (B2 gelombang 18) kecuali owner memutuskan lain.
