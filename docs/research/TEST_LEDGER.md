@@ -3190,3 +3190,17 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `scripts/benchmark_artifact_size.sh` + T82 memakai 22 dataset World Bank.
 - Bukti: `bash tests/accept/T124.sh build/rb1` -> `T124 OK`.
 
+## 245. Rilis v0.81.0 "P29: B2 gelombang 19 (indikator World Bank ke-22 — broadband tetap 2 desimal) + INSIGHTS siklus 25" (2027-01-01)
+
+- Versi: `CMakeLists.txt` 0.81.0, `docs/research/RB1_OPENAPI.yaml` 0.81.0, `scripts/report.sh` header 0.81.0.
+- Isi: dataset `IT.NET.BBND.P2` (broadband tetap per 100 penduduk, 10 negara x 5 tahun, 2
+  desimal, 0,03-48,67) + benchmark 110/110 + lintas sumber v19 2427/2427 dari 23 sumber + T124;
+  OPE-13 (here-string T116); T82 label 22 dataset; `docs/INSIGHTS.md` siklus 25 (metadata World
+  Bank API `IT.NET.BBND.P2` + World Bank Data + ITU Facts and Figures 2024 + ITU DataHub);
+  model byte-identik v0.2.0–v0.80.0.
+- Aset `releases/v0.81.0/`: model `.rbn` 471 B + `.rbn1` 135 B, `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.81.0: 513.232 B; artefak B4 857.716 B (2,47%), 22 dataset World Bank.
+- Bukti: `bash scripts/verify.sh` -> `LULUS T07–T124`, `VERIFIKASI LULUS`;
+  `audit_validation.sh` -> `RB2_AUDIT_OK cross=2427/2427 sources=23 checksums=81`.
+

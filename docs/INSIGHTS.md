@@ -1034,3 +1034,74 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 
 **Pilihan siklus berikutnya: P27** (Sprint 2 CSTLR-CPM) kecuali owner memutuskan lain.
 
+## Siklus 25 — 2027-01-01 (v0.81.0, INSIGHTS P29: B2 gelombang 19 — broadband tetap `IT.NET.BBND.P2` 2 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `IT.NET.BBND.P2`**
+   (https://api.worldbank.org/v2/indicator/IT.NET.BBND.P2?format=json). Respons API (HTTP 200):
+   nama "Fixed broadband subscriptions (per 100 people)"; catatan sumber: "Fixed broadband
+   subscriptions refers to fixed subscriptions to high-speed access to the public Internet (a
+   TCP/IP connection), at downstream speeds equal to, or greater than, 256 kbit/s. This
+   includes cable modem, DSL, fiber-to-the-home/building, other fixed (wired)-broadband
+   subscriptions, satellite broadband and terrestrial fixed wireless broadband. This total is
+   measured irrespective of the method of payment. It excludes subscriptions that have access
+   to data communications (including the Internet) via mobile-cellular networks. It should
+   include fixed WiMAX and any other fixed wireless technologies. It includes both residential
+   subscriptions and subscriptions for organizations."; organisasi sumber: "World
+   Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)";
+   topik "Infrastructure".
+2. **World Bank Data — Fixed broadband subscriptions (per 100 people)**
+   (https://data.worldbank.org/indicator/IT.NET.BBND.P2). Halaman indikator (HTTP 200): sumber
+   "World Telecommunication/ICT Indicators Database, International Telecommunication Union
+   (ITU)", lisensi CC BY-4.0, label 2006–2024; contoh nilai terbaru: Albania 26,45 (2025),
+   Andorra 53,25 (2025), Angola 0,38 (2025), Argentina 28,33 (2025).
+3. **ITU — Measuring digital development: Facts and Figures 2024**
+   (https://www.itu.int/itu-d/reports/statistics/facts-figures-2024/). Halaman resmi (HTTP 200):
+   "ITU's Measuring digital development: Facts and Figures 2024 offers a snapshot of the most
+   important ICT indicators, including estimates for the current year. This year's edition
+   shows that Internet use continues to grow, but universality remains elusive, especially in
+   low-income regions. Furthermore, there is a lack of progress in bridging the urban-rural
+   divide, except in the lowest income group."; laporan "tracks global connectivity with
+   estimates of key indicators, including those related to Internet use, infrastructure,
+   affordability, Internet traffic, gender, and location."
+4. **ITU DataHub** (https://datahub.itu.int/). Halaman resmi (HTTP 200): "The world's richest
+   source of ICT statistics and regulatory information" — "hundreds of ICT indicators on
+   connectivity, markets, affordability, trust governance, and sustainability. Find, compare,
+   and download data for nearly 200 economies."; contoh tampilan: Swiss fixed-broadband
+   subscriptions 46,7 per 100 penduduk (2025), individuals using the Internet 97,3% (2025).
+
+### Kebutuhan pengguna
+
+- **Melengkapi indikator digital dengan presisi 2 desimal**: pengguna internet
+  (`IT.NET.USER.ZS`) dan langganan seluler (`IT.CEL.SETS.P2`) sudah ada; broadband tetap
+  menambah sisi akses jaringan tetap. Nilai Nigeria 0,03–0,05 hanya bermakna pada 2 desimal
+  (1 desimal → 0,0 sehingga PERCENT membagi nol).
+- **Pembulatan 2 desimal di batas .x5 dan nilai kecil**: 50 nilai 0,03–48,67 (ROUND_HALF_UP)
+  menguji aritmetika skala 100, termasuk DIFF/PERCENT/RANK lintas 10 negara (Nigeria PERCENT
+  125,00; Japan 115,00) tanpa kehilangan presisi.
+- **Integrasi tanpa regresi**: lintas sumber v19 (23 sumber, 2427/2427) dan T124 memastikan 22
+  sumber lama tetap lulus; audit v19 memeriksa checksum 80 rilis dan 16 path OpenAPI; OPE-13
+  (here-string T116) dan T82 label 22 dataset ikut terbawa.
+
+### Status usulan sebelumnya
+
+- P29 **diwujudkan (v0.81.0)**: `data/worldbank_broadband_2019_2023_2dp.txt` (indikator
+  `IT.NET.BBND.P2`, 50 baris, 10 negara × 5 tahun, 2 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_broadband_decimal_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v19.sh` (23 sumber, 2427/2427) + `tests/accept/T124.sh`.
+- P27 **berjalan (Sprint 2 CSTLR-CPM)**: `cstlr-cs` (CSP solver deterministik, main 39279dd) +
+  `cstlr-cpm` (CFG engine ber-seed, main 5c174ee); integrasi CSP+CFG+KG menyusul.
+- P26 **diwujudkan (v0.80.0)**, P25 **diwujudkan (v0.79.0)**, P24 **diwujudkan (v0.78.0)**;
+  P1–P4, P6–P22 selesai (v0.56.0–v0.77.0).
+
+### Usulan (kandidat siklus 26)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P27 | Sprint 2 CSTLR-CPM lanjutan: integrasi CSP+CFG dengan fakta KG (provenance) + sintesis AV prosedural | Mesin deterministik utama | UTAMA |
+| P30 | B2 gelombang 20: indikator World Bank ke-23 + lintas sumber v20 (24 sumber) | Bukti B2 lebih luas | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) untuk audit lintas rilis | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P27** (Sprint 2 CSTLR-CPM lanjutan — UTAMA) kecuali owner memutuskan lain.
+
