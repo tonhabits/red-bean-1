@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased] — P26: B2 gelombang 18 (indikator World Bank ke-21 — tingkat fertilitas)
+## [0.80.0] — 2027-01-01 — P26: B2 gelombang 18 (indikator World Bank ke-21 — tingkat fertilitas) + INSIGHTS siklus 24
 
 ### Added
 - Dataset `data/worldbank_fertility_2019_2023.txt`: indikator `SP.DYN.TFRT.IN` (tingkat
@@ -22,6 +22,17 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   v18 (22 sumber, 2317/2317) → `T123 OK`; T84 diperbarui ke audit v18; `scripts/audit_validation.sh`
   memakai v18 dan rentang T07–T123; `scripts/benchmark_artifact_size.sh` menyertakan
   `data/worldbank_fertility_2019_2023.txt` (21 dataset World Bank).
+
+- `docs/INSIGHTS.md` siklus 24: metadata World Bank API `SP.DYN.TFRT.IN` (definisi total
+  fertility rate; sumber UN World Population Prospects, NSO, Eurostat; topik Health/Gender) +
+  UN DESA "World Population Prospects 2024" (edisi ke-28, 237 negara/area, 1.910 sensus
+  1950–2023, 3.189 survei, proyeksi sampai 2100) + halaman World Bank Data indikator (CC BY-4.0,
+  label 1960–2024) + UNFPA "World Population Dashboard" (data fertilitas, diperbarui tahunan);
+  P26 selesai; kandidat siklus 25 (P27 Sprint 2 CSTLR-CPM, P28 ringkasan JSON verify.sh,
+  P29 B2 gelombang 19 broadband 2 desimal).
+- Versi 0.80.0 di CMake/OpenAPI/report; rilis docs `releases/v0.80.0/` (README, model card,
+  model `.rbn` 471 B + `.rbn1` 135 B byte-identik v0.2.0–v0.79.0, data alias/sinonim); artefak
+  B4 856.140 B (2,47%, 21 dataset World Bank).
 
 ### Fixed
 - OPE-12: sisa pola pipe `| grep -q` di bawah `set -o pipefail` diganti here-string —

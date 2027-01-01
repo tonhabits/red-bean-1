@@ -960,3 +960,77 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) untuk audit lintas rilis | Observabilitas verifikasi |
 
 **Pilihan siklus berikutnya: P26** (B2 gelombang 18) kecuali owner memutuskan lain.
+
+## Siklus 24 — 2027-01-01 (v0.80.0, INSIGHTS P26: B2 gelombang 18 — tingkat fertilitas `SP.DYN.TFRT.IN`)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `SP.DYN.TFRT.IN`**
+   (https://api.worldbank.org/v2/indicator/SP.DYN.TFRT.IN?format=json). Respons API (HTTP 200):
+   nama "Fertility rate, total (births per woman)"; catatan sumber: "Total fertility rate
+   represents the number of children that would be born to a woman if she were to live to the
+   end of her childbearing years and bear children in accordance with age-specific fertility
+   rates of the specified year."; organisasi sumber: "World Population Prospects, United Nations
+   (UN), publisher: UN Population Division; Statistical databases and publications from national
+   statistical offices, National Statistical Offices (NSOs); Demographic Statistics, Eurostat
+   (ESTAT)"; topik "Health" dan "Gender".
+2. **UN DESA Population Division — World Population Prospects 2024**
+   (https://population.un.org/wpp/). Halaman resmi (HTTP 200): "The 2024 Revision of World
+   Population Prospects is the twenty-eighth edition of official United Nations population
+   estimates and projections that have been prepared by the Population Division of the
+   Department of Economic and Social Affairs of the United Nations Secretariat." dan "It
+   presents population estimates from 1950 to the present for 237 countries or areas,
+   underpinned by analyses of historical demographic trends."; disusun dari "1,910 national
+   population censuses conducted between 1950 and 2023, as well as information from vital
+   registration systems and from 3,189 nationally representative sample surveys", dengan
+   proyeksi sampai tahun 2100.
+3. **World Bank Data — Fertility rate, total (births per woman)**
+   (https://data.worldbank.org/indicator/SP.DYN.TFRT.IN). Halaman indikator (HTTP 200): sumber
+   "World Population Prospects, United Nations (UN), publisher: UN Population Division;
+   Statistical databases and publications from national statistical offices, National
+   Statistical Offices (NSOs); Demographic Statistics, Eurostat (ESTAT)", lisensi CC BY-4.0,
+   rentang data 1960–2024; indikator terkait: birth rate crude, mortality rate infant,
+   contraceptive prevalence.
+4. **UNFPA — World Population Dashboard**
+   (https://www.unfpa.org/data/world-population-dashboard). Halaman resmi (HTTP 200): "The
+   World Population Dashboard showcases global population data, including fertility rate,
+   gender parity in school enrolment, information on sexual and reproductive health, and much
+   more." dan "The numbers here come from UNFPA and fellow UN agencies, and are updated
+   annually."
+
+### Kebutuhan pengguna
+
+- **Melengkapi profil demografi**: populasi, urban/rural, dan harapan hidup sudah ada; tingkat
+  fertilitas (1,0–4,9 kelahiran per perempuan) menambah ukuran demografi utama yang dapat
+  dibandingkan deterministik lintas 10 negara 2019–2023.
+- **Pembulatan 1 desimal di batas .x5**: 50 nilai 1,0–4,9 (ROUND_HALF_UP) termasuk kasus batas
+  (Amerika Serikat 1,6415→1,6 dan 1,6565→1,7; Jerman 1,455→1,5; China 0,999→1,0) tanpa nol
+  sehingga PERCENT aman (mis. Japan 1,2/1,4 → 86,0; China 1,0/1,5 → 67,0).
+- **Kandidat broadband ditolak untuk 1 desimal**: `IT.NET.BBND.P2` lengkap 50 baris, tetapi
+  Nigeria 2019–2022 dibulatkan 0,0 → PERCENT membagi nol; perlu varian 2 desimal (kandidat P29).
+- **Integrasi tanpa regresi**: lintas sumber v18 (22 sumber, 2317/2317) dan T123 memastikan 21
+  sumber lama tetap lulus; audit v18 memeriksa checksum 79 rilis dan 16 path OpenAPI; OPE-12
+  menutup sisa flake SIGPIPE `| grep -q` di T109 dan 9 baris `--help`.
+
+### Status usulan sebelumnya
+
+- P26 **diwujudkan (v0.80.0)**: `data/worldbank_fertility_2019_2023.txt` (indikator
+  `SP.DYN.TFRT.IN`, 50 baris, 10 negara × 5 tahun, 1 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_fertility_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v18.sh` (22 sumber, 2317/2317) + `tests/accept/T123.sh` +
+  OPE-12 (here-string T109/T102–T118).
+- P25 **diwujudkan (v0.79.0)**: hardening `verify.sh` TMPDIR otomatis + OPE-11 (TMPDIR setelah
+  flock).
+- P24 **diwujudkan (v0.78.0)**, P23 **diwujudkan (CSTLR-CPM v0.2.0)**; P1–P4, P6–P22 selesai
+  (v0.56.0–v0.77.0).
+
+### Usulan (kandidat siklus 25)
+
+| # | Usulan | Nilai |
+|---|---|---|
+| P27 | Sprint 2 CSTLR-CPM: CSP Z3/OR-Tools + CPM CFG/sintesis AV | Jalur arsitektur deterministik baru |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) untuk audit lintas rilis | Observabilitas verifikasi |
+| P29 | B2 gelombang 19: broadband tetap `IT.NET.BBND.P2` dengan varian 2 desimal (`--decimals 2`) + lintas sumber v19 (23 sumber) | Melengkapi indikator digital |
+
+**Pilihan siklus berikutnya: P27** (Sprint 2 CSTLR-CPM) kecuali owner memutuskan lain.
+

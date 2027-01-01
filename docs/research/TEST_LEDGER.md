@@ -3163,3 +3163,17 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
   `scripts/benchmark_artifact_size.sh` menyertakan dataset fertilitas (21 dataset World Bank).
 - Bukti: `bash tests/accept/T123.sh build/rb1` -> `T123 OK`.
 
+## 243. Rilis v0.80.0 "P26: B2 gelombang 18 (indikator World Bank ke-21 — tingkat fertilitas) + INSIGHTS siklus 24" (2027-01-01)
+
+- Versi: `CMakeLists.txt` 0.80.0, `docs/research/RB1_OPENAPI.yaml` 0.80.0, `scripts/report.sh` header 0.80.0.
+- Isi: dataset `SP.DYN.TFRT.IN` (tingkat fertilitas total, 10 negara x 5 tahun, 1 desimal,
+  1,0-4,9) + benchmark 110/110 + lintas sumber v18 2317/2317 dari 22 sumber + T123; OPE-12
+  (here-string T109 + 9 baris `--help` T102-T118); T82 label 21 dataset; `docs/INSIGHTS.md`
+  siklus 24 (metadata World Bank API `SP.DYN.TFRT.IN` + UN DESA WPP 2024 + World Bank Data +
+  UNFPA World Population Dashboard); model byte-identik v0.2.0–v0.79.0.
+- Aset `releases/v0.80.0/`: model `.rbn` 471 B + `.rbn1` 135 B, `data/aliases.txt`,
+  `data/synonyms.txt`, `README.md`, `RB1_MODEL_CARD.md`, `RB1_REPORT.md`, `SHA256SUMS`.
+- Biner Linux v0.80.0: 513.232 B; artefak B4 856.140 B (2,47%), 21 dataset World Bank.
+- Bukti: `bash scripts/verify.sh` -> `LULUS T07–T123`, `VERIFIKASI LULUS`;
+  `audit_validation.sh` -> `RB2_AUDIT_OK cross=2317/2317 sources=22 checksums=80`.
+
