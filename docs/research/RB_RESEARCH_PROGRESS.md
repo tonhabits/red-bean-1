@@ -1188,3 +1188,18 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   OpenAPI 16 path versi 0.81.0.
 - Artefak di `releases/v0.81.0/`; `CHANGELOG.md` entri 0.81.0.
 
+## 85. Rilis v0.82.0 — P30: B2 gelombang 20 (lahan pertanian World Bank 2 desimal) + version manager/launcher + docs visual/QUALITY (2027-01-01)
+
+- INSIGHTS P30 diwujudkan: dataset `AG.LND.AGRI.ZS` 2 desimal (50 baris) + benchmark 110/110 +
+  lintas sumber v20 (24 sumber, 2537/2537) + T126; T82 label 23 dataset; OPE-19 regenerate
+  laporan v20; `scripts/benchmark_artifact_size.sh` menyertakan dataset lahan pertanian.
+- `docs/INSIGHTS.md` siklus 26: metadata World Bank API `AG.LND.AGRI.ZS` + data API 2019–2023 +
+  halaman indikator World Bank (FAO, CC BY-4.0); P30 selesai; kandidat siklus 27 (rilis v0.82.0,
+  P27 sisa Sprint 6 cstlr-cpm + rilis v0.7.0, P31 B2 gelombang 21 — UTAMA; P28 — SEKUNDER).
+- Arahan owner 15:38 UTC: version manager/launcher `rb1-manager` (`scripts/rb1-manager.sh`,
+  T125) + `packaging/rb1.desktop` + ikon di arsip rilis; docs visual `docs/assets/` + logo/ikon
+  + `docs/QUALITY.md` Q1–Q10.
+- Rilis docs: model byte-identik v0.2.0–v0.81.0; biner 513.232 B; artefak B4 859.315 B
+  (2,48%, 23 dataset); audit v20 (`RB2_AUDIT_OK cross=2537/2537 sources=24 checksums=82`);
+  OpenAPI 16 path versi 0.82.0.
+- Artefak di `releases/v0.82.0/`; `CHANGELOG.md` entri 0.82.0.

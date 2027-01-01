@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased]
+## [0.82.0] — 2027-01-01 — P30: B2 gelombang 20 (lahan pertanian AG.LND.AGRI.ZS 2 desimal) + INSIGHTS siklus 26 + version manager/launcher + docs visual/QUALITY
 
 ### Added
 - Dataset `data/worldbank_agri_land_2019_2023_2dp.txt`: indikator `AG.LND.AGRI.ZS` (lahan pertanian
@@ -21,7 +21,6 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - `docs/INSIGHTS.md`: siklus 26 (P30 — sumber nyata World Bank API `AG.LND.AGRI.ZS` + halaman
   indikator World Bank, FAO, CC BY-4.0).
 
-### Added
 - `docs/assets/`: `logo.png` (512x512) + `logo.ico` (16..256), `screenshot-cli.png`,
   `screenshot-http.png`, `flow-15-experts.gif` (animasi router + 15 expert, 2 kueri SUM lalu
   MAX), `demo.webm` (8 dtk VP9+Opus, audio nada prosedural ffmpeg = simulasi) — semuanya

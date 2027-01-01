@@ -3203,4 +3203,6 @@ Keputusan owner (auto-approve issue #15): opsi 1 — templat deterministik, 0 pa
 - Biner Linux v0.81.0: 513.232 B; artefak B4 857.716 B (2,47%), 22 dataset World Bank.
 - Bukti: `bash scripts/verify.sh` -> `LULUS T07–T124`, `VERIFIKASI LULUS`;
   `audit_validation.sh` -> `RB2_AUDIT_OK cross=2427/2427 sources=23 checksums=81`.
-
+- **World Bank Agricultural Land & Cross-Source Benchmark v20 (RB2 B2, v0.82.0):** dataset World Bank `AG.LND.AGRI.ZS` (lahan pertanian % luas lahan, 2 desimal) `data/worldbank_agri_land_2019_2023_2dp.txt` (10 negara × 5 tahun, 50 baris, lastupdated 2026-12-16, 12,64–77,08) + `scripts/benchmark_worldbank_agri_land_decimal_tasks.sh` 110/110 + `scripts/benchmark_rb2_crosssource_v20.sh` — **2537/2537 tugas dari 24 sumber data nyata** (repo + 23 indikator World Bank); laporan `reports/BENCHMARK_WORLDBANK_AGRI_LAND_V1.md`, `reports/RB2_CROSSSOURCE_BENCH_V20.md` (T126)
+- **Version Manager & Launcher `rb1-manager` (v0.82.0):** `scripts/rb1-manager.sh` — install/use/switch/reinstall/remove/list/current/run/path/remote/doctor; verifikasi SHA256 arsip rilis + smoke `rb1 --version`; data pengguna `$RB1_VM_HOME/data` aman; `packaging/rb1.desktop` + ikon `share/icons/rb1.{png,ico}` di arsip rilis; `docs/VERSION_MANAGER.md` (T125)
+- **Dokumentasi visual + `docs/QUALITY.md` (v0.82.0):** `docs/assets/` (logo PNG/ICO, 2 screenshot, GIF 15 expert, WebM 8 dtk) + `scripts/make_visual_assets.sh`; `docs/QUALITY.md` Q1–Q10 checklist pengalaman inti produk utama

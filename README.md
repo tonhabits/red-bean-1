@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.81.0)
+# Red Bean 1: Fifteen Experts (v0.82.0)
 
 <p align="center"><img src="docs/assets/logo.png" alt="Logo Red Bean 1" width="140"></p>
 
@@ -339,6 +339,8 @@ Bukan Capy automation; berjalan sebagai systemd user timer di Instabox.
 - `docs/research/`: program riset hidup — progres lintas generasi, analisis benchmark, referensi & daftar pustaka
 
 ## Rilis
+
+- **v0.82.0 (P30)** — B2 gelombang 20: dataset lahan pertanian World Bank `AG.LND.AGRI.ZS` 2 desimal (50 baris) + benchmark 110/110 + lintas sumber v20 (24 sumber, 2537/2537) + INSIGHTS siklus 26; plus version manager/launcher `rb1-manager`, `.desktop`/ikon di arsip rilis, docs visual (`docs/assets/`), `docs/QUALITY.md`. Catatan rilis: [releases/v0.82.0/README.md](releases/v0.82.0/README.md).
 
 - [v0.13.0](releases/v0.13.0/README.md) — Image JSON (research artifact): `rb1-v0.13.0-experts15.rbn`, `rb1-v0.13.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
 - [v0.14.0](releases/v0.14.0/README.md) — Stream JSON + HTTP Version (research artifact): `rb1-v0.14.0-experts15.rbn`, `rb1-v0.14.0-experts15.rbn1`, model card, laporan. Bukan aplikasi desktop.
