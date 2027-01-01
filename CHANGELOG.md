@@ -4,6 +4,15 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased] — perbaikan OPE-13 (flake SIGPIPE T116)
+
+### Fixed
+- OPE-13: `tests/accept/T116.sh` baris 57 (`printf 'sampah | bukan angka\n' | "$RB1" batch --from-file`)
+  diganti here-string `<<<'sampah | bukan angka'`; mode `--from-file` tidak membaca stdin sehingga
+  `rb1` bisa keluar sebelum `printf` selesai → SIGPIPE 141 di bawah `pipefail` (terukur 71/2000 =
+  3,55% pada biner v0.80.0). Pola `printf | "$RB1"` lain yang mengharapkan exit non-zero
+  (T29:59, T38:50) atau membaca stdin penuh tidak terdampak.
+
 ## [0.80.0] — 2027-01-01 — P26: B2 gelombang 18 (indikator World Bank ke-21 — tingkat fertilitas) + INSIGHTS siklus 24
 
 ### Added
