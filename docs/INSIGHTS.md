@@ -1105,3 +1105,60 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 
 **Pilihan siklus berikutnya: P27** (Sprint 2 CSTLR-CPM lanjutan — UTAMA) kecuali owner memutuskan lain.
 
+
+## Siklus 26 — 2027-01-01 (P30: B2 gelombang 20 — lahan pertanian `AG.LND.AGRI.ZS` 2 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `AG.LND.AGRI.ZS`**
+   (https://api.worldbank.org/v2/indicator/AG.LND.AGRI.ZS?format=json). Respons API (HTTP 200):
+   nama "Agricultural land (% of land area)"; sumber "World Development Indicators"; catatan
+   sumber: "Agricultural land refers to the share of land area that is arable, under permanent
+   crops, and under permanent pastures."; organisasi sumber: "FAO electronic files and web site,
+   Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture
+   Organization of the United Nations (FAO)".
+2. **World Bank API — data indikator** (https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/AG.LND.AGRI.ZS?date=2019:2023&format=json).
+   Respons API (HTTP 200): `lastupdated 2026-12-16`, 50 baris (10 negara × 5 tahun), 50/50 nilai
+   terisi (tanpa nilai kosong), rentang 12,64 (Japan 2023) – 77,08 (Nigeria 2023).
+3. **World Bank Data — halaman indikator Agricultural land (% of land area)**
+   (https://data.worldbank.org/indicator/AG.LND.AGRI.ZS). Halaman indikator (HTTP 200): lisensi
+   "CC BY-4.0", label 1961–2024, sumber "FAO electronic files and web site, Food and Agriculture
+   Organization of the United Nations (FAO)"; contoh nilai terbaru 2024: Indonesia 28,93;
+   Japan 12,57; Brazil 28,37; France 52,77.
+
+### Kebutuhan pengguna
+
+- **Melengkapi profil sumber daya lahan**: indikator World Bank sebelumnya mencakup demografi,
+  ekonomi, energi, digital, dan kesehatan; lahan pertanian menambah dimensi pangan/agri yang
+  nilainya 12,64–77,08 (2 desimal) dan tersedia lengkap 50/50 untuk 10 negara 2019–2023.
+- **Pembulatan 2 desimal pada nilai besar**: 50 nilai 12,64–77,08 (ROUND_HALF_UP) menguji
+  aritmetika skala 100 untuk SUM (Nigeria 378,19), PERCENT (Japan 98,00; Nigeria 103,00), dan
+  RANK 0-based (Japan 0,00; Indonesia 2,00; Nigeria 9,00) tanpa nilai nol.
+- **Konsistensi lintas klaster**: cstlr-cpm Sprint 6 memakai indikator `IT.NET.USER.ZS` (2 desimal)
+  untuk benchmark realdata #2; red-bean-1 melengkapinya dengan `AG.LND.AGRI.ZS` (2 desimal), dan
+  lintas sumber v20 (24 sumber, 2537/2537) memastikan 23 sumber lama tetap lulus; audit validasi
+  memakai v20; T124 (v19) tetap dipertahankan sebagai regresi.
+
+### Status usulan sebelumnya
+
+- P30 **diwujudkan (gelombang 20)**: `data/worldbank_agri_land_2019_2023_2dp.txt` (indikator
+  `AG.LND.AGRI.ZS`, 50 baris, 10 negara × 5 tahun, 2 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_agri_land_decimal_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v20.sh` (24 sumber, 2537/2537) + `tests/accept/T126.sh`;
+  rilis v0.82.0 menyusul di turn berikutnya.
+- P27 **berjalan**: cstlr-cpm Sprint 6 realdata #2 `IT.NET.USER.ZS` (50 fakta, 11 assertion,
+  main b446bfd) + docs QUALITY/INSIGHTS; sisa Sprint 6: `kg verify` roundtrip JSONL + rilis v0.7.0.
+- P28 **belum** (`verify.sh` ringkasan JSON — SEKUNDER, ditunda sampai item UTAMA selesai).
+- P29 **diwujudkan (v0.81.0)**, P26 **diwujudkan (v0.80.0)**; P1–P4, P6–P25 selesai
+  (v0.56.0–v0.79.0).
+
+### Usulan (kandidat siklus 27)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P30 | Rilis v0.82.0 (bump + RELEASE_NOTES + arsip Linux/Windows + smoke) untuk gelombang 20 | Menutup P30 di artefak rilis | UTAMA |
+| P27 | cstlr-cpm: sisa Sprint 6 (`kg verify` roundtrip JSONL) + rilis v0.7.0 + `cstlr-manager`/ikon | Konsistensi klaster | UTAMA |
+| P31 | B2 gelombang 21: indikator World Bank ke-24 + lintas sumber v21 (25 sumber) | Bukti B2 lebih luas | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P30** (rilis v0.82.0 gelombang 20 — UTAMA) kecuali owner memutuskan lain.
