@@ -1174,3 +1174,17 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   OpenAPI 16 path versi 0.80.0.
 - Artefak di `releases/v0.80.0/`; `CHANGELOG.md` entri 0.80.0.
 
+## 84. Rilis v0.81.0 — P29: B2 gelombang 19 (broadband tetap World Bank 2 desimal) + INSIGHTS siklus 25 (2027-01-01)
+
+- INSIGHTS P29 diwujudkan: dataset `IT.NET.BBND.P2` 2 desimal (50 baris) + benchmark 110/110 +
+  lintas sumber v19 (23 sumber, 2427/2427) + T124; OPE-13 here-string T116; T82 label 22
+  dataset.
+- `docs/INSIGHTS.md` siklus 25: metadata World Bank API `IT.NET.BBND.P2` + World Bank Data +
+  ITU "Measuring digital development: Facts and Figures 2024" + ITU DataHub; P29 selesai;
+  kandidat siklus 26 (P27 Sprint 2 CSTLR-CPM lanjutan — UTAMA, P30 B2 gelombang 20 — UTAMA,
+  P28 ringkasan JSON verify.sh — SEKUNDER).
+- Rilis docs: model byte-identik v0.2.0–v0.80.0; biner 513.232 B; artefak B4 857.716 B
+  (2,47%, 22 dataset); audit v19 (`RB2_AUDIT_OK cross=2427/2427 sources=23 checksums=81`);
+  OpenAPI 16 path versi 0.81.0.
+- Artefak di `releases/v0.81.0/`; `CHANGELOG.md` entri 0.81.0.
+

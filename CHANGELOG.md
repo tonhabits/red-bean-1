@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased] — P29: B2 gelombang 19 (indikator World Bank ke-22 — broadband tetap 2 desimal)
+## [0.81.0] — 2027-01-01 — P29: B2 gelombang 19 (indikator World Bank ke-22 — broadband tetap 2 desimal) + INSIGHTS siklus 25
 
 ### Added
 - Dataset `data/worldbank_broadband_2019_2023_2dp.txt`: indikator `IT.NET.BBND.P2` (langganan
@@ -21,6 +21,19 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
   sumber v19 (23 sumber, 2427/2427) → `T124 OK`; T84 diperbarui ke audit v19; `scripts/audit_validation.sh`
   memakai v19 dan rentang T07–T124; `scripts/benchmark_artifact_size.sh` menyertakan
   `data/worldbank_broadband_2019_2023_2dp.txt` (22 dataset World Bank); T82 label 22 dataset.
+
+- `docs/INSIGHTS.md` siklus 25: metadata World Bank API `IT.NET.BBND.P2` (definisi fixed
+  broadband >= 256 kbit/s, termasuk kabel/DSL/fiber/satelit, mengecualikan seluler; sumber
+  World Telecommunication/ICT Indicators Database, ITU; topik Infrastructure) + halaman World
+  Bank Data indikator (ITU, CC BY-4.0, label 2006–2024) + ITU "Measuring digital development:
+  Facts and Figures 2024" (Internet use terus tumbuh, universality masih sulit di region
+  berpendapatan rendah; kesenjangan urban-rural) + ITU DataHub (ratusan indikator ICT untuk
+  ~200 ekonomi; contoh Swiss fixed-broadband 46,7 per 100 penduduk 2025); P29 selesai;
+  kandidat siklus 26 (P27 Sprint 2 CSTLR-CPM lanjutan — UTAMA, P30 B2 gelombang 20 — UTAMA,
+  P28 ringkasan JSON verify.sh — SEKUNDER).
+- Versi 0.81.0 di CMake/OpenAPI/report; rilis docs `releases/v0.81.0/` (README, model card,
+  model `.rbn` 471 B + `.rbn1` 135 B byte-identik v0.2.0–v0.80.0, data alias/sinonim); artefak
+  B4 857.716 B (2,47%, 22 dataset World Bank).
 
 ### Fixed
 - OPE-13: `tests/accept/T116.sh` baris 57 (`printf 'sampah | bukan angka\n' | "$RB1" batch --from-file`)
