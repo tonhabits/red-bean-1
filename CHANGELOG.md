@@ -15,6 +15,14 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 - `docs/QUALITY.md`: checklist pengalaman inti produk utama (mesin instruksi deterministik
   15 expert) + standar pembanding.
 - `.github/workflows/release-binaries.yml`: arsip rilis menyertakan `docs/assets/` (logo + aset visual).
+- `scripts/rb1-manager.sh`: version manager & launcher `rb1-manager` — `install`, `use`/`switch`,
+  `reinstall`, `remove`, `list`, `current`, `run`, `path`, `remote`, `doctor`; verifikasi SHA256
+  arsip rilis + smoke `rb1 --version`; data pengguna di `$RB1_VM_HOME/data` aman (tidak disentuh
+  switch/reinstall/remove). Didokumentasikan di `docs/VERSION_MANAGER.md` + bagian README
+  **Version manager & launcher**.
+- `packaging/rb1.desktop` + `share/icons/rb1.{png,ico}` di arsip rilis (entri menu aplikasi Linux).
+- `tests/accept/T125.sh`: 10 kelompok skenario version manager (install/switch/reinstall/remove,
+  data utuh, checksum rusak ditolak, doctor, `.desktop`, workflow rilis).
 
 ## [0.81.0] — 2027-01-01 — P29: B2 gelombang 19 (indikator World Bank ke-22 — broadband tetap 2 desimal) + INSIGHTS siklus 25
 

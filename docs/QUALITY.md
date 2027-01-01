@@ -15,7 +15,7 @@ Setiap siklus menutup ≥1 item material dengan bukti (tes/benchmark/screenshot/
 | Q5 | Angka desimal akurat (ROUND_HALF_UP, `--decimals 0..6`) di CLI/HTTP/SSE | [x] | `reports/DECIMALS_V1.md`, `DECIMAL_INPUT_V1.md` |
 | Q6 | Bekerja pada data nyata (World Bank 23 sumber, 2427/2427 tugas lintas sumber v19) | [x] | `reports/RB2_CROSSSOURCE_BENCH_V19.md`, `data/worldbank_broadband_2019_2023_2dp.txt` |
 | Q7 | Dapat dipahami dalam sekali lihat: logo, screenshot, animasi alur router, klip singkat | [x] | `docs/assets/{logo.png,logo.ico,screenshot-cli.png,screenshot-http.png,flow-15-experts.gif,demo.webm}`, README **Demo visual** |
-| Q8 | Memilih / berpindah / reinstall versi `rb1` tanpa kehilangan data & model | [ ] | rencana: launcher/version manager `rb1` (arahan owner 1 Jan 2027 15:38 UTC) |
+| Q8 | Memilih / berpindah / reinstall versi `rb1` tanpa kehilangan data & model | [x] | `scripts/rb1-manager.sh` + `tests/accept/T125.sh` T125 OK (data utuh setelah switch/reinstall/remove); `docs/VERSION_MANAGER.md`; install nyata v0.81.0 dari GitHub Release (sha256 `5c5b68eeb636…`) |
 | Q9 | Model `.rbn` dapat divalidasi mandiri sebelum dipakai (`rb1 inspect`, `rb1 verify`) | [x] | `rb1 inspect` → `VALID=1 NONZERO_WEIGHTS=30`; `reports/` audit |
 | Q10 | Kualitas hasil terukur terhadap pembanding (baseline dictionary, MoE LLM sebagai konteks riset) | [x] | `docs/research/BENCHMARK_ANALYSIS.md`, `MOE_LLM_LANDSCAPE_2026.md` |
 
@@ -30,7 +30,6 @@ Setiap siklus menutup ≥1 item material dengan bukti (tes/benchmark/screenshot/
 
 ## Siklus berikut (kandidat item material)
 
-1. Q8 — launcher/version manager `rb1`: daftar versi terpasang, `use`/`switch`, `reinstall`
-   dari GitHub Release + verifikasi SHA256, data & model di direktori pengguna aman.
-2. Paket ikon/logo di aset rilis (`.png`/`.ico`) + entri desktop `.desktop` untuk launcher.
-3. Benchmark data nyata berikutnya (World Bank indikator #23) dan siklus INSIGHTS 26.
+1. Benchmark data nyata berikutnya (World Bank indikator #23) dan siklus INSIGHTS 26.
+2. Perintah interaktif `rb1` (`rb1 repl`/`chat` satu instruksi per baris) untuk pengalaman coba-cepat tanpa argumen panjang — kandidat Q11.
+3. Kemasan ikon di README/arsip rilis berikutnya (`.png`/`.ico` sudah ada di `docs/assets/` dan disalin workflow).

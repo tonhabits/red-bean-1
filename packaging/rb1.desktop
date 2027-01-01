@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Red Bean 1
+GenericName=Deterministic Expert Router
+Comment=Router perceptron + 15 expert deterministik (CLI + HTTP lokal)
+Exec=rb1-manager run -- selftest
+Icon=rb1
+Terminal=true
+Categories=Science;
+Keywords=expert;router;deterministic;rbn;rb1;
+StartupNotify=false

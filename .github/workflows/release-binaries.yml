@@ -64,9 +64,14 @@ jobs:
           fi
           cp README.md LICENSE "$STAGE/"
           cp data/aliases.txt data/synonyms.txt "$STAGE/data/"
-          mkdir -p "$STAGE/docs/assets"
+          mkdir -p "$STAGE/docs/assets" "$STAGE/share/applications" "$STAGE/share/icons"
           cp docs/assets/* "$STAGE/docs/assets/"
-          cp docs/QUALITY.md "$STAGE/docs/"
+          cp docs/QUALITY.md docs/VERSION_MANAGER.md "$STAGE/docs/"
+          cp scripts/rb1-manager.sh "$STAGE/rb1-manager"
+          chmod +x "$STAGE/rb1-manager"
+          cp packaging/rb1.desktop "$STAGE/share/applications/rb1.desktop"
+          cp docs/assets/logo.png "$STAGE/share/icons/rb1.png"
+          cp docs/assets/logo.ico "$STAGE/share/icons/rb1.ico"
           "$STAGE/${BINARY}" version
           export STAGE
           "$PYTHON" - <<'PY'

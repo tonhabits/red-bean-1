@@ -10,6 +10,25 @@
 Prototipe riset C++20: router perceptron kecil yang belajar memetakan instruksi ke
 lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
 
+## Version manager & launcher (`rb1-manager`)
+
+`scripts/rb1-manager.sh` (ikut di arsip rilis sebagai `rb1-manager`) memasang, memilih,
+berpindah, dan memasang ulang versi `rb1` dari GitHub Release dengan verifikasi SHA256 +
+smoke test; data pengguna di `~/.local/share/rb1/data` tidak pernah disentuh.
+
+```bash
+./rb1-manager install 0.81.0     # unduh + verifikasi sha256 + ekstrak + smoke test
+./rb1-manager list               # versi terpasang (* = aktif)
+./rb1-manager use 0.81.0         # pindah versi aktif (switch)
+./rb1-manager reinstall 0.81.0   # pasang ulang; data aman
+./rb1-manager run -- ask model.rbn jumlahkan "2 3 4"
+./rb1-manager doctor             # versi aktif, jumlah data + checksum data
+```
+
+Launcher desktop: `packaging/rb1.desktop` + ikon `docs/assets/logo.png` / `logo.ico`
+(disalin ke `share/applications` dan `share/icons` di arsip rilis). Detail:
+[docs/VERSION_MANAGER.md](docs/VERSION_MANAGER.md).
+
 ## Demo visual
 
 Aset di bawah dibuat dari keluaran nyata biner `rb1` v0.81.0 oleh `scripts/make_visual_assets.sh`
