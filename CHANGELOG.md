@@ -4,7 +4,16 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased] — perbaikan OPE-13 (flake SIGPIPE T116)
+## [Unreleased] — P29: B2 gelombang 19 (indikator World Bank ke-22 — broadband tetap 2 desimal)
+
+### Added
+- Dataset `data/worldbank_broadband_2019_2023_2dp.txt`: indikator `IT.NET.BBND.P2` (langganan
+  broadband tetap per 100 penduduk) 10 negara x 5 tahun 2019-2023, 50 baris, **2 desimal**
+  (ROUND_HALF_UP), lastupdated 2026-12-16, nilai 0,03-48,67 (Nigeria 0,03-0,05 kini nonzero;
+  pada 1 desimal akan dibulatkan 0,0 sehingga PERCENT membagi nol).
+- `scripts/benchmark_worldbank_broadband_decimal_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM,
+  MAX, MIN, COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 2`; laporan
+  `reports/BENCHMARK_WORLDBANK_BROADBAND_V1.md` (110/110 lulus).
 
 ### Fixed
 - OPE-13: `tests/accept/T116.sh` baris 57 (`printf 'sampah | bukan angka\n' | "$RB1" batch --from-file`)

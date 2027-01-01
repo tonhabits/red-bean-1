@@ -1,0 +1,53 @@
+# Langganan broadband tetap per 100 penduduk 2019-2023 (2 desimal) — sumber: World Bank API, indikator IT.NET.BBND.P2.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/IT.NET.BBND.P2?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16. Nilai dibulatkan ke 2 angka desimal (ROUND_HALF_UP) untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 15.86
+Brazil | 2020 | 17.42
+Brazil | 2021 | 19.84
+Brazil | 2022 | 20.95
+Brazil | 2023 | 22.42
+China | 2019 | 31.56
+China | 2020 | 33.91
+China | 2021 | 37.56
+China | 2022 | 41.37
+China | 2023 | 44.73
+France | 2019 | 45.28
+France | 2020 | 46.47
+France | 2021 | 47.64
+France | 2022 | 48.25
+France | 2023 | 48.67
+Germany | 2019 | 42.12
+Germany | 2020 | 43.30
+Germany | 2021 | 44.06
+Germany | 2022 | 44.62
+Germany | 2023 | 45.38
+India | 2019 | 1.38
+India | 2020 | 1.64
+India | 2021 | 1.95
+India | 2022 | 2.35
+India | 2023 | 2.75
+Indonesia | 2019 | 3.77
+Indonesia | 2020 | 3.93
+Indonesia | 2021 | 4.49
+Indonesia | 2022 | 4.82
+Indonesia | 2023 | 4.82
+Japan | 2019 | 33.55
+Japan | 2020 | 34.84
+Japan | 2021 | 35.94
+Japan | 2022 | 36.84
+Japan | 2023 | 38.63
+Nigeria | 2019 | 0.04
+Nigeria | 2020 | 0.03
+Nigeria | 2021 | 0.03
+Nigeria | 2022 | 0.04
+Nigeria | 2023 | 0.05
+United Kingdom | 2019 | 40.02
+United Kingdom | 2020 | 40.58
+United Kingdom | 2021 | 41.11
+United Kingdom | 2022 | 41.29
+United Kingdom | 2023 | 41.44
+United States | 2019 | 33.84
+United States | 2020 | 35.72
+United States | 2021 | 37.01
+United States | 2022 | 37.49
+United States | 2023 | 38.09
