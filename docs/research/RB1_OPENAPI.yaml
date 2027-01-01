@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Red Bean 1 (RB1) HTTP API
-  version: 0.79.0
+  version: 0.80.0
   description: |
     Server HTTP OpenAI-compatible minimal dari `rb1 serve <model.rbn> [--port N] [--api-key K] [--decimals N] [--fuzzy] [--synonyms]`.
     Server bind ke 127.0.0.1 secara default, single-threaded, batas body 1 MiB.

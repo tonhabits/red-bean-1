@@ -1160,3 +1160,17 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   OpenAPI 16 path versi 0.79.0.
 - Artefak di `releases/v0.79.0/`; `CHANGELOG.md` entri 0.79.0.
 
+## 83. Rilis v0.80.0 — P26: B2 gelombang 18 (tingkat fertilitas World Bank) + INSIGHTS siklus 24 (2027-01-01)
+
+- INSIGHTS P26 diwujudkan: dataset `SP.DYN.TFRT.IN` (tingkat fertilitas total, 50 baris, 1
+  desimal) + benchmark 110/110 + lintas sumber v18 (22 sumber, 2317/2317) + T123; OPE-12
+  here-string T109 + 9 baris `--help` T102–T118; T82 label 21 dataset.
+- `docs/INSIGHTS.md` siklus 24: metadata World Bank API `SP.DYN.TFRT.IN` + UN DESA World
+  Population Prospects 2024 + World Bank Data indikator + UNFPA World Population Dashboard;
+  P26 selesai; kandidat siklus 25 (P27 Sprint 2 CSTLR-CPM, P28 ringkasan JSON verify.sh, P29
+  B2 gelombang 19 broadband 2 desimal).
+- Rilis docs: model byte-identik v0.2.0–v0.79.0; biner 513.232 B; artefak B4 856.140 B
+  (2,47%, 21 dataset); audit v18 (`RB2_AUDIT_OK cross=2317/2317 sources=22 checksums=80`);
+  OpenAPI 16 path versi 0.80.0.
+- Artefak di `releases/v0.80.0/`; `CHANGELOG.md` entri 0.80.0.
+
