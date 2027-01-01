@@ -1,5 +1,7 @@
 # Red Bean 1: Fifteen Experts (v0.81.0)
 
+<p align="center"><img src="docs/assets/logo.png" alt="Logo Red Bean 1" width="140"></p>
+
 > **Status proprietary (pilot):** arahan owner 30 Des 2026 — klaster red-bean menjadi
 > proprietary (pilot mulai sekarang, proprietary penuh awal Februari 2027); standar Local
 > Trusted Core (LTC) wajib dan freepi dilarang permanen. Lihat [docs/LTC_REDBEAN.md](docs/LTC_REDBEAN.md).
@@ -7,6 +9,23 @@
 
 Prototipe riset C++20: router perceptron kecil yang belajar memetakan instruksi ke
 lima belas expert deterministik. Ini bukan LLM dan bukan AI umum.
+
+## Demo visual
+
+Aset di bawah dibuat dari keluaran nyata biner `rb1` v0.81.0 oleh `scripts/make_visual_assets.sh`
+(bukan mockup; logo + screenshot CLI + screenshot HTTP + animasi router 15 expert + klip WebM).
+
+<p align="center"><img src="docs/assets/flow-15-experts.gif" alt="Animasi alur router perceptron dan 15 expert deterministik" width="760"></p>
+
+| CLI (`rb1 ask` / `explain` / `inspect`) | HTTP lokal (`rb1 serve`) |
+| --- | --- |
+| ![Screenshot CLI](docs/assets/screenshot-cli.png) | ![Screenshot HTTP](docs/assets/screenshot-http.png) |
+
+Klip audiovisual singkat (8 dtk, VP9 + Opus, audio nada prosedural ffmpeg — simulasi, bukan rekaman):
+[docs/assets/demo.webm](docs/assets/demo.webm) · ikon projek: [docs/assets/logo.png](docs/assets/logo.png) ·
+[docs/assets/logo.ico](docs/assets/logo.ico)
+
+Rincian pengalaman inti dan standar kualitas: [docs/QUALITY.md](docs/QUALITY.md).
 
 ## Riset & Benchmark (lihat langsung)
 
