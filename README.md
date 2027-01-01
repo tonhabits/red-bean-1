@@ -271,6 +271,8 @@ Butuh CMake 3.20+, compiler C++20, dan bash (Linux; di Windows pakai WSL).
 `bash scripts/verify.sh` menjalankan build, `ctest`, determinisme, `RB1W1`, PBM, upgrade, dan semua
 tes penerimaan `tests/accept/T*.sh`. CI `.github/workflows/verify.yml` menjalankan perintah yang sama
 di setiap push dan pull request.
+Bila `TMPDIR` kosong dan `/tmp` hanya punya bebas < 1 GiB (misalnya tmpfs sempit di device), `verify.sh`
+otomatis memakai `.rb1-verify-tmp` di samping repo dan membersihkannya saat selesai.
 
 ## Autoloop Instabox
 
