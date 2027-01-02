@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased]
+## [0.88.0] — 2027-01-02 — P42: B2 gelombang 25 (SP.DYN.CBRT.IN 1 desimal) + T4 distilasi output reasoning
 
 ### Added
 - T4 prototipe Distilasi Output Reasoning (`scripts/benchmark_reasoning_distillation.sh` → `reports/REASONING_DISTILLATION_V1.md`; `tests/accept/T137.sh` T137 OK): guru SIMULASI (bank artefak T3, deterministik, bukan API frontier) menghasilkan output reasoning untuk 14 tugas tertutup token-disjoint; siswa RB1 dilatih ringan dari output guru (2 set angka per frasa, 28 baris latih + 14 validasi, 2 epoch CPU): base 4/14 (28,6%) → siswa 14/14 (100,0%) = bank T3 14/14 (recovery 1,00; model siswa 565 B vs bank 863 B vs model guru 471 B); hold-out 15 parafrase baru: base 1/15, siswa 1/15 (tugas berbeda: tambahin ya vs range ya), bank 0/15. Catatan batas: siswa dilatih dari nol sehingga token khusus guru (mis. "range") tidak terbawa; distilasi memulihkan tugas tertutup dengan model lebih kecil dari bank, bukan menambah generalisasi parafrase. QUALITY Q15; INSIGHTS-AI status T4; README.
