@@ -152,6 +152,8 @@ INFER_MS=$(getm INFER_MS); FLOP_EST=$(getm FLOP_EST); PCT_BUDGET=$(getm PCT_BUDG
     echo "  benchmark tertutup yang disertakan. Bandingkan metrik ini hanya pada benchmark yang sama."
     echo "- Target konsep radikal (owner 2 Jan 2027): artefak ≤1 MB, latih <30 hari, benchmark pemulihan"
     echo "  perilaku; laporan ini adalah titik nol (T0). Lihat \`docs/INSIGHTS-AI.md\`."
+    echo "- **Ukuran biner** mengikuti build lokal (GCC 14.2.0 di mesin ini); biner arsip rilis CI dapat"
+    echo "  berbeda — bandingkan di \`reports/TINY_MODEL_BUDGET_V1.md\` bagian Perbandingan biner."
 } >"$OUT"
 
 echo "EFFICIENCY_BASELINE_OK total_bytes=${TOTAL_BYTES} capability=${CAP_PASS}/${CAP_TOTAL} sources=${CAP_SOURCES} per_MB=${PER_MB} model_per_MB=${MODEL_PER_MB} train_s=${TRAIN_S} infer_ms=${INFER_MS} flop_est=${FLOP_EST}"

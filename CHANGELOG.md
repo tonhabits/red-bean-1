@@ -6,6 +6,9 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 
 ## [Unreleased]
 
+### Fixed
+- OPE-20 (temuan dokumentasi low audit HOME-4 v0.86.0): angka T0/T1 dipisahkan antara build lokal GCC 14.2.0 (biner Linux 466.328 B → artefak 823.489 B / 2,38% plafon 33 MB; headroom 176.511 B) dan biner arsip rilis CI v0.86.0 (588.256 B → artefak 945.417 B / 2,73%; headroom 54.583 B; tetap ≤1 MB). `scripts/benchmark_tiny_model_budget.sh` kini menerima `ARCHIVE_RB1=<biner arsip>` untuk mengukur perbandingan keduanya secara nyata (`ARCHIVE_BINER_CHECK archive_binary=588256 archive_total=945417 archive_headroom=54583 archive_status=LULUS`); `reports/TINY_MODEL_BUDGET_V1.md` memuat tabel perbandingan; `reports/EFFICIENCY_BASELINE_V1.md` + `reports/RB2_ARTIFACT_SIZE_V1.md` + README + INSIGHTS-AI + QUALITY Q12 diselaraskan; `tests/accept/T132.sh` menguji mode arsip.
+
 ### Added
 - T2 prototipe kurasi data textbook (`scripts/benchmark_textbook_curation.sh` → `reports/TEXTBOOK_CURATION_V1.md`; `tests/accept/T134.sh` T134 OK): guru RB1 kanonik melabeli 90 baris latih (15 expert × 3 varian instruksi × 2 set angka) + 19 baris validasi; hold-out 15 parafrase baru (tidak ada di data latih): base 1/15 benar (6,7%) → siswa terkurasi 15/15 benar (100,0%), gain +93,3 poin persen, latih 2 epoch CPU. Catatan iterasi: varian yang berbagi token generik ("paling", "hitung", "nilai") gagal pada konsistensi latih (`Training consistency failure`), versi final memakai token pembeda unik per expert. QUALITY Q14; INSIGHTS-AI status T2; README.
 

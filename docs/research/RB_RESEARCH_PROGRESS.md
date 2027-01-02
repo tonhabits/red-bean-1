@@ -1276,3 +1276,18 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - `tests/accept/T134.sh` → `T134 OK`; QUALITY Q14; `docs/INSIGHTS-AI.md` §6 status T2; README.
 - Belum rilis: kumpulkan 2–3 item material untuk v0.87.0 (churn note); kandidat berikutnya T4
   distilasi output reasoning atau B2 gelombang 24.
+
+## 91. P39 — OPE-20 penyelarasan angka biner lokal vs biner arsip rilis (2027-01-02)
+
+- Temuan audit HOME-4 v0.86.0 (OPE-20, low): angka T0/T1 466.328 B / 823.489 B adalah build lokal
+  GCC 14.2.0; biner arsip rilis CI v0.86.0 588.256 B → total artefak 945.417 B (2,73% plafon 33 MB;
+  94,54% anggaran 1 MB; headroom 54.583 B; tetap LULUS).
+- `scripts/benchmark_tiny_model_budget.sh` menerima `ARCHIVE_RB1=<biner arsip>`; laporan
+  `reports/TINY_MODEL_BUDGET_V1.md` memuat tabel perbandingan build lokal vs arsip (diukur ulang
+  dari arsip v0.86.0 yang diunduh); `ARCHIVE_BINER_CHECK archive_binary=588256 archive_total=945417
+  archive_headroom=54583 archive_status=LULUS`.
+- `tests/accept/T132.sh` menguji mode arsip + biner arsip tidak ada; README, CHANGELOG
+  `[Unreleased]`, QUALITY Q12, `docs/INSIGHTS-AI.md`, `reports/EFFICIENCY_BASELINE_V1.md`,
+  `reports/RB2_ARTIFACT_SIZE_V1.md` diselaraskan. Catatan: aset rilis v0.86.0 (termasuk README
+  yang tercatat di SHA256SUMS) tidak diubah; koreksi angka masuk ke dokumen repo dan catatan rilis
+  v0.87.0.
