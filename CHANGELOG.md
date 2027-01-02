@@ -4,6 +4,11 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased]
+
+### Added
+- B2 gelombang 25: dataset `data/worldbank_crude_birth_rate_2019_2023.txt` — indikator `SP.DYN.CBRT.IN` (Birth rate, crude per 1.000 people) 10 negara × 5 tahun 2019–2023, 50 baris, 1 desimal, lastupdated 2026-12-16, 50/50 terisi, rentang 6,0–34,7 (Japan 6,0; Nigeria 34,7); `scripts/benchmark_worldbank_crude_birth_rate_tasks.sh` 110/110 → `reports/BENCHMARK_WORLDBANK_CRUDE_BIRTH_RATE_V1.md`; `scripts/benchmark_rb2_crosssource_v25.sh` 29 sumber data nyata (repo + 28 indikator World Bank), 3087/3087 → `reports/RB2_CROSSSOURCE_BENCH_V25.md`; `tests/accept/T136.sh` T136 OK; audit validasi v25; T84 ekspektasi 3087/3087 sources=29; T82 label 28 dataset; `scripts/benchmark_artifact_size.sh` + `benchmark_tiny_model_budget.sh` menyertakan dataset ke-28 → artefak B4 826.551 B lokal (2,39%, headroom 173.449 B) / 948.479 B dengan biner arsip v0.87.0 (2,74%, headroom 51.521 B, LULUS); `docs/INSIGHTS.md` siklus 31 (sumber nyata World Bank API metadata + data API + World Bank Data + UN DESA WPP 2024).
+
 ## [0.87.0] — 2027-01-02 — P39/P40: T2 kurasi data textbook + OPE-20 penyelarasan angka biner + B2 gelombang 24 (SP.DYN.IMRT.IN 1 desimal)
 
 ### Fixed

@@ -1432,3 +1432,73 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
 **Pilihan siklus berikutnya: P40** (rilis v0.87.0 setelah 3 item material terkumpul) atau P39 (T4) bila owner ingin menambah item — UTAMA.
+
+## Siklus 31 — 2027-01-02 (P36: B2 gelombang 25 — tingkat kelahiran kasar `SP.DYN.CBRT.IN` 1 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `SP.DYN.CBRT.IN`**
+   (https://api.worldbank.org/v2/indicator/SP.DYN.CBRT.IN?format=json). Respons API (HTTP 200):
+   nama "Birth rate, crude (per 1,000 people)"; sumber "World Development Indicators"; catatan
+   sumber: "Crude birth rate indicates the number of live births occurring during the year, per
+   1,000 population estimated at midyear. Subtracting the crude death rate from the crude birth
+   rate provides the rate of natural increase, which is equal to the rate of population change in
+   the absence of migration."; organisasi sumber: "World Population Prospects, United Nations
+   (UN), publisher: UN Population Division; Statistical databases and publications from national
+   statistical offices, NSOs; Demographic Statistics, Eurostat (ESTAT); Population and Vital
+   Statistics Report (various years), UN Statistical Division".
+2. **World Bank API — data indikator**
+   (https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.DYN.CBRT.IN?date=2019:2023&format=json).
+   Respons API (HTTP 200): `lastupdated 2026-12-16`, 50 baris (10 negara × 5 tahun), 50/50 nilai
+   terisi, rentang 6,0 (Japan 2023) – 34,685 (Nigeria 2019); setelah pembulatan 1 desimal
+   (ROUND_HALF_UP): 6,0–34,7. Indonesia 16,909 (2019) → 15,941 (2023); India 17,368 → 16,146;
+   Nigeria 34,685 → 32,954; Japan 7,0 → 6,0; Germany 9,4 → 8,3; United States 11,4 → 10,7.
+3. **World Bank Data — halaman indikator**
+   (https://data.worldbank.org/indicator/SP.DYN.CBRT.IN). Halaman resmi (HTTP 200): sumber World
+   Population Prospects (UN Population Division), NSOs, Eurostat, UN Statistical Division;
+   lisensi "CC BY-4.0"; rentang data "1960 - 2024".
+4. **UN DESA — World Population Prospects 2024**
+   (https://population.un.org/wpp/). Halaman resmi (HTTP 200): "The 2024 Revision of World
+   Population Prospects is the twenty-eighth edition of official United Nations population
+   estimates and projections ... presents population estimates from 1950 to the present for 237
+   countries or areas, underpinned by analyses of historical demographic trends ... considers the
+   results of 1,910 national population censuses conducted between 1950 and 2023 ... and from
+   3,189 nationally representative sample surveys ... presents population projections to the year
+   2100".
+
+### Kebutuhan pengguna
+
+- **Indikator demografi kelahiran baru**: 27 indikator World Bank sebelumnya mencakup fertilitas
+  (`SP.DYN.TFRT.IN`) dan kematian, tetapi belum tingkat kelahiran kasar (`SP.DYN.CBRT.IN`, per
+  1.000 penduduk); indikator ini menambah 50 nilai nyata 1 desimal (6,0–34,7) dari UN Population
+  Division/WPP 2024 dengan lisensi CC BY-4.0.
+- **Rentang lebar & nilai unik**: Nigeria 34,7 (2019) → 33,0 (2023) (SUM 168,1; PERCENT 95,0;
+  RANK 9,0); Indonesia 16,9 → 15,9 (SUM 82,1; PERCENT 94,0); Japan 7,0 → 6,0 (SUM 32,7; PERCENT
+  86,0; RANK 0,0); MODE 0,0 pada Indonesia/Japan/Nigeria (tidak ada nilai berulang).
+- **Integrasi tanpa regresi**: lintas sumber v25 (29 sumber, 3087/3087) memastikan 28 sumber lama
+  tetap lulus; audit validasi memakai v25; T124–T136 dipertahankan; T82 label 28 dataset;
+  artefak B4 diukur ulang (28 dataset): 826.551 B lokal / 948.479 B biner arsip (headroom 51.521 B
+  ≤1 MB).
+
+### Status usulan sebelumnya
+
+- P36 **diwujudkan (gelombang 25)**: `data/worldbank_crude_birth_rate_2019_2023.txt` (indikator
+  `SP.DYN.CBRT.IN`, 50 baris, 10 negara × 5 tahun, 1 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_crude_birth_rate_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v25.sh` (29 sumber, 3087/3087) + `tests/accept/T136.sh`;
+  audit validasi v25; T84 diperbarui; laporan
+  `reports/BENCHMARK_WORLDBANK_CRUDE_BIRTH_RATE_V1.md`, `reports/RB2_CROSSSOURCE_BENCH_V25.md`.
+- P39/P40 **diwujudkan (v0.87.0)**: T2 kurasi data textbook, OPE-20 penyelarasan angka biner,
+  gelombang 24 `SP.DYN.IMRT.IN`; rilis v0.87.0 terbit 200 aset (smoke arsip OK).
+- P28 **belum** (`verify.sh` ringkasan JSON — SEKUNDER).
+- P1–P4, P6–P40 selesai/diimplementasikan (v0.56.0–v0.87.0 + [Unreleased]).
+
+### Usulan (kandidat siklus 32)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P41 | T4 distilasi output reasoning (ala R1-Distill/BitDistill) — prototipe kecil terukur | Melengkapi rencana red-bean tiny model | UTAMA |
+| P42 | Item material mesin referensi CSTLR-CPM (kumpulkan 2–3 item untuk rilis berikutnya) | Konsep CSTLR-CPM lintas projek | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P41 (T4)** atau P42 (CSTLR-CPM) — UTAMA.
