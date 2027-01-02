@@ -9,7 +9,7 @@ trap cleanup EXIT
 fail=0
 fail_msg() { echo "GAGAL T141: $*"; fail=1; }
 
-# 1) Dataset populasi usia 0-14 tahun 2 desimal: 10 negara x 5 tahun = 50 baris, semua 2 desimal.
+# 1) Dataset harapan hidup perempuan 2 desimal: 10 negara x 5 tahun = 50 baris, semua 2 desimal.
 rows=$(grep -vc '^#' data/worldbank_life_expectancy_female_2019_2023_2dp.txt) || true
 [[ "$rows" == "50" ]] || fail_msg "dataset harapan hidup perempuan bukan 50 baris data ($rows)"
 bad=$(grep -v '^#' data/worldbank_life_expectancy_female_2019_2023_2dp.txt | awk -F'|' '{ gsub(/^ +| +$/, "", $3); if ($3 !~ /^[0-9]+\.[0-9][0-9]$/) c++ } END { print c + 0 }')

@@ -1450,3 +1450,20 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Artefak B4 831.433 B lokal (2,40%, headroom 168.567 B ≤1 MB) / 953.361 B dengan biner arsip
   v0.89.0 (2,76%, headroom 46.639 B, LULUS); INSIGHTS siklus 34 (4 sumber nyata: World Bank API
   metadata + data API + World Bank Data Catalog + UN DESA World Population Prospects).
+
+
+## 102. B2 gelombang 29 — P48: harapan hidup laki-laki `SP.DYN.LE00.MA.IN` 2 desimal (2027-01-02)
+
+- Dataset `data/worldbank_life_expectancy_male_2019_2023_2dp.txt`: indikator `SP.DYN.LE00.MA.IN`
+  (Life expectancy at birth, male, years), 10 negara × 2019–2023, 50 baris, 2 desimal,
+  lastupdated 2026-12-16, 50/50 terisi, rentang 52,71–81,56 (Nigeria 2020 52,71; Japan 2020 81,56;
+  Indonesia 2023 69,04).
+- `scripts/benchmark_worldbank_life_male_decimal_tasks.sh` 110/110 →
+  `reports/BENCHMARK_WORLDBANK_LIFE_MALE_V1.md` (SUM Indonesia 338,43; PERCENT Japan 100,00;
+  RANK Nigeria 0,00).
+- `scripts/benchmark_rb2_crosssource_v29.sh` 33 sumber data nyata (repo + 32 indikator World Bank),
+  3527/3527 → `reports/RB2_CROSSSOURCE_BENCH_V29.md`; audit validasi v29; T84 3527/3527 sources=33;
+  T82 32 dataset; T142 OK; OPE-21 komentar T139/T141 dirapikan.
+- Artefak B4 833.050 B lokal (2,40%, headroom 166.950 B ≤1 MB) / 954.978 B dengan biner arsip
+  v0.89.0 (2,76%, headroom 45.022 B, LULUS); INSIGHTS siklus 35 (4 sumber nyata: World Bank API
+  metadata + data API + World Bank Data Catalog + UN DESA World Population Prospects).

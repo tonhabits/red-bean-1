@@ -1,0 +1,53 @@
+# Harapan hidup saat lahir laki-laki (tahun) 2019-2023 (2 desimal) — sumber: World Bank API, indikator SP.DYN.LE00.MA.IN.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.DYN.LE00.MA.IN?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16, 50/50 nilai terisi. Nilai dibulatkan ke 2 angka desimal (ROUND_HALF_UP) untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 72.65
+Brazil | 2020 | 71.54
+Brazil | 2021 | 69.81
+Brazil | 2022 | 71.73
+Brazil | 2023 | 72.76
+China | 2019 | 75.30
+China | 2020 | 75.25
+China | 2021 | 75.49
+China | 2022 | 75.47
+China | 2023 | 75.20
+France | 2019 | 79.90
+France | 2020 | 79.20
+France | 2021 | 79.30
+France | 2022 | 79.30
+France | 2023 | 80.10
+Germany | 2019 | 79.00
+Germany | 2020 | 78.70
+Germany | 2021 | 78.40
+Germany | 2022 | 78.33
+Germany | 2023 | 78.70
+India | 2019 | 69.31
+India | 2020 | 68.53
+India | 2021 | 65.87
+India | 2022 | 70.24
+India | 2023 | 70.52
+Indonesia | 2019 | 68.33
+Indonesia | 2020 | 66.64
+Indonesia | 2021 | 65.55
+Indonesia | 2022 | 68.87
+Indonesia | 2023 | 69.04
+Japan | 2019 | 81.41
+Japan | 2020 | 81.56
+Japan | 2021 | 81.47
+Japan | 2022 | 81.05
+Japan | 2023 | 81.09
+Nigeria | 2019 | 52.77
+Nigeria | 2020 | 52.71
+Nigeria | 2021 | 53.16
+Nigeria | 2022 | 53.78
+Nigeria | 2023 | 54.18
+United Kingdom | 2019 | 79.55
+United Kingdom | 2020 | 78.36
+United Kingdom | 2021 | 78.72
+United Kingdom | 2022 | 79.10
+United Kingdom | 2023 | 79.36
+United States | 2019 | 76.30
+United States | 2020 | 74.20
+United States | 2021 | 73.50
+United States | 2022 | 74.80
+United States | 2023 | 75.80
