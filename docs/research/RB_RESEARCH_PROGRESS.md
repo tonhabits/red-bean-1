@@ -1383,3 +1383,20 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Artefak B4 828.174 B lokal (2,39%, headroom 171.826 B ≤1 MB) / 950.102 B dengan biner arsip
   v0.88.0 (2,75%, headroom 49.898 B, LULUS); INSIGHTS siklus 32 (4 sumber nyata: World Bank API
   metadata + data API + World Bank Data Catalog + World Bank Terms & Conditions for datasets).
+
+
+## 98. B2 gelombang 27 — P44: pengeluaran kesehatan out-of-pocket `SH.XPD.OOPC.CH.ZS` 2 desimal (2027-01-02)
+
+- Dataset `data/worldbank_oop_health_2019_2023_2dp.txt`: indikator `SH.XPD.OOPC.CH.ZS`
+  (Out-of-pocket expenditure, % of current health expenditure), 10 negara × 2019–2023, 50 baris,
+  2 desimal, lastupdated 2026-12-16, 50/50 terisi, rentang 9,17–76,24 (Nigeria 2021 76,24;
+  Indonesia 2023 31,08; Japan 2021 10,82).
+- `scripts/benchmark_worldbank_oop_health_decimal_tasks.sh` 110/110 →
+  `reports/BENCHMARK_WORLDBANK_OOP_HEALTH_V1.md` (SUM Indonesia 156,96; PERCENT Japan 95,00;
+  RANK Nigeria 9,00).
+- `scripts/benchmark_rb2_crosssource_v27.sh` 31 sumber data nyata (repo + 30 indikator World Bank),
+  3307/3307 → `reports/RB2_CROSSSOURCE_BENCH_V27.md`; audit validasi v27; T84 3307/3307 sources=31;
+  T82 30 dataset; T139 OK.
+- Artefak B4 829.816 B lokal (2,40%, headroom 170.184 B ≤1 MB) / 951.744 B dengan biner arsip
+  v0.88.0 (2,75%, headroom 48.256 B, LULUS); INSIGHTS siklus 33 (5 sumber nyata: World Bank API
+  metadata + data API + WHO GHED + WHO Health Financing + World Bank Data Catalog).

@@ -1,0 +1,53 @@
+# Pengeluaran kesehatan out-of-pocket (% dari belanja kesehatan saat ini) 2019-2023 (2 desimal) — sumber: World Bank API, indikator SH.XPD.OOPC.CH.ZS.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SH.XPD.OOPC.CH.ZS?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16, 50/50 nilai terisi. Nilai dibulatkan ke 2 angka desimal (ROUND_HALF_UP) untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 24.88
+Brazil | 2020 | 26.09
+Brazil | 2021 | 25.27
+Brazil | 2022 | 27.25
+Brazil | 2023 | 26.23
+China | 2019 | 35.23
+China | 2020 | 34.79
+China | 2021 | 34.39
+China | 2022 | 31.63
+China | 2023 | 32.17
+France | 2019 | 10.32
+France | 2020 | 9.42
+France | 2021 | 9.17
+France | 2022 | 9.25
+France | 2023 | 9.26
+Germany | 2019 | 12.38
+Germany | 2020 | 11.34
+Germany | 2021 | 11.36
+Germany | 2022 | 10.43
+Germany | 2023 | 11.05
+India | 2019 | 52.00
+India | 2020 | 49.51
+India | 2021 | 45.11
+India | 2022 | 44.54
+India | 2023 | 43.89
+Indonesia | 2019 | 34.55
+Indonesia | 2020 | 31.20
+Indonesia | 2021 | 27.17
+Indonesia | 2022 | 32.96
+Indonesia | 2023 | 31.08
+Japan | 2019 | 12.90
+Japan | 2020 | 11.56
+Japan | 2021 | 10.82
+Japan | 2022 | 11.15
+Japan | 2023 | 12.24
+Nigeria | 2019 | 71.50
+Nigeria | 2020 | 74.68
+Nigeria | 2021 | 76.24
+Nigeria | 2022 | 75.74
+Nigeria | 2023 | 71.90
+United Kingdom | 2019 | 16.04
+United Kingdom | 2020 | 12.41
+United Kingdom | 2021 | 13.02
+United Kingdom | 2022 | 14.38
+United Kingdom | 2023 | 14.63
+United States | 2019 | 11.31
+United States | 2020 | 10.07
+United States | 2021 | 10.73
+United States | 2022 | 10.97
+United States | 2023 | 10.93
