@@ -4,6 +4,23 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased]
+
+### Added
+- Dataset `data/worldbank_population_65plus_2019_2023.txt`: indikator `SP.POP.65UP.TO.ZS`
+  (population ages 65 and above, % of total population) 10 negara x 5 tahun 2019-2023, 50 baris,
+  **1 desimal** (ROUND_HALF_UP), lastupdated 2026-12-16, 50/50 nilai terisi, rentang 3,0-29,6
+  (Nigeria 3,0; Japan 29,6).
+- `scripts/benchmark_worldbank_pop65_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM, MAX, MIN,
+  COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 1`; laporan
+  `reports/BENCHMARK_WORLDBANK_POP65_V1.md` (110/110 lulus).
+- `scripts/benchmark_rb2_crosssource_v22.sh`: benchmark lintas sumber v22 — 26 sumber data nyata
+  (agregat repo + 25 indikator World Bank termasuk `SP.POP.65UP.TO.ZS` 1 desimal), 2757/2757 tugas;
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V22.md`; `scripts/audit_validation.sh` memakai v22;
+  `scripts/benchmark_artifact_size.sh` + T82 label 25 dataset; T84 ekspektasi 2757/2757 sources=26.
+- `tests/accept/T129.sh` -> `T129 OK`; `docs/INSIGHTS.md` siklus 28 (World Bank API metadata +
+  data + World Bank Data page + UN DESA WPP 2024); README tabel gelombang 22.
+
 ## [0.84.0] — 2027-01-02 — P32: `rb1 repl` interaktif (P33) + gelombang 21 (P31)
 
 ### Added

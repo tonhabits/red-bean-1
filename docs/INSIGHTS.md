@@ -1223,3 +1223,71 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
 **Pilihan siklus berikutnya: P31** (rilis v0.83.0 gelombang 21 — UTAMA) kecuali owner memutuskan lain.
+
+## Siklus 28 — 2027-01-02 (P32: B2 gelombang 22 — populasi usia 65+ `SP.POP.65UP.TO.ZS` 1 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `SP.POP.65UP.TO.ZS`**
+   (https://api.worldbank.org/v2/indicator/SP.POP.65UP.TO.ZS?format=json). Respons API (HTTP 200):
+   nama "Population ages 65 and above (% of total population)"; sumber "World Development
+   Indicators"; catatan sumber: "Population ages 65 and above as a percentage of the total
+   population. Population is based on the de facto definition of population, which counts all
+   residents regardless of legal status or citizenship."; organisasi sumber: "World Population
+   Prospects, United Nations (UN), publisher: UN Population Division"; topik "Health ".
+2. **World Bank API — data indikator** (https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.POP.65UP.TO.ZS?date=2019:2023&format=json).
+   Respons API (HTTP 200): `lastupdated 2026-12-16`, 50 baris (10 negara × 5 tahun), 50/50 nilai
+   terisi, rentang 2,97488504235954 (Nigeria 2019) – 29,5618100807812 (Japan 2023); setelah
+   pembulatan 1 desimal (ROUND_HALF_UP): 3,0–29,6. Indonesia 6,5 (2019) → 7,0 (2023); Japan
+   28,6 → 29,6; Germany 21,6 → 22,8; United States 15,7 → 17,4; Nigeria 3,0 sepanjang 2019–2023.
+3. **World Bank Data — halaman indikator** (https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS).
+   Halaman resmi (HTTP 200): sumber "World Population Prospects, United Nations ( UN ), publisher:
+   UN Population Division"; lisensi "CC BY-4.0"; rentang data "1960 - 2025"; nilai terbaru 2025
+   antara lain Brazil 11.48, China 14.91, France 22.54, Germany 23.70.
+4. **UN DESA Population Division — World Population Prospects 2024: Dataset**
+   (https://www.un.org/development/desa/pd/content/world-population-prospects-2024). Halaman resmi
+   (HTTP 200): "World Population Prospects 2024 adopts the analytical framework of the demographic
+   transition—the historic shift towards longer lives and smaller families—approximated here by
+   the timing at which populations peak in size, to explore differences in population trends that
+   characterise countries and regions today and provide insight into their future trajectories.";
+   "World Population Prospects 2024 is the twenty-eighth edition of the official United Nations
+   population estimates and projections. It presents population estimates from the 1950s to the
+   present for 237 countries or areas, underpinned by analyses of historical demographic trends.
+   The 2024 revision also presents population projections to the year 2100 that reflect a range
+   of plausible outcomes at the global, regional and national levels."
+
+### Kebutuhan pengguna
+
+- **Indikator demografi struktural**: 24 indikator World Bank sebelumnya mengukur populasi total,
+  urban/rural, kelahiran, kematian, harapan hidup, fertilitas, dan tenaga kerja, tetapi belum ada
+  porsi penduduk lanjut usia (65+); `SP.POP.65UP.TO.ZS` menambah dimensi penuaan populasi
+  (3,0% Nigeria – 29,6% Japan, 1 desimal, 50/50 terisi) dengan sumber resmi UN Population Division.
+- **Nilai kecil dan mode berulang**: dataset 1 desimal dengan rentang sempit (3,0–29,6) menguji
+  MODE pada Nigeria (3.0 muncul 5 kali → unik) dan negara lain (MODE 0.0), PERCENT (Japan 103,0;
+  Indonesia 108,0), serta RANK 0-based (Nigeria 0,0; India 1,0; Indonesia 2,0; Japan 9,0).
+- **Integrasi tanpa regresi**: lintas sumber v22 (26 sumber, 2757/2757) memastikan 25 sumber lama
+  tetap lulus; audit validasi memakai v22; T124 (v19), T126 (v20), T127 (v21), T128 (repl) tetap
+  dipertahankan sebagai regresi; T82 label 25 dataset; artefak B4 diukur ulang (25 dataset).
+
+### Status usulan sebelumnya
+
+- P32 **diwujudkan (gelombang 22)**: `data/worldbank_population_65plus_2019_2023.txt` (indikator
+  `SP.POP.65UP.TO.ZS`, 50 baris, 10 negara × 5 tahun, 1 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_pop65_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v22.sh` (26 sumber, 2757/2757) + `tests/accept/T129.sh`;
+  audit validasi v22; T84 diperbarui; rilis v0.85.0 menyusul di turn berikutnya.
+- P31 **diwujudkan (v0.83.0)**, P33 **diwujudkan (v0.84.0)**: `rb1 repl` interaktif (T128) terbit
+  di rilis v0.84.0 (189 aset, smoke arsip OK, HOME-4 audit bagian (a) LULUS).
+- P28 **belum** (`verify.sh` ringkasan JSON — SEKUNDER, ditunda sampai item UTAMA selesai).
+- P1–P4, P6–P31 selesai (v0.56.0–v0.84.0).
+
+### Usulan (kandidat siklus 29)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P34 | Rilis v0.85.0 (bump + RELEASE_NOTES + aset Linux/Windows + smoke) untuk gelombang 22 | Menutup P32 di artefak rilis | UTAMA |
+| P35 | B2 gelombang 23: indikator World Bank ke-26 + lintas sumber v23 (27 sumber) | Bukti B2 lebih luas | UTAMA |
+| P36 | INSIGHTS siklus 29 + penutupan item `docs/QUALITY.md` berikutnya | Pengalaman inti produk | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P34** (rilis v0.85.0 gelombang 22 — UTAMA) kecuali owner memutuskan lain.
