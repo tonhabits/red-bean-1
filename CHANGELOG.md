@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased]
+## [0.89.0] — 2027-01-02 — P46: B2 gelombang 26 (SP.POP.0014.TO.ZS 2 desimal) + gelombang 27 (SH.XPD.OOPC.CH.ZS 2 desimal) + T5 pemulihan perilaku & refresh
 
 ### Added
 - T5 benchmark pemulihan perilaku & refresh (`scripts/benchmark_behavior_recovery.sh` → `reports/BEHAVIOR_RECOVERY_V1.md`): menjalankan tiga prototipe (T3 bank artefak, T2 kurasi textbook, T4 distilasi reasoning) pada biner yang sama; rata-rata rasio pemulihan (siswa/target) 1,00; total waktu refresh (latih/refresh + evaluasi, wall-clock) ≈8 dtk (maksimum <5 dtk; target <1 hari LULUS); biaya ASUMSI $0 (CPU lokal, tanpa API); catatan kejujuran hold-out T4 (base 1/15, siswa 1/15, bank 0/15); `tests/accept/T140.sh` T140 OK; QUALITY Q16; INSIGHTS-AI status T5.

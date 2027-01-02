@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.88.0)
+# Red Bean 1: Fifteen Experts (v0.89.0)
 
 <p align="center"><img src="docs/assets/logo.png" alt="Logo Red Bean 1" width="140"></p>
 
@@ -378,6 +378,7 @@ Bukan Capy automation; berjalan sebagai systemd user timer di Instabox.
 
 ## Rilis
 
+- **v0.89.0 (P46)** — B2 gelombang 26 (populasi usia 0-14 tahun `SP.POP.0014.TO.ZS` 2 desimal, lintas sumber v26 30 sumber 3197/3197, 29 dataset) + B2 gelombang 27 (pengeluaran kesehatan out-of-pocket `SH.XPD.OOPC.CH.ZS` 2 desimal, lintas sumber v27 31 sumber 3307/3307, 30 dataset) + T5 benchmark pemulihan perilaku & refresh (T3/T2/T4, recovery 1,00, refresh ≈8 dtk, biaya ASUMSI $0) + INSIGHTS siklus 32–33; T138–T140. Catatan rilis: [releases/v0.89.0/README.md](releases/v0.89.0/README.md).
 - **v0.88.0 (P42)** — B2 gelombang 25 (tingkat kelahiran kasar `SP.DYN.CBRT.IN` 1 desimal, lintas sumber v25 29 sumber 3087/3087, 28 dataset) + T4 prototipe distilasi output reasoning (base 4/14 → siswa 14/14 = bank T3, model siswa 565 B vs bank 863 B; hold-out 15: base 1/15, siswa 1/15, bank 0/15) + INSIGHTS siklus 31; T136–T137. Catatan rilis: [releases/v0.88.0/README.md](releases/v0.88.0/README.md).
 - **v0.87.0 (P39/P40)** — B2 gelombang 24 (kematian bayi `SP.DYN.IMRT.IN` 1 desimal, lintas sumber v24 28 sumber 2977/2977, 27 dataset) + T2 prototipe kurasi data textbook (base 1/15 → siswa 15/15, +93,3 poin persen) + OPE-20 penyelarasan angka biner lokal vs arsip (mode `ARCHIVE_RB1`; artefak 825.015 B lokal / 946.943 B arsip, headroom 53.057 B ≤1 MB) + INSIGHTS siklus 30; T134–T135. Catatan rilis: [releases/v0.87.0/README.md](releases/v0.87.0/README.md).
 - **v0.86.0 (P38)** — B2 gelombang 23 (PM2.5 `EN.ATM.PM25.MC.M3` 1 desimal, lintas sumber v23 27 sumber 2867/2867) + T0 baseline efisiensi + T1 artefak ≤1 MB (biner lokal GCC 14.2.0 466.328 B strip `-s`, artefak 823.489 B, 121,43 poin/MB; biner arsip CI 588.256 B → artefak 945.417 B / 2,73%, headroom 54.583 B, tetap LULUS) + T3 prototipe Artifact Distillation (bank 22 entri, 4/20 → 20/20 tanpa gradient) + INSIGHTS-AI; T130–T133. Catatan rilis: [releases/v0.86.0/README.md](releases/v0.86.0/README.md).

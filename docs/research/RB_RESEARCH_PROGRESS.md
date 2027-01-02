@@ -1414,3 +1414,22 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   mesin/run.
 - `tests/accept/T140.sh` T140 OK; QUALITY Q16; INSIGHTS-AI status T5. Kumulatif [Unreleased]
   red-bean-1: gelombang 26 + gelombang 27 + T5 = 3 item material → siap bump/rilis v0.89.0.
+
+
+## 100. Rilis v0.89.0 — P46: B2 gelombang 26 (SP.POP.0014.TO.ZS 2 desimal) + gelombang 27 (SH.XPD.OOPC.CH.ZS 2 desimal) + T5 pemulihan perilaku & refresh (2027-01-02)
+
+- P43 gelombang 26: dataset `SP.POP.0014.TO.ZS` populasi usia 0-14 tahun 2 desimal (50 baris,
+  11,65–43,23, lastupdated 2026-12-16) + benchmark 110/110 + lintas sumber v26 (30 sumber,
+  3197/3197) + T138; audit v26; T84 3197/3197 sources=30; T82 29 dataset; INSIGHTS siklus 32
+  (4 sumber nyata).
+- P44 gelombang 27: dataset `SH.XPD.OOPC.CH.ZS` pengeluaran kesehatan out-of-pocket 2 desimal
+  (50 baris, 9,17–76,24, lastupdated 2026-12-16) + benchmark 110/110 + lintas sumber v27
+  (31 sumber, 3307/3307) + T139; audit v27; T84 3307/3307 sources=31; T82 30 dataset; INSIGHTS
+  siklus 33 (5 sumber nyata).
+- P45 T5: benchmark pemulihan perilaku & refresh (T3/T2/T4 pada biner yang sama; rata-rata
+  recovery 1,00; total refresh ≈8 dtk; biaya ASUMSI $0; T140; QUALITY Q16; INSIGHTS-AI status T5).
+- Rilis docs: model byte-identik v0.2.0–v0.88.0; biner Linux 466.328 B; artefak B4 829.816 B
+  (2,40%, 30 dataset) lokal / 951.744 B arsip v0.88.0 (2,75%, headroom 48.256 B); audit v27
+  (`RB2_AUDIT_OK cross=3307/3307 sources=31 artifact=829816/34603008 checksums=89 openapi=ok
+  ctest=ok`); OpenAPI 16 path versi 0.89.0; T07–T140.
+- Artefak di `releases/v0.89.0/`; `CHANGELOG.md` entri 0.89.0.
