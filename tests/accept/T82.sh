@@ -32,7 +32,7 @@ assert f"Total artefak: {total} byte dari batas {budget} byte" in text, text
 assert f"Sisa ruang: {budget - total} byte" in text, text
 assert "| Biner Linux `rb1` |" in text
 assert "| Model 15 expert (.rbn + .rbn1) |" in text
-assert "| Data (alias, sinonim, 30 dataset World Bank) |" in text
+assert "| Data (alias, sinonim, 31 dataset World Bank) |" in text
 assert "| Source (src/main.cpp + CMakeLists.txt) |" in text
 assert "| Vault contoh (BASE + turunan + LINK + fakta) |" in text
 

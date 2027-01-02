@@ -1433,3 +1433,20 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (`RB2_AUDIT_OK cross=3307/3307 sources=31 artifact=829816/34603008 checksums=89 openapi=ok
   ctest=ok`); OpenAPI 16 path versi 0.89.0; T07–T140.
 - Artefak di `releases/v0.89.0/`; `CHANGELOG.md` entri 0.89.0.
+
+
+## 101. B2 gelombang 28 — P47: harapan hidup perempuan `SP.DYN.LE00.FE.IN` 2 desimal (2027-01-02)
+
+- Dataset `data/worldbank_life_expectancy_female_2019_2023_2dp.txt`: indikator `SP.DYN.LE00.FE.IN`
+  (Life expectancy at birth, female, years), 10 negara × 2019–2023, 50 baris, 2 desimal,
+  lastupdated 2026-12-16, 50/50 terisi, rentang 53,24–87,71 (Nigeria 2019 53,24; Japan 2020 87,71;
+  Indonesia 2023 73,27).
+- `scripts/benchmark_worldbank_life_female_decimal_tasks.sh` 110/110 →
+  `reports/BENCHMARK_WORLDBANK_LIFE_FEMALE_V1.md` (SUM Indonesia 359,18; PERCENT Japan 100,00;
+  RANK Nigeria 0,00).
+- `scripts/benchmark_rb2_crosssource_v28.sh` 32 sumber data nyata (repo + 31 indikator World Bank),
+  3417/3417 → `reports/RB2_CROSSSOURCE_BENCH_V28.md`; audit validasi v28; T84 3417/3417 sources=32;
+  T82 31 dataset; T141 OK.
+- Artefak B4 831.433 B lokal (2,40%, headroom 168.567 B ≤1 MB) / 953.361 B dengan biner arsip
+  v0.89.0 (2,76%, headroom 46.639 B, LULUS); INSIGHTS siklus 34 (4 sumber nyata: World Bank API
+  metadata + data API + World Bank Data Catalog + UN DESA World Population Prospects).
