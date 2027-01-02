@@ -4,6 +4,11 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased]
+
+### Added
+- B2 gelombang 26: dataset `data/worldbank_population_0_14_2019_2023_2dp.txt` — indikator `SP.POP.0014.TO.ZS` (Population ages 0-14, % of total population) 10 negara × 5 tahun 2019–2023, 50 baris, 2 desimal, lastupdated 2026-12-16, 50/50 terisi, rentang 11,65–43,23 (Japan 11,65; Nigeria 43,23); `scripts/benchmark_worldbank_population_0_14_decimal_tasks.sh` 110/110 → `reports/BENCHMARK_WORLDBANK_POPULATION_0_14_V1.md`; `scripts/benchmark_rb2_crosssource_v26.sh` 30 sumber data nyata (repo + 29 indikator World Bank), 3197/3197 → `reports/RB2_CROSSSOURCE_BENCH_V26.md`; `tests/accept/T138.sh` T138 OK; audit validasi v26; T84 ekspektasi 3197/3197 sources=30; T82 label 29 dataset; `scripts/benchmark_artifact_size.sh` + `benchmark_tiny_model_budget.sh` menyertakan dataset ke-29 → artefak B4 828.174 B lokal (2,39%, headroom 171.826 B) / 950.102 B dengan biner arsip v0.88.0 (2,75%, headroom 49.898 B, LULUS); `docs/INSIGHTS.md` siklus 32 (sumber nyata World Bank API metadata + data API + World Bank Data Catalog + World Bank Terms & Conditions for datasets).
+
 ## [0.88.0] — 2027-01-02 — P42: B2 gelombang 25 (SP.DYN.CBRT.IN 1 desimal) + T4 distilasi output reasoning
 
 ### Added
