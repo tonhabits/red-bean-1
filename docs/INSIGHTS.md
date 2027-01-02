@@ -1769,3 +1769,69 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
 **Pilihan siklus berikutnya: P50 (gelombang 30)** atau P49 (rilis v0.90.0 setelah item cukup) — UTAMA.
+
+
+## Siklus 36 — 2027-01-02 (P50: B2 gelombang 30 — tutupan hutan `AG.LND.FRST.ZS` 2 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `AG.LND.FRST.ZS`**
+   (https://api.worldbank.org/v2/indicator/AG.LND.FRST.ZS?format=json). Respons API (HTTP 200):
+   nama "Forest area (% of land area)"; sumber "World Development Indicators"; catatan sumber:
+   "Forest area (% of land area) is the share of total land area that is under natural or planted
+   stands of trees of at least 5 meters in situ, whether productive or not, and excludes tree stands
+   in agricultural production systems (for example, in fruit plantations and agroforestry systems)
+   and trees in urban parks and gardens."; organisasi sumber: "FAOSTAT, Food and Agriculture
+   Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/RL,
+   publisher: Food and Agriculture Organization of the United Nations (FAO)".
+2. **World Bank API — data indikator**
+   (https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/AG.LND.FRST.ZS?date=2019:2023&format=json).
+   Respons API (HTTP 200): `lastupdated 2026-12-16`, 50 baris (10 negara × 5 tahun), 50/50 nilai
+   terisi, rentang mentah 13,2393668 (United Kingdom 2019) – 68,3786008 (Japan 2019); setelah
+   pembulatan 2 desimal (ROUND_HALF_UP): 13,24–68,38. Indonesia 50,841 (2019) → 50,627 (2023);
+   Nigeria 19,644 → 19,087; Japan 68,379 → 68,347; Brazil 60,420 → 58,936; United States 33,826 →
+   33,784.
+3. **FAO — Global Forest Resources Assessment**
+   (https://www.fao.org/forest-resources-assessment/en/). Halaman resmi (HTTP 200, judul "Home |
+   Global Forest Resources Assessments | Food and Agriculture Organization of the United Nations"):
+   "indicators for which FAO is the custodian agency: 15.1.1 (Forest area as a proportion of…" dan
+   "15.1.1 (forest area as a proportion of total land area)".
+4. **FAOSTAT — Forest land (data RL)**
+   (https://www.fao.org/faostat/en/#data/RL). Halaman resmi (HTTP 200, judul "FAOSTAT") adalah
+   sumber yang dirujuk metadata (`uri: https://www.fao.org/faostat/en/#data/RL`).
+
+### Kebutuhan pengguna
+
+- **Indikator tutupan hutan persentase baru**: 32 indikator World Bank sebelumnya sudah mencakup
+  luas hutan absolut (`AG.LND.FRST.K2`, km²), tetapi belum persentase tutupan hutan
+  (`AG.LND.FRST.ZS`); indikator ini menambah 50 nilai nyata 2 desimal (13,24–68,38) dari FAOSTAT.
+- **Rentang lebar & nilai unik**: Indonesia 50,84 → 50,63 (SUM 253,49; PERCENT 100,00; RANK 7,00);
+  Nigeria 19,64 → 19,09 (SUM 96,83; PERCENT 97,00; RANK 1,00); Japan 68,38 → 68,35 (SUM 341,80;
+  PERCENT 100,00; RANK 9,00); Brazil 60,42 → 58,94 (SUM 298,52; PERCENT 98,00; RANK 8,00); United
+  States 33,83 → 33,78 (SUM 169,01; PERCENT 100,00; RANK 6,00).
+- **Integrasi tanpa regresi**: lintas sumber v30 (34 sumber, 3637/3637) memastikan 33 sumber lama
+  tetap lulus; audit validasi memakai v30; T124–T143 dipertahankan; T82 label 33 dataset; artefak
+  B4 diukur ulang (33 dataset): 834.647 B lokal / 956.575 B biner arsip (headroom 43.425 B ≤1 MB).
+
+### Status usulan sebelumnya
+
+- P50 **diwujudkan (gelombang 30)**: `data/worldbank_forest_cover_2019_2023_2dp.txt` (indikator
+  `AG.LND.FRST.ZS`, 50 baris, 10 negara × 5 tahun, 2 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_forest_cover_decimal_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v30.sh` (34 sumber, 3637/3637) + `tests/accept/T143.sh`;
+  audit validasi v30; T84 diperbarui; laporan
+  `reports/BENCHMARK_WORLDBANK_FOREST_COVER_V1.md`, `reports/RB2_CROSSSOURCE_BENCH_V30.md`.
+- P48 gelombang 29 `SP.DYN.LE00.MA.IN` **terverifikasi HOME-4 LULUS** (PR #271, 0 temuan; OPE-21
+  ditutup Done).
+- P28 **belum** (`verify.sh` ringkasan JSON — SEKUNDER).
+- P1–P4, P6–P50 selesai/diimplementasikan (v0.56.0–v0.89.0 + [Unreleased]).
+
+### Usulan (kandidat siklus 37)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P51 | Rilis red-bean-1 v0.90.0 (gelombang 28 + 29 + 30 = 3 item material) | Menutup increment di artefak rilis | UTAMA |
+| P52 | B2 gelombang 31: indikator World Bank ke-34 (mis. `SH.IMM.IDPT` imunisasi DPT atau `SP.DYN.CDRT.IN` kematian kasar) | Menambah data nyata & ketahanan lintas sumber | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P51 (rilis v0.90.0)** — UTAMA.

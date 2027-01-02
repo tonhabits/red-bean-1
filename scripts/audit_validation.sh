@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Audit validasi menyeluruh RB2: ctest + benchmark lintas sumber v29 + ukuran artefak + checksum rilis
+# Audit validasi menyeluruh RB2: ctest + benchmark lintas sumber v30 + ukuran artefak + checksum rilis
 # + drift OpenAPI. Memerlukan biner hasil build (default build/rb1).
 # Pemakaian: bash scripts/audit_validation.sh
 # Env opsional: RB1=<path biner> BUILD=<folder build> OUT=<path laporan> WORK=<folder kerja>
@@ -23,10 +23,10 @@ ctest_rc=$?
 ctest_line=$(grep -m1 'tests passed' <<<"$ctest_out" || echo "ctest tidak terbaca")
 if [[ "$ctest_rc" -ne 0 ]]; then fail=1; fi
 
-cross_out=$(RB1="$RB1" OUT="$WORK/cross.md" WORK="$WORK/cross_work" bash scripts/benchmark_rb2_crosssource_v29.sh 2>&1)
+cross_out=$(RB1="$RB1" OUT="$WORK/cross.md" WORK="$WORK/cross_work" bash scripts/benchmark_rb2_crosssource_v30.sh 2>&1)
 cross_rc=$?
-cross_line=$(grep -m1 '^RB2_CROSSSOURCE_BENCH_V29_OK ' <<<"$cross_out" || true)
-cross_total=$(sed -nE 's/^RB2_CROSSSOURCE_BENCH_V29_OK total=([0-9]+)\/([0-9]+) sources=([0-9]+)$/\1\/\2 sources=\3/p' <<<"$cross_line")
+cross_line=$(grep -m1 '^RB2_CROSSSOURCE_BENCH_V30_OK ' <<<"$cross_out" || true)
+cross_total=$(sed -nE 's/^RB2_CROSSSOURCE_BENCH_V30_OK total=([0-9]+)\/([0-9]+) sources=([0-9]+)$/\1\/\2 sources=\3/p' <<<"$cross_line")
 if [[ "$cross_rc" -ne 0 || -z "$cross_total" ]]; then fail=1; fi
 
 size_out=$(RB1="$RB1" OUT="$WORK/size.md" WORK="$WORK/size_work" bash scripts/benchmark_artifact_size.sh 2>&1)
@@ -69,14 +69,14 @@ status() { if [[ "$1" -eq 0 ]]; then echo OK; else echo GAGAL; fi; }
     echo "| Pemeriksaan | Hasil | Status |"
     echo "|---|---|---|"
     echo "| ctest | $ctest_line | $(status "$ctest_rc") |"
-    echo "| Benchmark lintas sumber v29 | ${cross_total:-tidak terbaca} | $(status "$cross_rc") |"
+    echo "| Benchmark lintas sumber v30 | ${cross_total:-tidak terbaca} | $(status "$cross_rc") |"
     echo "| Ukuran artefak B4 (total/batas) | ${size_total:-tidak terbaca} | $(status "$size_rc") |"
     echo "| Checksum rilis (direktori) | ${chk_dirs:-tidak terbaca} | $(status "$chk_rc") |"
     echo "| Drift OpenAPI | ${oa_line:-tidak terbaca} | $(status "$oa_rc") |"
     echo
     echo "## Catatan"
     echo
-    echo "- \`verify.sh\` (tes penerimaan T07–T142) dijalankan terpisah sebelum audit ini; skrip ini tidak"
+    echo "- \`verify.sh\` (tes penerimaan T07–T143) dijalankan terpisah sebelum audit ini; skrip ini tidak"
     echo "  mengulanginya agar tidak membangun ulang biner."
     echo "- Benchmark memakai biner yang diberikan lewat \`RB1\` dan model v3 yang dilatih ulang oleh"
     echo "  masing-masing skrip benchmark; angka ekspektasi dihitung terpisah dengan awk."

@@ -26,7 +26,7 @@ tidak ada klaim tanpa bukti.**
 - **Posisi Red Bean 1:** model 471 B teks / 135 B `RB1W2` + artefak 877.502 B (biner 521.952 B) —
   sekitar 10^6–10^7× lebih kecil dari model frontier, tetapi **bukan LLM**: router perceptron
   integer + 15 expert aritmetika deterministik. Perbandingan kemampuan/byte harus jujur: RB1 unggul
-  pada tugas tertutup yang terverifikasi (lintas sumber v29 3527/3527, 33 sumber), bukan pada bahasa
+  pada tugas tertutup yang terverifikasi (lintas sumber v30 3637/3637, 34 sumber), bukan pada bahasa
   umum. Karena itu metrik efisiensi di §4 memisahkan "kemampuan terverifikasi" dari "bahasa umum".
 - **Rencana "red-bean tiny model" (§5):** target artefak ≤1 MB, latih <30 hari (realistis: jam–hari
   di CPU/GPU kecil), benchmark pemulihan perilaku yang bisa dijalankan ulang — memakai tiga jalur:
@@ -92,9 +92,9 @@ yang bisa dijalankan ulang**, bukan opini.
   521.952 B; `rb1 repl`/`ask` deterministik; lintas sumber v23 2867/2867 tugas dari 27 sumber;
   benchmark per dataset 110/110; acceptance T07–T130. Setelah gelombang 24 (dataset ke-27,
   `SP.DYN.IMRT.IN`, `SP.DYN.CBRT.IN`, `SP.POP.0014.TO.ZS`, `SH.XPD.OOPC.CH.ZS`, lalu
-  `SP.DYN.LE00.FE.IN`, lalu `SP.DYN.LE00.MA.IN`): lintas sumber v29 3527/3527 dari 33 sumber;
-  artefak B4 833.050 B lokal / 954.978 B dengan biner arsip CI (2,76% plafon 33 MB; headroom
-  45.022 B ≤1 MB).
+  `SP.DYN.LE00.FE.IN`, `SP.DYN.LE00.MA.IN`, lalu `AG.LND.FRST.ZS`): lintas sumber v30 3637/3637
+  dari 34 sumber; artefak B4 834.647 B lokal / 956.575 B dengan biner arsip CI (2,76% plafon
+  33 MB; headroom 43.425 B ≤1 MB).
 - Latih ulang model 15 expert: deterministik, detik (CPU), tanpa GPU, tanpa data eksternal.
 - **Keterbatasan yang harus diakui:** RB1 bukan LLM; tidak ada bahasa bebas, tidak ada generasi
   teks umum, tidak ada pengetahuan dunia di luar data/ekspert. Skor "kemampuan" RB1 hanya berlaku
