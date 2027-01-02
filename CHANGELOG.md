@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased]
+## [0.90.0] — 2027-01-02 — P51: B2 gelombang 28 (SP.DYN.LE00.FE.IN 2 desimal) + gelombang 29 (SP.DYN.LE00.MA.IN 2 desimal) + gelombang 30 (AG.LND.FRST.ZS 2 desimal)
 
 ### Added
 - B2 gelombang 30: dataset `data/worldbank_forest_cover_2019_2023_2dp.txt` — indikator `AG.LND.FRST.ZS` (Forest area, % of land area) 10 negara × 5 tahun 2019–2023, 50 baris, 2 desimal, lastupdated 2026-12-16, 50/50 terisi, rentang 13,24–68,38 (Nigeria 13,24; Japan 68,38); `scripts/benchmark_worldbank_forest_cover_decimal_tasks.sh` 110/110 → `reports/BENCHMARK_WORLDBANK_FOREST_COVER_V1.md`; `scripts/benchmark_rb2_crosssource_v30.sh` 34 sumber data nyata (repo + 33 indikator World Bank), 3637/3637 → `reports/RB2_CROSSSOURCE_BENCH_V30.md`; `tests/accept/T143.sh` T143 OK; audit validasi v30; T84 ekspektasi 3637/3637 sources=34; T82 label 33 dataset; `scripts/benchmark_artifact_size.sh` + `benchmark_tiny_model_budget.sh` menyertakan dataset ke-33 → artefak B4 834.647 B lokal (2,41%, headroom 165.353 B) / 956.575 B dengan biner arsip v0.89.0 (2,76%, headroom 43.425 B, LULUS); `docs/INSIGHTS.md` siklus 36 (sumber nyata World Bank API metadata + data API + FAO Global Forest Resources Assessment + FAOSTAT).

@@ -1486,3 +1486,23 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   metadata + data API + FAO Global Forest Resources Assessment + FAOSTAT).
 - Kumulatif [Unreleased] red-bean-1: gelombang 28 + gelombang 29 + gelombang 30 = 3 item material
   → siap bump/rilis v0.90.0.
+
+
+## 104. Rilis v0.90.0 — P51: B2 gelombang 28 (SP.DYN.LE00.FE.IN 2 desimal) + gelombang 29 (SP.DYN.LE00.MA.IN 2 desimal) + gelombang 30 (AG.LND.FRST.ZS 2 desimal) (2027-01-02)
+
+- P47 gelombang 28: dataset `SP.DYN.LE00.FE.IN` harapan hidup perempuan 2 desimal (50 baris,
+  53,24–87,71, lastupdated 2026-12-16) + benchmark 110/110 + lintas sumber v28 (32 sumber,
+  3417/3417) + T141; audit v28; T84 3417/3417 sources=32; T82 31 dataset; INSIGHTS siklus 34
+  (4 sumber nyata).
+- P48 gelombang 29: dataset `SP.DYN.LE00.MA.IN` harapan hidup laki-laki 2 desimal (50 baris,
+  52,71–81,56, lastupdated 2026-12-16) + benchmark 110/110 + lintas sumber v29 (33 sumber,
+  3527/3527) + T142; audit v29; T84 3527/3527 sources=33; T82 32 dataset; INSIGHTS siklus 35
+  (4 sumber nyata); OPE-21 komentar T139/T141 dirapikan.
+- P50 gelombang 30: dataset `AG.LND.FRST.ZS` tutupan hutan 2 desimal (50 baris, 13,24–68,38,
+  lastupdated 2026-12-16) + benchmark 110/110 + lintas sumber v30 (34 sumber, 3637/3637) + T143;
+  audit v30; T84 3637/3637 sources=34; T82 33 dataset; INSIGHTS siklus 36 (4 sumber nyata).
+- Rilis docs: model byte-identik v0.2.0–v0.89.0; biner Linux 466.328 B; artefak B4 834.647 B
+  (2,41%, 33 dataset) lokal / 956.575 B arsip v0.89.0 (2,76%, headroom 43.425 B); audit v30
+  (`RB2_AUDIT_OK cross=3637/3637 sources=34 artifact=834647/34603008 checksums=90 openapi=ok
+  ctest=ok`); OpenAPI 16 path versi 0.90.0; T07–T143.
+- Artefak di `releases/v0.90.0/`; `CHANGELOG.md` entri 0.90.0.
