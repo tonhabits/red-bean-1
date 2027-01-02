@@ -247,7 +247,8 @@ Rincian pengalaman inti dan standar kualitas: [docs/QUALITY.md](docs/QUALITY.md)
 | Benchmark lintas sumber v21 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v21.sh` — 25 sumber data nyata (repo + 24 indikator World Bank termasuk `SH.DYN.MORT` kematian balita 1 desimal), **2647/2647 tugas**; audit validasi memakai v21 (T127) |
 | Benchmark lintas sumber v22 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v22.sh` — 26 sumber data nyata (repo + 25 indikator World Bank termasuk `SP.POP.65UP.TO.ZS` populasi usia 65+ 1 desimal), **2757/2757 tugas**; audit validasi memakai v22 (T129) |
 | Benchmark lintas sumber v23 (RB2 B2) | `scripts/benchmark_rb2_crosssource_v23.sh` — 27 sumber data nyata (repo + 26 indikator World Bank termasuk `EN.ATM.PM25.MC.M3` PM2.5 1 desimal), **2867/2867 tugas**; audit validasi memakai v23 (T130) |
-| Baseline efisiensi (T0 red-bean tiny model) | `scripts/benchmark_efficiency_baseline.sh` → `reports/EFFICIENCY_BASELINE_V1.md`: artefak 879.073 B, model 606 B, latih 2 epoch CPU, lintas sumber v23 2867/2867; metrik kemampuan/byte, /FLOP (ESTIMASI), /dolar (T131); rencana di `docs/INSIGHTS-AI.md` |
+| Baseline efisiensi (T0 red-bean tiny model) | `scripts/benchmark_efficiency_baseline.sh` → `reports/EFFICIENCY_BASELINE_V1.md`: artefak 823.489 B, model 606 B, latih 2 epoch CPU, lintas sumber v23 2867/2867 → 121,43 poin/MB artefak; metrik kemampuan/byte, /FLOP (ESTIMASI), /dolar (T131); rencana di `docs/INSIGHTS-AI.md` |
+| Anggaran artefak ≤1 MB (T1) | `scripts/benchmark_tiny_model_budget.sh` → `reports/TINY_MODEL_BUDGET_V1.md`: total 823.489 B ≤ 1.000.000 B (headroom 176.511 B), biner Linux 466.328 B (strip `-s`, -10,7% dari 521.952 B), model 606 B; gagal bila melewati anggaran (T132) |
 | Dataset PM2.5 polusi udara World Bank (RB2 B2) | `data/worldbank_pm25_air_pollution_2019_2023.txt` — indikator `EN.ATM.PM25.MC.M3` (PM2.5 air pollution, mean annual exposure, µg/m³) 10 negara × 5 tahun (50 baris, 1 desimal, lastupdated 2026-12-16, 7,0–70,6) + `scripts/benchmark_worldbank_pm25_tasks.sh` 110/110 tugas (P34 gelombang 23) |
 | Dataset populasi usia 65+ World Bank (RB2 B2) | `data/worldbank_population_65plus_2019_2023.txt` — indikator `SP.POP.65UP.TO.ZS` (population ages 65 and above, % of total population) 10 negara × 5 tahun (50 baris, 1 desimal, lastupdated 2026-12-16, 3,0–29,6) + `scripts/benchmark_worldbank_pop65_tasks.sh` 110/110 tugas (P32 gelombang 22) |
 | Dataset kematian balita World Bank (RB2 B2) | `data/worldbank_under5_mortality_2019_2023.txt` — indikator `SH.DYN.MORT` (mortality rate under-5 per 1,000 live births) 10 negara × 5 tahun (50 baris, 1 desimal, lastupdated 2026-12-16, 2,4–117,6) + `scripts/benchmark_worldbank_under5_mortality_tasks.sh` 110/110 tugas (P31 gelombang 21) |
@@ -289,7 +290,7 @@ Rincian pengalaman inti dan standar kualitas: [docs/QUALITY.md](docs/QUALITY.md)
 | Vault compact (RB2 B3) | `rb1 vault compact <vault.idx> <facts.txt> [--json]` memvalidasi lalu menghapus duplikat fakta (komentar dipertahankan, tulis atomik bila ada yang dihapus); `COMPACT … before=… after=… removed=…`; tolak dataset tidak valid tanpa mengubah berkas (T87) |
 | Vault compact --check (RB2 B3) | `rb1 vault compact … --check [--json]` melaporkan duplikat tanpa menulis berkas (`CHECK file=… before=… after=… removed=…` / JSON `"check":true`); dataset tidak valid tetap ditolak (T88) |
 | Vault compact --out (RB2 B3) | `rb1 vault compact … --out <keluaran.txt> [--json]` menulis hasil deduplikasi ke berkas lain di dalam vault tanpa mengubah sumber (selalu ditulis bila valid, termasuk `removed=0`); `--check`+`--out` ditolak; `COMPACT file=… source=… before=… after=… removed=…` (T89) |
-| Ukuran artefak B4 (RB2) | `scripts/benchmark_artifact_size.sh` mengukur total paket (biner + model + data + source + vault contoh) terhadap plafon 33 MB → **879.073 B (2,54%)** dengan 26 dataset World Bank; gagal bila melewati plafon (T82) |
+| Ukuran artefak B4 (RB2) | `scripts/benchmark_artifact_size.sh` mengukur total paket (biner + model + data + source + vault contoh) terhadap plafon 33 MB → **823.489 B (2,37%)** dengan 26 dataset World Bank; gagal bila melewati plafon (T82); anggaran ≤1 MB (T132) |
 | Cek checksum rilis | `scripts/check_release_checksums.sh` memverifikasi `SHA256SUMS` di semua `releases/v*/` (36 direktori) dan dipanggil T82; rilis v0.1.0 diperbaiki (T82) |
 | Pemeriksa OpenAPI | `scripts/check_openapi.py` memastikan daftar path OpenAPI sama dengan rute di `src/main.cpp` dan versinya sinkron dengan `CMakeLists.txt` (T68) |
 | Alias CLI | `rb1 --version`/`-v` mencetak baris versi, `rb1 --help`/`-h` mencetak usage; alias hanya untuk tanpa argumen tambahan (T66) |
@@ -322,7 +323,7 @@ Rincian pengalaman inti dan standar kualitas: [docs/QUALITY.md](docs/QUALITY.md)
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 521.952 B (Linux, v0.85.0) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 466.328 B (Linux, main 2027-01-02, strip `-s`; v0.85.0 521.952 B) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji

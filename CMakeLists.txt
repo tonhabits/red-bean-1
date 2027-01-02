@@ -28,6 +28,7 @@ else()
         -Wextra
         -Wpedantic
     )
+    target_link_options(rb1 PRIVATE -s)
 endif()
 
 include(CTest)
