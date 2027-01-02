@@ -1703,3 +1703,69 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
 **Pilihan siklus berikutnya: P48 (gelombang 29)** atau P49 (rilis v0.90.0 setelah item cukup) — UTAMA.
+
+
+## Siklus 35 — 2027-01-02 (P48: B2 gelombang 29 — harapan hidup laki-laki `SP.DYN.LE00.MA.IN` 2 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `SP.DYN.LE00.MA.IN`**
+   (https://api.worldbank.org/v2/indicator/SP.DYN.LE00.MA.IN?format=json). Respons API (HTTP 200):
+   nama "Life expectancy at birth, male (years)"; sumber "World Development Indicators"; catatan
+   sumber: "Life expectancy at birth indicates the number of years a newborn infant would live if
+   prevailing patterns of mortality at the time of its birth were to stay the same throughout its
+   life."; organisasi sumber: "World Population Prospects, United Nations (UN), publisher: UN
+   Population Division; Statistical databases and publications from national statistical offices,
+   National Statistical Offices (NSOs); Demographic Statistics, Eurostat (ESTAT)".
+2. **World Bank API — data indikator**
+   (https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.DYN.LE00.MA.IN?date=2019:2023&format=json).
+   Respons API (HTTP 200): `lastupdated 2026-12-16`, 50 baris (10 negara × 5 tahun), 50/50 nilai
+   terisi, rentang mentah 52,707 (Nigeria 2020) – 81,56 (Japan 2020); setelah pembulatan 2 desimal
+   (ROUND_HALF_UP): 52,71–81,56. Indonesia 68,325 (2019) → 69,036 (2023); India 69,312 → 70,522;
+   Nigeria 52,769 → 54,176; Japan 81,41 → 81,09; United States 76,3 → 75,8.
+3. **World Bank Data Catalog — dataset 0037652 (Health Nutrition and Population Statistics)**
+   (https://datacatalog.worldbank.org/search/dataset/0037652). Halaman katalog (HTTP 200): memuat
+   seri "Life expectancy at birth, male (years)::Life expectancy at birth indicates the number of
+   years a newborn infant would live if prevailing patterns of mortality at the time of its birth
+   were to stay the same throughout its life.::60e99f4f-eece-eb11-bacc-000d3a3b9510::https://databank.worldbank.org/dat…".
+4. **UN DESA — World Population Prospects**
+   (https://population.un.org/wpp/). Halaman resmi (HTTP 200, judul "World Population Prospects")
+   adalah sumber yang dirujuk metadata indikator (UN Population Division); kutipan rinci WPP 2024
+   tercatat di siklus 31.
+
+### Kebutuhan pengguna
+
+- **Indikator harapan hidup laki-laki baru**: 31 indikator World Bank sebelumnya sudah mencakup
+  harapan hidup total (`SP.DYN.LE00.IN`) dan perempuan (`SP.DYN.LE00.FE.IN`), tetapi belum laki-laki
+  (`SP.DYN.LE00.MA.IN`); indikator ini menambah 50 nilai nyata 2 desimal (52,71–81,56) dari UN
+  Population Division/WPP dan melengkapi pasangan jenis kelamin.
+- **Rentang lebar & nilai unik**: Indonesia 68,33 → 69,04 (SUM 338,43; PERCENT 101,00; RANK 1,00);
+  Nigeria 52,77 → 54,18 (SUM 266,60; PERCENT 103,00; RANK 0,00); Japan 81,41 → 81,09 (SUM 406,58;
+  PERCENT 100,00; RANK 9,00); United States 76,30 → 75,80 (SUM 374,60; PERCENT 99,00; RANK 5,00).
+- **Integrasi tanpa regresi**: lintas sumber v29 (33 sumber, 3527/3527) memastikan 32 sumber lama
+  tetap lulus; audit validasi memakai v29; T124–T142 dipertahankan; T82 label 32 dataset; artefak
+  B4 diukur ulang (32 dataset): 833.050 B lokal / 954.978 B biner arsip (headroom 45.022 B ≤1 MB).
+- **OPE-21 (low, HOME-4)**: komentar baris 12 T139/T141 yang menyalin label T138 dirapikan; assertion
+  tidak berubah.
+
+### Status usulan sebelumnya
+
+- P48 **diwujudkan (gelombang 29)**: `data/worldbank_life_expectancy_male_2019_2023_2dp.txt`
+  (indikator `SP.DYN.LE00.MA.IN`, 50 baris, 10 negara × 5 tahun, 2 desimal, lastupdated
+  2026-12-16) + `scripts/benchmark_worldbank_life_male_decimal_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v29.sh` (33 sumber, 3527/3527) + `tests/accept/T142.sh`;
+  audit validasi v29; T84 diperbarui; laporan
+  `reports/BENCHMARK_WORLDBANK_LIFE_MALE_V1.md`, `reports/RB2_CROSSSOURCE_BENCH_V29.md`.
+- P47 gelombang 28 `SP.DYN.LE00.FE.IN` **terverifikasi HOME-4 LULUS** (PR #270, 0 temuan).
+- P28 **belum** (`verify.sh` ringkasan JSON — SEKUNDER).
+- P1–P4, P6–P48 selesai/diimplementasikan (v0.56.0–v0.89.0 + [Unreleased]).
+
+### Usulan (kandidat siklus 36)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P50 | B2 gelombang 30: indikator World Bank ke-33 (mis. `AG.LND.FRST.ZS` tutupan hutan 2 desimal atau `SH.IMM.IDPT` imunisasi DPT) | Menambah data nyata & ketahanan lintas sumber | UTAMA |
+| P49 | Rilis red-bean-1 v0.90.0 setelah 2–3 item material terkumpul (churn note) | Menutup increment di artefak rilis | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P50 (gelombang 30)** atau P49 (rilis v0.90.0 setelah item cukup) — UTAMA.
