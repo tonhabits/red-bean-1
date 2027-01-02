@@ -29,6 +29,23 @@ Launcher desktop: `packaging/rb1.desktop` + ikon `docs/assets/logo.png` / `logo.
 (disalin ke `share/applications` dan `share/icons` di arsip rilis). Detail:
 [docs/VERSION_MANAGER.md](docs/VERSION_MANAGER.md).
 
+## Mode interaktif (`rb1 repl`)
+
+Coba cepat tanpa mengetik argumen panjang: `rb1 repl <model.rbn>` membaca baris
+`instruksi | angka` dari stdin (satu jawaban per baris, deterministik, tanpa LLM).
+Komentar `#` dan baris kosong diabaikan; `keluar`/`exit`/`quit` mengakhiri sesi; galat
+per baris dicetak `ERROR: ...` tanpa menghentikan sesi; ringkasan `REPL_DONE lines=… answered=…
+unknown=… errors=…` dicetak ke stderr. Opsi: `--decimals N`, `--round half-up|half-even|trunc`,
+`--fuzzy`, `--synonyms`, `--sentence`, `--json`.
+
+```text
+$ printf 'jumlahkan | 2 3 4\nterbesar | 8 9 4\nrata-rata | 4 6 8\nkeluar\n' | rb1 repl model.rbn
+EXPERT=SUM RESULT=9 ROUTER_MARGIN=1
+EXPERT=MAX RESULT=9 ROUTER_MARGIN=1
+UNKNOWN
+REPL_DONE lines=3 answered=2 unknown=1 errors=0
+```
+
 ## Demo visual
 
 Aset di bawah dibuat dari keluaran nyata biner `rb1` v0.81.0 oleh `scripts/make_visual_assets.sh`
