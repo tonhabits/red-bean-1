@@ -1216,3 +1216,17 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (2,48%, 24 dataset); audit v21 (`RB2_AUDIT_OK cross=2647/2647 sources=25 checksums=83`);
   OpenAPI 16 path versi 0.83.0.
 - Artefak di `releases/v0.83.0/`; `CHANGELOG.md` entri 0.83.0.
+
+## 87. Rilis v0.84.0 — P32: `rb1 repl` mode interaktif (P33) + gelombang 21 (2027-01-02)
+
+- P33 diwujudkan dalam rilis: `rb1 repl` deterministik (`instruksi | angka`, `keluar`/`exit`/`quit`,
+  `--decimals/--round/--fuzzy/--synonyms/--sentence/--json`, galat per baris `ERROR: …`, ringkasan
+  `REPL_DONE lines=… answered=… unknown=… errors=…`); `tests/accept/T128.sh` T128 OK (9 kelompok
+  skenario); README bagian **Mode interaktif (`rb1 repl`)**; `docs/QUALITY.md` Q11 selesai.
+- `docs/INSIGHTS.md` siklus 27 selesai; P31 gelombang 21 (`SH.DYN.MORT` 1 desimal, lintas sumber v21
+  25 sumber 2647/2647) ikut dirilis; kandidat siklus 28: P32 B2 gelombang 22 (indikator World Bank
+  ke-25) — UTAMA; P34 berikutnya — UTAMA; P28 ringkasan JSON verify.sh — SEKUNDER.
+- Rilis docs: model byte-identik v0.2.0–v0.83.0 (471 B teks / 135 B `RB1W2`); biner Linux
+  521.952 B; artefak B4 875.953 B (2,53%, 24 dataset); audit v21 (`RB2_AUDIT_OK cross=2647/2647
+  sources=25 checksums=84 openapi=ok ctest=ok`); OpenAPI 16 path versi 0.84.0; T82 OK.
+- Artefak di `releases/v0.84.0/`; `CHANGELOG.md` entri 0.84.0.
