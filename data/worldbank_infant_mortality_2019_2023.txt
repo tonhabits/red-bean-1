@@ -1,0 +1,53 @@
+# Tingkat kematian bayi (per 1.000 kelahiran hidup) 2019-2023 — sumber: World Bank API, indikator SP.DYN.IMRT.IN.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.DYN.IMRT.IN?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16, 50/50 nilai terisi. Nilai dibulatkan ke 1 angka desimal (ROUND_HALF_UP) untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 12.9
+Brazil | 2020 | 12.8
+Brazil | 2021 | 12.7
+Brazil | 2022 | 12.6
+Brazil | 2023 | 12.4
+China | 2019 | 6.0
+China | 2020 | 5.5
+China | 2021 | 5.1
+China | 2022 | 4.8
+China | 2023 | 4.4
+France | 2019 | 3.3
+France | 2020 | 3.3
+France | 2021 | 3.4
+France | 2022 | 3.4
+France | 2023 | 3.4
+Germany | 2019 | 3.1
+Germany | 2020 | 3.1
+Germany | 2021 | 3.1
+Germany | 2022 | 3.1
+Germany | 2023 | 3.1
+India | 2019 | 29.8
+India | 2020 | 28.3
+India | 2021 | 27.0
+India | 2022 | 25.7
+India | 2023 | 24.5
+Indonesia | 2019 | 18.5
+Indonesia | 2020 | 17.7
+Indonesia | 2021 | 17.0
+Indonesia | 2022 | 16.3
+Indonesia | 2023 | 15.7
+Japan | 2019 | 1.8
+Japan | 2020 | 1.8
+Japan | 2021 | 1.8
+Japan | 2022 | 1.8
+Japan | 2023 | 1.8
+Nigeria | 2019 | 69.1
+Nigeria | 2020 | 69.5
+Nigeria | 2021 | 69.9
+Nigeria | 2022 | 70.2
+Nigeria | 2023 | 70.1
+United Kingdom | 2019 | 3.8
+United Kingdom | 2020 | 3.9
+United Kingdom | 2021 | 3.9
+United Kingdom | 2022 | 4.0
+United Kingdom | 2023 | 4.1
+United States | 2019 | 5.5
+United States | 2020 | 5.5
+United States | 2021 | 5.5
+United States | 2022 | 5.5
+United States | 2023 | 5.5

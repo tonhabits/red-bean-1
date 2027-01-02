@@ -1291,3 +1291,17 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   `reports/RB2_ARTIFACT_SIZE_V1.md` diselaraskan. Catatan: aset rilis v0.86.0 (termasuk README
   yang tercatat di SHA256SUMS) tidak diubah; koreksi angka masuk ke dokumen repo dan catatan rilis
   v0.87.0.
+
+## 92. P35 — B2 gelombang 24: kematian bayi World Bank `SP.DYN.IMRT.IN` 1 desimal (2027-01-02)
+
+- Dataset `data/worldbank_infant_mortality_2019_2023.txt`: indikator `SP.DYN.IMRT.IN`
+  (Mortality rate, infant per 1.000 live births), 10 negara × 5 tahun 2019–2023, 50 baris,
+  1 desimal, lastupdated 2026-12-16, 50/50 terisi, rentang 1,8–70,2 (Japan 1,8; Nigeria 70,2).
+- `scripts/benchmark_worldbank_infant_mortality_tasks.sh` 110/110 →
+  `reports/BENCHMARK_WORLDBANK_INFANT_MORTALITY_V1.md`; `scripts/benchmark_rb2_crosssource_v24.sh`
+  28 sumber data nyata (repo + 27 indikator World Bank), 2977/2977 →
+  `reports/RB2_CROSSSOURCE_BENCH_V24.md`; `tests/accept/T135.sh` → T135 OK; audit validasi v24;
+  T84 ekspektasi 2977/2977 sources=28; T82 label 27 dataset; `docs/INSIGHTS.md` siklus 30 dengan
+  sumber nyata (World Bank API metadata + data API + World Bank Data CC BY-4.0, WHO child
+  mortality fact sheet 1 May 2026, UNICEF DATA under-five mortality).
+- Belum rilis: kumpulkan 3 item material (T2 + OPE-20 + gelombang 24) untuk v0.87.0.

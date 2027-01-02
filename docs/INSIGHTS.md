@@ -1360,3 +1360,75 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
 **Pilihan siklus berikutnya: P36** (item pengalaman inti/QUALITY berikutnya — UTAMA) kecuali owner memutuskan lain.
+
+## Siklus 30 — 2027-01-02 (P35: B2 gelombang 24 — kematian bayi `SP.DYN.IMRT.IN` 1 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `SP.DYN.IMRT.IN`**
+   (https://api.worldbank.org/v2/indicator/SP.DYN.IMRT.IN?format=json). Respons API (HTTP 200):
+   nama "Mortality rate, infant (per 1,000 live births)"; sumber "World Development Indicators";
+   catatan sumber: "Infant mortality rate is the number of infants dying before reaching one year
+   of age, per 1,000 live births in a given year."; organisasi sumber: "UN Inter-agency Group for
+   Child Mortality Estimation, UN Children's Fund (UNICEF), uri: www.childmortality.org; World
+   Health Organization (WHO); World Bank (WB); United Nations (UN), publisher: UN Population
+   Division"; topik Health.
+2. **World Bank API — data indikator**
+   (https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.DYN.IMRT.IN?date=2019:2023&format=json).
+   Respons API (HTTP 200): `lastupdated 2026-12-16`, 50 baris (10 negara × 5 tahun), 50/50 nilai
+   terisi, rentang 1,8 (Japan 2019–2023) – 70,2 (Nigeria 2022); nilai sudah 1 desimal
+   (ROUND_HALF_UP tidak mengubah). Indonesia 18,5 (2019) → 15,7 (2023); Japan 1,8 konstan;
+   China 6,0 → 4,4; India 29,8 → 24,5; Nigeria 69,1 → 70,1; United States 5,5 konstan.
+3. **World Bank Data — halaman indikator**
+   (https://data.worldbank.org/indicator/SP.DYN.IMRT.IN). Halaman resmi (HTTP 200): sumber UN
+   Inter-agency Group for Child Mortality Estimation (UNICEF/WHO/World Bank/UN Population
+   Division), lisensi "CC BY-4.0", rentang data "1960 - 2024".
+4. **WHO — Child mortality (under 5 years) fact sheet** (1 May 2026)
+   (https://www.who.int/news-room/fact-sheets/detail/child-mortality-under-5-years). Halaman
+   resmi (HTTP 200): "In 2024, an estimated 4.9 million children under the age of 5 years died
+   worldwide, equivalent to one death every 6 seconds."; "The global under-five mortality rate
+   (U5MR) declined to 37.4 deaths per 1000 live births in 2024, less than half its level in
+   2000."; "Progress in reducing under-five mortality has slowed markedly since 2015, with
+   stagnation in the total number of under-five deaths between 2022 and 2024."
+5. **UNICEF DATA — Under-five mortality** (last update March 2026)
+   (https://data.unicef.org/topic/child-survival/under-five-mortality/). Halaman resmi (HTTP 200):
+   "1 in 27 children died before reaching age five in 2024, compared to 1 in 11 in 1990"; "In
+   2024, 4.9 million children died before reaching their fifth birthday — nearly half of them in
+   fragile and conflict-affected settings."; "The global under-five mortality rate declined by 60
+   per cent, from 93.5 deaths per 1,000 live births in 1990 to 37.4 in 2024."
+
+### Kebutuhan pengguna
+
+- **Indikator kesehatan ibu-anak baru**: 26 indikator World Bank sebelumnya mencakup kematian
+  balita (`SH.DYN.MORT`) tetapi belum kematian bayi (`SP.DYN.IMRT.IN`, per 1.000 kelahiran hidup);
+  indikator ini menambah 50 nilai nyata 1 desimal (1,8–70,2) dari UN IGME (UNICEF/WHO/World Bank/UN
+  Population Division) dengan lisensi CC BY-4.0.
+- **Rentang ekstrem & nilai konstan**: Japan 1,8 dan United States 5,5 konstan lima tahun (MODE
+  unik 1,8 / 5,5); Indonesia 18,5 → 15,7 (PERCENT 85,0); India 29,8 → 24,5 (PERCENT 82,0);
+  Nigeria 69,1 → 70,1 (PERCENT 101,0; SUM 348,8; RANK 9,0); Japan RANK 0,0.
+- **Integrasi tanpa regresi**: lintas sumber v24 (28 sumber, 2977/2977) memastikan 27 sumber lama
+  tetap lulus; audit validasi memakai v24; T124–T135 dipertahankan; T82 label 27 dataset;
+  artefak B4 diukur ulang (27 dataset).
+
+### Status usulan sebelumnya
+
+- P35 **diwujudkan (gelombang 24)**: `data/worldbank_infant_mortality_2019_2023.txt` (indikator
+  `SP.DYN.IMRT.IN`, 50 baris, 10 negara × 5 tahun, 1 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_infant_mortality_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v24.sh` (28 sumber, 2977/2977) + `tests/accept/T135.sh`;
+  audit validasi v24; T84 diperbarui; laporan
+  `reports/BENCHMARK_WORLDBANK_INFANT_MORTALITY_V1.md`, `reports/RB2_CROSSSOURCE_BENCH_V24.md`.
+- P34 **diwujudkan (v0.86.0)**, P36 (T1 ≤1 MB) **diwujudkan (v0.86.0)**, P37 (T3) **diwujudkan
+  (v0.86.0)**, P38 (T2 kurasi textbook) **diwujudkan** (PR #259), OPE-20 **selesai** (PR #260).
+- P28 **belum** (`verify.sh` ringkasan JSON — SEKUNDER).
+- P1–P4, P6–P38 selesai/diimplementasikan (v0.56.0–v0.86.0 + [Unreleased]).
+
+### Usulan (kandidat siklus 31)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P39 | T4 distilasi output reasoning (ala R1-Distill/BitDistill) — prototipe kecil terukur | Melengkapi rencana red-bean tiny model | UTAMA |
+| P40 | Rilis v0.87.0 mengumpulkan T2 kurasi textbook + OPE-20 + gelombang 24 (3 item material) | Menutup increment di artefak rilis | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P40** (rilis v0.87.0 setelah 3 item material terkumpul) atau P39 (T4) bila owner ingin menambah item — UTAMA.
