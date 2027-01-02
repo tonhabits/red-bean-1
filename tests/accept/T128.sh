@@ -3,7 +3,7 @@
 set -uo pipefail
 
 RB1="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
-MODEL="${2:-releases/v0.83.0/rb1-v0.83.0-experts15.rbn}"
+MODEL="releases/v0.83.0/rb1-v0.83.0-experts15.rbn"
 TMP="$(mktemp -d)"
 cleanup() { rm -rf "$TMP"; }
 trap cleanup EXIT
