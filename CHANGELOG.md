@@ -7,6 +7,7 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 ## [Unreleased]
 
 ### Added
+- `docs/INSIGHTS-AI.md` (siklus 29, arahan owner 2 Jan 2027): riset fakta vs estimasi arsitektur/skala/biaya GPT-5/GPT-5.2/GPT-6.x, Claude Opus 4.5/5.6, DeepSeek-V3 (671B/37B aktif, 14,8T token, 2,788M H800-jam, $5,576 juta), Llama 3.1 405B (15,6T token, 3,8e25 FLOP); frontier efisiensi TinyStories, Phi-1, Cramming, BitNet b1.58 2B4T, BitDistill, R1-Distill-Qwen-1.5B, Artifact Distillation; definisi metrik kemampuan/byte, /FLOP, /dolar; rencana eksperimen "red-bean tiny model" (artefak ≤1 MB, latih <30 hari, benchmark pemulihan perilaku).
 - Dataset `data/worldbank_pm25_air_pollution_2019_2023.txt`: indikator `EN.ATM.PM25.MC.M3`
   (PM2.5 air pollution, mean annual exposure, micrograms per cubic meter) 10 negara x 5 tahun
   2019-2023, 50 baris, **1 desimal** (ROUND_HALF_UP), lastupdated 2026-12-16, 50/50 nilai terisi,
