@@ -128,10 +128,19 @@ sebagai secret; tidak ada scraping tanpa izin.
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
 **Status: P35 (T0) DIWUJUDKAN 2 Jan 2027** — `scripts/benchmark_efficiency_baseline.sh` →
-`reports/EFFICIENCY_BASELINE_V1.md` (artefak B4 879.073 B dengan 26 dataset; model 606 B; latih
-2 epoch CPU; lintas sumber v23 2867/2867 dari 27 sumber; metrik kemampuan/byte, kemampuan/detik
-latih, estimasi kasar FLOP latih; `tests/accept/T131.sh` T131 OK; QUALITY Q12). Kandidat siklus
-berikutnya: P36 (T1 pemadatan artefak ≤1 MB) — UTAMA.
+`reports/EFFICIENCY_BASELINE_V1.md` (artefak B4 823.489 B dengan 26 dataset; model 606 B; latih
+2 epoch CPU; lintas sumber v23 2867/2867 dari 27 sumber; 121,43 poin/MB artefak; metrik
+kemampuan/byte, kemampuan/detik latih, estimasi kasar FLOP latih; `tests/accept/T131.sh` T131 OK;
+QUALITY Q12).
+
+**Status: P36 (T1) DIWUJUDKAN 2 Jan 2027** — target artefak ≤1 MB TERCAPAI: biner Linux di-strip
+(`-s`, GNU/Clang) 521.952 B → **466.328 B** (-10,7%); artefak B4 **823.489 B** (2,37% plafon
+33 MB; headroom **176.511 B** terhadap anggaran 1.000.000 B); penjaga anggaran
+`scripts/benchmark_tiny_model_budget.sh` → `reports/TINY_MODEL_BUDGET_V1.md`
+(`TINY_MODEL_BUDGET_OK total=823489 budget=1000000 headroom=176511 binary=466328 model=606`);
+`tests/accept/T132.sh` T132 OK. Pemadatan lanjut (data 41.786 B / source 313.131 B) bersifat
+opsional; kandidat siklus berikutnya: P37 (T3 prototipe Artifact Distillation) atau B2 gelombang 24
+— UTAMA.
 
 ## 7. Sumber (semua diambil 2027-01-02)
 
