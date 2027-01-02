@@ -1366,3 +1366,20 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (`RB2_AUDIT_OK cross=3087/3087 sources=29 artifact=826551/34603008 checksums=88 openapi=ok
   ctest=ok`); OpenAPI 16 path versi 0.88.0; T07–T137.
 - Artefak di `releases/v0.88.0/`; `CHANGELOG.md` entri 0.88.0.
+
+
+## 97. B2 gelombang 26 — P43: populasi usia 0-14 tahun `SP.POP.0014.TO.ZS` 2 desimal (2027-01-02)
+
+- Dataset `data/worldbank_population_0_14_2019_2023_2dp.txt`: indikator `SP.POP.0014.TO.ZS`
+  (Population ages 0-14, % of total population), 10 negara × 2019–2023, 50 baris, 2 desimal,
+  lastupdated 2026-12-16, 50/50 terisi, rentang 11,65–43,23 (Japan 2023 11,65; Nigeria 2019 43,23;
+  Indonesia 2023 24,93).
+- `scripts/benchmark_worldbank_population_0_14_decimal_tasks.sh` 110/110 →
+  `reports/BENCHMARK_WORLDBANK_POPULATION_0_14_V1.md` (SUM Indonesia 127,70; PERCENT Japan 94,00;
+  RANK Nigeria 9,00).
+- `scripts/benchmark_rb2_crosssource_v26.sh` 30 sumber data nyata (repo + 29 indikator World Bank),
+  3197/3197 → `reports/RB2_CROSSSOURCE_BENCH_V26.md`; audit validasi v26; T84 3197/3197 sources=30;
+  T82 29 dataset; T138 OK.
+- Artefak B4 828.174 B lokal (2,39%, headroom 171.826 B ≤1 MB) / 950.102 B dengan biner arsip
+  v0.88.0 (2,75%, headroom 49.898 B, LULUS); INSIGHTS siklus 32 (4 sumber nyata: World Bank API
+  metadata + data API + World Bank Data Catalog + World Bank Terms & Conditions for datasets).

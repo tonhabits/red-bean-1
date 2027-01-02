@@ -1,0 +1,53 @@
+# Populasi usia 0-14 tahun (% dari total populasi) 2019-2023 (2 desimal) — sumber: World Bank API, indikator SP.POP.0014.TO.ZS.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.POP.0014.TO.ZS?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16, 50/50 nilai terisi. Nilai dibulatkan ke 2 angka desimal (ROUND_HALF_UP) untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 21.06
+Brazil | 2020 | 20.76
+Brazil | 2021 | 20.47
+Brazil | 2022 | 20.20
+Brazil | 2023 | 19.94
+China | 2019 | 18.20
+China | 2020 | 17.95
+China | 2021 | 17.58
+China | 2022 | 17.12
+China | 2023 | 16.59
+France | 2019 | 17.61
+France | 2020 | 17.44
+France | 2021 | 17.25
+France | 2022 | 17.03
+France | 2023 | 16.78
+Germany | 2019 | 13.66
+Germany | 2020 | 13.76
+Germany | 2021 | 13.86
+Germany | 2022 | 13.91
+Germany | 2023 | 13.92
+India | 2019 | 26.83
+India | 2020 | 26.35
+India | 2021 | 25.91
+India | 2022 | 25.49
+India | 2023 | 25.06
+Indonesia | 2019 | 26.09
+Indonesia | 2020 | 25.83
+Indonesia | 2021 | 25.58
+Indonesia | 2022 | 25.27
+Indonesia | 2023 | 24.93
+Japan | 2019 | 12.37
+Japan | 2020 | 12.22
+Japan | 2021 | 12.05
+Japan | 2022 | 11.86
+Japan | 2023 | 11.65
+Nigeria | 2019 | 43.23
+Nigeria | 2020 | 42.83
+Nigeria | 2021 | 42.39
+Nigeria | 2022 | 41.95
+Nigeria | 2023 | 41.49
+United Kingdom | 2019 | 18.02
+United Kingdom | 2020 | 17.97
+United Kingdom | 2021 | 17.83
+United Kingdom | 2022 | 17.63
+United Kingdom | 2023 | 17.41
+United States | 2019 | 18.61
+United States | 2020 | 18.39
+United States | 2021 | 18.15
+United States | 2022 | 17.88
+United States | 2023 | 17.59

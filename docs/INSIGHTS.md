@@ -1502,3 +1502,70 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
 **Pilihan siklus berikutnya: P41 (T4)** atau P42 (CSTLR-CPM) — UTAMA.
+
+
+## Siklus 32 — 2027-01-02 (P43: B2 gelombang 26 — populasi usia 0-14 tahun `SP.POP.0014.TO.ZS` 2 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `SP.POP.0014.TO.ZS`**
+   (https://api.worldbank.org/v2/indicator/SP.POP.0014.TO.ZS?format=json). Respons API (HTTP 200):
+   nama "Population ages 0-14 (% of total population)"; sumber "World Development Indicators";
+   catatan sumber: "Population between the ages 0 to 14 as a percentage of the total population.
+   Population is based on the de facto definition of population."; organisasi sumber: "United
+   Nations Population Division. World Population Prospects., United Nations Population Division,
+   uri: https://population.un.org/wpp/, publisher: United Nations Population Division".
+2. **World Bank API — data indikator**
+   (https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.POP.0014.TO.ZS?date=2019:2023&format=json).
+   Respons API (HTTP 200): `lastupdated 2026-12-16`, 50 baris (10 negara × 5 tahun), 50/50 nilai
+   terisi, rentang mentah 11,6492906162775 (Japan 2023) – 43,2268011629494 (Nigeria 2019);
+   setelah pembulatan 2 desimal (ROUND_HALF_UP): 11,65–43,23. Indonesia 26,0919538 (2019) →
+   24,9346390 (2023); India 26,8323236 → 25,0570622; Nigeria 43,2268012 → 41,4922288; Japan
+   12,3665590 → 11,6492906; Germany 13,6625971 → 13,9155703; United States 18,6084405 → 17,5946376.
+3. **World Bank Data Catalog — dataset 0037652**
+   (https://datacatalog.worldbank.org/search/dataset/0037652). Halaman katalog (HTTP 200): memuat
+   seri `SP.POP.0014.TO.ZS` (tautan databank `dsid=16&series=SP.POP.0014.TO.ZS`) dengan definisi
+   "Population between the ages 0 to 14. Population is based on the de facto definition of
+   population".
+4. **World Bank — Terms & Conditions for datasets**
+   (https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). Halaman resmi (HTTP 200):
+   lisensi terbatas dengan syarat atribusi — "providing proper attribution to The World Bank Group,
+   including the relevant member institution(s), the individual author(s) of the work". Halaman
+   `https://population.un.org/wpp/` (HTTP 200, judul "World Population Prospects") adalah sumber
+   organisasi yang dirujuk metadata indikator.
+
+### Kebutuhan pengguna
+
+- **Indikator struktur umur baru**: 28 indikator World Bank sebelumnya belum mencakup proporsi
+  penduduk usia 0-14 tahun (`SP.POP.0014.TO.ZS`, % total populasi); indikator ini menambah 50
+  nilai nyata 2 desimal (11,65–43,23) dari UN Population Division/WPP, melengkapi pasangan usia
+  65+ (`SP.POP.65UP.TO.ZS`) yang sudah ada.
+- **Rentang lebar & nilai unik**: Indonesia 26,09 → 24,93 (SUM 127,70; PERCENT 96,00; RANK 7,00);
+  Nigeria 43,23 → 41,49 (SUM 211,89; PERCENT 96,00; RANK 9,00); Japan 12,37 → 11,65 (SUM 60,15;
+  PERCENT 94,00; RANK 0,00); MODE 0,00 pada ketiganya (tidak ada nilai berulang).
+- **Integrasi tanpa regresi**: lintas sumber v26 (30 sumber, 3197/3197) memastikan 29 sumber lama
+  tetap lulus; audit validasi memakai v26; T124–T138 dipertahankan; T82 label 29 dataset; artefak
+  B4 diukur ulang (29 dataset): 828.174 B lokal / 950.102 B biner arsip (headroom 49.898 B ≤1 MB).
+
+### Status usulan sebelumnya
+
+- P43 **diwujudkan (gelombang 26)**: `data/worldbank_population_0_14_2019_2023_2dp.txt` (indikator
+  `SP.POP.0014.TO.ZS`, 50 baris, 10 negara × 5 tahun, 2 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_population_0_14_decimal_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v26.sh` (30 sumber, 3197/3197) + `tests/accept/T138.sh`;
+  audit validasi v26; T84 diperbarui; laporan
+  `reports/BENCHMARK_WORLDBANK_POPULATION_0_14_V1.md`, `reports/RB2_CROSSSOURCE_BENCH_V26.md`.
+- P41 T4 distilasi output reasoning **diwujudkan** (v0.88.0); P42 CSTLR-CPM v0.9.0 **terbit dan
+  terverifikasi penuh** (realdata #3 + #4 + `kg digest`).
+- P28 **belum** (`verify.sh` ringkasan JSON — SEKUNDER).
+- P1–P4, P6–P43 selesai/diimplementasikan (v0.56.0–v0.88.0 + [Unreleased]).
+
+### Usulan (kandidat siklus 33)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P44 | B2 gelombang 27: indikator World Bank ke-30 (mis. `SH.IMM.IDPT` imunisasi DPT atau `AG.LND.FRST.ZS` tutupan hutan %) | Menambah data nyata & ketahanan lintas sumber | UTAMA |
+| P45 | Rilis red-bean-1 v0.89.0 setelah 2–3 item material terkumpul (churn note) | Menutup increment di artefak rilis | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P44 (gelombang 27)** atau P45 (rilis v0.89.0 setelah item cukup) — UTAMA.
