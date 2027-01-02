@@ -1351,3 +1351,18 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Catatan metodologi: tugas T4 dipilih token-disjoint karena router RB1 menolak token yang
   memberi top-expert berbeda (fitur "paling" pada MAX vs MIN gagal konsistensi latih); pelajaran
   sama dengan T2. `tests/accept/T137.sh` → T137 OK; QUALITY Q15; INSIGHTS-AI status T4.
+
+## 96. Rilis v0.88.0 — P42: B2 gelombang 25 (SP.DYN.CBRT.IN 1 desimal) + T4 distilasi output reasoning (2027-01-02)
+
+- P36 gelombang 25: dataset `SP.DYN.CBRT.IN` tingkat kelahiran kasar 1 desimal (50 baris, 6,0–34,7,
+  lastupdated 2026-12-16) + benchmark 110/110 + lintas sumber v25 (29 sumber, 3087/3087) + T136;
+  audit v25; T84 3087/3087 sources=29; T82 28 dataset; INSIGHTS siklus 31 (4 sumber nyata).
+- P41 T4 distilasi output reasoning: guru SIMULASI (bank T3) untuk 14 tugas tertutup token-disjoint;
+  siswa RB1 latih 2 epoch CPU (28 latih + 14 validasi): base 4/14 → siswa 14/14 = bank 14/14
+  (recovery 1,00; model siswa 565 B vs bank 863 B); hold-out 15: base 1/15, siswa 1/15, bank 0/15;
+  T137; QUALITY Q15; INSIGHTS-AI status T4.
+- Rilis docs: model byte-identik v0.2.0–v0.87.0; biner Linux 466.328 B; artefak B4 826.551 B
+  (2,39%, 28 dataset) lokal / 948.479 B arsip (2,74%, headroom 51.521 B); audit v25
+  (`RB2_AUDIT_OK cross=3087/3087 sources=29 artifact=826551/34603008 checksums=88 openapi=ok
+  ctest=ok`); OpenAPI 16 path versi 0.88.0; T07–T137.
+- Artefak di `releases/v0.88.0/`; `CHANGELOG.md` entri 0.88.0.
