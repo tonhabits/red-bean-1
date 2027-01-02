@@ -1,0 +1,41 @@
+# Tabel sinonim terkurasi RB1 (opt-in --synonyms)
+# Format: sinonim = kanonik
+# Hanya dipakai bila --synonyms / field JSON "synonyms": true aktif.
+# Default tanpa --synonyms tetap kosakata tertutup (T15).
+tambah = jumlahkan
+ditambah = jumlahkan
+penjumlahan = jumlahkan
+jumlahan = jumlahkan
+total = jumlahkan
+totalnya = jumlahkan
+jumlah = jumlahkan
+min = terkecil
+minimum = terkecil
+kecil = terkecil
+max = terbesar
+maksimum = terbesar
+besar = terbesar
+hitung = banyaknya
+hitungan = banyaknya
+banyak_data = banyaknya
+jarak = rentang
+span = rentang
+kuadrat = energi
+jumlah_kuadrat = energi
+kali = product
+perkalian = product
+hasil_kali = product
+rata = mean
+rerata = mean
+rata_rata = mean
+tengah = median
+nilai_tengah = median
+fpb = gcd
+kpk = lcm
+frekuensi = modus
+kurang = selisih
+pengurangan = selisih
+rasio = persen
+rank = peringkat
+ranking = peringkat
+urut = peringkat
