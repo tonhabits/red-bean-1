@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.89.0)
+# Red Bean 1: Fifteen Experts (v0.90.0)
 
 <p align="center"><img src="docs/assets/logo.png" alt="Logo Red Bean 1" width="140"></p>
 
@@ -384,6 +384,7 @@ Bukan Capy automation; berjalan sebagai systemd user timer di Instabox.
 
 ## Rilis
 
+- **v0.90.0 (P51)** — B2 gelombang 28 (harapan hidup perempuan `SP.DYN.LE00.FE.IN` 2 desimal, lintas sumber v28 32 sumber 3417/3417, 31 dataset) + B2 gelombang 29 (harapan hidup laki-laki `SP.DYN.LE00.MA.IN` 2 desimal, lintas sumber v29 33 sumber 3527/3527, 32 dataset) + B2 gelombang 30 (tutupan hutan `AG.LND.FRST.ZS` 2 desimal, lintas sumber v30 34 sumber 3637/3637, 33 dataset) + INSIGHTS siklus 34–36; T141–T143. Catatan rilis: [releases/v0.90.0/README.md](releases/v0.90.0/README.md).
 - **v0.89.0 (P46)** — B2 gelombang 26 (populasi usia 0-14 tahun `SP.POP.0014.TO.ZS` 2 desimal, lintas sumber v26 30 sumber 3197/3197, 29 dataset) + B2 gelombang 27 (pengeluaran kesehatan out-of-pocket `SH.XPD.OOPC.CH.ZS` 2 desimal, lintas sumber v27 31 sumber 3307/3307, 30 dataset) + T5 benchmark pemulihan perilaku & refresh (T3/T2/T4, recovery 1,00, refresh ≈8 dtk, biaya ASUMSI $0) + INSIGHTS siklus 32–33; T138–T140. Catatan rilis: [releases/v0.89.0/README.md](releases/v0.89.0/README.md).
 - **v0.88.0 (P42)** — B2 gelombang 25 (tingkat kelahiran kasar `SP.DYN.CBRT.IN` 1 desimal, lintas sumber v25 29 sumber 3087/3087, 28 dataset) + T4 prototipe distilasi output reasoning (base 4/14 → siswa 14/14 = bank T3, model siswa 565 B vs bank 863 B; hold-out 15: base 1/15, siswa 1/15, bank 0/15) + INSIGHTS siklus 31; T136–T137. Catatan rilis: [releases/v0.88.0/README.md](releases/v0.88.0/README.md).
 - **v0.87.0 (P39/P40)** — B2 gelombang 24 (kematian bayi `SP.DYN.IMRT.IN` 1 desimal, lintas sumber v24 28 sumber 2977/2977, 27 dataset) + T2 prototipe kurasi data textbook (base 1/15 → siswa 15/15, +93,3 poin persen) + OPE-20 penyelarasan angka biner lokal vs arsip (mode `ARCHIVE_RB1`; artefak 825.015 B lokal / 946.943 B arsip, headroom 53.057 B ≤1 MB) + INSIGHTS siklus 30; T134–T135. Catatan rilis: [releases/v0.87.0/README.md](releases/v0.87.0/README.md).
