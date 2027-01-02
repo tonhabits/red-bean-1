@@ -155,16 +155,17 @@ produksi berikutnya: bank ditulis dari guru frontier terbaru + audit lisensi. Ka
 berikutnya: P38 (T2 kurasi data textbook / T4 distilasi reasoning) atau B2 gelombang 24 — UTAMA;
 rilis v0.86.0 setelah 2–3 item material terkumpul.
 
-**Status: P38 (T2) prototipe DIWUJUDKAN 2 Jan 2027** — `scripts/benchmark_textbook_curation.sh` →
-`reports/TEXTBOOK_CURATION_V1.md`: guru RB1 kanonik (model 15 expert latih standar, deterministik,
-bukan LLM frontier) melabeli 90 baris latih terkurasi (15 expert × 3 varian instruksi × 2 set
-angka) + 19 baris validasi; hold-out 15 parafrase baru yang tidak ada di data latih: base 1/15
-benar (6,7%) → siswa terkurasi 15/15 benar (100,0%), gain +93,3 poin persen, latih 2 epoch CPU.
-Catatan negatif: varian yang berbagi token generik ("paling", "hitung", "nilai") gagal pada
-konsistensi latih (`Training consistency failure`) — kurasi harus memakai token pembeda unik per
-expert. `tests/accept/T134.sh` T134 OK; QUALITY Q14. Kandidat siklus berikutnya: P39 (T4 distilasi
-output reasoning) atau B2 gelombang 24 (indikator #27) — UTAMA; rilis v0.87.0 setelah 2–3 item
-material terkumpul.
+**Status: P41 (T4) prototipe DIWUJUDKAN 2 Jan 2027** — `scripts/benchmark_reasoning_distillation.sh` →
+`reports/REASONING_DISTILLATION_V1.md`: guru SIMULASI (bank artefak T3; deterministik, bukan API
+frontier) menghasilkan output reasoning untuk 14 tugas tertutup token-disjoint; siswa RB1 dilatih
+ringan dari output guru (28 baris latih + 14 validasi, 2 epoch CPU): base 4/14 (28,6%) → siswa
+14/14 (100,0%) = bank T3 14/14 (recovery 1,00); model siswa 565 B (vs bank 863 B, model guru
+471 B). Hold-out 15 parafrase baru: base 1/15, siswa 1/15, bank 0/15 — distilasi memulihkan tugas
+tertutup dengan model lebih kecil dari bank, tetapi siswa yang dilatih dari nol tidak membawa token
+khusus guru (mis. "range") dan belum menambah generalisasi parafrase; T137 OK; QUALITY Q15.
+Kandidat siklus berikutnya: P42 item material mesin referensi CSTLR-CPM (kumpulkan 2–3 item untuk
+rilis berikutnya) atau T4 lanjutan (fine-tune dari model guru + reasoning output lebih kaya) —
+UTAMA.
 
 ## 7. Sumber (semua diambil 2027-01-02)
 

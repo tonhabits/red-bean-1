@@ -30,3 +30,4 @@ Catatan 2027-01-01 (v0.79.0, P25): `scripts/verify.sh` otomatis memakai `TMPDIR`
 6. **Uji keamanan/penyalahgunaan** dan kebijakan akses sebelum klaim "pekerja kelas tinggi".
 
 Catatan 2027-01-02 (v0.87.0, P39/P40): T2 kurasi data textbook (base 1/15 → siswa 15/15, +93,3 poin persen, tanpa API eksternal; `reports/TEXTBOOK_CURATION_V1.md`), T3 Artifact Distillation (base 4/20 → bank 20/20, gradient 0), OPE-20 pemisahan angka biner build lokal 466.328 B vs arsip CI 588.256 B (artefak B4 825.015 B lokal / 946.943 B arsip pada 27 dataset; 826.551 B / 948.479 B pada 28 dataset; headroom 51.521 B ≤1 MB).
+Catatan 2027-01-02 (T4, P41): distilasi output reasoning — guru SIMULASI (bank T3) untuk 14 tugas token-disjoint; siswa RB1 latih 2 epoch CPU (28 baris latih + 14 validasi): base 4/14 → siswa 14/14 = bank T3 14/14 (recovery 1,00; model siswa 565 B vs bank 863 B); hold-out 15: base 1/15, siswa 1/15, bank 0/15 (`reports/REASONING_DISTILLATION_V1.md`, T137).

@@ -1336,3 +1336,18 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   sumber nyata (World Bank API metadata + data API + World Bank Data CC BY-4.0, UN DESA WPP 2024).
 - Artefak B4 dengan dataset ke-28: 826.551 B lokal (2,39%, headroom 173.449 B) / 948.479 B biner
   arsip v0.87.0 (2,74%, headroom 51.521 B, LULUS ≤1 MB).
+
+## 95. P41 — T4 prototipe Distilasi Output Reasoning (red-bean tiny model) (2027-01-02)
+
+- `scripts/benchmark_reasoning_distillation.sh` → `reports/REASONING_DISTILLATION_V1.md`: guru
+  SIMULASI (bank artefak T3, deterministik) menghasilkan output reasoning untuk 14 tugas tertutup
+  token-disjoint; siswa RB1 dilatih ringan dari output guru (2 set angka per frasa, 28 baris latih
+  + 14 validasi, 2 epoch CPU): base 4/14 (28,6%) → siswa 14/14 (100,0%) = bank T3 14/14 (recovery
+  1,00; model siswa 565 B vs bank 863 B vs model guru 471 B).
+- Hold-out 15 parafrase baru: base 1/15, siswa 1/15 (tugas berbeda: tambahin ya vs range ya), bank
+  0/15. Catatan batas: siswa dilatih dari nol (bukan fine-tune model guru) sehingga token khusus
+  guru (mis. "range") tidak terbawa; distilasi memulihkan tugas tertutup dengan model lebih kecil
+  dari bank, belum menambah generalisasi parafrase.
+- Catatan metodologi: tugas T4 dipilih token-disjoint karena router RB1 menolak token yang
+  memberi top-expert berbeda (fitur "paling" pada MAX vs MIN gagal konsistensi latih); pelajaran
+  sama dengan T2. `tests/accept/T137.sh` → T137 OK; QUALITY Q15; INSIGHTS-AI status T4.
