@@ -1467,3 +1467,22 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Artefak B4 833.050 B lokal (2,40%, headroom 166.950 B ≤1 MB) / 954.978 B dengan biner arsip
   v0.89.0 (2,76%, headroom 45.022 B, LULUS); INSIGHTS siklus 35 (4 sumber nyata: World Bank API
   metadata + data API + World Bank Data Catalog + UN DESA World Population Prospects).
+
+
+## 103. B2 gelombang 30 — P50: tutupan hutan `AG.LND.FRST.ZS` 2 desimal (2027-01-02)
+
+- Dataset `data/worldbank_forest_cover_2019_2023_2dp.txt`: indikator `AG.LND.FRST.ZS`
+  (Forest area, % of land area), 10 negara × 2019–2023, 50 baris, 2 desimal, lastupdated
+  2026-12-16, 50/50 terisi, rentang 13,24–68,38 (United Kingdom 2019 13,24; Japan 2019 68,38;
+  Indonesia 2023 50,63).
+- `scripts/benchmark_worldbank_forest_cover_decimal_tasks.sh` 110/110 →
+  `reports/BENCHMARK_WORLDBANK_FOREST_COVER_V1.md` (SUM Indonesia 253,49; PERCENT Japan 100,00;
+  RANK Nigeria 1,00).
+- `scripts/benchmark_rb2_crosssource_v30.sh` 34 sumber data nyata (repo + 33 indikator World Bank),
+  3637/3637 → `reports/RB2_CROSSSOURCE_BENCH_V30.md`; audit validasi v30; T84 3637/3637 sources=34;
+  T82 33 dataset; T143 OK.
+- Artefak B4 834.647 B lokal (2,41%, headroom 165.353 B ≤1 MB) / 956.575 B dengan biner arsip
+  v0.89.0 (2,76%, headroom 43.425 B, LULUS); INSIGHTS siklus 36 (4 sumber nyata: World Bank API
+  metadata + data API + FAO Global Forest Resources Assessment + FAOSTAT).
+- Kumulatif [Unreleased] red-bean-1: gelombang 28 + gelombang 29 + gelombang 30 = 3 item material
+  → siap bump/rilis v0.90.0.

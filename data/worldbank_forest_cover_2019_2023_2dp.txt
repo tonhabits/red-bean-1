@@ -1,0 +1,53 @@
+# Tutupan hutan (% luas lahan) 2019-2023 (2 desimal) — sumber: World Bank API, indikator AG.LND.FRST.ZS.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/AG.LND.FRST.ZS?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16, 50/50 nilai terisi. Nilai dibulatkan ke 2 angka desimal (ROUND_HALF_UP) untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 60.42
+Brazil | 2020 | 60.11
+Brazil | 2021 | 59.72
+Brazil | 2022 | 59.33
+Brazil | 2023 | 58.94
+China | 2019 | 23.15
+China | 2020 | 23.34
+China | 2021 | 23.51
+China | 2022 | 23.68
+China | 2023 | 23.85
+France | 2019 | 32.00
+France | 2020 | 32.19
+France | 2021 | 32.35
+France | 2022 | 32.52
+France | 2023 | 32.69
+Germany | 2019 | 32.78
+Germany | 2020 | 32.79
+Germany | 2021 | 32.81
+Germany | 2022 | 32.82
+Germany | 2023 | 32.83
+India | 2019 | 24.22
+India | 2020 | 24.32
+India | 2021 | 24.35
+India | 2022 | 24.38
+India | 2023 | 24.41
+Indonesia | 2019 | 50.84
+Indonesia | 2020 | 50.90
+Indonesia | 2021 | 50.54
+Indonesia | 2022 | 50.58
+Indonesia | 2023 | 50.63
+Japan | 2019 | 68.38
+Japan | 2020 | 68.36
+Japan | 2021 | 68.36
+Japan | 2022 | 68.35
+Japan | 2023 | 68.35
+Nigeria | 2019 | 19.64
+Nigeria | 2020 | 19.50
+Nigeria | 2021 | 19.37
+Nigeria | 2022 | 19.23
+Nigeria | 2023 | 19.09
+United Kingdom | 2019 | 13.24
+United Kingdom | 2020 | 13.29
+United Kingdom | 2021 | 13.34
+United Kingdom | 2022 | 13.39
+United Kingdom | 2023 | 13.45
+United States | 2019 | 33.83
+United States | 2020 | 33.81
+United States | 2021 | 33.80
+United States | 2022 | 33.79
+United States | 2023 | 33.78
