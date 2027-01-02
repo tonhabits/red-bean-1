@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased]
+## [0.83.0] — 2027-01-02 — P31: B2 gelombang 21 (kematian balita SH.DYN.MORT 1 desimal) + INSIGHTS siklus 27
 
 ### Added
 - Dataset `data/worldbank_under5_mortality_2019_2023.txt`: indikator `SH.DYN.MORT` (tingkat kematian

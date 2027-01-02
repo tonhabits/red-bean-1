@@ -1203,3 +1203,16 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (2,48%, 23 dataset); audit v20 (`RB2_AUDIT_OK cross=2537/2537 sources=24 checksums=82`);
   OpenAPI 16 path versi 0.82.0.
 - Artefak di `releases/v0.82.0/`; `CHANGELOG.md` entri 0.82.0.
+
+## 86. Rilis v0.83.0 — P31: B2 gelombang 21 (kematian balita World Bank 1 desimal) + INSIGHTS siklus 27 (2027-01-02)
+
+- INSIGHTS P31 diwujudkan: dataset `SH.DYN.MORT` 1 desimal (50 baris) + benchmark 110/110 +
+  lintas sumber v21 (25 sumber, 2647/2647) + T127; T84 audit v21; T82 label 24 dataset;
+  `scripts/benchmark_artifact_size.sh` menyertakan dataset kematian balita.
+- `docs/INSIGHTS.md` siklus 27: metadata World Bank API `SH.DYN.MORT` + data API 2019–2023 +
+  UNICEF DATA under-five mortality; P31 selesai; kandidat siklus 28 (rilis v0.83.0, P32 B2
+  gelombang 22, P33 `rb1 repl` interaktif — UTAMA; P28 — SEKUNDER).
+- Rilis docs: model byte-identik v0.2.0–v0.82.0; biner 513.232 B; artefak B4 860.842 B
+  (2,48%, 24 dataset); audit v21 (`RB2_AUDIT_OK cross=2647/2647 sources=25 checksums=83`);
+  OpenAPI 16 path versi 0.83.0.
+- Artefak di `releases/v0.83.0/`; `CHANGELOG.md` entri 0.83.0.
