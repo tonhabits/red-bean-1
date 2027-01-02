@@ -1244,3 +1244,21 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (2,54%, 25 dataset); audit v22 (`RB2_AUDIT_OK cross=2757/2757 sources=26 checksums=85`);
   OpenAPI 16 path versi 0.85.0.
 - Artefak di `releases/v0.85.0/`; `CHANGELOG.md` entri 0.85.0.
+
+## 89. Rilis v0.86.0 — P38: B2 gelombang 23 (PM2.5 EN.ATM.PM25.MC.M3 1 desimal) + T0 baseline efisiensi + T1 artefak ≤1 MB + T3 Artifact Distillation (2027-01-02)
+
+- P34 gelombang 23: dataset `EN.ATM.PM25.MC.M3` 1 desimal (50 baris, 7,0–70,6) + benchmark
+  110/110 + lintas sumber v23 (27 sumber, 2867/2867) + T130; T84 audit v23; T82 label 26 dataset.
+- P35 T0 baseline efisiensi: `scripts/benchmark_efficiency_baseline.sh` →
+  `reports/EFFICIENCY_BASELINE_V1.md` (artefak 823.489 B, model 606 B, latih 2 epoch CPU,
+  inferensi CLI 17,86 ms/kueri, 2867/2867 → 121,43 poin/MB artefak; T131).
+- P36 T1 pemadatan ≤1 MB: link `-s` GNU/Clang → biner Linux 466.328 B (-10,7% dari 521.952 B);
+  artefak B4 823.489 B (2,38% plafon 33 MB; headroom 176.511 B terhadap 1.000.000 B);
+  `scripts/benchmark_tiny_model_budget.sh` → `reports/TINY_MODEL_BUDGET_V1.md`; T132.
+- P37 T3 prototipe Artifact Distillation: `scripts/artifact_bank_v1.txt` 22 entri (SIMULASI guru) +
+  `scripts/benchmark_artifact_distillation.sh` → base 4/20 → bank 20/20 (recovery 1,00, gradient 0);
+  T133; `docs/INSIGHTS-AI.md` siklus 29; QUALITY Q12–Q13.
+- Rilis docs: model byte-identik v0.2.0–v0.85.0; biner Linux 466.328 B; artefak B4 823.489 B
+  (2,38%, 26 dataset); audit v23 (`RB2_AUDIT_OK cross=2867/2867 sources=27 checksums=86`);
+  OpenAPI 16 path versi 0.86.0; T07–T133.
+- Artefak di `releases/v0.86.0/`; `CHANGELOG.md` entri 0.86.0.

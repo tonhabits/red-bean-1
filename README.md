@@ -1,4 +1,4 @@
-# Red Bean 1: Fifteen Experts (v0.85.0)
+# Red Bean 1: Fifteen Experts (v0.86.0)
 
 <p align="center"><img src="docs/assets/logo.png" alt="Logo Red Bean 1" width="140"></p>
 
@@ -324,7 +324,7 @@ Rincian pengalaman inti dan standar kualitas: [docs/QUALITY.md](docs/QUALITY.md)
 | Benchmark serve v2 | 300 req/endpoint: health 149,66 req/s (p50 0,26 ms), models 136,28 req/s, chat 159,15 req/s (p50 0,31 ms) |
 | Benchmark PDB per kapita World Bank | 110/110 tugas (10 negara × 11 tugas, 2019–2023) |
 | Benchmark PDB per kapita 2 desimal | 110/110 tugas dengan `--decimals 2` (tanpa pembulatan ke integer) |
-| Ukuran biner / model | 466.328 B (Linux, main 2027-01-02, strip `-s`; v0.85.0 521.952 B) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
+| Ukuran biner / model | 466.328 B (Linux, v0.86.0 2027-01-02, strip `-s`; v0.85.0 521.952 B) / 111 KB (Windows, v0.1.0); 248 B base, 383 B upgraded; 471 B teks / 135 B `RB1W2` (15 expert) |
 | Determinisme lintas platform | Windows = Linux byte-identik |
 
 ## Build dan uji
@@ -367,6 +367,7 @@ Bukan Capy automation; berjalan sebagai systemd user timer di Instabox.
 
 ## Rilis
 
+- **v0.86.0 (P38)** — B2 gelombang 23 (PM2.5 `EN.ATM.PM25.MC.M3` 1 desimal, lintas sumber v23 27 sumber 2867/2867) + T0 baseline efisiensi + T1 artefak ≤1 MB (biner 466.328 B strip `-s`, artefak 823.489 B, 121,43 poin/MB) + T3 prototipe Artifact Distillation (bank 22 entri, 4/20 → 20/20 tanpa gradient) + INSIGHTS-AI; T130–T133. Catatan rilis: [releases/v0.86.0/README.md](releases/v0.86.0/README.md).
 - **v0.85.0 (P33)** — B2 gelombang 22: dataset populasi usia 65+ World Bank `SP.POP.65UP.TO.ZS` 1 desimal (50 baris) + benchmark 110/110 + lintas sumber v22 (26 sumber, 2757/2757) + INSIGHTS siklus 28 + T129. Catatan rilis: [releases/v0.85.0/README.md](releases/v0.85.0/README.md).
 - **v0.84.0 (P32)** — P33 `rb1 repl`: mode interaktif deterministik (`instruksi | angka`, `keluar`/`exit`/`quit`, `--decimals/--round/--fuzzy/--synonyms/--sentence/--json`, ringkasan `REPL_DONE`) + T128 (9 kelompok skenario); README bagian **Mode interaktif**; `docs/QUALITY.md` Q11; memuat gelombang 21 `SH.DYN.MORT` + lintas sumber v21 (25 sumber, 2647/2647). Catatan rilis: [releases/v0.84.0/README.md](releases/v0.84.0/README.md).
 - **v0.83.0 (P31)** — B2 gelombang 21: dataset kematian balita World Bank `SH.DYN.MORT` 1 desimal (50 baris) + benchmark 110/110 + lintas sumber v21 (25 sumber, 2647/2647) + INSIGHTS siklus 27. Catatan rilis: [releases/v0.83.0/README.md](releases/v0.83.0/README.md).
