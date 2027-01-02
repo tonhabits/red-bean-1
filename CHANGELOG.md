@@ -4,6 +4,17 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased]
+
+### Added
+- `rb1 repl <model.rbn> [--decimals N] [--round …] [--fuzzy] [--synonyms] [--sentence] [--json]`:
+  mode interaktif deterministik — membaca baris `instruksi | angka` dari stdin, satu jawaban per
+  baris (format sama dengan `rb1 ask`, `--json` sama dengan `ask --json`), komentar `#` dan baris
+  kosong diabaikan, `keluar`/`exit`/`quit` mengakhiri sesi, galat per baris `ERROR: …` tanpa
+  menghentikan sesi, ringkasan `REPL_DONE lines=… answered=… unknown=… errors=…` di stderr.
+  `tests/accept/T128.sh` → `T128 OK` (9 kelompok skenario); README bagian **Mode interaktif**;
+  `docs/QUALITY.md` Q11.
+
 ## [0.83.0] — 2027-01-02 — P31: B2 gelombang 21 (kematian balita SH.DYN.MORT 1 desimal) + INSIGHTS siklus 27
 
 ### Added
