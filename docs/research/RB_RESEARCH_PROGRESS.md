@@ -1230,3 +1230,17 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   521.952 B; artefak B4 875.953 B (2,53%, 24 dataset); audit v21 (`RB2_AUDIT_OK cross=2647/2647
   sources=25 checksums=84 openapi=ok ctest=ok`); OpenAPI 16 path versi 0.84.0; T82 OK.
 - Artefak di `releases/v0.84.0/`; `CHANGELOG.md` entri 0.84.0.
+
+## 88. Rilis v0.85.0 — P33: B2 gelombang 22 (populasi usia 65+ World Bank 1 desimal) + INSIGHTS siklus 28 (2027-01-02)
+
+- INSIGHTS P32 diwujudkan: dataset `SP.POP.65UP.TO.ZS` 1 desimal (50 baris) + benchmark 110/110 +
+  lintas sumber v22 (26 sumber, 2757/2757) + T129; T84 audit v22; T82 label 25 dataset;
+  `scripts/benchmark_artifact_size.sh` menyertakan dataset populasi usia 65+.
+- `docs/INSIGHTS.md` siklus 28: metadata World Bank API `SP.POP.65UP.TO.ZS` + data API 2019–2023 +
+  halaman World Bank Data (CC BY-4.0) + UN DESA World Population Prospects 2024; P32 selesai;
+  kandidat siklus 29 (rilis v0.85.0 — UTAMA, P35 B2 gelombang 23 — UTAMA, P36 INSIGHTS siklus 29 +
+  QUALITY — UTAMA, P28 — SEKUNDER).
+- Rilis docs: model byte-identik v0.2.0–v0.84.0; biner 521.952 B; artefak B4 877.502 B
+  (2,54%, 25 dataset); audit v22 (`RB2_AUDIT_OK cross=2757/2757 sources=26 checksums=85`);
+  OpenAPI 16 path versi 0.85.0.
+- Artefak di `releases/v0.85.0/`; `CHANGELOG.md` entri 0.85.0.
