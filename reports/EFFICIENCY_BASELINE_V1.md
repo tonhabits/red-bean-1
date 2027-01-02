@@ -50,4 +50,4 @@
   benchmark tertutup yang disertakan. Bandingkan metrik ini hanya pada benchmark yang sama.
 - Target konsep radikal (owner 2 Jan 2027): artefak ≤1 MB, latih <30 hari, benchmark pemulihan
   perilaku; laporan ini adalah titik nol (T0). Lihat `docs/INSIGHTS-AI.md`.
-- **Ukuran biner** mengikuti build lokal (GCC 14.2.0 di mesin ini); biner arsip rilis CI v0.86.0 588.256 B → total artefak 945.417 B (2,73% plafon 33 MB, 121,43 poin/MB lokal setara 105,75 poin/MB dengan biner arsip; tetap ≤1 MB, headroom 54.583 B) — lihat `reports/TINY_MODEL_BUDGET_V1.md` bagian Perbandingan biner (koreksi OPE-20).
+- **Ukuran biner** mengikuti build lokal (GCC 14.2.0 di mesin ini); biner arsip rilis CI v0.86.0 588.256 B → total artefak 945.417 B pada 26 dataset (2,73% plafon 33 MB; 105,75 poin/MB dengan biner arsip); dengan dataset ke-27 (gelombang 24): 825.015 B lokal / 946.943 B arsip (2,74%, headroom 53.057 B; tetap ≤1 MB) — lihat `reports/TINY_MODEL_BUDGET_V1.md` bagian Perbandingan biner (koreksi OPE-20).
