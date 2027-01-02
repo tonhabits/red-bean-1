@@ -4,6 +4,11 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased] — P52: B2 gelombang 31 — tingkat kematian kasar `SP.DYN.CDRT.IN` 1 desimal
+
+### Added
+- B2 gelombang 31: dataset `data/worldbank_crude_death_rate_2019_2023.txt` — indikator `SP.DYN.CDRT.IN` (Death rate, crude, per 1,000 people) 10 negara × 5 tahun 2019–2023, 50 baris, 1 desimal, lastupdated 2026-12-16, 50/50 terisi, rentang 6,5–13,0 (Brazil 2019 6,5; Japan 2023 13,0); `scripts/benchmark_worldbank_crude_death_rate_tasks.sh` 110/110 → `reports/BENCHMARK_WORLDBANK_CRUDE_DEATH_RATE_V1.md`; `scripts/benchmark_rb2_crosssource_v31.sh` 35 sumber data nyata (repo + 34 indikator World Bank), 3747/3747 → `reports/RB2_CROSSSOURCE_BENCH_V31.md`; `tests/accept/T144.sh` T144 OK; audit validasi v31; T84 ekspektasi 3747/3747 sources=35; T82 label 34 dataset; `scripts/benchmark_artifact_size.sh` + `benchmark_tiny_model_budget.sh` menyertakan dataset ke-34 → artefak B4 836.166 B lokal (2,42%, headroom 163.834 B ≤1 MB) / 958.094 B dengan biner arsip v0.90.0 (2,77%, headroom 41.906 B, LULUS); `docs/INSIGHTS.md` siklus 37 (sumber nyata World Bank API metadata + data API + UN DESA World Population Prospects + UNSD Demographic and Social Statistics).
+
 ## [0.90.0] — 2027-01-02 — P51: B2 gelombang 28 (SP.DYN.LE00.FE.IN 2 desimal) + gelombang 29 (SP.DYN.LE00.MA.IN 2 desimal) + gelombang 30 (AG.LND.FRST.ZS 2 desimal)
 
 ### Added

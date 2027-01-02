@@ -1506,3 +1506,21 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   (`RB2_AUDIT_OK cross=3637/3637 sources=34 artifact=834647/34603008 checksums=90 openapi=ok
   ctest=ok`); OpenAPI 16 path versi 0.90.0; T07–T143.
 - Artefak di `releases/v0.90.0/`; `CHANGELOG.md` entri 0.90.0.
+
+## 105. P52 B2 gelombang 31 — tingkat kematian kasar `SP.DYN.CDRT.IN` 1 desimal (2027-01-03)
+
+- Dataset `data/worldbank_crude_death_rate_2019_2023.txt`: indikator `SP.DYN.CDRT.IN` (Death rate,
+  crude, per 1,000 people) 10 negara × 5 tahun 2019–2023, 50 baris, 1 desimal, lastupdated
+  2026-12-16, 50/50 terisi, rentang 6,5–13,0 (Brazil 2019 6,5; Japan 2023 13,0).
+- Benchmark `scripts/benchmark_worldbank_crude_death_rate_tasks.sh`: 110/110 →
+  `reports/BENCHMARK_WORLDBANK_CRUDE_DEATH_RATE_V1.md` (Indonesia SUM 41,4 / PERCENT 99,0 /
+  RANK 2,0; Japan SUM 59,9 / PERCENT 116,0 / RANK 9,0; Nigeria SUM 61,3 / PERCENT 92,0 /
+  RANK 7,0).
+- Lintas sumber `scripts/benchmark_rb2_crosssource_v31.sh`: 35 sumber data nyata (repo + 34
+  indikator World Bank), 3747/3747 → `reports/RB2_CROSSSOURCE_BENCH_V31.md`.
+- Integrasi: `tests/accept/T144.sh`; audit validasi v31; T84 3747/3747 sources=35; T82 label 34
+  dataset; artefak B4 836.166 B lokal (2,42%, headroom 163.834 B) / 958.094 B arsip v0.90.0
+  (2,77%, headroom 41.906 B ≤1 MB); INSIGHTS siklus 37 (4 sumber nyata).
+- Status: [Unreleased] 1 item material menuju v0.91.0 (target 2–3 item; kandidat berikutnya
+  T6 atau B2 gelombang 32).
+

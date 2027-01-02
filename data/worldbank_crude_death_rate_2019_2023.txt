@@ -1,0 +1,53 @@
+# Tingkat kematian kasar (per 1.000 penduduk) 2019-2023 — sumber: World Bank API, indikator SP.DYN.CDRT.IN.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.DYN.CDRT.IN?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16, 50/50 nilai terisi. Nilai dibulatkan ke 1 angka desimal (ROUND_HALF_UP) untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 6.5
+Brazil | 2020 | 7.5
+Brazil | 2021 | 8.4
+Brazil | 2022 | 7.5
+Brazil | 2023 | 7.1
+China | 2019 | 7.1
+China | 2020 | 7.1
+China | 2021 | 7.2
+China | 2022 | 7.4
+China | 2023 | 7.9
+France | 2019 | 9.1
+France | 2020 | 9.9
+France | 2021 | 9.8
+France | 2022 | 9.9
+France | 2023 | 9.4
+Germany | 2019 | 11.3
+Germany | 2020 | 11.9
+Germany | 2021 | 12.3
+Germany | 2022 | 12.8
+Germany | 2023 | 12.3
+India | 2019 | 6.7
+India | 2020 | 7.2
+India | 2021 | 9.3
+India | 2022 | 6.6
+India | 2023 | 6.6
+Indonesia | 2019 | 7.6
+Indonesia | 2020 | 8.8
+Indonesia | 2021 | 10.0
+Indonesia | 2022 | 7.5
+Indonesia | 2023 | 7.5
+Japan | 2019 | 11.2
+Japan | 2020 | 11.1
+Japan | 2021 | 11.7
+Japan | 2022 | 12.9
+Japan | 2023 | 13.0
+Nigeria | 2019 | 12.7
+Nigeria | 2020 | 12.6
+Nigeria | 2021 | 12.3
+Nigeria | 2022 | 12.0
+Nigeria | 2023 | 11.7
+United Kingdom | 2019 | 9.0
+United Kingdom | 2020 | 10.3
+United Kingdom | 2021 | 9.8
+United Kingdom | 2022 | 9.5
+United Kingdom | 2023 | 9.5
+United States | 2019 | 8.7
+United States | 2020 | 10.3
+United States | 2021 | 10.4
+United States | 2022 | 9.8
+United States | 2023 | 9.2
