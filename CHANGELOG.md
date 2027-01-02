@@ -4,6 +4,24 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased]
+
+### Added
+- Dataset `data/worldbank_pm25_air_pollution_2019_2023.txt`: indikator `EN.ATM.PM25.MC.M3`
+  (PM2.5 air pollution, mean annual exposure, micrograms per cubic meter) 10 negara x 5 tahun
+  2019-2023, 50 baris, **1 desimal** (ROUND_HALF_UP), lastupdated 2026-12-16, 50/50 nilai terisi,
+  rentang 7,0-70,6 (United States 7,0; Nigeria 70,6).
+- `scripts/benchmark_worldbank_pm25_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM, MAX, MIN,
+  COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 1`; laporan
+  `reports/BENCHMARK_WORLDBANK_PM25_V1.md` (110/110 lulus).
+- `scripts/benchmark_rb2_crosssource_v23.sh`: benchmark lintas sumber v23 — 27 sumber data nyata
+  (agregat repo + 26 indikator World Bank termasuk `EN.ATM.PM25.MC.M3` 1 desimal), 2867/2867 tugas;
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V23.md`; `scripts/audit_validation.sh` memakai v23;
+  `scripts/benchmark_artifact_size.sh` + T82 label 26 dataset; T84 ekspektasi 2867/2867 sources=27.
+- `tests/accept/T130.sh` -> `T130 OK`; `docs/INSIGHTS.md` siklus 29 (World Bank API metadata +
+  data + World Bank Data page CC BY-4.0 + WHO Ambient air pollution fact sheet 23 Dec 2026);
+  README tabel gelombang 23.
+
 ## [0.85.0] — 2027-01-02 — P33: B2 gelombang 22 (populasi usia 65+ SP.POP.65UP.TO.ZS 1 desimal) + INSIGHTS siklus 28
 
 ### Added
