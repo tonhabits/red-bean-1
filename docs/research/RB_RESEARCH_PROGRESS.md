@@ -1305,3 +1305,20 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
   sumber nyata (World Bank API metadata + data API + World Bank Data CC BY-4.0, WHO child
   mortality fact sheet 1 May 2026, UNICEF DATA under-five mortality).
 - Belum rilis: kumpulkan 3 item material (T2 + OPE-20 + gelombang 24) untuk v0.87.0.
+
+## 93. Rilis v0.87.0 — P39/P40: T2 kurasi data textbook + OPE-20 + B2 gelombang 24 (SP.DYN.IMRT.IN 1 desimal) (2027-01-02)
+
+- P39 OPE-20: mode `ARCHIVE_RB1` di `scripts/benchmark_tiny_model_budget.sh`; angka build lokal
+  GCC 14.2.0 466.328 B → artefak 825.015 B (27 dataset, 2,38%, headroom 174.985 B) vs biner arsip
+  CI 588.256 B → 946.943 B (2,74%, headroom 53.057 B, LULUS ≤1 MB); T132 diperluas.
+- P38 T2 kurasi data textbook: `scripts/benchmark_textbook_curation.sh` → base 1/15 (6,7%) →
+  siswa 15/15 (100,0%), gain +93,3 poin persen, latih 2 epoch CPU; catatan negatif token generik;
+  T134.
+- P35 B2 gelombang 24: dataset `SP.DYN.IMRT.IN` kematian bayi 1 desimal (50 baris, 1,8–70,2,
+  lastupdated 2026-12-16) + benchmark 110/110 + lintas sumber v24 (28 sumber, 2977/2977) + T135;
+  audit v24; T84 2977/2977 sources=28; T82 27 dataset; INSIGHTS siklus 30 (5 sumber nyata).
+- Rilis docs: model byte-identik v0.2.0–v0.86.0; biner Linux 466.328 B; artefak B4 825.015 B
+  (2,38%, 27 dataset); audit v24 (`RB2_AUDIT_OK cross=2977/2977 sources=28
+  artifact=825015/34603008 checksums=87 openapi=ok ctest=ok`); OpenAPI 16 path versi 0.87.0;
+  T07–T135.
+- Artefak di `releases/v0.87.0/`; `CHANGELOG.md` entri 0.87.0.
