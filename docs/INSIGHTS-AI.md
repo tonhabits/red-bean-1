@@ -127,7 +127,11 @@ sebagai secret; tidak ada scraping tanpa izin.
 | P37 | T3: prototipe Artifact Distillation untuk 1 tugas tertutup | Target (3) recovery cepat | UTAMA |
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
-**Pilihan siklus berikutnya: P35** (baseline efisiensi terukur — UTAMA) kecuali owner memutuskan lain.
+**Status: P35 (T0) DIWUJUDKAN 2 Jan 2027** — `scripts/benchmark_efficiency_baseline.sh` →
+`reports/EFFICIENCY_BASELINE_V1.md` (artefak B4 879.073 B dengan 26 dataset; model 606 B; latih
+2 epoch CPU; lintas sumber v23 2867/2867 dari 27 sumber; metrik kemampuan/byte, kemampuan/detik
+latih, estimasi kasar FLOP latih; `tests/accept/T131.sh` T131 OK; QUALITY Q12). Kandidat siklus
+berikutnya: P36 (T1 pemadatan artefak ≤1 MB) — UTAMA.
 
 ## 7. Sumber (semua diambil 2027-01-02)
 

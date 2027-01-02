@@ -13,12 +13,13 @@ Setiap siklus menutup ≥1 item material dengan bukti (tes/benchmark/screenshot/
 | Q3 | Router dapat dijelaskan per keputusan (token, fitur, skor 15 expert, margin) | [x] | `rb1 explain`, `POST /v1/explain`; `reports/EXPLAIN_V1.md`, `EXPLAIN_JSON_V1.md` |
 | Q4 | Antarmuka HTTP lokal (`rb1 serve`) setara CLI: `/health`, `/v1/version`, `/v1/experts`, `/v1/ask`, `/v1/explain` | [x] | screenshot HTTP `docs/assets/screenshot-http.png`; `reports/EXPLAIN_HTTP_V1.md`, `VERSION_HTTP_V1.md` |
 | Q5 | Angka desimal akurat (ROUND_HALF_UP, `--decimals 0..6`) di CLI/HTTP/SSE | [x] | `reports/DECIMALS_V1.md`, `DECIMAL_INPUT_V1.md` |
-| Q6 | Bekerja pada data nyata (World Bank 25 sumber, 2647/2647 tugas lintas sumber v21) | [x] | `reports/RB2_CROSSSOURCE_BENCH_V21.md`, `data/worldbank_under5_mortality_2019_2023.txt` |
+| Q6 | Bekerja pada data nyata (World Bank 27 sumber, 2867/2867 tugas lintas sumber v23) | [x] | `reports/RB2_CROSSSOURCE_BENCH_V23.md`, `data/worldbank_pm25_air_pollution_2019_2023.txt` |
 | Q7 | Dapat dipahami dalam sekali lihat: logo, screenshot, animasi alur router, klip singkat | [x] | `docs/assets/{logo.png,logo.ico,screenshot-cli.png,screenshot-http.png,flow-15-experts.gif,demo.webm}`, README **Demo visual** |
 | Q8 | Memilih / berpindah / reinstall versi `rb1` tanpa kehilangan data & model | [x] | `scripts/rb1-manager.sh` + `tests/accept/T125.sh` T125 OK (data utuh setelah switch/reinstall/remove); `docs/VERSION_MANAGER.md`; install nyata v0.81.0 dari GitHub Release (sha256 `5c5b68eeb636…`) |
 | Q9 | Model `.rbn` dapat divalidasi mandiri sebelum dipakai (`rb1 inspect`, `rb1 verify`) | [x] | `rb1 inspect` → `VALID=1 NONZERO_WEIGHTS=30`; `reports/` audit |
 | Q10 | Kualitas hasil terukur terhadap pembanding (baseline dictionary, MoE LLM sebagai konteks riset) | [x] | `docs/research/BENCHMARK_ANALYSIS.md`, `MOE_LLM_LANDSCAPE_2026.md` |
 | Q11 | Coba cepat tanpa argumen panjang: mode interaktif `rb1 repl` deterministik (opsi sama dengan `ask`) | [x] | `rb1 repl` + `tests/accept/T128.sh` T128 OK (9 kelompok skenario); README **Mode interaktif** |
+| Q12 | Efisiensi terukur (kemampuan/byte, /FLOP, /dolar) + baseline "red-bean tiny model" ≤1 MB / <30 hari | [x] | `scripts/benchmark_efficiency_baseline.sh` + `reports/EFFICIENCY_BASELINE_V1.md` (artefak 879.073 B, model 606 B, latih 2 epoch CPU, lintas sumber v23 2867/2867) + `tests/accept/T131.sh` T131 OK; `docs/INSIGHTS-AI.md` |
 
 ## Standar pembanding (riset domain)
 
