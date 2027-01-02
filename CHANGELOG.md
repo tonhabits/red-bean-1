@@ -7,6 +7,7 @@ versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml
 ## [Unreleased]
 
 ### Added
+- T0 baseline efisiensi (`scripts/benchmark_efficiency_baseline.sh` → `reports/EFFICIENCY_BASELINE_V1.md`, `tests/accept/T131.sh`): ukur artefak B4 879.073 B (26 dataset, model 606 B, biner 521.952 B), latih model 15 expert 2 epoch CPU (detik), latensi inferensi CLI, kemampuan lintas sumber v23 2867/2867 (27 sumber); metrik kemampuan/byte (artefak & model), kemampuan/detik-latih, estimasi kasar FLOP latih, biaya $0 (asumsi CPU); `docs/QUALITY.md` Q12; `docs/INSIGHTS-AI.md` §6 status P35 diwujudkan.
 - `docs/INSIGHTS-AI.md` (siklus 29, arahan owner 2 Jan 2027): riset fakta vs estimasi arsitektur/skala/biaya GPT-5/GPT-5.2/GPT-6.x, Claude Opus 4.5/5.6, DeepSeek-V3 (671B/37B aktif, 14,8T token, 2,788M H800-jam, $5,576 juta), Llama 3.1 405B (15,6T token, 3,8e25 FLOP); frontier efisiensi TinyStories, Phi-1, Cramming, BitNet b1.58 2B4T, BitDistill, R1-Distill-Qwen-1.5B, Artifact Distillation; definisi metrik kemampuan/byte, /FLOP, /dolar; rencana eksperimen "red-bean tiny model" (artefak ≤1 MB, latih <30 hari, benchmark pemulihan perilaku).
 - Dataset `data/worldbank_pm25_air_pollution_2019_2023.txt`: indikator `EN.ATM.PM25.MC.M3`
   (PM2.5 air pollution, mean annual exposure, micrograms per cubic meter) 10 negara x 5 tahun
