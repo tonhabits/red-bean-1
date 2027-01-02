@@ -1,7 +1,7 @@
 # Anggaran Artefak "Red Bean Tiny Model" (T1 — ≤1 MB)
 
-- Waktu (UTC): 2027-01-02T11:17:48Z
-- Commit: ee51750
+- Waktu (UTC): 2027-01-02T12:15:10Z
+- Commit: d2f12f0
 - Sistem: Linux x86_64
 - Sumber angka: `scripts/benchmark_tiny_model_budget.sh` (tanpa angka manual)
 - Anggaran: 1000000 byte (target owner 2 Jan 2027: artefak ≤1 MB)
@@ -9,8 +9,8 @@
 
 ## Ringkasan
 
-- Total artefak B4: **828174 byte** (82.82% dari anggaran 1000000 byte)
-- Sisa ruang (headroom): **171826 byte**
+- Total artefak B4: **829816 byte** (82.98% dari anggaran 1000000 byte)
+- Sisa ruang (headroom): **170184 byte**
 - Status: **LULUS**
 
 ## Rincian komponen
@@ -19,10 +19,10 @@
 |---|---:|---:|
 | Biner Linux `rb1` | 466328 | 46.63% |
 | Model 15 expert (.rbn + .rbn1) | 606 | 0.06% |
-| Data (alias, sinonim, dataset World Bank) | 46471 | 4.65% |
+| Data (alias, sinonim, dataset World Bank) | 48113 | 4.81% |
 | Source (src/main.cpp + CMakeLists.txt) | 313131 | 31.31% |
 | Vault contoh | 1638 | 0.16% |
-| **Total** | **828174** | **82.82%** |
+| **Total** | **829816** | **82.98%** |
 
 ## Metode
 
@@ -36,8 +36,8 @@
 
 | Varian biner | Biner (byte) | Total artefak B4 (byte) | % anggaran 1 MB | % plafon 33 MB | Headroom (byte) | Status |
 |---|---:|---:|---:|---:|---:|---|
-| Build lokal (`build/rb1`) | 466328 | 828174 | 82.82% | 2.39% | 171826 | LULUS |
-| Arsip rilis (`ARCHIVE_RB1`) | 588256 | 950102 | 95.01% | 2.75% | 49898 | LULUS |
+| Build lokal (`build/rb1`) | 466328 | 829816 | 82.98% | 2.40% | 170184 | LULUS |
+| Arsip rilis (`ARCHIVE_RB1`) | 588256 | 951744 | 95.17% | 2.75% | 48256 | LULUS |
 
 - Ukuran biner bergantung pada toolchain build (build lokal GCC 14.2.0 vs biner arsip CI);
   keduanya diukur dari berkas nyata, bukan angka manual.

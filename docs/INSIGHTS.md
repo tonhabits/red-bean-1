@@ -1569,3 +1569,73 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
 **Pilihan siklus berikutnya: P44 (gelombang 27)** atau P45 (rilis v0.89.0 setelah item cukup) — UTAMA.
+
+
+## Siklus 33 — 2027-01-02 (P44: B2 gelombang 27 — pengeluaran kesehatan out-of-pocket `SH.XPD.OOPC.CH.ZS` 2 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `SH.XPD.OOPC.CH.ZS`**
+   (https://api.worldbank.org/v2/indicator/SH.XPD.OOPC.CH.ZS?format=json). Respons API (HTTP 200):
+   nama "Out-of-pocket expenditure (% of current health expenditure)"; sumber "World Development
+   Indicators"; catatan sumber: "Share of out-of-pocket payments of total current health
+   expenditures. Out-of-pocket payments are spending on health directly out-of-pocket by
+   households."; organisasi sumber: "Global Health Expenditure Database, updated December 12th,
+   2025, World Health Organization (WHO), uri: http://apps.who.int/nha/database".
+2. **World Bank API — data indikator**
+   (https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SH.XPD.OOPC.CH.ZS?date=2019:2023&format=json).
+   Respons API (HTTP 200): `lastupdated 2026-12-16`, 50 baris (10 negara × 5 tahun), 50/50 nilai
+   terisi, rentang mentah 9,1691618 – 76,24337006; setelah pembulatan 2 desimal (ROUND_HALF_UP):
+   9,17–76,24. Indonesia 34,55001068 (2019) → 31,0836544 (2023); India 52,00421143 → 43,88510513;
+   Nigeria 71,49702454 → 71,90481567; Japan 12,9017725 → 12,23568153; United States 11,30872917 →
+   10,92723846.
+3. **WHO — Global Health Expenditure Database**
+   (https://apps.who.int/nha/database/). Halaman resmi (HTTP 200, judul "Global Health Expenditure
+   Database"): "The global health expenditure database that WHO has maintained for the past ten
+   years, provides internationally comparable numbers on national health expenditures. WHO updates
+   the data annually, taking, adjusting and estimating the numbers based on publicly available
+   reports (national health account reports, reports fr…".
+4. **WHO — Health Financing (GHO)**
+   (https://www.who.int/data/gho/data/themes/topics/health-financing). Halaman resmi (HTTP 200,
+   judul "Health Financing"): "The Global Health Expenditure Database (GHED) provides
+   internationally comparable data on health spending for 195 countries and territories since 2000
+   with open access to the public." dan "GHED is the source of the health expenditure data
+   republished by the World Bank and the WHO Global Health Observatory."
+5. **World Bank Data Catalog — dataset 0037652 (Health Nutrition and Population Statistics)**
+   (https://datacatalog.worldbank.org/search/dataset/0037652). Halaman katalog (HTTP 200): memuat
+   seri `SH.XPD.OOPC.CH.ZS` (tautan databank `dsid=16&series=SH.XPD.OOPC.CH.ZS`).
+
+### Kebutuhan pengguna
+
+- **Indikator pembiayaan kesehatan baru**: 29 indikator World Bank sebelumnya mencakup belanja
+  kesehatan total (`SH.XPD.CHEX.GD.ZS`), tetapi belum porsi out-of-pocket (`SH.XPD.OOPC.CH.ZS`);
+  indikator ini menambah 50 nilai nyata 2 desimal (9,17–76,24) dari WHO GHED.
+- **Rentang lebar & nilai unik**: Indonesia 34,55 → 31,08 (SUM 156,96; PERCENT 90,00; RANK 6,00);
+  Nigeria 71,50 → 71,90 (SUM 370,06; PERCENT 101,00; RANK 9,00; puncak 76,24 pada 2021); Japan
+  12,90 → 12,24 (SUM 58,67; PERCENT 95,00; RANK 3,00); United States 11,31 → 10,93 (SUM 54,01;
+  PERCENT 97,00; RANK 1,00); MODE 0,00 pada keempatnya (tidak ada nilai berulang).
+- **Integrasi tanpa regresi**: lintas sumber v27 (31 sumber, 3307/3307) memastikan 30 sumber lama
+  tetap lulus; audit validasi memakai v27; T124–T139 dipertahankan; T82 label 30 dataset; artefak
+  B4 diukur ulang (30 dataset): 829.816 B lokal / 951.744 B biner arsip (headroom 48.256 B ≤1 MB).
+
+### Status usulan sebelumnya
+
+- P44 **diwujudkan (gelombang 27)**: `data/worldbank_oop_health_2019_2023_2dp.txt` (indikator
+  `SH.XPD.OOPC.CH.ZS`, 50 baris, 10 negara × 5 tahun, 2 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_oop_health_decimal_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v27.sh` (31 sumber, 3307/3307) + `tests/accept/T139.sh`;
+  audit validasi v27; T84 diperbarui; laporan
+  `reports/BENCHMARK_WORLDBANK_OOP_HEALTH_V1.md`, `reports/RB2_CROSSSOURCE_BENCH_V27.md`.
+- P43 gelombang 26 `SP.POP.0014.TO.ZS` **terverifikasi HOME-4 LULUS** (PR #266, 0 temuan).
+- P28 **belum** (`verify.sh` ringkasan JSON — SEKUNDER).
+- P1–P4, P6–P44 selesai/diimplementasikan (v0.56.0–v0.88.0 + [Unreleased]).
+
+### Usulan (kandidat siklus 34)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P45 | Tiny model lanjutan T5 (mis. prototipe pemadatan/kuantisasi bobot router atau evaluasi hold-out baru) | Melanjutkan arah radikal red-bean tiny model | UTAMA |
+| P46 | Rilis red-bean-1 v0.89.0 setelah 2–3 item material terkumpul (churn note) | Menutup increment di artefak rilis | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P45 (tiny model lanjutan T5)** atau P46 (rilis v0.89.0 setelah item cukup) — UTAMA.
