@@ -139,8 +139,16 @@ QUALITY Q12).
 `scripts/benchmark_tiny_model_budget.sh` → `reports/TINY_MODEL_BUDGET_V1.md`
 (`TINY_MODEL_BUDGET_OK total=823489 budget=1000000 headroom=176511 binary=466328 model=606`);
 `tests/accept/T132.sh` T132 OK. Pemadatan lanjut (data 41.786 B / source 313.131 B) bersifat
-opsional; kandidat siklus berikutnya: P37 (T3 prototipe Artifact Distillation) atau B2 gelombang 24
-— UTAMA.
+opsional.
+
+**Status: P37 (T3) prototipe DIWUJUDKAN 2 Jan 2027** — `scripts/artifact_bank_v1.txt` (22 entri
+frasa → instruksi kanonik → expert; **SIMULASI guru**, bukan output API frontier) +
+`scripts/benchmark_artifact_distillation.sh` → `reports/ARTIFACT_DISTILLATION_V1.md`: 20 tugas
+parafrase tertutup, RB1 tanpa bank 4/20 benar (20,0%) → dengan bank artefak 20/20 benar (100,0%),
+rasio pemulihan 1,00, gradient update 0; `tests/accept/T133.sh` T133 OK; QUALITY Q13. Langkah
+produksi berikutnya: bank ditulis dari guru frontier terbaru + audit lisensi. Kandidat siklus
+berikutnya: P38 (T2 kurasi data textbook / T4 distilasi reasoning) atau B2 gelombang 24 — UTAMA;
+rilis v0.86.0 setelah 2–3 item material terkumpul.
 
 ## 7. Sumber (semua diambil 2027-01-02)
 

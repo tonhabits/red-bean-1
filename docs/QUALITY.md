@@ -20,6 +20,7 @@ Setiap siklus menutup ≥1 item material dengan bukti (tes/benchmark/screenshot/
 | Q10 | Kualitas hasil terukur terhadap pembanding (baseline dictionary, MoE LLM sebagai konteks riset) | [x] | `docs/research/BENCHMARK_ANALYSIS.md`, `MOE_LLM_LANDSCAPE_2026.md` |
 | Q11 | Coba cepat tanpa argumen panjang: mode interaktif `rb1 repl` deterministik (opsi sama dengan `ask`) | [x] | `rb1 repl` + `tests/accept/T128.sh` T128 OK (9 kelompok skenario); README **Mode interaktif** |
 | Q12 | Efisiensi terukur (kemampuan/byte, /FLOP, /dolar) + baseline "red-bean tiny model" ≤1 MB / <30 hari | [x] | `scripts/benchmark_efficiency_baseline.sh` + `reports/EFFICIENCY_BASELINE_V1.md` (artefak 823.489 B, model 606 B, latih 2 epoch CPU, lintas sumber v23 2867/2867, 121,43 poin/MB) + `tests/accept/T131.sh` T131 OK; anggaran ≤1 MB: `scripts/benchmark_tiny_model_budget.sh` + `reports/TINY_MODEL_BUDGET_V1.md` (823.489 B ≤ 1.000.000 B, biner 466.328 B strip `-s`) + `tests/accept/T132.sh` T132 OK; `docs/INSIGHTS-AI.md` |
+| Q13 | Recovery perilaku tanpa gradient: Artifact Distillation (bank artefak deterministik dikueri saat inferensi) | [x] | `scripts/artifact_bank_v1.txt` (22 entri, SIMULASI guru) + `scripts/benchmark_artifact_distillation.sh` → `reports/ARTIFACT_DISTILLATION_V1.md` (base 4/20 → dengan bank 20/20, recovery 1,00, gradient update 0) + `tests/accept/T133.sh` T133 OK; `docs/INSIGHTS-AI.md` |
 
 ## Standar pembanding (riset domain)
 
