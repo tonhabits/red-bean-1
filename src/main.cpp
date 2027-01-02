@@ -9118,6 +9118,8 @@ void usage() {
         << "  rb1 ask <model.rbn> "
         << "<instruction> [<numbers> | --from-file <path>] [--sentence] [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--json] [--expect <nilai>]\n"
 
+        << "  rb1 repl <model.rbn> [--decimals N] [--round half-up|half-even|trunc] [--fuzzy] [--synonyms] [--sentence] [--json]\n"
+
         << "  rb1 explain <model.rbn> "
         << "<instruction> [--fuzzy] [--synonyms] [--json]\n"
 
@@ -9567,6 +9569,184 @@ int main(int argc, char** argv) {
                 return match ? 0 : 1;
             }
 
+            return 0;
+        }
+
+        if (command == "repl" && argc >= 3) {
+            const auto router = Router::load(argv[2]);
+            bool sentence = false;
+            bool fuzzy = false;
+            bool synonyms = false;
+            bool json = false;
+            int decimals = 0;
+            RoundMode round_mode = RoundMode::HalfUp;
+
+            for (int i = 3; i < argc; ++i) {
+                const std::string_view flag = argv[i];
+
+                if (flag == "--sentence") {
+                    sentence = true;
+                } else if (flag == "--fuzzy") {
+                    fuzzy = true;
+                } else if (flag == "--synonyms") {
+                    synonyms = true;
+                } else if (flag == "--json") {
+                    json = true;
+                } else if (flag == "--decimals") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error("Missing decimals value");
+                    }
+
+                    decimals = parse_decimals_value(argv[++i]);
+                } else if (flag == "--round") {
+                    if (i + 1 >= argc) {
+                        throw std::runtime_error("Missing round mode");
+                    }
+
+                    round_mode = parse_round_mode(argv[++i]);
+                } else {
+                    throw std::runtime_error(
+                        "Unknown repl option: " + std::string(flag)
+                    );
+                }
+            }
+
+            auto trim_text = [](const std::string& value) {
+                const size_t b = value.find_first_not_of(" \t");
+
+                if (b == std::string::npos) {
+                    return std::string();
+                }
+
+                const size_t e = value.find_last_not_of(" \t");
+                return value.substr(b, e - b + 1);
+            };
+
+            std::string line;
+            long lines = 0;
+            long answered = 0;
+            long unknown = 0;
+            long errors = 0;
+
+            while (std::getline(std::cin, line)) {
+                if (!line.empty() && line.back() == '\r') {
+                    line.pop_back();
+                }
+
+                const std::string trimmed = trim_text(line);
+
+                if (trimmed.empty() || trimmed[0] == '#') {
+                    continue;
+                }
+
+                if (
+                    trimmed == "keluar" || trimmed == "exit" ||
+                    trimmed == "quit"
+                ) {
+                    break;
+                }
+
+                ++lines;
+
+                const size_t bar = trimmed.find('|');
+
+                if (bar == std::string::npos) {
+                    ++errors;
+
+                    if (json) {
+                        std::cout
+                            << "{\"error\":\"format: instruksi | angka\"}\n";
+                    } else {
+                        std::cout
+                            << "ERROR: format: instruksi | angka\n";
+                    }
+
+                    continue;
+                }
+
+                const std::string instruction =
+                    trim_text(trimmed.substr(0, bar));
+                const std::string numbers_text =
+                    trim_text(trimmed.substr(bar + 1));
+
+                try {
+                    if (instruction.empty() || numbers_text.empty()) {
+                        throw std::runtime_error(
+                            "instruksi dan angka wajib diisi"
+                        );
+                    }
+
+                    const ParsedInput input =
+                        parse_input_numbers(numbers_text, decimals);
+                    const auto decision =
+                        router.predict_opt_in(instruction, fuzzy, synonyms);
+
+                    if (json) {
+                        std::cout
+                            << answer_json(
+                                router,
+                                instruction,
+                                input,
+                                decimals,
+                                fuzzy,
+                                synonyms,
+                                round_mode
+                            )
+                            << '\n';
+                    } else if (!decision.known) {
+                        std::cout << "UNKNOWN\n";
+                    } else {
+                        const Expert expert =
+                            static_cast<Expert>(decision.expert);
+                        const std::string result =
+                            format_input_result(
+                                expert,
+                                input,
+                                decimals,
+                                round_mode
+                            );
+                        std::cout
+                            << "EXPERT=" << EXPERT_NAMES[decision.expert]
+                            << " RESULT=" << result
+                            << " ROUTER_MARGIN=" << decision.margin;
+
+                        if (sentence) {
+                            std::cout
+                                << "\nSENTENCE="
+                                << format_sentence(
+                                    expert,
+                                    input.values,
+                                    result,
+                                    input.has_decimal ? decimals : 0
+                                );
+                        }
+
+                        std::cout << '\n';
+                    }
+
+                    if (decision.known) {
+                        ++answered;
+                    } else {
+                        ++unknown;
+                    }
+                } catch (const std::exception& ex) {
+                    ++errors;
+
+                    if (json) {
+                        std::cout
+                            << "{\"error\":\"" << json_escape(ex.what())
+                            << "\"}\n";
+                    } else {
+                        std::cout << "ERROR: " << ex.what() << '\n';
+                    }
+                }
+            }
+
+            std::cerr
+                << "REPL_DONE lines=" << lines
+                << " answered=" << answered
+                << " unknown=" << unknown
+                << " errors=" << errors << '\n';
             return 0;
         }
 
