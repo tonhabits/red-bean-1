@@ -168,6 +168,15 @@ Kandidat siklus berikutnya: P42 item material mesin referensi CSTLR-CPM (kumpulk
 rilis berikutnya) atau T4 lanjutan (fine-tune dari model guru + reasoning output lebih kaya) —
 UTAMA.
 
+**Status: P45 (T5) prototipe DIWUJUDKAN 2 Jan 2027** — `scripts/benchmark_behavior_recovery.sh` →
+`reports/BEHAVIOR_RECOVERY_V1.md`: benchmark pemulihan perilaku & refresh menjalankan tiga
+prototipe (T3 bank artefak, T2 kurasi textbook, T4 distilasi reasoning) pada biner yang sama —
+rata-rata rasio pemulihan (siswa/target) **1,00**; total waktu refresh (latih/refresh + evaluasi,
+wall-clock) ≈8 dtk (maksimum <5 dtk; target <1 hari LULUS); biaya **ASUMSI $0** (CPU lokal, tanpa
+API); catatan kejujuran hold-out T4 (base 1/15, siswa 1/15, bank 0/15) dan waktu yang bervariasi
+antar mesin; `tests/accept/T140.sh` T140 OK; QUALITY Q16. Kandidat siklus berikutnya: P46 rilis
+red-bean-1 v0.89.0 (gelombang 26 + 27 + T5 = 3 item material) — UTAMA.
+
 ## 7. Sumber (semua diambil 2027-01-02)
 
 - OpenAI, *GPT-5 System Card*, 7 Agu 2025 — https://openai.com/index/gpt-5-system-card/

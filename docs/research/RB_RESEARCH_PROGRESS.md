@@ -1400,3 +1400,17 @@ Butuh keputusan: tidak untuk benchmark in-process; ya untuk arah planner RB3 dan
 - Artefak B4 829.816 B lokal (2,40%, headroom 170.184 B ≤1 MB) / 951.744 B dengan biner arsip
   v0.88.0 (2,75%, headroom 48.256 B, LULUS); INSIGHTS siklus 33 (5 sumber nyata: World Bank API
   metadata + data API + WHO GHED + WHO Health Financing + World Bank Data Catalog).
+
+
+## 99. T5 — benchmark pemulihan perilaku & refresh (P45, 2027-01-02)
+
+- `scripts/benchmark_behavior_recovery.sh` → `reports/BEHAVIOR_RECOVERY_V1.md`: menjalankan tiga
+  prototipe (T3 Artifact Distillation, T2 kurasi textbook, T4 distilasi output reasoning) pada
+  biner yang sama dan mengukur rasio pemulihan (siswa/target), waktu refresh (latih/refresh +
+  evaluasi, wall-clock), update bobot, dan biaya.
+- Hasil: rata-rata rasio pemulihan **1,00** (T3 20/20, T2 15/15, T4 14/14); total waktu refresh
+  ≈8 dtk (maksimum <5 dtk; target <1 hari LULUS); biaya **ASUMSI $0** (CPU lokal, tanpa API);
+  catatan kejujuran hold-out T4 (base 1/15, siswa 1/15, bank 0/15) dan waktu bervariasi antar
+  mesin/run.
+- `tests/accept/T140.sh` T140 OK; QUALITY Q16; INSIGHTS-AI status T5. Kumulatif [Unreleased]
+  red-bean-1: gelombang 26 + gelombang 27 + T5 = 3 item material → siap bump/rilis v0.89.0.
