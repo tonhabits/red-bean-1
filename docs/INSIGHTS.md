@@ -1835,3 +1835,74 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
 **Pilihan siklus berikutnya: P51 (rilis v0.90.0)** — UTAMA.
+
+## Siklus 37 — 2027-01-03 (P52: B2 gelombang 31 — tingkat kematian kasar `SP.DYN.CDRT.IN` 1 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `SP.DYN.CDRT.IN`**
+   (https://api.worldbank.org/v2/indicator/SP.DYN.CDRT.IN?format=json). Respons API (HTTP 200):
+   nama "Death rate, crude (per 1,000 people)"; sumber "World Development Indicators"; catatan
+   sumber: "Crude death rate indicates the number of deaths occurring during the year, per 1,000
+   population estimated at midyear. Subtracting the crude death rate from the crude birth rate
+   provides the rate of natural increase, which is equal to the rate of population change in the
+   absence of migration."; organisasi sumber: "World Population Prospects, United Nations (UN),
+   publisher: UN Population Division; Statistical databases and publications from national
+   statistical offices, National Statistical Offices (NSOs); Demographic Statistics, Eurostat
+   (ESTAT); Population and Vital Statistics Report (various years), United Nations (UN),
+   publisher: UN Statistical Division".
+2. **World Bank API — data indikator**
+   (https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.DYN.CDRT.IN?date=2019:2023&format=json).
+   Respons API (HTTP 200): `lastupdated 2026-12-16`, 50 baris (10 negara × 5 tahun), 50/50 nilai
+   terisi, rentang mentah 6,452 (Brazil 2019) – 13,0 (Japan 2023); setelah pembulatan 1 desimal
+   (ROUND_HALF_UP): 6,5–13,0. Indonesia 7,6 (2019) → 7,5 (2023); Nigeria 12,7 → 11,7; Japan
+   11,2 → 13,0; India 6,7 → 6,6; United States 8,7 → 9,2; Germany 11,3 → 12,3.
+3. **UN DESA — World Population Prospects**
+   (https://population.un.org/wpp/). Halaman resmi (HTTP 200, judul "World Population Prospects")
+   adalah sumber utama yang dirujuk metadata (`World Population Prospects, United Nations (UN),
+   publisher: UN Population Division`).
+4. **UNSD — Demographic and Social Statistics**
+   (https://unstats.un.org/unsd/demographic-social/products/vitstats/). Halaman resmi (HTTP 200,
+   judul "UNSD — Demographic and Social Statistics") memuat tautan "Civil registration and vital
+   statistics" dan "Population and Vital Statistics Report", sesuai organisasi sumber metadata.
+
+### Kebutuhan pengguna
+
+- **Indikator kematian kasar baru**: 34 indikator World Bank sebelumnya sudah mencakup angka
+  kematian bayi (`SP.DYN.IMRT.IN`) dan kematian balita (`SH.DYN.MORT`), tetapi belum tingkat
+  kematian kasar penduduk (`SP.DYN.CDRT.IN`); indikator ini menambah 50 nilai nyata 1 desimal
+  (6,5–13,0) dari UN Population Division / NSO.
+- **Rentang lebar & nilai unik**: Indonesia 7,6 → 7,5 (SUM 41,4; PERCENT 99,0; RANK 2,0); Japan
+  11,2 → 13,0 (SUM 59,9; PERCENT 116,0; RANK 9,0); Nigeria 12,7 → 11,7 (SUM 61,3; PERCENT 92,0;
+  RANK 7,0); India 6,7 → 6,6 (SUM 36,4; PERCENT 99,0; RANK 0,0); United States 8,7 → 9,2 (SUM
+  48,4; PERCENT 106,0; RANK 4,0).
+- **Integrasi tanpa regresi**: lintas sumber v31 (35 sumber, 3747/3747) memastikan 34 sumber lama
+  tetap lulus; audit validasi memakai v31; T124–T144 dipertahankan; T82 label 34 dataset; artefak
+  B4 diukur ulang (34 dataset): 836.166 B lokal / 958.094 B biner arsip v0.90.0 (headroom 41.906 B
+  ≤1 MB).
+
+### Status usulan sebelumnya
+
+- P52 **diwujudkan (gelombang 31)**: `data/worldbank_crude_death_rate_2019_2023.txt` (indikator
+  `SP.DYN.CDRT.IN`, 50 baris, 10 negara × 5 tahun, 1 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_crude_death_rate_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v31.sh` (35 sumber, 3747/3747) + `tests/accept/T144.sh`;
+  audit validasi v31; T84 diperbarui; laporan
+  `reports/BENCHMARK_WORLDBANK_CRUDE_DEATH_RATE_V1.md`, `reports/RB2_CROSSSOURCE_BENCH_V31.md`.
+- P51 rilis v0.90.0 **terbit 2027-01-02 19:06 UTC** (214 aset, audit bagian (a) LULUS; bagian (b)
+  verify.sh penuh menyusul dari HOME-4).
+- P28 **belum** (`verify.sh` ringkasan JSON — SEKUNDER).
+- P1–P4, P6–P52 selesai/diimplementasikan (v0.56.0–v0.90.0 + [Unreleased]).
+
+### Usulan (kandidat siklus 38)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P53 | Lanjutan tiny model T6 (mis. evaluasi pemulihan/refresh atau perluasan bank) | Menutup item core red-bean tiny model | UTAMA |
+| P54 | B2 gelombang 32: indikator World Bank ke-35 (mis. `SH.IMM.IDPT` imunisasi DPT) | Menambah data nyata & ketahanan lintas sumber | UTAMA |
+| P55 | Rilis v0.91.0 setelah 2–3 item material terkumpul | Menutup increment di artefak rilis | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P54 (gelombang 32)** — UTAMA, agar v0.91.0 mengumpulkan 2–3 item
+material sesuai arahan Captain.
+
