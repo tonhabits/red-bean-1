@@ -1,0 +1,53 @@
+# Harapan hidup saat lahir perempuan (tahun) 2019-2023 (2 desimal) — sumber: World Bank API, indikator SP.DYN.LE00.FE.IN.
+# URL: https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SP.DYN.LE00.FE.IN?date=2019:2023&format=json
+# Respons API: lastupdated 2026-12-16, 50/50 nilai terisi. Nilai dibulatkan ke 2 angka desimal (ROUND_HALF_UP) untuk masukan fixed-point. Format: negara | tahun | nilai
+Brazil | 2019 | 79.02
+Brazil | 2020 | 77.60
+Brazil | 2021 | 76.40
+Brazil | 2022 | 78.09
+Brazil | 2023 | 78.98
+China | 2019 | 80.75
+China | 2020 | 81.00
+China | 2021 | 80.91
+China | 2022 | 81.13
+China | 2023 | 80.93
+France | 2019 | 85.90
+France | 2020 | 85.30
+France | 2021 | 85.50
+France | 2022 | 85.10
+France | 2023 | 85.70
+Germany | 2019 | 83.70
+Germany | 2020 | 83.50
+Germany | 2021 | 83.30
+Germany | 2022 | 83.00
+Germany | 2023 | 83.50
+India | 2019 | 72.29
+India | 2020 | 71.94
+India | 2021 | 68.84
+India | 2022 | 73.27
+India | 2023 | 73.60
+Indonesia | 2019 | 72.39
+Indonesia | 2020 | 71.10
+Indonesia | 2021 | 69.44
+Indonesia | 2022 | 72.98
+Indonesia | 2023 | 73.27
+Japan | 2019 | 87.45
+Japan | 2020 | 87.71
+Japan | 2021 | 87.57
+Japan | 2022 | 87.09
+Japan | 2023 | 87.14
+Nigeria | 2019 | 53.24
+Nigeria | 2020 | 53.43
+Nigeria | 2021 | 53.74
+Nigeria | 2022 | 54.38
+Nigeria | 2023 | 54.74
+United Kingdom | 2019 | 83.28
+United Kingdom | 2020 | 82.40
+United Kingdom | 2021 | 82.67
+United Kingdom | 2022 | 83.02
+United Kingdom | 2023 | 83.21
+United States | 2019 | 81.40
+United States | 2020 | 79.90
+United States | 2021 | 79.30
+United States | 2022 | 80.20
+United States | 2023 | 81.10

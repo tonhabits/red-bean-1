@@ -4,6 +4,11 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased]
+
+### Added
+- B2 gelombang 28: dataset `data/worldbank_life_expectancy_female_2019_2023_2dp.txt` — indikator `SP.DYN.LE00.FE.IN` (Life expectancy at birth, female, years) 10 negara × 5 tahun 2019–2023, 50 baris, 2 desimal, lastupdated 2026-12-16, 50/50 terisi, rentang 53,24–87,71 (Nigeria 53,24; Japan 87,71); `scripts/benchmark_worldbank_life_female_decimal_tasks.sh` 110/110 → `reports/BENCHMARK_WORLDBANK_LIFE_FEMALE_V1.md`; `scripts/benchmark_rb2_crosssource_v28.sh` 32 sumber data nyata (repo + 31 indikator World Bank), 3417/3417 → `reports/RB2_CROSSSOURCE_BENCH_V28.md`; `tests/accept/T141.sh` T141 OK; audit validasi v28; T84 ekspektasi 3417/3417 sources=32; T82 label 31 dataset; `scripts/benchmark_artifact_size.sh` + `benchmark_tiny_model_budget.sh` menyertakan dataset ke-31 → artefak B4 831.433 B lokal (2,40%, headroom 168.567 B) / 953.361 B dengan biner arsip v0.89.0 (2,76%, headroom 46.639 B, LULUS); `docs/INSIGHTS.md` siklus 34 (sumber nyata World Bank API metadata + data API + World Bank Data Catalog + UN DESA World Population Prospects).
+
 ## [0.89.0] — 2027-01-02 — P46: B2 gelombang 26 (SP.POP.0014.TO.ZS 2 desimal) + gelombang 27 (SH.XPD.OOPC.CH.ZS 2 desimal) + T5 pemulihan perilaku & refresh
 
 ### Added
