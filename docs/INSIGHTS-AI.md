@@ -150,6 +150,17 @@ produksi berikutnya: bank ditulis dari guru frontier terbaru + audit lisensi. Ka
 berikutnya: P38 (T2 kurasi data textbook / T4 distilasi reasoning) atau B2 gelombang 24 — UTAMA;
 rilis v0.86.0 setelah 2–3 item material terkumpul.
 
+**Status: P38 (T2) prototipe DIWUJUDKAN 2 Jan 2027** — `scripts/benchmark_textbook_curation.sh` →
+`reports/TEXTBOOK_CURATION_V1.md`: guru RB1 kanonik (model 15 expert latih standar, deterministik,
+bukan LLM frontier) melabeli 90 baris latih terkurasi (15 expert × 3 varian instruksi × 2 set
+angka) + 19 baris validasi; hold-out 15 parafrase baru yang tidak ada di data latih: base 1/15
+benar (6,7%) → siswa terkurasi 15/15 benar (100,0%), gain +93,3 poin persen, latih 2 epoch CPU.
+Catatan negatif: varian yang berbagi token generik ("paling", "hitung", "nilai") gagal pada
+konsistensi latih (`Training consistency failure`) — kurasi harus memakai token pembeda unik per
+expert. `tests/accept/T134.sh` T134 OK; QUALITY Q14. Kandidat siklus berikutnya: P39 (T4 distilasi
+output reasoning) atau B2 gelombang 24 (indikator #27) — UTAMA; rilis v0.87.0 setelah 2–3 item
+material terkumpul.
+
 ## 7. Sumber (semua diambil 2027-01-02)
 
 - OpenAI, *GPT-5 System Card*, 7 Agu 2025 — https://openai.com/index/gpt-5-system-card/

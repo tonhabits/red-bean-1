@@ -21,6 +21,7 @@ Setiap siklus menutup ≥1 item material dengan bukti (tes/benchmark/screenshot/
 | Q11 | Coba cepat tanpa argumen panjang: mode interaktif `rb1 repl` deterministik (opsi sama dengan `ask`) | [x] | `rb1 repl` + `tests/accept/T128.sh` T128 OK (9 kelompok skenario); README **Mode interaktif** |
 | Q12 | Efisiensi terukur (kemampuan/byte, /FLOP, /dolar) + baseline "red-bean tiny model" ≤1 MB / <30 hari | [x] | `scripts/benchmark_efficiency_baseline.sh` + `reports/EFFICIENCY_BASELINE_V1.md` (artefak 823.489 B, model 606 B, latih 2 epoch CPU, lintas sumber v23 2867/2867, 121,43 poin/MB) + `tests/accept/T131.sh` T131 OK; anggaran ≤1 MB: `scripts/benchmark_tiny_model_budget.sh` + `reports/TINY_MODEL_BUDGET_V1.md` (823.489 B ≤ 1.000.000 B, biner 466.328 B strip `-s`) + `tests/accept/T132.sh` T132 OK; `docs/INSIGHTS-AI.md` |
 | Q13 | Recovery perilaku tanpa gradient: Artifact Distillation (bank artefak deterministik dikueri saat inferensi) | [x] | `scripts/artifact_bank_v1.txt` (22 entri, SIMULASI guru) + `scripts/benchmark_artifact_distillation.sh` → `reports/ARTIFACT_DISTILLATION_V1.md` (base 4/20 → dengan bank 20/20, recovery 1,00, gradient update 0) + `tests/accept/T133.sh` T133 OK; `docs/INSIGHTS-AI.md` |
+| Q14 | Kurasi data "textbook" (T2): data sintetis terverifikasi + label guru menaikkan ketahanan parafrase router | [x] | `scripts/benchmark_textbook_curation.sh` → `reports/TEXTBOOK_CURATION_V1.md` (90 baris latih + 19 validasi, hold-out 15: base 1/15 → siswa 15/15, gain +93,3 poin persen, 2 epoch CPU) + `tests/accept/T134.sh` T134 OK; catatan negatif token generik terdokumentasi; `docs/INSIGHTS-AI.md` |
 
 ## Standar pembanding (riset domain)
 
@@ -33,6 +34,6 @@ Setiap siklus menutup ≥1 item material dengan bukti (tes/benchmark/screenshot/
 
 ## Siklus berikut (kandidat item material)
 
-1. Benchmark data nyata berikutnya (World Bank indikator #23) dan siklus INSIGHTS 26.
-2. Perintah interaktif `rb1` (`rb1 repl`/`chat` satu instruksi per baris) untuk pengalaman coba-cepat tanpa argumen panjang — kandidat Q11.
-3. Kemasan ikon di README/arsip rilis berikutnya (`.png`/`.ico` sudah ada di `docs/assets/` dan disalin workflow).
+1. T4 distilasi output reasoning (ala R1-Distill/BitDistill) atau B2 gelombang 24 (indikator World Bank #27) + siklus INSIGHTS 30.
+2. Bank artefak T3 dari guru frontier terbaru + audit lisensi (produksi, bukan SIMULASI).
+3. Kumpulkan 2–3 item material lalu rilis v0.87.0 (churn note).

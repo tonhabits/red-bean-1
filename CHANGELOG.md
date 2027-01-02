@@ -4,6 +4,11 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased]
+
+### Added
+- T2 prototipe kurasi data textbook (`scripts/benchmark_textbook_curation.sh` → `reports/TEXTBOOK_CURATION_V1.md`; `tests/accept/T134.sh` T134 OK): guru RB1 kanonik melabeli 90 baris latih (15 expert × 3 varian instruksi × 2 set angka) + 19 baris validasi; hold-out 15 parafrase baru (tidak ada di data latih): base 1/15 benar (6,7%) → siswa terkurasi 15/15 benar (100,0%), gain +93,3 poin persen, latih 2 epoch CPU. Catatan iterasi: varian yang berbagi token generik ("paling", "hitung", "nilai") gagal pada konsistensi latih (`Training consistency failure`), versi final memakai token pembeda unik per expert. QUALITY Q14; INSIGHTS-AI status T2; README.
+
 ## [0.86.0] — 2027-01-02 — P38: B2 gelombang 23 (PM2.5 EN.ATM.PM25.MC.M3 1 desimal) + T0 baseline efisiensi + T1 artefak ≤1 MB + T3 Artifact Distillation
 
 ### Added
