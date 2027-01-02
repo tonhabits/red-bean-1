@@ -1,7 +1,7 @@
 # Anggaran Artefak "Red Bean Tiny Model" (T1 — ≤1 MB)
 
-- Waktu (UTC): 2027-01-02T02:21:32Z
-- Commit: d2cbb04
+- Waktu (UTC): 2027-01-02T02:48:42Z
+- Commit: 7a60679
 - Sistem: Linux x86_64
 - Sumber angka: `scripts/benchmark_tiny_model_budget.sh` (tanpa angka manual)
 - Anggaran: 1000000 byte (target owner 2 Jan 2027: artefak ≤1 MB)

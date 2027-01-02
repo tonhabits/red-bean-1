@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased]
+## [0.86.0] — 2027-01-02 — P38: B2 gelombang 23 (PM2.5 EN.ATM.PM25.MC.M3 1 desimal) + T0 baseline efisiensi + T1 artefak ≤1 MB + T3 Artifact Distillation
 
 ### Added
 - T3 prototipe Artifact Distillation (`scripts/artifact_bank_v1.txt` 22 entri frasa → instruksi kanonik → expert, status SIMULASI guru; `scripts/benchmark_artifact_distillation.sh` → `reports/ARTIFACT_DISTILLATION_V1.md`; `tests/accept/T133.sh` T133 OK): RB1 tanpa bank 4/20 benar (20,0%) → dengan bank artefak 20/20 benar (100,0%), rasio pemulihan 1,00, gradient update 0; QUALITY Q13; INSIGHTS-AI status T3; README.
