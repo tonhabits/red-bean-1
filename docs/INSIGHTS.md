@@ -1291,3 +1291,72 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
 **Pilihan siklus berikutnya: P34** (rilis v0.85.0 gelombang 22 — UTAMA) kecuali owner memutuskan lain.
+
+## Siklus 29 — 2027-01-02 (P34: B2 gelombang 23 — PM2.5 polusi udara `EN.ATM.PM25.MC.M3` 1 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `EN.ATM.PM25.MC.M3`**
+   (https://api.worldbank.org/v2/indicator/EN.ATM.PM25.MC.M3?format=json). Respons API (HTTP 200):
+   nama "PM2.5 air pollution, mean annual exposure (micrograms per cubic meter)"; sumber "World
+   Development Indicators"; catatan sumber: "Population-weighted exposure to ambient PM2.5
+   pollution is defined as the average level of exposure of a nation's population to
+   concentrations of suspended particles measuring less than 2.5 microns in aerodynamic diameter,
+   which are capable of penetrating deep into the respiratory tract and causing severe health
+   damage. Exposure is calculated by weighting mean annual concentrations of PM2.5 by population
+   in both urban and rural areas."; organisasi sumber: "Global Burden of Disease Study 2023 (GBD
+   2023) Air Pollution Exposure Estimates and Risk Curves 1990-2023, GBD Collaborator Network,
+   publisher: Institute for Health Metrics and Evaluation (IHME), date published: 2026-01-23";
+   topik Urban Development / Environment.
+2. **World Bank API — data indikator** (https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/EN.ATM.PM25.MC.M3?date=2019:2023&format=json).
+   Respons API (HTTP 200): `lastupdated 2026-12-16`, 50 baris (10 negara × 5 tahun), 50/50 nilai
+   terisi, rentang 6,968 (United States 2023) – 70,617 (Nigeria 2022); setelah pembulatan 1 desimal
+   (ROUND_HALF_UP): 7,0–70,6. Indonesia 24,0 (2019) → 20,8 (2023); Japan 12,0 → 11,5; China 37,2 →
+   32,0; India 53,6 → 54,1; Nigeria 56,2 → 65,7.
+3. **World Bank Data — halaman indikator** (https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3).
+   Halaman resmi (HTTP 200): sumber GBD 2023 Air Pollution Exposure Estimates and Risk Curves
+   1990-2023 (IHME, dipublikasikan 2026-01-23), lisensi "CC BY-4.0", rentang data "1990 - 2023";
+   nilai 2023 antara lain Indonesia 20.84, China 31.99, India 54.05, Japan 11.45, Bangladesh 69.25.
+4. **WHO — Ambient (outdoor) air pollution fact sheet** (23 December 2026)
+   (https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health).
+   Halaman resmi (HTTP 200): "In 2023, 99% of the world's population was living in places where
+   the WHO air quality guidelines levels were not met."; "Ambient (outdoor) air pollution is
+   estimated to have caused 4.5 million premature deaths worldwide in 2023."; "Some 88% of those
+   premature deaths occurred in low- and middle-income countries"; target interim PM2.5: 35 µg/m³
+   (sekitar 220 000 kematian tercegah/tahun), 25 (520 000), 15 (1,2 juta), 10 (1,7 juta).
+
+### Kebutuhan pengguna
+
+- **Indikator lingkungan/kesehatan baru**: 25 indikator World Bank sebelumnya mencakup ekonomi,
+  demografi, tenaga kerja, energi, kesehatan, dan pertanian, tetapi belum ada kualitas udara;
+  `EN.ATM.PM25.MC.M3` menambah paparan PM2.5 berbobot populasi (7,0–70,6 µg/m³, 1 desimal,
+  50/50 terisi) dengan sumber resmi GBD 2023 (IHME) dan ambang WHO.
+- **Rentang lebar & mode**: nilai 1 desimal 7,0–70,6 menguji SUM (Nigeria 320,0), PERCENT
+  (Nigeria 117,0; Japan 96,0; Indonesia 87,0), MODE unik (Japan 11,5) vs MODE 0,0 (Indonesia),
+  dan RANK 0-based (United States 0,0; Japan 4,0; Indonesia 6,0; Nigeria 9,0).
+- **Integrasi tanpa regresi**: lintas sumber v23 (27 sumber, 2867/2867) memastikan 26 sumber lama
+  tetap lulus; audit validasi memakai v23; T124–T130 tetap dipertahankan; T82 label 26 dataset;
+  artefak B4 diukur ulang (26 dataset).
+
+### Status usulan sebelumnya
+
+- P34 **diwujudkan (gelombang 23)**: `data/worldbank_pm25_air_pollution_2019_2023.txt` (indikator
+  `EN.ATM.PM25.MC.M3`, 50 baris, 10 negara × 5 tahun, 1 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_pm25_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v23.sh` (27 sumber, 2867/2867) + `tests/accept/T130.sh`;
+  audit validasi v23; T84 diperbarui. Catatan Captain: kurangi churn rilis — increment ini
+  dikumpulkan untuk rilis berikutnya bersama item material lain.
+- P32 **diwujudkan (v0.85.0)**, P33 **diwujudkan (v0.84.0)**.
+- P28 **belum** (`verify.sh` ringkasan JSON — SEKUNDER).
+- P1–P4, P6–P34 selesai (v0.56.0–v0.85.0).
+
+### Usulan (kandidat siklus 30)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P35 | B2 gelombang 24: indikator World Bank ke-27 + lintas sumber v24 (28 sumber) | Bukti B2 lebih luas | UTAMA |
+| P36 | Item pengalaman inti/QUALITY red-bean-1 berikutnya (mis. kualitas `rb1 repl`/pipeline) | Pengalaman inti produk | UTAMA |
+| P37 | Rilis v0.86.0 yang mengumpulkan gelombang 23 + item material (sesuai catatan churn rilis) | Menutup increment di artefak rilis | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P36** (item pengalaman inti/QUALITY berikutnya — UTAMA) kecuali owner memutuskan lain.
