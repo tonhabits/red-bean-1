@@ -4,6 +4,24 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
+## [Unreleased]
+
+### Added
+- Dataset `data/worldbank_under5_mortality_2019_2023.txt`: indikator `SH.DYN.MORT` (tingkat kematian
+  balita per 1.000 kelahiran hidup) 10 negara x 5 tahun 2019-2023, 50 baris, **1 desimal**
+  (ROUND_HALF_UP), lastupdated 2026-12-16, 50/50 nilai terisi, rentang 2,4-117,6.
+- `scripts/benchmark_worldbank_under5_mortality_tasks.sh`: 110 tugas (10 negara x 11 tugas: SUM,
+  MAX, MIN, COUNT, RANGE, MEAN, MEDIAN, DIFF, PERCENT, MODE, RANK) dengan `--decimals 1`; laporan
+  `reports/BENCHMARK_WORLDBANK_UNDER5_MORTALITY_V1.md` (110/110 lulus).
+- `scripts/benchmark_rb2_crosssource_v21.sh`: benchmark lintas sumber v21 — 25 sumber data nyata
+  (agregat repo + 24 indikator World Bank termasuk `SH.DYN.MORT` 1 desimal), 2647/2647 tugas;
+  laporan `reports/RB2_CROSSSOURCE_BENCH_V21.md`; `scripts/audit_validation.sh` memakai v21;
+  `scripts/benchmark_artifact_size.sh` + T82 label 24 dataset.
+- `tests/accept/T127.sh`: dataset kematian balita 1 desimal + benchmark 110/110 + lintas sumber v21
+  2647/2647 dari 25 sumber; T84 diperbarui ke audit v21.
+- `docs/INSIGHTS.md`: siklus 27 (P31 — sumber nyata World Bank API `SH.DYN.MORT` + UNICEF DATA
+  under-five mortality).
+
 ## [0.82.0] — 2027-01-01 — P30: B2 gelombang 20 (lahan pertanian AG.LND.AGRI.ZS 2 desimal) + INSIGHTS siklus 26 + version manager/launcher + docs visual/QUALITY
 
 ### Added

@@ -1162,3 +1162,64 @@ baru); siklus riset berikutnya (siklus 8) dijadwalkan setelah gelombang berikutn
 | P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
 
 **Pilihan siklus berikutnya: P30** (rilis v0.82.0 gelombang 20 — UTAMA) kecuali owner memutuskan lain.
+
+## Siklus 27 — 2027-01-02 (P31: B2 gelombang 21 — kematian balita `SH.DYN.MORT` 1 desimal)
+
+### Sumber nyata
+
+1. **World Bank API — metadata indikator `SH.DYN.MORT`**
+   (https://api.worldbank.org/v2/indicator/SH.DYN.MORT?format=json). Respons API (HTTP 200):
+   nama "Mortality rate, under-5 (per 1,000 live births)"; sumber "World Development Indicators";
+   catatan sumber: "Under-five mortality rate is the probability per 1,000 that a newborn baby
+   will die before reaching age five, if subject to age-specific mortality rates of the
+   specified year."; organisasi sumber: "UN Inter-agency Group for Child Mortality Estimation,
+   UN Children's Fund (UNICEF), uri: www.childmortality.org, publisher: UNICEF, WHO, World Bank,
+   United Nations Population Division".
+2. **World Bank API — data indikator** (https://api.worldbank.org/v2/country/IDN;USA;IND;CHN;JPN;BRA;NGA;DEU;GBR;FRA/indicator/SH.DYN.MORT?date=2019:2023&format=json).
+   Respons API (HTTP 200): `lastupdated 2026-12-16`, 50 baris (10 negara × 5 tahun), 50/50 nilai
+   terisi, rentang 2,4 (Japan 2023) – 117,6 (Nigeria 2021); Indonesia 2019 21,8 → 2023 18,4.
+3. **UNICEF DATA — Under-five mortality** (https://data.unicef.org/topic/child-survival/under-five-mortality/).
+   Halaman resmi (HTTP 200): "Last update: March 2026"; definisi "The under-five mortality rate
+   refers to the probability a newborn would die before reaching exactly 5 years of age,
+   expressed per 1,000 live births."; "The global under-five mortality rate declined by 60 per
+   cent, from 93.5 deaths per 1,000 live births in 1990 to 37.4 in 2024."; disparitas: "the
+   risk of dying before age 5 for a child born in the highest mortality country is about 57
+   times higher than in the lowest mortality country"; Nigeria disebut dengan gap terkaya-termiskin
+   terbesar (91) pada 2024.
+
+### Kebutuhan pengguna
+
+- **Melengkapi profil kesehatan/demografi**: indikator World Bank sebelumnya mencakup belanja
+  kesehatan, harapan hidup, fertilitas, dan kematian ibu-anak belum ada; `SH.DYN.MORT` menambah
+  ukuran hasil kesehatan (2,4–117,6 per 1.000 kelahiran hidup, 1 desimal, 50/50 terisi) dengan
+  sumber resmi UN IGME (UNICEF/WHO/World Bank/UN PD).
+- **Pembulatan 1 desimal pada nilai besar & kecil**: 50 nilai 1 desimal (ROUND_HALF_UP) menguji
+  aritmetika skala 10 untuk SUM (Nigeria 586,7), PERCENT (Japan 96,0; Indonesia 84,0), dan RANK
+  0-based (Japan 0,0; Indonesia 7,0; Nigeria 9,0) tanpa nilai nol.
+- **Integrasi tanpa regresi**: lintas sumber v21 (25 sumber, 2647/2647) memastikan 24 sumber
+  lama tetap lulus; audit validasi memakai v21; T124 (v19) dan T126 (v20) tetap dipertahankan
+  sebagai regresi; T82 label 24 dataset.
+
+### Status usulan sebelumnya
+
+- P31 **diwujudkan (gelombang 21)**: `data/worldbank_under5_mortality_2019_2023.txt` (indikator
+  `SH.DYN.MORT`, 50 baris, 10 negara × 5 tahun, 1 desimal, lastupdated 2026-12-16) +
+  `scripts/benchmark_worldbank_under5_mortality_tasks.sh` (110/110) +
+  `scripts/benchmark_rb2_crosssource_v21.sh` (25 sumber, 2647/2647) + `tests/accept/T127.sh`;
+  rilis v0.83.0 menyusul di turn berikutnya.
+- P30 **diwujudkan (v0.82.0)**: rilis v0.82.0 terbit 187 aset (smoke Linux+Windows OK, HOME-4
+  audit bagian (a) LULUS); P27 **diwujudkan**: cstlr-cpm v0.8.0 terbit (Q13 cstlr-manager +
+  ikon/desktop + QUALITY/INSIGHTS di arsip rilis).
+- P28 **belum** (`verify.sh` ringkasan JSON — SEKUNDER, ditunda sampai item UTAMA selesai).
+- P1–P4, P6–P26 selesai (v0.56.0–v0.81.0).
+
+### Usulan (kandidat siklus 28)
+
+| # | Usulan | Nilai | Klasifikasi |
+|---|---|---|---|
+| P31 | Rilis v0.83.0 (bump + RELEASE_NOTES + aset Linux/Windows + smoke) untuk gelombang 21 | Menutup P31 di artefak rilis | UTAMA |
+| P32 | B2 gelombang 22: indikator World Bank ke-25 + lintas sumber v22 (26 sumber) | Bukti B2 lebih luas | UTAMA |
+| P33 | Pengalaman inti rb1: perintah interaktif `rb1 repl` (satu instruksi per baris, `--decimals`/`--fuzzy`/`--synonyms`, `keluar` untuk selesai) + tes | Q11 pengalaman coba-cepat | UTAMA |
+| P28 | `verify.sh` ringkasan JSON (`--json`/waktu per tes) | Observabilitas verifikasi | SEKUNDER |
+
+**Pilihan siklus berikutnya: P31** (rilis v0.83.0 gelombang 21 — UTAMA) kecuali owner memutuskan lain.
