@@ -138,8 +138,10 @@ QUALITY Q12).
 33 MB; headroom **176.511 B** terhadap anggaran 1.000.000 B); penjaga anggaran
 `scripts/benchmark_tiny_model_budget.sh` → `reports/TINY_MODEL_BUDGET_V1.md`
 (`TINY_MODEL_BUDGET_OK total=823489 budget=1000000 headroom=176511 binary=466328 model=606`);
-`tests/accept/T132.sh` T132 OK. Pemadatan lanjut (data 41.786 B / source 313.131 B) bersifat
-opsional.
+`tests/accept/T132.sh` T132 OK. Catatan OPE-20: angka biner 466.328 B adalah build lokal GCC
+14.2.0; biner arsip rilis CI v0.86.0 588.256 B → artefak 945.417 B (2,73% plafon 33 MB; headroom
+54.583 B; tetap ≤1 MB), diukur nyata via `ARCHIVE_RB1`. Pemadatan lanjut (data 41.786 B / source
+313.131 B) bersifat opsional.
 
 **Status: P37 (T3) prototipe DIWUJUDKAN 2 Jan 2027** — `scripts/artifact_bank_v1.txt` (22 entri
 frasa → instruksi kanonik → expert; **SIMULASI guru**, bukan output API frontier) +

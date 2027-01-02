@@ -25,9 +25,20 @@ set -e
 [[ "$rc" -ne 0 ]] || fail_msg "skrip tidak gagal saat total melebihi anggaran"
 grep -q 'TINY_MODEL_BUDGET_FAILED' <<<"$out2" || fail_msg "ringkasan gagal tidak muncul: $out2"
 
+# 2b) Mode perbandingan biner arsip (ARCHIVE_RB1) -> seksi perbandingan + ringkasan arsip.
+out3=$(RB1="$RB1" ARCHIVE_RB1="$RB1" OUT="$TMP/archive.md" WORK="$TMP/work_arch" bash scripts/benchmark_tiny_model_budget.sh 2>&1) || { fail_msg "mode arsip gagal -> $out3"; exit 1; }
+grep -qE '^ARCHIVE_BINER_CHECK archive_binary=[0-9]+ archive_total=[0-9]+ archive_headroom=[0-9]+ archive_status=LULUS$' <<<"$out3" || fail_msg "ringkasan arsip salah: $out3"
+grep -q '## Perbandingan biner build lokal vs biner arsip rilis' "$TMP/archive.md" || fail_msg "seksi perbandingan arsip hilang"
+grep -q '| Arsip rilis' "$TMP/archive.md" || fail_msg "baris arsip hilang"
+
 # 3) Biner tidak ada -> exit non-zero.
 if RB1="$TMP/tidak-ada" OUT="$TMP/x.md" WORK="$TMP/w3" bash scripts/benchmark_tiny_model_budget.sh >/dev/null 2>&1; then
     fail_msg "skrip tidak gagal saat biner tidak ada"
+fi
+
+# 4) Biner arsip tidak ada -> exit non-zero.
+if RB1="$RB1" ARCHIVE_RB1="$TMP/tidak-ada" OUT="$TMP/y.md" WORK="$TMP/w4" bash scripts/benchmark_tiny_model_budget.sh >/dev/null 2>&1; then
+    fail_msg "skrip tidak gagal saat biner arsip tidak ada"
 fi
 
 if [[ $fail -ne 0 ]]; then exit 1; fi

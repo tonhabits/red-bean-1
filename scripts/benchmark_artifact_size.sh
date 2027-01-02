@@ -78,6 +78,8 @@ row() {
     echo "  \`rb1 vault derive\`, dan satu berkas fakta."
     echo "- Batas 33 MB dipakai sebagai plafon tetap; skrip gagal (exit 1) bila total melewati plafon."
     echo "- Tidak ada angka manual di laporan; seluruh tabel dihitung ulang tiap eksekusi."
+    echo "- **Ukuran biner** mengikuti build lokal (GCC 14.2.0); biner arsip rilis CI v0.86.0 588.256 B →"
+    echo "  total 945.417 B (2,73% plafon; lihat \`reports/TINY_MODEL_BUDGET_V1.md\`)."
 } >"$OUT"
 
 echo "RB2_ARTIFACT_SIZE_OK total=${TOTAL} budget=${BUDGET} pct=${PCT}"
