@@ -4,7 +4,7 @@ Semua perubahan penting per rilis. Format mengikuti [Keep a Changelog](https://k
 versi ringkas; versi mengikuti `CMakeLists.txt`, `docs/research/RB1_OPENAPI.yaml`, dan
 `scripts/report.sh`. Artefak tiap rilis ada di `releases/vX.Y.Z/` dan GitHub Releases.
 
-## [Unreleased]
+## [0.85.0] — 2027-01-02 — P33: B2 gelombang 22 (populasi usia 65+ SP.POP.65UP.TO.ZS 1 desimal) + INSIGHTS siklus 28
 
 ### Added
 - Dataset `data/worldbank_population_65plus_2019_2023.txt`: indikator `SP.POP.65UP.TO.ZS`
